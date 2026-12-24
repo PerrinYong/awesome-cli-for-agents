@@ -4,7 +4,7 @@
 Zero third-party dependencies (Python 3.10+ standard library only).
 
 Usage:
-  python3 scripts/build.py          # Sort catalog (if --sort), render README.md & llms.txt
+  python3 scripts/build.py          # Render README.md & llms.txt
   python3 scripts/build.py --sort   # Normalize alphabetical order in data/catalog.json and render
   python3 scripts/build.py --check  # CI gate: validate schema, prose rules, sorting & file sync
 """
@@ -57,11 +57,31 @@ MAX_DESC_LEN = 230
 
 
 def slugify_heading(title: str) -> str:
-    """Match GitHub Markdown heading anchor generation."""
-    slug = title.lower()
-    slug = re.sub(r"[^\w\s-]", "", slug)
-    slug = re.sub(r"\s+", "-", slug.strip())
-    return slug
+    """Match GitHub's github-slugger heading anchor algorithm."""
+    slug = title.lower().strip()
+    slug = re.sub(r"[^\w -]", "", slug)
+    return slug.replace(" ", "-")
+
+
+def format_item_tags(item: dict) -> str:
+    """Render compact trailing metadata tags without repeating obvious command names."""
+    tags: list[str] = []
+    cmd = str(item.get("command", "")).strip()
+    name_norm = re.sub(r"[^a-z0-9]", "", str(item.get("name", "")).lower())
+    cmd_norm = re.sub(r"[^a-z0-9]", "", cmd.lower())
+    if cmd and cmd_norm and cmd_norm != name_norm and not name_norm.startswith(cmd_norm):
+        tags.append(f"`{cmd}`")
+
+    lang = str(item.get("language", "")).strip()
+    if lang and lang != "Spec":
+        short_lang = {"JavaScript": "JS", "TypeScript": "TS"}.get(lang, lang)
+        tags.append(f"`{short_lang}`")
+
+    for trait in item.get("traits", [])[:2]:
+        if trait != "spec":
+            tags.append(f"`{trait}`")
+
+    return (" " + " ".join(tags)) if tags else ""
 
 
 def load_catalog() -> dict:
@@ -164,53 +184,9 @@ def render_readme(catalog: dict) -> str:
     total_tools = sum(len(cat["items"]) for cat in categories)
 
     lines: list[str] = [
-        "# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/) [![llms.txt](https://img.shields.io/badge/Agent_Index-llms.txt-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt)",
+        "# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt)",
         "",
-        "<picture>",
-        '  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">',
-        '  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">',
-        '  <img alt="Awesome CLI for Agents - Command-line tools and headless micro-engines built for AI coding agents" src="./assets/banner-light.svg" width="100%">',
-        "</picture>",
-        "",
-        f"> Curated directory of **{total_tools} agent-friendly command-line tools, headless micro-engines, shell output compressors, and structured wrappers** that AI coding agents invoke (`2026/2027 Updated`).",
-        "",
-        "**Scope Boundary**: This list tracks **CLI tools and headless engines invoked by AI agents** (across Claude Code, OpenAI Codex, Cursor, OpenCode, Gemini CLI, Google Antigravity, and CI runners) rather than coding agent runtimes themselves.",
-        "",
-        "## Why CLIs for AI Agents? (The Inner-Loop Token Economics)",
-        "",
-        "Connecting five large MCP servers upfront can inject **15,000 to 55,000+ tokens** of JSON tool schemas into every conversation turn before an agent reads a single file. By contrast, frontier models are natively pre-trained on shell composition, exit codes, and `--help` progressive discovery. Pairing a deterministic CLI with a compact `SKILL.md` (or `--describe` introspection) keeps idle context cost near zero while preserving Unix pipe composability.",
-        "",
-        "| Dimension | Agent-First CLI (+ `SKILL.md`) | Raw Multi-Tool MCP Server |",
-        "| :--- | :--- | :--- |",
-        "| **Idle Context Footprint** | **~100 - 800 tokens** (pulled on demand via `--help` or `SKILL.md`) | **15,000 - 55,000+ tokens** (full schemas preloaded every turn) |",
-        "| **Composability** | Pipes cleanly through `jq`, `rg`, `duckdb`, files, and exit codes | Isolated JSON-RPC turns routed back through LLM context |",
-        "| **Model Alignment** | High (billions of shell & CLI traces in pre-training corpora) | Runtime-only schema interpretation |",
-        "| **Execution Latency** | Native binary cold start (`< 10 - 50 ms`) | Daemon / stdio / HTTP transport + multi-turn round-trips |",
-        "| **Best Architectural Fit** | **Developer inner loop**: code, git, builds, browsers, DBs, headless engines | **Enterprise outer loop**: multi-tenant OAuth gateways, hosted SaaS governance |",
-        "",
-        "## The 5 Hallmarks of an Agent-First CLI",
-        "",
-        "Tools in this catalog are tagged against five concrete **Agent DX** capabilities:",
-        "",
-        "1. **`json` (Structured Output)**: Emits `--json`, NDJSON, or SARIF mapped cleanly to schemas instead of forcing fragile regex parsing on ANSI tables.",
-        "2. **`non-interactive` (Zero TTY Lockups)**: Bypasses interactive prompts, spinners, and `less` pagers via `--yes`, `--no-input`, or non-TTY auto-detection.",
-        "3. **`token-lean` (Context-Window Discipline)**: Supports field masks (`--fields`, `--jq`), compact accessibility/AST trees, or output compaction.",
-        "4. **`dry-run` (Rehearsal & Rollback Safety)**: Provides `--dry-run`, read-only audit modes, transactional rollbacks, and semantic non-zero exit codes.",
-        "5. **`headless` / `single-binary` / `skill-md`**: Operates without heavy desktop GUIs and ships concise `SKILL.md` invariants or self-describing subcommands.",
-        "",
-        "## Quick-Pick Matrix by Agent Task",
-        "",
-        "| When an AI Agent Needs To... | Recommended CLI Choices | Key Agent Ergonomics |",
-        "| :--- | :--- | :--- |",
-        "| Slash noisy shell & test output by 60-90% | `rtk`, `context-mode`, `tokenjuice` | Transparent command hooks & token compaction |",
-        "| Turn legacy Unix text output into JSON | `jc`, `jq`, `yq` | Parses 100+ standard CLI outputs into typed JSON |",
-        "| Map or refactor a large repo without brute-force reads | `ast-grep`, `graphify`, `repomix`, `ripwire` | Tree-sitter AST rewrites & structural code graphs |",
-        "| Drive a browser or test web UIs in low tokens | `agent-browser`, `Lightpanda`, `obscura` | Compact AXTree `@eN` refs & sub-second headless CDP |",
-        "| Isolate parallel coding agents across branches | `worktrunk`, `jj`, `gh` | Conflict-tolerant VCS, `jj undo`, & worktree automation |",
-        "| Diagnose CI/CD builds & cloud deployments | `jops`, `dagger`, `act`, `wrangler` | Queue-to-run correlation, local CI parity & JSON logs |",
-        "| Edit Office docs, Google Workspace, or SQL schemas | `OfficeCLI`, `gws`, `duckdb`, `atlas` | Headless `.docx`/`.xlsx` edits, Discovery JSON & schema diffs |",
-        "| Model 3D geometry, diagrams, or audit responsive UIs | `Sculta`, `Typst`, `D2`, `ProfileCraft` | 1.2 MB Rust 3D kernel with rollback & 4-mode Playwright checks |",
-        "| Audit `SKILL.md` files, HTTP APIs, or perf regressions | `SkillSpector`, `agnix`, `hurl`, `fast-anything` | Static/SARIF skill scanning, plain-text HTTP asserts & perf proofs |",
+        f"Curated list of **{total_tools} command-line tools, headless micro-engines, and shell compressors** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`) to invoke.",
         "",
         "## Contents",
         "",
@@ -218,47 +194,62 @@ def render_readme(catalog: dict) -> str:
 
     for cat in categories:
         anchor = slugify_heading(cat["title"])
-        lines.append(f"- [{cat['title']}](#{anchor}) ({len(cat['items'])})")
-    lines.extend(
-        [
-            "- [Machine-Readable Discovery (`llms.txt`)](#machine-readable-discovery-llmstxt)",
-            "- [Contributing](#contributing)",
-            "- [License](#license)",
-            "",
-        ]
-    )
+        lines.append(f"- [{cat['title']}](#{anchor})")
+
+    lines.append("")
 
     for cat in categories:
         lines.append(f"## {cat['title']}")
         lines.append("")
-        lines.append(f"_{cat['summary']}_")
-        lines.append("")
         for item in cat["items"]:
-            cmd_part = f"`{item['command']}` · " if item.get("command") else ""
-            trait_badges = " ".join(f"`{t}`" for t in item["traits"])
-            meta = f"({cmd_part}{item['language']} · {trait_badges})"
-            lines.append(f"- **[{item['name']}]({item['url']})** {meta} - {item['description']}")
+            trailing_tags = format_item_tags(item)
+            lines.append(f"- **[{item['name']}]({item['url']})** - {item['description']}{trailing_tags}")
         lines.append("")
 
     lines.extend(
         [
-            "## Machine-Readable Discovery (`llms.txt`)",
+            "---",
             "",
-            "Coding agents can fetch the compact plain-Markdown index directly without HTML chrome:",
+            "## Agent Index (`llms.txt`) & Selection Reference",
+            "",
+            "Agents can fetch the plain-Markdown catalog directly in a single request:",
             "",
             "```bash",
             "curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt",
             "```",
             "",
-            "Both `README.md` and `llms.txt` are compiled from [`data/catalog.json`](data/catalog.json) via [`scripts/build.py`](scripts/build.py) and verified on every commit by GitHub Actions.",
+            "<details>",
+            "<summary><strong>Quick-Pick Matrix by Task &amp; Why CLIs Beat Raw MCP Schemas in the Inner Loop (2026/2027)</strong></summary>",
             "",
-            "## Contributing",
+            "### Quick-Pick by Agent Task",
             "",
-            "Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the Agent-First CLI inclusion rubric, scope boundaries, and instructions on updating `data/catalog.json`.",
+            "| Task | Recommended CLIs | Key Agent Ergonomics |",
+            "| :--- | :--- | :--- |",
+            "| Cut noisy shell & test output by 60-90% | `rtk`, `context-mode`, `tokenjuice` | Transparent command hooks & output compaction |",
+            "| Parse legacy Unix command text into JSON | `jc`, `jq`, `yq` | Converts 100+ classic CLI outputs into typed JSON |",
+            "| Map or refactor codebases via AST/graphs | `ast-grep`, `graphify`, `repomix`, `ripwire` | Tree-sitter rewrites & structural symbol graphs |",
+            "| Drive browsers & web UIs in minimal tokens | `agent-browser`, `Lightpanda`, `obscura` | Compact AXTree `@eN` refs & sub-second headless CDP |",
+            "| Isolate parallel coding agents across branches | `worktrunk`, `jj`, `gh` | Conflict-tolerant VCS, `jj undo`, & worktree automation |",
+            "| Diagnose CI/CD builds & cloud deployments | `jops`, `dagger`, `act`, `wrangler` | Queue-to-run correlation, local CI parity & JSON logs |",
+            "| Edit Office docs, Workspace, or SQL schemas | `OfficeCLI`, `gws`, `duckdb`, `atlas` | Headless `.docx`/`.xlsx` edits, Discovery JSON & schema diffs |",
+            "| Model 3D geometry, diagrams, or audit UIs | `Sculta`, `Typst`, `D2`, `ProfileCraft` | 1.2 MB Rust 3D kernel with rollback & 4-mode Playwright checks |",
+            "| Audit `SKILL.md` files, HTTP APIs, or perf | `SkillSpector`, `agnix`, `hurl`, `fast-anything` | Static/SARIF skill scanning, HTTP assertions & timing proofs |",
             "",
-            "## License",
+            "### Agent-First CLI (+ `SKILL.md`) vs. Multi-Tool MCP Server",
             "",
-            "To the extent possible under law, [Perrin Yong](https://perrinyong.com/en/) ([`@PerrinYong`](https://github.com/PerrinYong)) has waived all copyright and related or neighboring rights to this work under [CC0 1.0 Universal](LICENSE).",
+            "| Dimension | Agent-First CLI (+ `SKILL.md`) | Multi-Tool MCP Server |",
+            "| :--- | :--- | :--- |",
+            "| **Idle Context Cost** | **~100 - 800 tokens** (on-demand `--help` or `SKILL.md`) | **15,000 - 55,000+ tokens** (full JSON schemas every turn) |",
+            "| **Composability** | Unix pipes (`jq`, `rg`, `duckdb`), files, exit codes | Isolated JSON-RPC calls routed through LLM context |",
+            "| **Best Fit** | Developer inner loop (code, git, builds, browsers, DBs) | Enterprise outer loop (multi-tenant OAuth & hosted gateways) |",
+            "",
+            "*(Note: This repository tracks tools **invoked by** coding agents, not coding agent runtimes themselves. Tag legend: `json` structured output · `non-interactive` zero TTY prompts · `token-lean` low context footprint · `dry-run` safe rehearsal/rollback · `headless` no desktop GUI · `skill-md` ships `SKILL.md`.)*",
+            "",
+            "</details>",
+            "",
+            "## Contributing & License",
+            "",
+            "PRs welcome! Edit [`data/catalog.json`](data/catalog.json) and run `python3 scripts/build.py` (see [CONTRIBUTING.md](CONTRIBUTING.md)). Released under [CC0 1.0 Universal](LICENSE) by [Perrin Yong](https://perrinyong.com/en/) ([`@PerrinYong`](https://github.com/PerrinYong)).",
             "",
         ]
     )
