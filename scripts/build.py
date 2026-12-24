@@ -258,7 +258,7 @@ def render_readme(catalog: dict) -> str:
             "",
             "## License",
             "",
-            "To the extent possible under law, [Perrin Yong](https://www.pystone.net/en/) ([`@PerrinYong`](https://github.com/PerrinYong)) has waived all copyright and related or neighboring rights to this work under [CC0 1.0 Universal](LICENSE).",
+            "To the extent possible under law, [Perrin Yong](https://perrinyong.com/en/) ([`@PerrinYong`](https://github.com/PerrinYong)) has waived all copyright and related or neighboring rights to this work under [CC0 1.0 Universal](LICENSE).",
             "",
         ]
     )
