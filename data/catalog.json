@@ -1,0 +1,1127 @@
+{
+  "categories": [
+    {
+      "id": "output-compression-bridges-and-skills",
+      "title": "Output Compression, MCP Bridges & Skill Tooling",
+      "summary": "Shell proxies, JSON converters, MCP-to-CLI compilers, and SKILL.md validators that eliminate idle schema bloat and keep verbose terminal output out of the context window.",
+      "items": [
+        {
+          "name": "agnix",
+          "url": "https://github.com/agent-sh/agnix",
+          "command": "agnix",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "skill-md",
+            "single-binary"
+          ],
+          "description": "Linter and language server that validates CLAUDE.md, AGENTS.md, SKILL.md, hooks, and agent configuration files in CI or local pre-commit checks."
+        },
+        {
+          "name": "CLI Printing Press",
+          "url": "https://github.com/mvanhorn/cli-printing-press",
+          "command": "cli-printing-press",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Generates self-contained, agent-friendly command-line clients from discovered HTTP and service endpoints with structured output flags."
+        },
+        {
+          "name": "Context Mode",
+          "url": "https://github.com/mksglu/context-mode",
+          "command": "context-mode",
+          "language": "JavaScript",
+          "traits": [
+            "token-lean",
+            "non-interactive",
+            "headless"
+          ],
+          "description": "Local execution sandbox and output virtualization layer that keeps bulky tool logs out of the active coding agent context window."
+        },
+        {
+          "name": "jc (JSON Convert)",
+          "url": "https://github.com/kellyjonbrazil/jc",
+          "command": "jc",
+          "language": "Python",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean"
+          ],
+          "description": "Converts text output from over 100 classic Unix commands (such as dig, df, ps, netstat, and systemctl) into typed JSON for reliable agent parsing."
+        },
+        {
+          "name": "llm",
+          "url": "https://github.com/simonw/llm",
+          "command": "llm",
+          "language": "Python",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean"
+          ],
+          "description": "Composable Unix command-line utility for piping stdin through local or remote models, extracting structured JSON schemas, and logging runs to SQLite."
+        },
+        {
+          "name": "MCPorter",
+          "url": "https://github.com/openclaw/mcporter",
+          "command": "mcporter",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "token-lean",
+            "non-interactive"
+          ],
+          "description": "Compiles and wraps MCP servers into standalone CLIs or lean TypeScript calls so agents invoke tools on demand without preloading full schemas."
+        },
+        {
+          "name": "Ratchet",
+          "url": "https://github.com/itsthecsguy/ratchet",
+          "command": "ratchet",
+          "language": "Rust",
+          "traits": [
+            "non-interactive",
+            "dry-run",
+            "skill-md",
+            "single-binary"
+          ],
+          "description": "Turns prose rules inside CLAUDE.md, AGENTS.md, and SKILL.md into deterministic, statically checked guardrails with clear exit codes."
+        },
+        {
+          "name": "rtk (Rust Token Killer)",
+          "url": "https://github.com/rtk-ai/rtk",
+          "command": "rtk",
+          "language": "Rust",
+          "traits": [
+            "token-lean",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Transparent CLI proxy that intercepts noisy developer commands (git diff, cargo test, npm test) and cuts LLM output token consumption by 60 to 90 percent."
+        },
+        {
+          "name": "skills (Vercel Labs)",
+          "url": "https://github.com/vercel-labs/skills",
+          "command": "npx skills",
+          "language": "TypeScript",
+          "traits": [
+            "non-interactive",
+            "skill-md",
+            "token-lean"
+          ],
+          "description": "Open package manager CLI for installing, updating, and sharing portable SKILL.md bundles across Claude Code, Codex, Cursor, OpenCode, and Gemini CLI."
+        },
+        {
+          "name": "TokenJuice",
+          "url": "https://github.com/vincentkoc/tokenjuice",
+          "command": "tokenjuice",
+          "language": "TypeScript",
+          "traits": [
+            "token-lean",
+            "non-interactive"
+          ],
+          "description": "Compacts repetitive log lines, stack traces, and verbose build outputs in terminal-heavy coding agent workflows before they hit the prompt."
+        },
+        {
+          "name": "x-cmd",
+          "url": "https://github.com/x-cmd/x-cmd",
+          "command": "x",
+          "language": "POSIX/Awk",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean"
+          ],
+          "description": "Lightweight modular POSIX shell toolkit providing hundreds of zero-bloat CLI wrappers, JSON/YAML filters, and portable environment bootstrappers for agents."
+        }
+      ]
+    },
+    {
+      "id": "codebase-packing-graphs-and-structural-search",
+      "title": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "summary": "AST searchers, dependency graph compilers, and token-budgeted repo packers that prevent expensive cold-start file scanning.",
+      "items": [
+        {
+          "name": "AOCI Code",
+          "url": "https://github.com/aoci-spec/aoci-code",
+          "command": "aoci",
+          "language": "Go",
+          "traits": [
+            "json",
+            "token-lean",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Maintains a persistent, Git-versioned structural map of codebase modules and database schemas so coding agents skip redundant directory discovery."
+        },
+        {
+          "name": "ast-grep",
+          "url": "https://github.com/ast-grep/ast-grep",
+          "command": "sg",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Tree-sitter powered CLI for syntax-aware code search, linting, and deterministic multi-file AST rewrites with --json output and non-interactive batch mode."
+        },
+        {
+          "name": "CocoIndex Code",
+          "url": "https://github.com/cocoindex-io/cocoindex-code",
+          "command": "cocoindex-code",
+          "language": "Python",
+          "traits": [
+            "json",
+            "token-lean",
+            "non-interactive"
+          ],
+          "description": "Embedded AST-based semantic and structural code search CLI that indexes local repositories without external vector database infrastructure."
+        },
+        {
+          "name": "code-review-graph",
+          "url": "https://github.com/tirth8205/code-review-graph",
+          "command": "code-review-graph",
+          "language": "Python",
+          "traits": [
+            "json",
+            "token-lean",
+            "non-interactive"
+          ],
+          "description": "Local-first code intelligence graph CLI that maps symbol dependencies and blast radius across modified files for targeted agent reviews."
+        },
+        {
+          "name": "code2prompt",
+          "url": "https://github.com/mufeedvh/code2prompt",
+          "command": "code2prompt",
+          "language": "Rust",
+          "traits": [
+            "token-lean",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Packs source trees, git diffs, and filtered file globs into token-counted Markdown prompts using Handlebars templates and .gitignore rules."
+        },
+        {
+          "name": "fd",
+          "url": "https://github.com/sharkdp/fd",
+          "command": "fd",
+          "language": "Rust",
+          "traits": [
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Fast, gitignore-aware file discovery CLI with predictable flag syntax and parallel directory traversal that outperforms legacy find in agent loops."
+        },
+        {
+          "name": "GitIngest",
+          "url": "https://github.com/coderamp-labs/gitingest",
+          "command": "gitingest",
+          "language": "Python",
+          "traits": [
+            "token-lean",
+            "non-interactive"
+          ],
+          "description": "Extracts local directories or remote GitHub repositories into a clean directory tree and token-estimated text digest for rapid context ingestion."
+        },
+        {
+          "name": "Graphify",
+          "url": "https://github.com/Graphify-Labs/graphify",
+          "command": "graphify",
+          "language": "Python",
+          "traits": [
+            "json",
+            "token-lean",
+            "non-interactive"
+          ],
+          "description": "Compiles source code, SQL schemas, configuration files, and technical docs into a queryable knowledge graph CLI for cross-layer agent reasoning."
+        },
+        {
+          "name": "OpenWiki",
+          "url": "https://github.com/langchain-ai/openwiki",
+          "command": "openwiki",
+          "language": "TypeScript",
+          "traits": [
+            "non-interactive",
+            "token-lean",
+            "headless"
+          ],
+          "description": "Generates and incrementally updates structured, agent-readable architecture documentation directly from repository source trees."
+        },
+        {
+          "name": "ProjectAtlas",
+          "url": "https://github.com/styler-ai/ProjectAtlas",
+          "command": "project-atlas",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Builds a compact local repository map so coding agents can locate entrypoints and symbol owners while opening minimal files."
+        },
+        {
+          "name": "Repomix",
+          "url": "https://github.com/yamadashy/repomix",
+          "command": "repomix",
+          "language": "TypeScript",
+          "traits": [
+            "token-lean",
+            "non-interactive",
+            "dry-run"
+          ],
+          "description": "Packages repositories into XML, Markdown, or plain-text context bundles with per-file token accounting, Tree-sitter compression, and secret scanning."
+        },
+        {
+          "name": "ripgrep",
+          "url": "https://github.com/BurntSushi/ripgrep",
+          "command": "rg",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Line-oriented regex search workhorse supporting --json NDJSON match events, gitignore filtering, and deterministic exit statuses."
+        },
+        {
+          "name": "ripwire",
+          "url": "https://github.com/redhat-et/ripwire",
+          "command": "ripwire",
+          "language": "C++",
+          "traits": [
+            "json",
+            "token-lean",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Zero-dependency C++23 context retrieval CLI engineered for coding agents to slice exact symbol definitions and call sites with minimal token waste."
+        },
+        {
+          "name": "roam-code",
+          "url": "https://github.com/Cranot/roam-code",
+          "command": "roam",
+          "language": "Python",
+          "traits": [
+            "json",
+            "token-lean",
+            "non-interactive"
+          ],
+          "description": "Local code intelligence CLI for tracing callers, comparing symbol implementations, and verifying architectural boundaries during refactors."
+        },
+        {
+          "name": "Understand-Anything",
+          "url": "https://github.com/KnowifyLab/Understand-Anything",
+          "command": "understand-anything",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "token-lean",
+            "headless"
+          ],
+          "description": "Transforms unfamiliar repositories into navigable concept and dependency graphs that accelerate both human onboarding and agent localization."
+        }
+      ]
+    },
+    {
+      "id": "headless-browsers-web-and-desktop",
+      "title": "Headless Browsers, Web Extraction & Desktop Control",
+      "summary": "Accessibility-tree browser controllers, ultra-light headless engines, and clean Markdown web extractors that replace fragile pixel-scraping loops.",
+      "items": [
+        {
+          "name": "agent-browser",
+          "url": "https://github.com/vercel-labs/agent-browser",
+          "command": "agent-browser",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "token-lean",
+            "headless",
+            "single-binary"
+          ],
+          "description": "Vercel Labs browser automation CLI over Chrome DevTools Protocol that exposes compact accessibility-tree snapshots and deterministic @eN element references."
+        },
+        {
+          "name": "agent-desktop",
+          "url": "https://github.com/vercel-labs/agent-desktop",
+          "command": "agent-desktop",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Cross-platform native computer-use CLI exposing OS window trees, input actions, and screen captures through structured subcommands."
+        },
+        {
+          "name": "Agent-Reach",
+          "url": "https://github.com/Panniantong/Agent-Reach",
+          "command": "agent-reach",
+          "language": "Python",
+          "traits": [
+            "json",
+            "token-lean",
+            "headless",
+            "skill-md"
+          ],
+          "description": "Unified web reading and search CLI that fetches clean, token-budgeted threads and documentation from GitHub, Reddit, X, YouTube, and technical blogs."
+        },
+        {
+          "name": "browser-control",
+          "url": "https://github.com/keon/browser-control",
+          "command": "browser-control",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "headless",
+            "single-binary"
+          ],
+          "description": "Compact Rust CLI driving Chromium over raw Chrome DevTools Protocol for fast DOM inspection, console capture, and local web app smoke testing."
+        },
+        {
+          "name": "BrowserSkill",
+          "url": "https://github.com/Tencent/BrowserSkill",
+          "command": "browserskill",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "non-interactive",
+            "skill-md"
+          ],
+          "description": "CLI and companion extension bridge allowing local coding agents to inspect and verify pages inside an existing developer browser session safely."
+        },
+        {
+          "name": "Lightpanda",
+          "url": "https://github.com/lightpanda-io/browser",
+          "command": "lightpanda",
+          "language": "Zig",
+          "traits": [
+            "headless",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Headless browser written in Zig with instant startup and a fraction of Chromium's memory footprint, built for CDP automation and AI agent web tasks."
+        },
+        {
+          "name": "Moli",
+          "url": "https://github.com/lexmount/moli",
+          "command": "moli",
+          "language": "Rust",
+          "traits": [
+            "headless",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Lightweight Rust headless browser runtime optimized for fast page loading, DOM serialization, and deterministic agent navigation."
+        },
+        {
+          "name": "Obscura",
+          "url": "https://github.com/h4ckf0r0day/obscura",
+          "command": "obscura",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "headless",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Headless web engine built in Rust for structured document extraction and automated web workflow verification in agent pipelines."
+        },
+        {
+          "name": "OpenCLI",
+          "url": "https://github.com/jackwener/OpenCLI",
+          "command": "opencli",
+          "language": "JavaScript",
+          "traits": [
+            "json",
+            "non-interactive",
+            "skill-md"
+          ],
+          "description": "Turns web applications into declarative CLI subcommands with structured JSON outputs so coding agents interact via commands rather than raw DOM clicks."
+        },
+        {
+          "name": "OpenSERP",
+          "url": "https://github.com/karust/openserp",
+          "command": "openserp",
+          "language": "Go",
+          "traits": [
+            "json",
+            "headless",
+            "single-binary"
+          ],
+          "description": "Self-hosted multi-engine search CLI returning normalized JSON results across major search engines for agent research workflows."
+        },
+        {
+          "name": "Trafilatura",
+          "url": "https://github.com/adbar/trafilatura",
+          "command": "trafilatura",
+          "language": "Python",
+          "traits": [
+            "json",
+            "token-lean",
+            "non-interactive"
+          ],
+          "description": "Extracts clean main-body Markdown, JSON, or XML from noisy HTML pages while stripping navigation boilerplate, ads, and script clutter."
+        },
+        {
+          "name": "xh",
+          "url": "https://github.com/ducaale/xh",
+          "command": "xh",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Fast Rust HTTP client with intuitive JSON body shorthand, predictable non-TTY stdout behavior, and --check-status exit codes for API probing."
+        }
+      ]
+    },
+    {
+      "id": "git-worktrees-and-forge-workflows",
+      "title": "Git, Worktrees & Code Forge Workflows",
+      "summary": "Non-interactive VCS engines, parallel Git worktree managers, structural diff tools, and forge CLIs that prevent merge collisions across concurrent agents.",
+      "items": [
+        {
+          "name": "Difftastic",
+          "url": "https://github.com/Wilfred/difftastic",
+          "command": "difft",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Tree-sitter structural diff CLI that compares code by syntax tree rather than line wrapping, isolating real semantic changes for review agents."
+        },
+        {
+          "name": "GitHub CLI",
+          "url": "https://github.com/cli/cli",
+          "command": "gh",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Reference standard for agentic CLIs: pairs --json field masks with built-in --jq filtering across PRs, issues, workflow runs, and REST/GraphQL APIs."
+        },
+        {
+          "name": "GitLab CLI",
+          "url": "https://gitlab.com/gitlab-org/cli",
+          "command": "glab",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Official GitLab command-line tool supporting --output json merge request inspection, CI pipeline log retrieval, and non-interactive release automation."
+        },
+        {
+          "name": "Jujutsu (jj)",
+          "url": "https://github.com/jj-vcs/jj",
+          "command": "jj",
+          "language": "Rust",
+          "traits": [
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Git-compatible VCS where the working copy is automatically a commit, rebase conflicts never block commands, and every action is reversible via jj undo."
+        },
+        {
+          "name": "parallel-code",
+          "url": "https://github.com/johannesjo/parallel-code",
+          "command": "parallel-code",
+          "language": "TypeScript",
+          "traits": [
+            "non-interactive",
+            "headless"
+          ],
+          "description": "Spawns isolated Git worktrees for concurrent Claude Code, Codex, and Copilot runs and aggregates per-branch diffs for side-by-side comparison."
+        },
+        {
+          "name": "Worktrunk",
+          "url": "https://github.com/max-sixty/worktrunk",
+          "command": "wt",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Git worktree lifecycle CLI purpose-built for parallel AI coding agent sessions, automating branch provisioning, hook setup, and clean teardown."
+        },
+        {
+          "name": "wtp (Worktree Plus)",
+          "url": "https://github.com/satococoa/wtp",
+          "command": "wtp",
+          "language": "Go",
+          "traits": [
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Automates Git worktree creation, upstream branch tracking, and environment file copying when dispatching isolated agent tasks."
+        }
+      ]
+    },
+    {
+      "id": "cicd-cloud-and-devops-operations",
+      "title": "CI/CD, Cloud & DevOps Operations",
+      "summary": "Build diagnosers, local pipeline runners, cloud deploy CLIs, and mobile device sandboxes engineered for deterministic DevOps loops.",
+      "items": [
+        {
+          "name": "act",
+          "url": "https://github.com/nektos/act",
+          "command": "act",
+          "language": "Go",
+          "traits": [
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Executes GitHub Actions workflows locally inside Docker containers so coding agents can verify CI changes before pushing commits."
+        },
+        {
+          "name": "Cloudflare Wrangler",
+          "url": "https://github.com/cloudflare/workers-sdk",
+          "command": "wrangler",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run"
+          ],
+          "description": "Official CLI for developing, dry-run validating, deploying, and tailing structured JSON logs across Cloudflare Workers, D1, R2, and KV."
+        },
+        {
+          "name": "Dagger",
+          "url": "https://github.com/dagger/dagger",
+          "command": "dagger",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "headless",
+            "single-binary"
+          ],
+          "description": "Containerized programmable CI/CD engine that runs identical build and test DAGs locally and in CI with caching and structured telemetry."
+        },
+        {
+          "name": "flyctl",
+          "url": "https://github.com/superfly/flyctl",
+          "command": "fly",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Fly.io deployment and machine management CLI offering --json status outputs, non-interactive app releases, and ephemeral sandbox machines."
+        },
+        {
+          "name": "JOps for Jenkins",
+          "url": "https://github.com/PerrinYong/jops-for-jenkins",
+          "command": "jops",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "skill-md"
+          ],
+          "description": "Agent-first Go CLI and multi-runtime SKILL.md for Jenkins CI/CD: correlates queued builds, diagnoses stage/test failures, diffs job XML, and verifies artifacts."
+        },
+        {
+          "name": "Railway CLI",
+          "url": "https://github.com/railwayapp/cli",
+          "command": "railway",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Deploys services, inspects environment variables, and streams build or runtime logs with --json formatting for full-stack agent deployments."
+        },
+        {
+          "name": "Revyl CLI",
+          "url": "https://github.com/RevylAI/revyl-cli",
+          "command": "revyl",
+          "language": "Go",
+          "traits": [
+            "json",
+            "headless",
+            "skill-md",
+            "single-binary"
+          ],
+          "description": "Provisions cloud iOS simulators and Android emulators from the terminal so coding agents can build, install, and verify mobile apps headlessly."
+        },
+        {
+          "name": "Stern",
+          "url": "https://github.com/stern/stern",
+          "command": "stern",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Tails logs across multiple Kubernetes pods and containers by regex or label selector with --output json and bounded time windows."
+        },
+        {
+          "name": "Vercel CLI",
+          "url": "https://github.com/vercel/vercel",
+          "command": "vercel",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "non-interactive",
+            "headless"
+          ],
+          "description": "Builds, deploys, and inspects preview environments non-interactively via --yes, returning deterministic preview URLs for downstream E2E agent checks."
+        }
+      ]
+    },
+    {
+      "id": "databases-docs-workspace-and-data",
+      "title": "Databases, Office Docs, Workspace & Structured Data",
+      "summary": "Schema-as-code database CLIs, branchable Postgres tools, headless Office/Workspace suites, and columnar query engines.",
+      "items": [
+        {
+          "name": "Atlas",
+          "url": "https://github.com/ariga/atlas",
+          "command": "atlas",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Declarative database schema management CLI supporting schema inspection, migration linting, --dry-run plans, and custom JSON template formatting."
+        },
+        {
+          "name": "DuckDB CLI",
+          "url": "https://github.com/duckdb/duckdb",
+          "command": "duckdb",
+          "language": "C++",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "In-process SQL OLAP binary that queries local or remote Parquet, CSV, JSON, and SQLite files directly in one-liners with -json and -markdown modes."
+        },
+        {
+          "name": "Google Workspace CLI",
+          "url": "https://github.com/googleworkspace/cli",
+          "command": "gws",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "skill-md"
+          ],
+          "description": "Discovery-driven CLI for Gmail, Drive, Docs, Sheets, and Calendar emitting structured JSON payloads with --dry-run support and bundled SKILL.md recipes."
+        },
+        {
+          "name": "jq",
+          "url": "https://github.com/jqlang/jq",
+          "command": "jq",
+          "language": "C",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Zero-overhead JSON stream processor that lets agents slice, reshape, and aggregate exact fields before data enters the LLM context window."
+        },
+        {
+          "name": "Neon CLI",
+          "url": "https://github.com/neondatabase/neonctl",
+          "command": "neonctl",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "non-interactive"
+          ],
+          "description": "Creates and tears down instant copy-on-write Postgres database branches with --output json so coding agents can test migrations in isolation."
+        },
+        {
+          "name": "OfficeCLI",
+          "url": "https://github.com/iOfficeAI/OfficeCLI",
+          "command": "officecli",
+          "language": "C#",
+          "traits": [
+            "json",
+            "non-interactive",
+            "headless",
+            "single-binary"
+          ],
+          "description": "Headless Office document engine built for AI agents to inspect, edit, query, and validate Word, Excel, and PowerPoint files without desktop GUI apps."
+        },
+        {
+          "name": "qsv",
+          "url": "https://github.com/dathere/qsv",
+          "command": "qsv",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "High-speed tabular CSV/TSV data-wrangling CLI featuring deterministic stats, schema inference, SQL querying, and JSON metadata summaries."
+        },
+        {
+          "name": "sqlite-utils",
+          "url": "https://github.com/simonw/sqlite-utils",
+          "command": "sqlite-utils",
+          "language": "Python",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean"
+          ],
+          "description": "Ergonomic CLI for inspecting SQLite schemas, upserting JSON/CSV streams, running full-text searches, and exporting compact JSON rows."
+        },
+        {
+          "name": "Supabase CLI",
+          "url": "https://github.com/supabase/cli",
+          "command": "supabase",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Manages local Postgres stacks, TypeScript type generation, database diffs, and Edge Function deployments with machine-readable --output json flags."
+        },
+        {
+          "name": "yq",
+          "url": "https://github.com/mikefarah/yq",
+          "command": "yq",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Portable jq-style processor for YAML, JSON, TOML, XML, and INI configuration files enabling deterministic in-place config mutations without formatting drift."
+        }
+      ]
+    },
+    {
+      "id": "headless-3d-typesetting-diagrams-and-visual-engines",
+      "title": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
+      "summary": "Deterministic micro-engines and visual renderers that replace 1 GB desktop GUI suites for 3D modeling, PDF typesetting, architecture diagrams, and viewport checks.",
+      "items": [
+        {
+          "name": "Bonedry",
+          "url": "https://github.com/wrong-nebula/bonedry",
+          "command": "bonedry",
+          "language": "Rust",
+          "traits": [
+            "headless",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Pure-Rust headless skeletal rigging, inverse kinematics, and procedural animation engine built for programmatic consumption by AI agents."
+        },
+        {
+          "name": "D2",
+          "url": "https://github.com/d2lang/d2",
+          "command": "d2",
+          "language": "Go",
+          "traits": [
+            "headless",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Declarative diagram scripting CLI that compiles concise text topology definitions into deterministic SVG, PNG, or PDF architecture diagrams."
+        },
+        {
+          "name": "mermaid-cli",
+          "url": "https://github.com/mermaid-js/mermaid-cli",
+          "command": "mmdc",
+          "language": "JavaScript",
+          "traits": [
+            "headless",
+            "non-interactive"
+          ],
+          "description": "Compiles Mermaid Markdown blocks into validated SVG, PNG, or PDF artifacts from non-interactive agent documentation pipelines."
+        },
+        {
+          "name": "Multiplane",
+          "url": "https://github.com/LBEILC/Multiplane",
+          "command": "multiplane",
+          "language": "JavaScript",
+          "traits": [
+            "json",
+            "headless",
+            "non-interactive"
+          ],
+          "description": "Local headless HTML-to-video rendering CLI where AI agents compose motion graphics as plain web pages driven by declarative JSON shot manifests."
+        },
+        {
+          "name": "ProfileCraft",
+          "url": "https://github.com/PerrinYong/profile-craft",
+          "command": "render_profile.mjs",
+          "language": "Python/Node",
+          "traits": [
+            "json",
+            "headless",
+            "dry-run",
+            "skill-md"
+          ],
+          "description": "CLI and SKILL.md toolkit that audits GitHub Profile READMEs and renders 4-mode (Desktop/Mobile x Dark/Light) Playwright screenshots with overflow and broken-image checks."
+        },
+        {
+          "name": "Sculta",
+          "url": "https://github.com/wrong-nebula/sculta",
+          "command": "sculta",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "headless",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "1.2 MB pure-Rust 3D modeling engine for AI agents featuring compact Sculta-Pipe syntax, watertight manifold checks, automatic transactional rollback, and GLB/STEP export."
+        },
+        {
+          "name": "Typst",
+          "url": "https://github.com/typst/typst",
+          "command": "typst",
+          "language": "Rust",
+          "traits": [
+            "headless",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Millisecond document typesetting CLI with clean markup and clear compiler error spans, replacing multi-pass LaTeX logs for agent-authored PDFs."
+        }
+      ]
+    },
+    {
+      "id": "verification-benchmarks-security-and-static-analysis",
+      "title": "Verification, Benchmarks, Security & Static Analysis",
+      "summary": "Fast ground-truth feedback CLIs for HTTP testing, performance proofs, SKILL.md security scanning, dead-code removal, and SARIF static checks.",
+      "items": [
+        {
+          "name": "actionlint",
+          "url": "https://github.com/rhysd/actionlint",
+          "command": "actionlint",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Static checker for GitHub Actions workflows with -format '{{json .}}' output that catches expression type errors and invalid runner keys pre-push."
+        },
+        {
+          "name": "Biome",
+          "url": "https://github.com/biomejs/biome",
+          "command": "biome",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Unified web formatter and linter emitting --reporter=json diagnostics in milliseconds for tight TypeScript, JavaScript, and CSS agent edit loops."
+        },
+        {
+          "name": "Fallow",
+          "url": "https://github.com/fallow-rs/fallow",
+          "command": "fallow",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Rust static analyzer that detects dead code, unused exports, and orphaned files across TypeScript and JavaScript repositories after large agent refactors."
+        },
+        {
+          "name": "fast-anything",
+          "url": "https://github.com/EL4CTEO/fast-anything",
+          "command": "fast-anything",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Profiles performance bottlenecks, tests candidate optimizations inside an isolated copy, and produces reproducible timing proof diffs."
+        },
+        {
+          "name": "Gitleaks",
+          "url": "https://github.com/gitleaks/gitleaks",
+          "command": "gitleaks",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Scans working trees and Git commit history for hardcoded secrets with SARIF/JSON reports to block accidental credential leaks by autonomous agents."
+        },
+        {
+          "name": "Hurl",
+          "url": "https://github.com/Orange-OpenSource/hurl",
+          "command": "hurl",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Runs chained HTTP requests and response assertions defined in concise plain-text files, giving agents deterministic API integration verification."
+        },
+        {
+          "name": "jscpd",
+          "url": "https://github.com/kucherenko/jscpd",
+          "command": "jscpd",
+          "language": "Rust/TS",
+          "traits": [
+            "json",
+            "non-interactive"
+          ],
+          "description": "Detects copy-pasted duplicate code blocks across 220+ languages with JSON and SARIF reporters to curb clone bloat in AI-authored pull requests."
+        },
+        {
+          "name": "Promptfoo",
+          "url": "https://github.com/promptfoo/promptfoo",
+          "command": "promptfoo",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "non-interactive",
+            "headless"
+          ],
+          "description": "Local-first evaluation and red-teaming CLI for testing prompts, agent tool-call trajectories, and regression matrices with JSON/CI exit gates."
+        },
+        {
+          "name": "Ruff",
+          "url": "https://github.com/astral-sh/ruff",
+          "command": "ruff",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Sub-100ms Python linter and formatter supporting --output-format json and --diff so coding agents self-correct imports, types, and style in one pass."
+        },
+        {
+          "name": "ShellCheck",
+          "url": "https://github.com/koalaman/shellcheck",
+          "command": "shellcheck",
+          "language": "Haskell",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Static analysis CLI with --format=json that catches quoting bugs, word-splitting traps, and unsafe shell constructs in agent-generated scripts."
+        },
+        {
+          "name": "SkillSpector",
+          "url": "https://github.com/NVIDIA/SkillSpector",
+          "command": "skillspector",
+          "language": "Python",
+          "traits": [
+            "json",
+            "non-interactive",
+            "skill-md"
+          ],
+          "description": "NVIDIA's hybrid AST, YARA, and semantic security scanner CLI (with SARIF output) that audits SKILL.md packages for prompt injection and data exfiltration."
+        },
+        {
+          "name": "Trivy",
+          "url": "https://github.com/aquasecurity/trivy",
+          "command": "trivy",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Comprehensive security scanner CLI producing JSON, CycloneDX, and SARIF reports across filesystems, lockfiles, containers, and IaC configs."
+        }
+      ]
+    },
+    {
+      "id": "specifications-and-design-guides",
+      "title": "Specifications & Agent-First CLI Design Guides",
+      "summary": "Open conventions and engineering references on building command-line interfaces, repository instructions, and discovery files for autonomous agents.",
+      "items": [
+        {
+          "name": "Agent Skills Specification (SKILL.md)",
+          "url": "https://agentskills.io",
+          "language": "Spec",
+          "traits": [
+            "spec",
+            "skill-md",
+            "token-lean"
+          ],
+          "description": "Open portable format for packaging domain instructions, CLI invocation invariants, and helper scripts loaded on demand by coding agents."
+        },
+        {
+          "name": "AGENTS.md Specification",
+          "url": "https://github.com/agentsmd/agents.md",
+          "language": "Spec",
+          "traits": [
+            "spec",
+            "token-lean"
+          ],
+          "description": "Repository-level convention providing coding agents with exact build, test, lint, and architectural boundary commands alongside human READMEs."
+        },
+        {
+          "name": "Command Line Interface Guidelines (clig.dev)",
+          "url": "https://github.com/cli-guidelines/cli-guidelines",
+          "language": "Spec",
+          "traits": [
+            "spec",
+            "non-interactive",
+            "json"
+          ],
+          "description": "Foundational guide covering Unix stdout/stderr separation, --json flags, environment variables, no-TTY detection, and predictable exit codes."
+        },
+        {
+          "name": "llms.txt Specification",
+          "url": "https://github.com/AnswerDotAI/llms-txt",
+          "language": "Spec",
+          "traits": [
+            "spec",
+            "token-lean"
+          ],
+          "description": "Standardizes /llms.txt Markdown index files so CLI fetchers and coding agents retrieve concise documentation maps without HTML clutter."
+        }
+      ]
+    }
+  ]
+}
