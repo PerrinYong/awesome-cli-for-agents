@@ -1,6 +1,8 @@
-# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt)
+# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-Curated list of **87 command-line tools, headless micro-engines, and shell compressors** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`) to invoke.
+Curated list of **87 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`). Filter interactively on the **[Web Directory](https://perrinyong.github.io/awesome-cli-for-agents/)** or fetch **[`llms.txt`](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt)**.
+
+> Bookmark this list with a ⭐ **[Star](https://github.com/PerrinYong/awesome-cli-for-agents)** so you can grab the right agent-first CLI whenever you wire up a new workflow.
 
 ## Contents
 
@@ -132,18 +134,18 @@ Curated list of **87 command-line tools, headless micro-engines, and shell compr
 
 ## Agent Index (`llms.txt`) & Selection Reference
 
-Agents can fetch the plain-Markdown catalog directly in a single request:
+Coding agents can fetch the plain-Markdown catalog in one request, or humans can filter by tag and language on the **[interactive web directory](https://perrinyong.github.io/awesome-cli-for-agents/)**:
 
 ```bash
 curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt
 ```
 
 <details>
-<summary><strong>Quick-Pick Matrix by Task &amp; Why CLIs Beat Raw MCP Schemas in the Inner Loop (2026/2027)</strong></summary>
+<summary><strong>Quick-Pick Matrix &amp; CLI vs. MCP Token Efficiency Reference (2026/2027)</strong></summary>
 
-### Quick-Pick by Agent Task
+### Quick-Pick CLI Tools for Coding Agents
 
-| Task | Recommended CLIs | Key Agent Ergonomics |
+| Agent Task | Recommended Agent-First CLIs | Key Agent Ergonomics |
 | :--- | :--- | :--- |
 | Cut noisy shell & test output by 60-90% | `rtk`, `context-mode`, `tokenjuice` | Transparent command hooks & output compaction |
 | Parse legacy Unix command text into JSON | `jc`, `jq`, `yq` | Converts 100+ classic CLI outputs into typed JSON |
@@ -155,18 +157,26 @@ curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/mai
 | Model 3D geometry, diagrams, or audit UIs | `Sculta`, `Typst`, `D2`, `ProfileCraft` | 1.2 MB Rust 3D kernel with rollback & 4-mode Playwright checks |
 | Audit `SKILL.md` files, HTTP APIs, or perf | `SkillSpector`, `agnix`, `hurl`, `fast-anything` | Static/SARIF skill scanning, HTTP assertions & timing proofs |
 
-### Agent-First CLI (+ `SKILL.md`) vs. Multi-Tool MCP Server
+### CLI vs. MCP Token Efficiency: Agent-Friendly CLI (+ `SKILL.md`) vs. Multi-Tool MCP Server
 
 | Dimension | Agent-First CLI (+ `SKILL.md`) | Multi-Tool MCP Server |
 | :--- | :--- | :--- |
 | **Idle Context Cost** | **~100 - 800 tokens** (on-demand `--help` or `SKILL.md`) | **15,000 - 55,000+ tokens** (full JSON schemas every turn) |
 | **Composability** | Unix pipes (`jq`, `rg`, `duckdb`), files, exit codes | Isolated JSON-RPC calls routed through LLM context |
-| **Best Fit** | Developer inner loop (code, git, builds, browsers, DBs) | Enterprise outer loop (multi-tenant OAuth & hosted gateways) |
+| **Best Fit** | Developer inner loop (CLI for AI agents: code, git, builds, browsers, DBs) | Enterprise outer loop (multi-tenant OAuth & hosted gateways) |
 
-*(Note: This repository tracks tools **invoked by** coding agents, not coding agent runtimes themselves. Tag legend: `json` structured output · `non-interactive` zero TTY prompts · `token-lean` low context footprint · `dry-run` safe rehearsal/rollback · `headless` no desktop GUI · `skill-md` ships `SKILL.md`.)*
+*(Scope note: This repository tracks **CLI tools for AI agents to invoke**, not coding agent runtimes themselves. Tag legend: `json` structured output · `non-interactive` zero TTY prompts · `token-lean` low context footprint · `dry-run` safe rehearsal/rollback · `headless` no desktop GUI · `skill-md` ships `SKILL.md`.)*
 
 </details>
 
-## Contributing & License
+## Contributing & Badge
 
-PRs welcome! Edit [`data/catalog.json`](data/catalog.json) and run `python3 scripts/build.py` (see [CONTRIBUTING.md](CONTRIBUTING.md)). Released under [CC0 1.0 Universal](LICENSE) by [Perrin Yong](https://perrinyong.com/en/) ([`@PerrinYong`](https://github.com/PerrinYong)).
+PRs welcome: edit [`data/catalog.json`](data/catalog.json) and run `python3 scripts/build.py` (see [CONTRIBUTING.md](CONTRIBUTING.md)). If your project is listed here, feel free to add the badge to your README:
+
+```markdown
+[![Mentioned in Awesome CLI for Agents](https://awesome.re/mentioned-badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents)
+```
+
+## License
+
+Released under [CC0 1.0 Universal](LICENSE) by [Perrin Yong](https://perrinyong.com/en/) ([`@PerrinYong`](https://github.com/PerrinYong)). If this directory saves you context tokens or research time, a ⭐ **[Star on GitHub](https://github.com/PerrinYong/awesome-cli-for-agents)** is appreciated.

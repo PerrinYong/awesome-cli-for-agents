@@ -1,8 +1,9 @@
 # Awesome CLI for Agents
 
-> Machine-readable catalog of 87 agent-friendly command-line tools, headless micro-engines, shell output compressors, and structured wrappers designed for AI coding agents to invoke.
+> Machine-readable catalog of 87 agent-friendly CLI tools, headless micro-engines, shell output compressors, and structured wrappers built for AI coding agents to invoke.
 
 Repository: https://github.com/PerrinYong/awesome-cli-for-agents
+Web Directory: https://perrinyong.github.io/awesome-cli-for-agents/
 Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/data/catalog.json
 
 ## Output Compression, MCP Bridges & Skill Tooling

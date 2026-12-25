@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://perrinyong.github.io/awesome-cli-for-agents/sitemap.xml
