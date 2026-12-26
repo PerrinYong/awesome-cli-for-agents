@@ -56,6 +56,18 @@
           "description": "Converts text output from over 100 classic Unix commands (such as dig, df, ps, netstat, and systemctl) into typed JSON for reliable agent parsing."
         },
         {
+          "name": "KITE",
+          "url": "https://github.com/memoket/memoket-kite",
+          "command": "kite",
+          "language": "Python",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean"
+          ],
+          "description": "Local symbolic memory CLI storing source-cited project facts across Claude Code and Codex via kite remember and kite recall --json with per-project access rules."
+        },
+        {
           "name": "llm",
           "url": "https://github.com/simonw/llm",
           "command": "llm",
@@ -318,6 +330,18 @@
           "description": "Local code intelligence CLI for tracing callers, comparing symbol implementations, and verifying architectural boundaries during refactors."
         },
         {
+          "name": "Tokei",
+          "url": "https://github.com/XAMPPRocky/tokei",
+          "command": "tokei",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Fast multi-language code statistics CLI emitting --output json breakdowns of files, lines, code, and comments so agents size unfamiliar repos before packing."
+        },
+        {
           "name": "Understand-Anything",
           "url": "https://github.com/KnowifyLab/Understand-Anything",
           "command": "understand-anything",
@@ -458,6 +482,18 @@
             "single-binary"
           ],
           "description": "Self-hosted multi-engine search CLI returning normalized JSON results across major search engines for agent research workflows."
+        },
+        {
+          "name": "shot-scraper",
+          "url": "https://github.com/simonw/shot-scraper",
+          "command": "shot-scraper",
+          "language": "Python",
+          "traits": [
+            "json",
+            "headless",
+            "non-interactive"
+          ],
+          "description": "Playwright-backed CLI for automated web screenshots, accessibility tree dumps, and JavaScript DOM evaluations returned directly as structured JSON."
         },
         {
           "name": "Trafilatura",
@@ -753,6 +789,18 @@
           "description": "Zero-overhead JSON stream processor that lets agents slice, reshape, and aggregate exact fields before data enters the LLM context window."
         },
         {
+          "name": "Leviathan",
+          "url": "https://github.com/elstongun/leviathan",
+          "command": "leviathan",
+          "language": "Rust",
+          "traits": [
+            "token-lean",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Single-binary full-text search index over JSONL, CSV, and SQLite exports returning compact source-cited result cards instead of grepping raw datasets."
+        },
+        {
           "name": "Neon CLI",
           "url": "https://github.com/neondatabase/neonctl",
           "command": "neonctl",
@@ -834,6 +882,18 @@
       "title": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
       "summary": "Deterministic micro-engines and visual renderers that replace 1 GB desktop GUI suites for 3D modeling, PDF typesetting, architecture diagrams, and viewport checks.",
       "items": [
+        {
+          "name": "Baku",
+          "url": "https://github.com/anomalyco/baku",
+          "command": "ba",
+          "language": "Rust",
+          "traits": [
+            "headless",
+            "dry-run",
+            "skill-md"
+          ],
+          "description": "Warm-daemon headless Blender CLI evaluating confined scene scripts with exact snapshots, deterministic rollback, and bundled agent skill definitions."
+        },
         {
           "name": "Bonedry",
           "url": "https://github.com/wrong-nebula/bonedry",
@@ -1001,6 +1061,18 @@
           "description": "Runs chained HTTP requests and response assertions defined in concise plain-text files, giving agents deterministic API integration verification."
         },
         {
+          "name": "hyperfine",
+          "url": "https://github.com/sharkdp/hyperfine",
+          "command": "hyperfine",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Statistical command-line benchmark runner with warmup passes, cache-clearing hooks, and --export-json timing reports to prove performance gains."
+        },
+        {
           "name": "jscpd",
           "url": "https://github.com/kucherenko/jscpd",
           "command": "jscpd",
@@ -1035,6 +1107,18 @@
             "single-binary"
           ],
           "description": "Sub-100ms Python linter and formatter supporting --output-format json and --diff so coding agents self-correct imports, types, and style in one pass."
+        },
+        {
+          "name": "Semgrep",
+          "url": "https://github.com/semgrep/semgrep",
+          "command": "semgrep",
+          "language": "Python",
+          "traits": [
+            "json",
+            "dry-run",
+            "non-interactive"
+          ],
+          "description": "Syntax-aware multi-language static analysis CLI outputting --json and --sarif findings with --autofix --dryrun patch previews for deterministic code checks."
         },
         {
           "name": "ShellCheck",

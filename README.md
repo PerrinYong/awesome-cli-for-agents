@@ -1,6 +1,6 @@
-# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
+# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-llmstxt--selection-reference) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-Curated list of **87 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`). Filter interactively on the **[Web Directory](https://perrinyong.github.io/awesome-cli-for-agents/)** or fetch **[`llms.txt`](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt)**.
+Curated list of **94 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`). Filter interactively on the **[Web Directory](https://perrinyong.github.io/awesome-cli-for-agents/)**, install via **`npx skills add PerrinYong/awesome-cli-for-agents`**, or fetch **[`llms.txt`](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt)**.
 
 > Bookmark this list with a ⭐ **[Star](https://github.com/PerrinYong/awesome-cli-for-agents)** so you can grab the right agent-first CLI whenever you wire up a new workflow.
 
@@ -22,6 +22,7 @@ Curated list of **87 agent-friendly CLI tools, headless micro-engines, and token
 - **[CLI Printing Press](https://github.com/mvanhorn/cli-printing-press)** - Generates self-contained, agent-friendly command-line clients from discovered HTTP and service endpoints with structured output flags. `Go` `json` `non-interactive`
 - **[Context Mode](https://github.com/mksglu/context-mode)** - Local execution sandbox and output virtualization layer that keeps bulky tool logs out of the active coding agent context window. `JS` `token-lean` `non-interactive`
 - **[jc (JSON Convert)](https://github.com/kellyjonbrazil/jc)** - Converts text output from over 100 classic Unix commands (such as dig, df, ps, netstat, and systemctl) into typed JSON for reliable agent parsing. `Python` `json` `non-interactive`
+- **[KITE](https://github.com/memoket/memoket-kite)** - Local symbolic memory CLI storing source-cited project facts across Claude Code and Codex via kite remember and kite recall --json with per-project access rules. `Python` `json` `non-interactive`
 - **[llm](https://github.com/simonw/llm)** - Composable Unix command-line utility for piping stdin through local or remote models, extracting structured JSON schemas, and logging runs to SQLite. `Python` `json` `non-interactive`
 - **[MCPorter](https://github.com/openclaw/mcporter)** - Compiles and wraps MCP servers into standalone CLIs or lean TypeScript calls so agents invoke tools on demand without preloading full schemas. `TS` `json` `token-lean`
 - **[Ratchet](https://github.com/itsthecsguy/ratchet)** - Turns prose rules inside CLAUDE.md, AGENTS.md, and SKILL.md into deterministic, statically checked guardrails with clear exit codes. `Rust` `non-interactive` `dry-run`
@@ -46,6 +47,7 @@ Curated list of **87 agent-friendly CLI tools, headless micro-engines, and token
 - **[ripgrep](https://github.com/BurntSushi/ripgrep)** - Line-oriented regex search workhorse supporting --json NDJSON match events, gitignore filtering, and deterministic exit statuses. `rg` `Rust` `json` `non-interactive`
 - **[ripwire](https://github.com/redhat-et/ripwire)** - Zero-dependency C++23 context retrieval CLI engineered for coding agents to slice exact symbol definitions and call sites with minimal token waste. `C++` `json` `token-lean`
 - **[roam-code](https://github.com/Cranot/roam-code)** - Local code intelligence CLI for tracing callers, comparing symbol implementations, and verifying architectural boundaries during refactors. `Python` `json` `token-lean`
+- **[Tokei](https://github.com/XAMPPRocky/tokei)** - Fast multi-language code statistics CLI emitting --output json breakdowns of files, lines, code, and comments so agents size unfamiliar repos before packing. `Rust` `json` `token-lean`
 - **[Understand-Anything](https://github.com/KnowifyLab/Understand-Anything)** - Transforms unfamiliar repositories into navigable concept and dependency graphs that accelerate both human onboarding and agent localization. `TS` `json` `token-lean`
 
 ## Headless Browsers, Web Extraction & Desktop Control
@@ -60,6 +62,7 @@ Curated list of **87 agent-friendly CLI tools, headless micro-engines, and token
 - **[Obscura](https://github.com/h4ckf0r0day/obscura)** - Headless web engine built in Rust for structured document extraction and automated web workflow verification in agent pipelines. `Rust` `json` `headless`
 - **[OpenCLI](https://github.com/jackwener/OpenCLI)** - Turns web applications into declarative CLI subcommands with structured JSON outputs so coding agents interact via commands rather than raw DOM clicks. `JS` `json` `non-interactive`
 - **[OpenSERP](https://github.com/karust/openserp)** - Self-hosted multi-engine search CLI returning normalized JSON results across major search engines for agent research workflows. `Go` `json` `headless`
+- **[shot-scraper](https://github.com/simonw/shot-scraper)** - Playwright-backed CLI for automated web screenshots, accessibility tree dumps, and JavaScript DOM evaluations returned directly as structured JSON. `Python` `json` `headless`
 - **[Trafilatura](https://github.com/adbar/trafilatura)** - Extracts clean main-body Markdown, JSON, or XML from noisy HTML pages while stripping navigation boilerplate, ads, and script clutter. `Python` `json` `token-lean`
 - **[xh](https://github.com/ducaale/xh)** - Fast Rust HTTP client with intuitive JSON body shorthand, predictable non-TTY stdout behavior, and --check-status exit codes for API probing. `Rust` `json` `non-interactive`
 
@@ -91,6 +94,7 @@ Curated list of **87 agent-friendly CLI tools, headless micro-engines, and token
 - **[DuckDB CLI](https://github.com/duckdb/duckdb)** - In-process SQL OLAP binary that queries local or remote Parquet, CSV, JSON, and SQLite files directly in one-liners with -json and -markdown modes. `C++` `json` `non-interactive`
 - **[Google Workspace CLI](https://github.com/googleworkspace/cli)** - Discovery-driven CLI for Gmail, Drive, Docs, Sheets, and Calendar emitting structured JSON payloads with --dry-run support and bundled SKILL.md recipes. `gws` `Rust` `json` `non-interactive`
 - **[jq](https://github.com/jqlang/jq)** - Zero-overhead JSON stream processor that lets agents slice, reshape, and aggregate exact fields before data enters the LLM context window. `C` `json` `non-interactive`
+- **[Leviathan](https://github.com/elstongun/leviathan)** - Single-binary full-text search index over JSONL, CSV, and SQLite exports returning compact source-cited result cards instead of grepping raw datasets. `Rust` `token-lean` `non-interactive`
 - **[Neon CLI](https://github.com/neondatabase/neonctl)** - Creates and tears down instant copy-on-write Postgres database branches with --output json so coding agents can test migrations in isolation. `neonctl` `TS` `json` `non-interactive`
 - **[OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)** - Headless Office document engine built for AI agents to inspect, edit, query, and validate Word, Excel, and PowerPoint files without desktop GUI apps. `C#` `json` `non-interactive`
 - **[qsv](https://github.com/dathere/qsv)** - High-speed tabular CSV/TSV data-wrangling CLI featuring deterministic stats, schema inference, SQL querying, and JSON metadata summaries. `Rust` `json` `non-interactive`
@@ -100,6 +104,7 @@ Curated list of **87 agent-friendly CLI tools, headless micro-engines, and token
 
 ## Headless 3D, Typesetting, Diagrams & Visual Audit Engines
 
+- **[Baku](https://github.com/anomalyco/baku)** - Warm-daemon headless Blender CLI evaluating confined scene scripts with exact snapshots, deterministic rollback, and bundled agent skill definitions. `Rust` `headless` `dry-run`
 - **[Bonedry](https://github.com/wrong-nebula/bonedry)** - Pure-Rust headless skeletal rigging, inverse kinematics, and procedural animation engine built for programmatic consumption by AI agents. `Rust` `headless` `non-interactive`
 - **[D2](https://github.com/d2lang/d2)** - Declarative diagram scripting CLI that compiles concise text topology definitions into deterministic SVG, PNG, or PDF architecture diagrams. `Go` `headless` `non-interactive`
 - **[mermaid-cli](https://github.com/mermaid-js/mermaid-cli)** - Compiles Mermaid Markdown blocks into validated SVG, PNG, or PDF artifacts from non-interactive agent documentation pipelines. `mmdc` `JS` `headless` `non-interactive`
@@ -116,9 +121,11 @@ Curated list of **87 agent-friendly CLI tools, headless micro-engines, and token
 - **[fast-anything](https://github.com/EL4CTEO/fast-anything)** - Profiles performance bottlenecks, tests candidate optimizations inside an isolated copy, and produces reproducible timing proof diffs. `Rust` `json` `non-interactive`
 - **[Gitleaks](https://github.com/gitleaks/gitleaks)** - Scans working trees and Git commit history for hardcoded secrets with SARIF/JSON reports to block accidental credential leaks by autonomous agents. `Go` `json` `non-interactive`
 - **[Hurl](https://github.com/Orange-OpenSource/hurl)** - Runs chained HTTP requests and response assertions defined in concise plain-text files, giving agents deterministic API integration verification. `Rust` `json` `non-interactive`
+- **[hyperfine](https://github.com/sharkdp/hyperfine)** - Statistical command-line benchmark runner with warmup passes, cache-clearing hooks, and --export-json timing reports to prove performance gains. `Rust` `json` `non-interactive`
 - **[jscpd](https://github.com/kucherenko/jscpd)** - Detects copy-pasted duplicate code blocks across 220+ languages with JSON and SARIF reporters to curb clone bloat in AI-authored pull requests. `Rust/TS` `json` `non-interactive`
 - **[Promptfoo](https://github.com/promptfoo/promptfoo)** - Local-first evaluation and red-teaming CLI for testing prompts, agent tool-call trajectories, and regression matrices with JSON/CI exit gates. `TS` `json` `non-interactive`
 - **[Ruff](https://github.com/astral-sh/ruff)** - Sub-100ms Python linter and formatter supporting --output-format json and --diff so coding agents self-correct imports, types, and style in one pass. `Rust` `json` `non-interactive`
+- **[Semgrep](https://github.com/semgrep/semgrep)** - Syntax-aware multi-language static analysis CLI outputting --json and --sarif findings with --autofix --dryrun patch previews for deterministic code checks. `Python` `json` `dry-run`
 - **[ShellCheck](https://github.com/koalaman/shellcheck)** - Static analysis CLI with --format=json that catches quoting bugs, word-splitting traps, and unsafe shell constructs in agent-generated scripts. `Haskell` `json` `non-interactive`
 - **[SkillSpector](https://github.com/NVIDIA/SkillSpector)** - NVIDIA's hybrid AST, YARA, and semantic security scanner CLI (with SARIF output) that audits SKILL.md packages for prompt injection and data exfiltration. `Python` `json` `non-interactive`
 - **[Trivy](https://github.com/aquasecurity/trivy)** - Comprehensive security scanner CLI producing JSON, CycloneDX, and SARIF reports across filesystems, lockfiles, containers, and IaC configs. `Go` `json` `non-interactive`
@@ -132,11 +139,15 @@ Curated list of **87 agent-friendly CLI tools, headless micro-engines, and token
 
 ---
 
-## Agent Index (`llms.txt`) & Selection Reference
+## Agent Skill, `llms.txt` & Selection Reference
 
-Coding agents can fetch the plain-Markdown catalog in one request, or humans can filter by tag and language on the **[interactive web directory](https://perrinyong.github.io/awesome-cli-for-agents/)**:
+Install [`SKILL.md`](SKILL.md) so coding agents pick `--json`, non-interactive CLIs automatically, fetch the plain-Markdown catalog in one request, or filter by tag on the **[interactive web directory](https://perrinyong.github.io/awesome-cli-for-agents/)**:
 
 ```bash
+# Install as an on-demand Agent Skill (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi)
+npx skills add PerrinYong/awesome-cli-for-agents
+
+# Or fetch the raw machine-readable index in one request
 curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt
 ```
 
@@ -149,19 +160,19 @@ curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/mai
 | :--- | :--- | :--- |
 | Cut noisy shell & test output by 60-90% | `rtk`, `context-mode`, `tokenjuice` | Transparent command hooks & output compaction |
 | Parse legacy Unix command text into JSON | `jc`, `jq`, `yq` | Converts 100+ classic CLI outputs into typed JSON |
-| Map or refactor codebases via AST/graphs | `ast-grep`, `graphify`, `repomix`, `ripwire` | Tree-sitter rewrites & structural symbol graphs |
-| Drive browsers & web UIs in minimal tokens | `agent-browser`, `Lightpanda`, `obscura` | Compact AXTree `@eN` refs & sub-second headless CDP |
+| Map or refactor codebases via AST/graphs | `ast-grep`, `graphify`, `repomix`, `tokei` | Tree-sitter rewrites, symbol graphs & fast JSON repo sizing |
+| Drive browsers & web UIs in minimal tokens | `agent-browser`, `Lightpanda`, `shot-scraper` | Compact AXTree `@eN` refs, fast CDP & JSON DOM scraping |
 | Isolate parallel coding agents across branches | `worktrunk`, `jj`, `gh` | Conflict-tolerant VCS, `jj undo`, & worktree automation |
 | Diagnose CI/CD builds & cloud deployments | `jops`, `dagger`, `act`, `wrangler` | Queue-to-run correlation, local CI parity & JSON logs |
-| Edit Office docs, Workspace, or SQL schemas | `OfficeCLI`, `gws`, `duckdb`, `atlas` | Headless `.docx`/`.xlsx` edits, Discovery JSON & schema diffs |
-| Model 3D geometry, diagrams, or audit UIs | `Sculta`, `Typst`, `D2`, `ProfileCraft` | 1.2 MB Rust 3D kernel with rollback & 4-mode Playwright checks |
-| Audit `SKILL.md` files, HTTP APIs, or perf | `SkillSpector`, `agnix`, `hurl`, `fast-anything` | Static/SARIF skill scanning, HTTP assertions & timing proofs |
+| Edit Office docs, Workspace, or large datasets | `OfficeCLI`, `gws`, `duckdb`, `leviathan` | Headless `.docx`/`.xlsx` edits, Discovery JSON & ranked indexing |
+| Model 3D geometry, diagrams, or audit UIs | `Sculta`, `ba` (Baku), `Typst`, `ProfileCraft` | Headless 3D kernels with rollback & 4-mode Playwright checks |
+| Audit `SKILL.md` files, benchmarks, or SAST | `SkillSpector`, `semgrep`, `hyperfine`, `hurl` | Static/SARIF scanning, HTTP assertions & `--export-json` timings |
 
 ### CLI vs. MCP Token Efficiency: Agent-Friendly CLI (+ `SKILL.md`) vs. Multi-Tool MCP Server
 
 | Dimension | Agent-First CLI (+ `SKILL.md`) | Multi-Tool MCP Server |
 | :--- | :--- | :--- |
-| **Idle Context Cost** | **~100 - 800 tokens** (on-demand `--help` or `SKILL.md`) | **15,000 - 55,000+ tokens** (full JSON schemas every turn) |
+| **Idle Context Cost** | **~150 - 600 tokens** (on-demand `--help` or `SKILL.md`) | **15,000 - 55,000+ tokens** (e.g., full `github-mcp-server` 40-90 tool schemas every turn) |
 | **Composability** | Unix pipes (`jq`, `rg`, `duckdb`), files, exit codes | Isolated JSON-RPC calls routed through LLM context |
 | **Best Fit** | Developer inner loop (CLI for AI agents: code, git, builds, browsers, DBs) | Enterprise outer loop (multi-tenant OAuth & hosted gateways) |
 

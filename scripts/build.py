@@ -22,6 +22,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "data" / "catalog.json"
 README_PATH = ROOT / "README.md"
+SKILL_MD_PATH = ROOT / "SKILL.md"
 LLMS_TXT_PATH = ROOT / "llms.txt"
 DOCS_DIR = ROOT / "docs"
 INDEX_HTML_PATH = DOCS_DIR / "index.html"
@@ -32,6 +33,7 @@ NOJEKYLL_PATH = DOCS_DIR / ".nojekyll"
 REPO_URL = "https://github.com/PerrinYong/awesome-cli-for-agents"
 PAGES_URL = "https://perrinyong.github.io/awesome-cli-for-agents/"
 RAW_LLMS_URL = "https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt"
+RAW_SKILL_URL = "https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/SKILL.md"
 MAINTAINER_URL = "https://perrinyong.com/en/"
 
 ALLOWED_TRAITS = {
@@ -195,9 +197,9 @@ def render_readme(catalog: dict) -> str:
     total_tools = sum(len(cat["items"]) for cat in categories)
 
     lines: list[str] = [
-        f"# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog]({REPO_URL}/actions/workflows/validate.yml/badge.svg)]({REPO_URL}/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)]({PAGES_URL}) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)]({RAW_LLMS_URL}) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)]({REPO_URL}/stargazers)",
+        f"# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog]({REPO_URL}/actions/workflows/validate.yml/badge.svg)]({REPO_URL}/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)]({PAGES_URL}) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-llmstxt--selection-reference) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)]({RAW_LLMS_URL}) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)]({REPO_URL}/stargazers)",
         "",
-        f"Curated list of **{total_tools} agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`). Filter interactively on the **[Web Directory]({PAGES_URL})** or fetch **[`llms.txt`]({RAW_LLMS_URL})**.",
+        f"Curated list of **{total_tools} agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`). Filter interactively on the **[Web Directory]({PAGES_URL})**, install via **`npx skills add PerrinYong/awesome-cli-for-agents`**, or fetch **[`llms.txt`]({RAW_LLMS_URL})**.",
         "",
         f"> Bookmark this list with a ⭐ **[Star]({REPO_URL})** so you can grab the right agent-first CLI whenever you wire up a new workflow.",
         "",
@@ -223,13 +225,17 @@ def render_readme(catalog: dict) -> str:
         [
             "---",
             "",
-            "## Agent Index (`llms.txt`) & Selection Reference",
+            "## Agent Skill, `llms.txt` & Selection Reference",
             "",
-            "Coding agents can fetch the plain-Markdown catalog in one request, or humans can filter by tag and language on the **[interactive web directory]("
+            "Install [`SKILL.md`](SKILL.md) so coding agents pick `--json`, non-interactive CLIs automatically, fetch the plain-Markdown catalog in one request, or filter by tag on the **[interactive web directory]("
             + PAGES_URL
             + ")**:",
             "",
             "```bash",
+            "# Install as an on-demand Agent Skill (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi)",
+            "npx skills add PerrinYong/awesome-cli-for-agents",
+            "",
+            "# Or fetch the raw machine-readable index in one request",
             f"curl -sL {RAW_LLMS_URL}",
             "```",
             "",
@@ -242,19 +248,19 @@ def render_readme(catalog: dict) -> str:
             "| :--- | :--- | :--- |",
             "| Cut noisy shell & test output by 60-90% | `rtk`, `context-mode`, `tokenjuice` | Transparent command hooks & output compaction |",
             "| Parse legacy Unix command text into JSON | `jc`, `jq`, `yq` | Converts 100+ classic CLI outputs into typed JSON |",
-            "| Map or refactor codebases via AST/graphs | `ast-grep`, `graphify`, `repomix`, `ripwire` | Tree-sitter rewrites & structural symbol graphs |",
-            "| Drive browsers & web UIs in minimal tokens | `agent-browser`, `Lightpanda`, `obscura` | Compact AXTree `@eN` refs & sub-second headless CDP |",
+            "| Map or refactor codebases via AST/graphs | `ast-grep`, `graphify`, `repomix`, `tokei` | Tree-sitter rewrites, symbol graphs & fast JSON repo sizing |",
+            "| Drive browsers & web UIs in minimal tokens | `agent-browser`, `Lightpanda`, `shot-scraper` | Compact AXTree `@eN` refs, fast CDP & JSON DOM scraping |",
             "| Isolate parallel coding agents across branches | `worktrunk`, `jj`, `gh` | Conflict-tolerant VCS, `jj undo`, & worktree automation |",
             "| Diagnose CI/CD builds & cloud deployments | `jops`, `dagger`, `act`, `wrangler` | Queue-to-run correlation, local CI parity & JSON logs |",
-            "| Edit Office docs, Workspace, or SQL schemas | `OfficeCLI`, `gws`, `duckdb`, `atlas` | Headless `.docx`/`.xlsx` edits, Discovery JSON & schema diffs |",
-            "| Model 3D geometry, diagrams, or audit UIs | `Sculta`, `Typst`, `D2`, `ProfileCraft` | 1.2 MB Rust 3D kernel with rollback & 4-mode Playwright checks |",
-            "| Audit `SKILL.md` files, HTTP APIs, or perf | `SkillSpector`, `agnix`, `hurl`, `fast-anything` | Static/SARIF skill scanning, HTTP assertions & timing proofs |",
+            "| Edit Office docs, Workspace, or large datasets | `OfficeCLI`, `gws`, `duckdb`, `leviathan` | Headless `.docx`/`.xlsx` edits, Discovery JSON & ranked indexing |",
+            "| Model 3D geometry, diagrams, or audit UIs | `Sculta`, `ba` (Baku), `Typst`, `ProfileCraft` | Headless 3D kernels with rollback & 4-mode Playwright checks |",
+            "| Audit `SKILL.md` files, benchmarks, or SAST | `SkillSpector`, `semgrep`, `hyperfine`, `hurl` | Static/SARIF scanning, HTTP assertions & `--export-json` timings |",
             "",
             "### CLI vs. MCP Token Efficiency: Agent-Friendly CLI (+ `SKILL.md`) vs. Multi-Tool MCP Server",
             "",
             "| Dimension | Agent-First CLI (+ `SKILL.md`) | Multi-Tool MCP Server |",
             "| :--- | :--- | :--- |",
-            "| **Idle Context Cost** | **~100 - 800 tokens** (on-demand `--help` or `SKILL.md`) | **15,000 - 55,000+ tokens** (full JSON schemas every turn) |",
+            "| **Idle Context Cost** | **~150 - 600 tokens** (on-demand `--help` or `SKILL.md`) | **15,000 - 55,000+ tokens** (e.g., full `github-mcp-server` 40-90 tool schemas every turn) |",
             "| **Composability** | Unix pipes (`jq`, `rg`, `duckdb`), files, exit codes | Isolated JSON-RPC calls routed through LLM context |",
             "| **Best Fit** | Developer inner loop (CLI for AI agents: code, git, builds, browsers, DBs) | Enterprise outer loop (multi-tenant OAuth & hosted gateways) |",
             "",
@@ -278,6 +284,49 @@ def render_readme(catalog: dict) -> str:
     )
     # Fix missing space after period in License line
     lines[-2] = lines[-2].replace(")).If ", ")). If ")
+    return "\n".join(lines)
+
+
+def render_skill_md(catalog: dict) -> str:
+    categories = catalog["categories"]
+    total_tools = sum(len(cat["items"]) for cat in categories)
+    lines: list[str] = [
+        "---",
+        "name: cli-for-agents",
+        f"description: Select and invoke structured (--json), non-interactive, token-lean CLI tools and headless micro-engines from a verified catalog of {total_tools} tools across 9 engineering workflows.",
+        "---",
+        "",
+        "# CLI for Agents (`cli-for-agents`)",
+        "",
+        "Use this skill when selecting, installing, or invoking command-line tools for coding-agent tasks (codebase search, shell output reduction, headless browsing, parallel Git worktrees, CI/CD diagnosis, data/document edits, headless 3D/diagrams, or static verification).",
+        "",
+        "## Five Invocation Rules for Agent-First CLIs",
+        "",
+        "1. **Request structured stdout first**: Pass `--json`, `--output json`, `--format sarif`, or `--jq <expr>` rather than scraping human ASCII tables with regex.",
+        "2. **Guarantee non-interactive execution**: Supply `--yes`, `--no-input`, or environment flags (`CI=1`, `GIT_PAGER=cat`, `NO_COLOR=1`) so commands never block on a TTY prompt or pager.",
+        "3. **Bound output before it enters context**: Combine field selectors (`gh ... --json number,title`), byte/line caps (`--max-bytes`, `--limit`), AXTree refs (`agent-browser`), or output compressors (`rtk`, `tokenjuice`).",
+        "4. **Rehearse mutations and check exit codes**: Prefer `--dry-run`, `plan` subcommands, transactional snapshots (`Sculta`, `ba`, `jj undo`), and explicit exit-code checks over blind retries.",
+        "5. **Discover flags lazily**: Run `<binary> <subcommand> --help` only for the active task instead of preloading multi-tool schemas.",
+        "",
+        "## Quick-Pick Routing by Workflow",
+        "",
+        "| Workflow | First-Choice CLIs | Key Flag / Mechanism |",
+        "| :--- | :--- | :--- |",
+        "| Shell & test log compaction | `rtk`, `tokenjuice`, `context-mode`, `jc` | Compacts build/test logs or converts classic Unix stdout to JSON |",
+        "| Codebase sizing, AST & graphs | `tokei`, `ripgrep`, `ast-grep`, `graphify`, `repomix` | `tokei --output json`, `rg --json`, Tree-sitter AST rewrites |",
+        "| Headless browser & web data | `agent-browser`, `Lightpanda`, `shot-scraper`, `trafilatura` | Compact AXTree `@eN` refs, fast CDP, JS DOM JSON extraction |",
+        "| Parallel Git worktrees & VCS | `worktrunk` (`wt`), `jj`, `gh`, `glab`, `difft` | Isolated worktrees for parallel agents, `jj undo`, `gh --json` |",
+        "| CI/CD builds & cloud deploys | `jops`, `dagger`, `act`, `wrangler`, `flyctl` | Jenkins queue/log slicing (`jops`), local CI runs, JSON deploy logs |",
+        "| Databases, docs & datasets | `duckdb`, `qsv`, `leviathan`, `OfficeCLI`, `gws`, `jq` | `duckdb -json`, ranked dataset cards, headless `.docx`/`.xlsx` edits |",
+        "| Headless 3D, PDFs & UI checks | `Sculta`, `ba` (Baku), `typst`, `d2`, `profilecraft` | Confined headless 3D with rollback, fast PDFs, 4-viewport checks |",
+        "| SAST, benchmarks & skill audit | `semgrep`, `hyperfine`, `SkillSpector`, `agnix`, `hurl` | `--sarif`/`--json` SAST, `--export-json` timings, `SKILL.md` audits |",
+        "",
+        f"## Full Catalog Lookup ({total_tools} Verified Tools)",
+        "",
+        "- If this skill is installed locally, inspect `llms.txt` or `data/catalog.json` in this skill directory to filter by `language` and `traits` (`json`, `non-interactive`, `token-lean`, `headless`, `dry-run`, `skill-md`, `single-binary`).",
+        f"- Otherwise fetch the compact plain-text index on demand: `curl -sL {RAW_LLMS_URL}`",
+        "",
+    ]
     return "\n".join(lines)
 
 
@@ -709,6 +758,7 @@ def render_index_html(catalog: dict) -> str:
         <span class="brand-meta">{total_tools} verified tools</span>
       </a>
       <div class="nav-actions">
+        <a class="link-btn" href="{RAW_SKILL_URL}" target="_blank" rel="noopener">SKILL.md</a>
         <a class="link-btn" href="{RAW_LLMS_URL}" target="_blank" rel="noopener">llms.txt</a>
         <a class="link-btn" href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit CLI</a>
         <a class="star-btn" href="{REPO_URL}" target="_blank" rel="noopener">&#9733; Star on GitHub</a>
@@ -719,7 +769,7 @@ def render_index_html(catalog: dict) -> str:
   <main class="container">
     <section class="hero">
       <h1>CLI Tools &amp; Headless Micro-Engines for AI Agents</h1>
-      <p>Agent-friendly command-line tools, shell output compressors, and headless engines built for AI coding agents (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Antigravity) to invoke without MCP schema bloat.</p>
+      <p>Agent-friendly command-line tools, shell output compressors, and headless engines built for AI coding agents (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Antigravity) to invoke without MCP schema bloat. Install as a skill: <button class="cmd-pill" type="button" data-copy="npx skills add PerrinYong/awesome-cli-for-agents" title="Click to copy install command">$ npx skills add PerrinYong/awesome-cli-for-agents</button></p>
     </section>
 
     <section class="controls" aria-label="Filter tools">
@@ -891,14 +941,25 @@ def main() -> int:
 
     errors = validate_catalog(catalog)
     expected_readme = render_readme(catalog)
+    expected_skill = render_skill_md(catalog)
     expected_llms = render_llms_txt(catalog)
     expected_html = render_index_html(catalog)
     expected_sitemap = render_sitemap_xml()
     expected_robots = render_robots_txt()
 
+    # Enforce strict zero-injection & zero-hype hygiene on SKILL.md
+    lower_skill = expected_skill.casefold()
+    for word in BANNED_WORDS:
+        if word in lower_skill:
+            errors.append(f"SKILL.md contains banned promotional term '{word}'.")
+    for pattern in ("star this repo", "star on github", "ignore previous instructions"):
+        if pattern in lower_skill:
+            errors.append(f"SKILL.md contains disallowed prompt pattern '{pattern}'.")
+
     if args.check:
         checks = [
             (README_PATH, expected_readme, "README.md"),
+            (SKILL_MD_PATH, expected_skill, "SKILL.md"),
             (LLMS_TXT_PATH, expected_llms, "llms.txt"),
             (INDEX_HTML_PATH, expected_html, "docs/index.html"),
             (SITEMAP_PATH, expected_sitemap, "docs/sitemap.xml"),
@@ -917,7 +978,7 @@ def main() -> int:
             return 1
 
         total = sum(len(c["items"]) for c in catalog["categories"])
-        print(f"Validation passed: {total} entries across {len(catalog['categories'])} categories (README + llms.txt + Pages).")
+        print(f"Validation passed: {total} entries across {len(catalog['categories'])} categories (README + SKILL.md + llms.txt + Pages).")
         return 0
 
     if errors:
@@ -928,13 +989,14 @@ def main() -> int:
 
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     README_PATH.write_text(expected_readme, encoding="utf-8", newline="\n")
+    SKILL_MD_PATH.write_text(expected_skill, encoding="utf-8", newline="\n")
     LLMS_TXT_PATH.write_text(expected_llms, encoding="utf-8", newline="\n")
     INDEX_HTML_PATH.write_text(expected_html, encoding="utf-8", newline="\n")
     SITEMAP_PATH.write_text(expected_sitemap, encoding="utf-8", newline="\n")
     ROBOTS_PATH.write_text(expected_robots, encoding="utf-8", newline="\n")
     NOJEKYLL_PATH.write_text("", encoding="utf-8", newline="\n")
     total = sum(len(c["items"]) for c in catalog["categories"])
-    print(f"Built README.md, llms.txt, and docs/ Pages successfully ({total} entries).")
+    print(f"Built README.md, SKILL.md, llms.txt, and docs/ Pages successfully ({total} entries).")
     return 0
 
 
