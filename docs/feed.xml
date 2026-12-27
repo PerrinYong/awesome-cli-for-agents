@@ -64,6 +64,14 @@
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Rust · json, non-interactive, single-binary] Statistical command-line benchmark runner with warmup passes, cache-clearing hooks, and --export-json timing reports to prove performance gains. Upstream: https://github.com/sharkdp/hyperfine</summary>
   </entry>
   <entry>
+    <title>Firecrawl CLI</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-firecrawl-cli" rel="alternate" type="text/html"/>
+    <link href="https://github.com/firecrawl/cli" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-firecrawl-cli</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>[Headless Browsers, Web Extraction &amp; Desktop Control · TypeScript · json, non-interactive, token-lean, skill-md] Search the web and scrape pages as Markdown. Pass --jsonl --select title,url to firecrawl search to get one JSON line per result with just its title and URL. Upstream: https://github.com/firecrawl/cli</summary>
+  </entry>
+  <entry>
     <title>Baku</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-baku" rel="alternate" type="text/html"/>
     <link href="https://github.com/anomalyco/baku" rel="related"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-profilecraft</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · Python/Node · json, headless, dry-run, skill-md] CLI and SKILL.md toolkit that audits GitHub Profile READMEs and renders 4-mode (Desktop/Mobile x Dark/Light) Playwright screenshots with overflow and broken-image checks. Upstream: https://github.com/PerrinYong/profile-craft</summary>
-  </entry>
-  <entry>
-    <title>parallel-code</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-parallel-code" rel="alternate" type="text/html"/>
-    <link href="https://github.com/johannesjo/parallel-code" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-parallel-code</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Git, Worktrees &amp; Code Forge Workflows · TypeScript · non-interactive, headless] Spawns isolated Git worktrees for concurrent Claude Code, Codex, and Copilot runs and aggregates per-branch diffs for side-by-side comparison. Upstream: https://github.com/johannesjo/parallel-code</summary>
   </entry>
 </feed>

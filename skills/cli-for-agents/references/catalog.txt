@@ -1,6 +1,6 @@
 # Awesome CLI for Agents
 
-> Machine-readable catalog of 95 agent-friendly CLI tools, headless micro-engines, shell output compressors, and structured wrappers built for AI coding agents to invoke.
+> Machine-readable catalog of 96 agent-friendly CLI tools, headless micro-engines, shell output compressors, and structured wrappers built for AI coding agents to invoke.
 
 Repository: https://github.com/PerrinYong/awesome-cli-for-agents
 Web Directory: https://perrinyong.github.io/awesome-cli-for-agents/
@@ -49,6 +49,7 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [Agent-Reach](https://github.com/Panniantong/Agent-Reach) (`agent-reach`) [Python; json, token-lean, headless, skill-md]: Unified web reading and search CLI that fetches clean, token-budgeted threads and documentation from GitHub, Reddit, X, YouTube, and technical blogs.
 - [browser-control](https://github.com/keon/browser-control) (`browser-control`) [Rust; json, headless, single-binary]: Compact Rust CLI driving Chromium over raw Chrome DevTools Protocol for fast DOM inspection, console capture, and local web app smoke testing.
 - [BrowserSkill](https://github.com/Tencent/BrowserSkill) (`browserskill`) [TypeScript; json, non-interactive, skill-md]: CLI and companion extension bridge allowing local coding agents to inspect and verify pages inside an existing developer browser session safely.
+- [Firecrawl CLI](https://github.com/firecrawl/cli) (`firecrawl`) [TypeScript; json, non-interactive, token-lean, skill-md]: Search the web and scrape pages as Markdown. Pass --jsonl --select title,url to firecrawl search to get one JSON line per result with just its title and URL.
 - [Lightpanda](https://github.com/lightpanda-io/browser) (`lightpanda`) [Zig; headless, token-lean, single-binary]: Headless browser written in Zig with instant startup and a fraction of Chromium's memory footprint, built for CDP automation and AI agent web tasks.
 - [Moli](https://github.com/lexmount/moli) (`moli`) [Rust; headless, token-lean, single-binary]: Lightweight Rust headless browser runtime optimized for fast page loading, DOM serialization, and deterministic agent navigation.
 - [Obscura](https://github.com/h4ckf0r0day/obscura) (`obscura`) [Rust; json, headless, token-lean, single-binary]: Headless web engine built in Rust for structured document extraction and automated web workflow verification in agent pipelines.

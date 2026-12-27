@@ -5,7 +5,8 @@ Token column uses a uniform `~3.8 UTF-8 bytes/token` code/JSON estimate so ratio
 
 | Engineering Scenario | Unfiltered Baseline | Agent-First CLI Output | Byte Reduction |
 | :--- | :--- | :--- | :--- |
-| Idle tool definitions per turn (45-tool MCP `tools/list` vs root `SKILL.md`) | `102,422 B` (~26,953 tok · 45 JSON Schemas) | `3,232 B` (~851 tok · On-demand `SKILL.md`) | **-96.8%** |
+| Ruff lint diagnostics (captured full stdout vs projected JSON) | `4,414 B` (~1,162 tok · Ruff full diagnostics) | `1,521 B` (~400 tok · File, line, column, code and message) | **-65.5%** |
+| Idle tool definitions per turn (45-tool MCP `tools/list` vs root `SKILL.md`) | `102,422 B` (~26,953 tok · 45 JSON Schemas) | `3,223 B` (~848 tok · On-demand `SKILL.md`) | **-96.9%** |
 | Passing 120-test suite stdout (raw runner vs `rtk` / `tokenjuice` compaction) | `9,356 B` (~2,462 tok · Verbose test log) | `33 B` (~9 tok · Compacted summary) | **-99.6%** |
 | 20-minute CI build tracking (2s full polls vs `jops --follow` state changes) | `17,839 B` (~4,694 tok · 63 full polls) | `1,685 B` (~443 tok · 5 state transitions) | **-90.6%** |
 | 30-row web dashboard inspection (raw HTML DOM vs `agent-browser` AXTree `@eN`) | `9,701 B` (~2,553 tok · Raw HTML nodes) | `1,661 B` (~437 tok · AXTree `@eN` refs) | **-82.9%** |

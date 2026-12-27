@@ -1,6 +1,6 @@
 ---
 name: cli-for-agents
-description: Select and invoke structured (--json), non-interactive, token-lean CLI tools and headless micro-engines from a verified catalog of 95 tools across 9 engineering workflows.
+description: Select and invoke structured (--json), non-interactive, token-lean CLI tools and headless micro-engines from a verified catalog of 96 tools across 9 engineering workflows.
 ---
 
 # CLI for Agents (`cli-for-agents`)
@@ -28,7 +28,7 @@ Use this skill when selecting, installing, or invoking command-line tools for co
 | Headless 3D, PDFs & UI checks | `Sculta`, `ba` (Baku), `typst`, `d2`, `profilecraft` | Confined headless 3D with rollback, fast PDFs, 4-viewport checks |
 | SAST, benchmarks & skill audit | `semgrep`, `hyperfine`, `SkillSpector`, `agnix`, `hurl` | `--sarif`/`--json` SAST, `--export-json` timings, `SKILL.md` audits |
 
-## Full Catalog Lookup (95 Verified Tools)
+## Full Catalog Lookup (96 Verified Tools)
 
 - Read `references/catalog.txt` (bundled inside this portable skill) or `llms.txt` / `data/catalog.json` (at repository root) to filter all verified CLIs offline by `language` and `traits` (`json`, `non-interactive`, `token-lean`, `headless`, `dry-run`, `skill-md`, `single-binary`).
 - Interactive web directory & Atom feed: https://perrinyong.github.io/awesome-cli-for-agents/
