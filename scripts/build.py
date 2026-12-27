@@ -24,6 +24,7 @@ CATALOG_PATH = ROOT / "data" / "catalog.json"
 README_PATH = ROOT / "README.md"
 README_ZH_PATH = ROOT / "README.zh-CN.md"
 SKILL_MD_PATH = ROOT / "SKILL.md"
+PORTABLE_SKILL_MD_PATH = ROOT / "skills" / "cli-for-agents" / "SKILL.md"
 LLMS_TXT_PATH = ROOT / "llms.txt"
 DOCS_DIR = ROOT / "docs"
 INDEX_HTML_PATH = DOCS_DIR / "index.html"
@@ -1258,6 +1259,7 @@ def main() -> int:
             (README_PATH, expected_readme, "README.md"),
             (README_ZH_PATH, expected_readme_zh, "README.zh-CN.md"),
             (SKILL_MD_PATH, expected_skill, "SKILL.md"),
+            (PORTABLE_SKILL_MD_PATH, expected_skill, "skills/cli-for-agents/SKILL.md"),
             (LLMS_TXT_PATH, expected_llms, "llms.txt"),
             (INDEX_HTML_PATH, expected_html, "docs/index.html"),
             (FEED_XML_PATH, expected_feed, "docs/feed.xml"),
@@ -1290,9 +1292,11 @@ def main() -> int:
         return 1
 
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    PORTABLE_SKILL_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
     README_PATH.write_text(expected_readme, encoding="utf-8", newline="\n")
     README_ZH_PATH.write_text(expected_readme_zh, encoding="utf-8", newline="\n")
     SKILL_MD_PATH.write_text(expected_skill, encoding="utf-8", newline="\n")
+    PORTABLE_SKILL_MD_PATH.write_text(expected_skill, encoding="utf-8", newline="\n")
     LLMS_TXT_PATH.write_text(expected_llms, encoding="utf-8", newline="\n")
     INDEX_HTML_PATH.write_text(expected_html, encoding="utf-8", newline="\n")
     FEED_XML_PATH.write_text(expected_feed, encoding="utf-8", newline="\n")

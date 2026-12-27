@@ -83,7 +83,7 @@ jobs:
             execFileSync('git', ['config', 'user.name', 'github-actions[bot]']);
             execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
             execFileSync('git', ['checkout', '-B', branch]);
-            execFileSync('git', ['add', 'data/catalog.json', 'README.md', 'README.zh-CN.md', 'SKILL.md', 'llms.txt', 'docs/']);
+            execFileSync('git', ['add', 'data/catalog.json', 'README.md', 'README.zh-CN.md', 'SKILL.md', 'skills/', 'llms.txt', 'docs/']);
             execFileSync('git', [
               'commit',
               '-m',
