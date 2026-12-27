@@ -1,15 +1,18 @@
-# Viral post-merge loop: when a PR adding a new CLI to data/catalog.json merges,
-# post a celebration card with:
+# Viral post-merge loop: when a merged PR adds a new CLI to data/catalog.json on main,
+# post a celebration card on the merged PR (and any linked submission Issue) with:
 #   1. Direct highlight card URL (#tool-<slug>) on the searchable web directory
 #   2. Copy-ready `Mentioned in Awesome CLI for Agents` README badge
 #   3. 1-click pre-filled Share on X link
-# Never checks out or runs untrusted fork code.
+# Runs on `push` to `main` (trusted branch only; never executes fork code or pull_request_target).
 
 name: Welcome Merged CLI & Share Card
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
+    branches: [main]
+    paths:
+      - 'data/catalog.json'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,16 +21,19 @@ permissions:
 
 jobs:
   celebrate-merge:
-    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const pr = context.payload.pull_request;
             const { owner, repo } = context.repo;
             const repoUrl = `https://github.com/${owner}/${repo}`;
             const pagesUrl = 'https://perrinyong.github.io/awesome-cli-for-agents/';
+            const marker = '<!-- merged-welcome-card -->';
+
+            const beforeSha = context.payload.before;
+            const afterSha = context.sha;
+            if (!beforeSha || /^0+$/.test(beforeSha)) return;
 
             function slugifyTool(name) {
               return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'tool';
@@ -45,8 +51,8 @@ jobs:
               }
             }
 
-            const beforeCat = await fetchCatalogAt(pr.base.sha);
-            const afterCat = await fetchCatalogAt(pr.merge_commit_sha);
+            const beforeCat = await fetchCatalogAt(beforeSha);
+            const afterCat = await fetchCatalogAt(afterSha);
             if (!beforeCat || !afterCat) return;
 
             const beforeUrls = new Set();
@@ -67,7 +73,13 @@ jobs:
             }
             if (addedItems.length === 0) return;
 
-            // Detect linked submission issue & human contributor
+            const assoc = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+              owner, repo, commit_sha: afterSha,
+            });
+            const mergedPrs = (assoc.data || []).filter((p) => p.merged_at);
+            if (mergedPrs.length === 0) return;
+            const pr = mergedPrs[0];
+
             let linkedIssue = null;
             let humanHandle = pr.user?.login || '';
             const bodyText = pr.body || '';
@@ -76,14 +88,18 @@ jobs:
             const subMatch = bodyText.match(/submitted by @([A-Za-z0-9-]+)/i);
             if (subMatch) humanHandle = subMatch[1];
 
-            // Skip self-maintenance merges by repo owner unless came from an external issue
             if (!linkedIssue && humanHandle.toLowerCase() === owner.toLowerCase()) return;
+
+            const existing = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: pr.number, per_page: 100,
+            });
+            if (existing.some((c) => c.body?.includes(marker))) return;
 
             const first = addedItems[0];
             const slug = slugifyTool(first.name);
             const deepUrl = `${pagesUrl}#tool-${slug}`;
             const tweetText = encodeURIComponent(
-              `${first.name} is now listed in Awesome CLI for Agents — a searchable directory & SKILL.md of 90+ structured (--json), headless CLI tools for AI coding agents:\n\n${deepUrl}`
+              `${first.name} is now listed in Awesome CLI for Agents — a searchable directory & SKILL.md of 95+ structured (--json), headless CLI tools for AI coding agents:\n\n${deepUrl}`
             );
             const shareXUrl = `https://x.com/intent/tweet?text=${tweetText}`;
 
@@ -94,7 +110,7 @@ jobs:
 
             const mention = humanHandle && !humanHandle.endsWith('[bot]') ? ` @${humanHandle}` : '';
             const msg = [
-              '<!-- merged-welcome-card -->',
+              marker,
               `🎉 **Merged!** Thank you${mention} for contributing to **Awesome CLI for Agents**.`,
               '',
               ...itemLines,

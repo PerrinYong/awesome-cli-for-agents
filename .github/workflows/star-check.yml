@@ -8,10 +8,10 @@
 name: Star check
 
 on:
-  pull_request_target:
-    types: [opened, reopened]
   watch:
     types: [started]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: star-check-${{ github.event.pull_request.user.login || (github.event_name == 'watch' && github.event.sender.login) || github.run_id }}
+  group: star-check-${{ (github.event_name == 'watch' && github.event.sender.login) || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -195,6 +195,7 @@ jobs:
                 }
                 break;
               }
+              case 'schedule':
               case 'workflow_dispatch': {
                 const prs = await github.paginate(github.rest.pulls.list, {
                   owner, repo, state: 'open', per_page: 100,
