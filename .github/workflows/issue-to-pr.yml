@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   convert-to-pr:
-    if: contains(github.event.issue.labels.*.name, 'cli-submission') && github.event.issue.state == 'open'
+    if: (contains(github.event.issue.labels.*.name, 'cli-submission') || startsWith(github.event.issue.title, '[Submit CLI]')) && github.event.issue.state == 'open'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
