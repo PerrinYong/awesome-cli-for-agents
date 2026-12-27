@@ -30,5 +30,5 @@ Use this skill when selecting, installing, or invoking command-line tools for co
 
 ## Full Catalog Lookup (94 Verified Tools)
 
-- If this skill is installed locally, inspect `llms.txt` or `data/catalog.json` in this skill directory to filter by `language` and `traits` (`json`, `non-interactive`, `token-lean`, `headless`, `dry-run`, `skill-md`, `single-binary`).
-- Otherwise fetch the compact plain-text index on demand: `curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt`
+- Read `references/catalog.txt` (bundled inside this portable skill) or `llms.txt` / `data/catalog.json` (at repository root) to filter all verified CLIs offline by `language` and `traits` (`json`, `non-interactive`, `token-lean`, `headless`, `dry-run`, `skill-md`, `single-binary`).
+- Interactive web directory & Atom feed: https://perrinyong.github.io/awesome-cli-for-agents/

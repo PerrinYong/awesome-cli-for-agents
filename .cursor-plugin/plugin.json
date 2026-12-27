@@ -12,6 +12,7 @@
   "repository": "https://github.com/PerrinYong/awesome-cli-for-agents",
   "documentationUrl": "https://github.com/PerrinYong/awesome-cli-for-agents/blob/main/README.md",
   "license": "CC0-1.0",
+  "logo": "assets/icon.svg",
   "category": "developer-tools",
   "keywords": [
     "cli",
