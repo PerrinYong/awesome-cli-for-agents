@@ -1,6 +1,6 @@
 # Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-llmstxt--selection-reference) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-Curated list of **95 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`).
+Curated list of **96 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`).
 
 **English** · **[简体中文](README.zh-CN.md)** · **[Web Directory](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ Submit a CLI (30s Form)](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[Benchmarks](benchmarks/RESULTS.md)** · **[RSS Feed](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
 
@@ -90,6 +90,7 @@ Curated list of **95 agent-friendly CLI tools, headless micro-engines, and token
 - **[Revyl CLI](https://github.com/RevylAI/revyl-cli)** - Provisions cloud iOS simulators and Android emulators from the terminal so coding agents can build, install, and verify mobile apps headlessly. `Go` `json` `headless`
 - **[Stern](https://github.com/stern/stern)** - Tails logs across multiple Kubernetes pods and containers by regex or label selector with --output json and bounded time windows. `Go` `json` `non-interactive`
 - **[Vercel CLI](https://github.com/vercel/vercel)** - Builds, deploys, and inspects preview environments non-interactively via --yes, returning deterministic preview URLs for downstream E2E agent checks. `TS` `json` `non-interactive`
+- **[Zipline CLI](https://zipline.fast/docs/for-agents)** - Reads failed GitHub Actions runs on Zipline runners from the terminal: searches job logs, reruns failed jobs and waits for the result, with --json on every command and documented exit codes. `Rust` `json` `non-interactive`
 
 ## Databases, Office Docs, Workspace & Structured Data
 

@@ -807,6 +807,19 @@
           ],
           "description": "Builds, deploys, and inspects preview environments non-interactively via --yes, returning deterministic preview URLs for downstream E2E agent checks.",
           "added": "2026-12-24"
+        },
+        {
+          "name": "Zipline CLI",
+          "url": "https://zipline.fast/docs/for-agents",
+          "command": "zipline",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Reads failed GitHub Actions runs on Zipline runners from the terminal: searches job logs, reruns failed jobs and waits for the result, with --json on every command and documented exit codes.",
+          "added": "2026-12-27"
         }
       ],
       "title_zh": "CI/CD、云平台与 DevOps 运维",
