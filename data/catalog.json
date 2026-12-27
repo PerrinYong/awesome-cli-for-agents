@@ -940,6 +940,19 @@
           "added": "2026-12-24"
         },
         {
+          "name": "Recontact Ledger",
+          "url": "https://github.com/milddrunker/recontact-ledger",
+          "command": "node recontact-preview.mjs",
+          "language": "JavaScript",
+          "traits": [
+            "json",
+            "non-interactive",
+            "headless"
+          ],
+          "description": "Matches de-identified AI resolutions to later support tickets across two local CSVs and prints aggregate JSON so agents can flag possible recontacts for review.",
+          "added": "2026-12-27"
+        },
+        {
           "name": "sqlite-utils",
           "url": "https://github.com/simonw/sqlite-utils",
           "command": "sqlite-utils",

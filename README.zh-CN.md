@@ -1,6 +1,6 @@
 # Awesome CLI for Agents（面向 AI Agent 的命令行与无头工具精选） [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-在线可筛选目录-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-安装与-llmstxt-索引) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-严选 **96 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
+严选 **97 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
 
 **[English](README.md)** · **简体中文** · **[在线标签筛选目录](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ 30 秒提交新工具（免改代码表单）](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[实测字节压缩基准](benchmarks/RESULTS.md)** · **[RSS 订阅](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
 
@@ -114,6 +114,7 @@
 - **[Neon CLI](https://github.com/neondatabase/neonctl)** - Creates and tears down instant copy-on-write Postgres database branches with --output json so coding agents can test migrations in isolation. `neonctl` `TS` `json` `non-interactive`
 - **[OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)** - Headless Office document engine built for AI agents to inspect, edit, query, and validate Word, Excel, and PowerPoint files without desktop GUI apps. `C#` `json` `non-interactive`
 - **[qsv](https://github.com/dathere/qsv)** - High-speed tabular CSV/TSV data-wrangling CLI featuring deterministic stats, schema inference, SQL querying, and JSON metadata summaries. `Rust` `json` `non-interactive`
+- **[Recontact Ledger](https://github.com/milddrunker/recontact-ledger)** - Matches de-identified AI resolutions to later support tickets across two local CSVs and prints aggregate JSON so agents can flag possible recontacts for review. `node recontact-preview.mjs` `JS` `json` `non-interactive`
 - **[sqlite-utils](https://github.com/simonw/sqlite-utils)** - Ergonomic CLI for inspecting SQLite schemas, upserting JSON/CSV streams, running full-text searches, and exporting compact JSON rows. `Python` `json` `non-interactive`
 - **[Supabase CLI](https://github.com/supabase/cli)** - Manages local Postgres stacks, TypeScript type generation, database diffs, and Edge Function deployments with machine-readable --output json flags. `Go` `json` `non-interactive`
 - **[yq](https://github.com/mikefarah/yq)** - Portable jq-style processor for YAML, JSON, TOML, XML, and INI configuration files enabling deterministic in-place config mutations without formatting drift. `Go` `json` `non-interactive`

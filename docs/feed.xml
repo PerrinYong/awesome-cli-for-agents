@@ -40,6 +40,14 @@
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Python · json, dry-run, non-interactive] Syntax-aware multi-language static analysis CLI outputting --json and --sarif findings with --autofix --dryrun patch previews for deterministic code checks. Upstream: https://github.com/semgrep/semgrep</summary>
   </entry>
   <entry>
+    <title>Recontact Ledger</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-recontact-ledger" rel="alternate" type="text/html"/>
+    <link href="https://github.com/milddrunker/recontact-ledger" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-recontact-ledger</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · JavaScript · json, non-interactive, headless] Matches de-identified AI resolutions to later support tickets across two local CSVs and prints aggregate JSON so agents can flag possible recontacts for review. Upstream: https://github.com/milddrunker/recontact-ledger</summary>
+  </entry>
+  <entry>
     <title>Leviathan</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-leviathan" rel="alternate" type="text/html"/>
     <link href="https://github.com/elstongun/leviathan" rel="related"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-projectatlas</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · Rust · json, token-lean, single-binary] Builds a compact local repository map so coding agents can locate entrypoints and symbol owners while opening minimal files. Upstream: https://github.com/styler-ai/ProjectAtlas</summary>
-  </entry>
-  <entry>
-    <title>ProfileCraft</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-profilecraft" rel="alternate" type="text/html"/>
-    <link href="https://github.com/PerrinYong/profile-craft" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-profilecraft</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · Python/Node · json, headless, dry-run, skill-md] CLI and SKILL.md toolkit that audits GitHub Profile READMEs and renders 4-mode (Desktop/Mobile x Dark/Light) Playwright screenshots with overflow and broken-image checks. Upstream: https://github.com/PerrinYong/profile-craft</summary>
   </entry>
 </feed>
