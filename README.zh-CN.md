@@ -1,6 +1,6 @@
 # Awesome CLI for Agents（面向 AI Agent 的命令行与无头工具精选） [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-在线可筛选目录-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-安装与-llmstxt-索引) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-严选 **94 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
+严选 **95 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
 
 **[English](README.md)** · **简体中文** · **[在线标签筛选目录](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ 30 秒提交新工具（免改代码表单）](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[实测字节压缩基准](benchmarks/RESULTS.md)** · **[RSS 订阅](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
 
@@ -65,6 +65,7 @@
 - **[Agent-Reach](https://github.com/Panniantong/Agent-Reach)** - Unified web reading and search CLI that fetches clean, token-budgeted threads and documentation from GitHub, Reddit, X, YouTube, and technical blogs. `Python` `json` `token-lean`
 - **[browser-control](https://github.com/keon/browser-control)** - Compact Rust CLI driving Chromium over raw Chrome DevTools Protocol for fast DOM inspection, console capture, and local web app smoke testing. `Rust` `json` `headless`
 - **[BrowserSkill](https://github.com/Tencent/BrowserSkill)** - CLI and companion extension bridge allowing local coding agents to inspect and verify pages inside an existing developer browser session safely. `TS` `json` `non-interactive`
+- **[Firecrawl CLI](https://github.com/firecrawl/cli)** - Search the web and scrape pages as Markdown. Pass --jsonl --select title,url to firecrawl search to get one JSON line per result with just its title and URL. `TS` `json` `non-interactive`
 - **[Lightpanda](https://github.com/lightpanda-io/browser)** - Headless browser written in Zig with instant startup and a fraction of Chromium's memory footprint, built for CDP automation and AI agent web tasks. `Zig` `headless` `token-lean`
 - **[Moli](https://github.com/lexmount/moli)** - Lightweight Rust headless browser runtime optimized for fast page loading, DOM serialization, and deterministic agent navigation. `Rust` `headless` `token-lean`
 - **[Obscura](https://github.com/h4ckf0r0day/obscura)** - Headless web engine built in Rust for structured document extraction and automated web workflow verification in agent pipelines. `Rust` `json` `headless`
