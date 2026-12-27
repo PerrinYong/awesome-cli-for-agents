@@ -28,6 +28,7 @@ PORTABLE_SKILL_MD_PATH = ROOT / "skills" / "cli-for-agents" / "SKILL.md"
 PORTABLE_CATALOG_TXT_PATH = ROOT / "skills" / "cli-for-agents" / "references" / "catalog.txt"
 LLMS_TXT_PATH = ROOT / "llms.txt"
 DOCS_DIR = ROOT / "docs"
+DOCS_LLMS_TXT_PATH = DOCS_DIR / "llms.txt"
 INDEX_HTML_PATH = DOCS_DIR / "index.html"
 FEED_XML_PATH = DOCS_DIR / "feed.xml"
 SITEMAP_PATH = DOCS_DIR / "sitemap.xml"
@@ -1263,6 +1264,7 @@ def main() -> int:
             (PORTABLE_SKILL_MD_PATH, expected_skill, "skills/cli-for-agents/SKILL.md"),
             (PORTABLE_CATALOG_TXT_PATH, expected_llms, "skills/cli-for-agents/references/catalog.txt"),
             (LLMS_TXT_PATH, expected_llms, "llms.txt"),
+            (DOCS_LLMS_TXT_PATH, expected_llms, "docs/llms.txt"),
             (INDEX_HTML_PATH, expected_html, "docs/index.html"),
             (FEED_XML_PATH, expected_feed, "docs/feed.xml"),
             (SITEMAP_PATH, expected_sitemap, "docs/sitemap.xml"),
@@ -1302,6 +1304,7 @@ def main() -> int:
     PORTABLE_SKILL_MD_PATH.write_text(expected_skill, encoding="utf-8", newline="\n")
     PORTABLE_CATALOG_TXT_PATH.write_text(expected_llms, encoding="utf-8", newline="\n")
     LLMS_TXT_PATH.write_text(expected_llms, encoding="utf-8", newline="\n")
+    DOCS_LLMS_TXT_PATH.write_text(expected_llms, encoding="utf-8", newline="\n")
     INDEX_HTML_PATH.write_text(expected_html, encoding="utf-8", newline="\n")
     FEED_XML_PATH.write_text(expected_feed, encoding="utf-8", newline="\n")
     SITEMAP_PATH.write_text(expected_sitemap, encoding="utf-8", newline="\n")
