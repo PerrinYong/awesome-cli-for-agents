@@ -8,6 +8,14 @@
   <updated>2026-12-27T00:00:00Z</updated>
   <author><name>Perrin Yong &amp; Contributors</name></author>
   <entry>
+    <title>Zipline CLI</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-zipline-cli" rel="alternate" type="text/html"/>
+    <link href="https://zipline.fast/docs/for-agents" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-zipline-cli</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary>[CI/CD, Cloud &amp; DevOps Operations · Rust · json, non-interactive, single-binary] Reads failed GitHub Actions runs on Zipline runners from the terminal: searches job logs, reruns failed jobs and waits for the result, with --json on every command and documented exit codes. Upstream: https://zipline.fast/docs/for-agents</summary>
+  </entry>
+  <entry>
     <title>Tokei</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-tokei" rel="alternate" type="text/html"/>
     <link href="https://github.com/XAMPPRocky/tokei" rel="related"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-parallel-code</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Git, Worktrees &amp; Code Forge Workflows · TypeScript · non-interactive, headless] Spawns isolated Git worktrees for concurrent Claude Code, Codex, and Copilot runs and aggregates per-branch diffs for side-by-side comparison. Upstream: https://github.com/johannesjo/parallel-code</summary>
-  </entry>
-  <entry>
-    <title>OpenWiki</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-openwiki" rel="alternate" type="text/html"/>
-    <link href="https://github.com/langchain-ai/openwiki" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-openwiki</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · TypeScript · non-interactive, token-lean, headless] Generates and incrementally updates structured, agent-readable architecture documentation directly from repository source trees. Upstream: https://github.com/langchain-ai/openwiki</summary>
   </entry>
 </feed>
