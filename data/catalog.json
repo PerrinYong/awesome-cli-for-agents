@@ -460,6 +460,20 @@
           "added": "2026-12-24"
         },
         {
+          "name": "Firecrawl CLI",
+          "url": "https://github.com/firecrawl/cli",
+          "command": "firecrawl",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "skill-md"
+          ],
+          "description": "Search the web and scrape pages as Markdown. Pass --jsonl --select title,url to firecrawl search to get one JSON line per result with just its title and URL.",
+          "added": "2026-12-27"
+        },
+        {
           "name": "Lightpanda",
           "url": "https://github.com/lightpanda-io/browser",
           "command": "lightpanda",
