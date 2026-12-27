@@ -19,6 +19,19 @@ def approx_tokens(byte_len: int) -> int:
     return max(1, round(byte_len / 3.8))
 
 
+def ruff_diagnostics_fixture() -> tuple[bytes, bytes]:
+    """Project real, offline-captured Ruff JSON to the fields needed for triage."""
+    fixture = ROOT / "benchmarks" / "fixtures" / "ruff-diagnostics"
+    raw = (fixture / "full.txt").read_text(encoding="utf-8").encode("utf-8")
+    diagnostics = json.loads((fixture / "json.txt").read_text(encoding="utf-8"))
+    projected = [
+        {"file": item["filename"], "line": item["location"]["row"],
+         "column": item["location"]["column"], "code": item["code"], "message": item["message"]}
+        for item in diagnostics
+    ]
+    return raw, json.dumps(projected, separators=(",", ":")).encode()
+
+
 def build_cases() -> list[dict]:
     # Case 1: 20-item GitHub PR listing (wide human table vs `gh pr list --json number,title,state`)
     raw_pr_lines = [
@@ -76,7 +89,15 @@ def build_cases() -> list[dict]:
     raw_mcp_schemas = json.dumps([single_schema for _ in range(45)], indent=2).encode("utf-8")
     skill_bytes = (ROOT / "SKILL.md").read_bytes()
 
+    ruff_raw, ruff_compact = ruff_diagnostics_fixture()
     return [
+        {
+            "scenario": "Ruff lint diagnostics (captured full stdout vs projected JSON)",
+            "baseline_label": "Ruff full diagnostics",
+            "agent_cli_label": "File, line, column, code and message",
+            "raw_bytes": len(ruff_raw),
+            "compact_bytes": len(ruff_compact),
+        },
         {
             "scenario": "Idle tool definitions per turn (45-tool MCP `tools/list` vs root `SKILL.md`)",
             "baseline_label": "45 JSON Schemas",
