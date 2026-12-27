@@ -1,0 +1,119 @@
+# Viral post-merge loop: when a PR adding a new CLI to data/catalog.json merges,
+# post a celebration card with:
+#   1. Direct highlight card URL (#tool-<slug>) on the searchable web directory
+#   2. Copy-ready `Mentioned in Awesome CLI for Agents` README badge
+#   3. 1-click pre-filled Share on X link
+# Never checks out or runs untrusted fork code.
+
+name: Welcome Merged CLI & Share Card
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  celebrate-merge:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const { owner, repo } = context.repo;
+            const repoUrl = `https://github.com/${owner}/${repo}`;
+            const pagesUrl = 'https://perrinyong.github.io/awesome-cli-for-agents/';
+
+            function slugifyTool(name) {
+              return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'tool';
+            }
+
+            async function fetchCatalogAt(ref) {
+              try {
+                const res = await github.rest.repos.getContent({
+                  owner, repo, path: 'data/catalog.json', ref,
+                });
+                const raw = Buffer.from(res.data.content, 'base64').toString('utf8');
+                return JSON.parse(raw);
+              } catch (_) {
+                return null;
+              }
+            }
+
+            const beforeCat = await fetchCatalogAt(pr.base.sha);
+            const afterCat = await fetchCatalogAt(pr.merge_commit_sha);
+            if (!beforeCat || !afterCat) return;
+
+            const beforeUrls = new Set();
+            for (const c of beforeCat.categories || []) {
+              for (const item of c.items || []) {
+                beforeUrls.add(String(item.url || '').replace(/\/+$/, '').toLowerCase());
+              }
+            }
+
+            const addedItems = [];
+            for (const c of afterCat.categories || []) {
+              for (const item of c.items || []) {
+                const key = String(item.url || '').replace(/\/+$/, '').toLowerCase();
+                if (key && !beforeUrls.has(key)) {
+                  addedItems.push({ ...item, category: c.title });
+                }
+              }
+            }
+            if (addedItems.length === 0) return;
+
+            // Detect linked submission issue & human contributor
+            let linkedIssue = null;
+            let humanHandle = pr.user?.login || '';
+            const bodyText = pr.body || '';
+            const closeMatch = bodyText.match(/Closes\s+#(\d+)/i);
+            if (closeMatch) linkedIssue = Number(closeMatch[1]);
+            const subMatch = bodyText.match(/submitted by @([A-Za-z0-9-]+)/i);
+            if (subMatch) humanHandle = subMatch[1];
+
+            // Skip self-maintenance merges by repo owner unless came from an external issue
+            if (!linkedIssue && humanHandle.toLowerCase() === owner.toLowerCase()) return;
+
+            const first = addedItems[0];
+            const slug = slugifyTool(first.name);
+            const deepUrl = `${pagesUrl}#tool-${slug}`;
+            const tweetText = encodeURIComponent(
+              `${first.name} is now listed in Awesome CLI for Agents — a searchable directory & SKILL.md of 90+ structured (--json), headless CLI tools for AI coding agents:\n\n${deepUrl}`
+            );
+            const shareXUrl = `https://x.com/intent/tweet?text=${tweetText}`;
+
+            const itemLines = addedItems.map((it) => {
+              const s = slugifyTool(it.name);
+              return `- **[${it.name}](${it.url})** → Live highlight card: ${pagesUrl}#tool-${s} *(Category: ${it.category})*`;
+            });
+
+            const mention = humanHandle && !humanHandle.endsWith('[bot]') ? ` @${humanHandle}` : '';
+            const msg = [
+              '<!-- merged-welcome-card -->',
+              `🎉 **Merged!** Thank you${mention} for contributing to **Awesome CLI for Agents**.`,
+              '',
+              ...itemLines,
+              '',
+              '### Share & Add the Badge',
+              '',
+              '1. **Add the Mentioned badge to your project README** (helps agent builders discover both projects):',
+              '   ```markdown',
+              `   [![Mentioned in Awesome CLI for Agents](https://awesome.re/mentioned-badge.svg)](${repoUrl})`,
+              '   ```',
+              `2. **[Share your listing on X in one click](${shareXUrl})**`,
+              `3. Interested in reviewing future submissions in **${first.category}**? Contributors with 2+ merged entries or reviews are welcome to join as credited **[Category Co-Curators](${repoUrl}/blob/main/CONTRIBUTING.md#category-co-curators)**.`,
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: pr.number, body: msg,
+            });
+            if (linkedIssue) {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: linkedIssue, body: msg,
+              });
+            }

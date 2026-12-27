@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build and validate README.md, llms.txt, and GitHub Pages (docs/) from data/catalog.json.
+"""Build and validate README.md, README.zh-CN.md, SKILL.md, llms.txt, and GitHub Pages (docs/).
 
 Zero third-party dependencies (Python 3.10+ standard library only).
 
 Usage:
-  python3 scripts/build.py          # Render README.md, llms.txt, and docs/{index.html,sitemap.xml,robots.txt,.nojekyll}
+  python3 scripts/build.py          # Render all READMEs, SKILL.md, llms.txt, and docs/
   python3 scripts/build.py --sort   # Normalize alphabetical order in data/catalog.json and render
   python3 scripts/build.py --check  # CI gate: validate schema, prose rules, sorting & generated file sync
 """
@@ -22,19 +22,25 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "data" / "catalog.json"
 README_PATH = ROOT / "README.md"
+README_ZH_PATH = ROOT / "README.zh-CN.md"
 SKILL_MD_PATH = ROOT / "SKILL.md"
 LLMS_TXT_PATH = ROOT / "llms.txt"
 DOCS_DIR = ROOT / "docs"
 INDEX_HTML_PATH = DOCS_DIR / "index.html"
+FEED_XML_PATH = DOCS_DIR / "feed.xml"
 SITEMAP_PATH = DOCS_DIR / "sitemap.xml"
 ROBOTS_PATH = DOCS_DIR / "robots.txt"
 NOJEKYLL_PATH = DOCS_DIR / ".nojekyll"
 
 REPO_URL = "https://github.com/PerrinYong/awesome-cli-for-agents"
+SUBMIT_ISSUE_URL = f"{REPO_URL}/issues/new?template=submit-cli.yml"
+GOOD_FIRST_ISSUES_URL = f"{REPO_URL}/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22"
 PAGES_URL = "https://perrinyong.github.io/awesome-cli-for-agents/"
+FEED_URL = f"{PAGES_URL}feed.xml"
 RAW_LLMS_URL = "https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt"
 RAW_SKILL_URL = "https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/SKILL.md"
 MAINTAINER_URL = "https://perrinyong.com/en/"
+MAINTAINER_ZH_URL = "https://perrinyong.com/"
 
 ALLOWED_TRAITS = {
     "json",
@@ -67,6 +73,7 @@ BANNED_WORDS = (
 
 MIN_DESC_LEN = 55
 MAX_DESC_LEN = 230
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def slugify_heading(title: str) -> str:
@@ -74,6 +81,12 @@ def slugify_heading(title: str) -> str:
     slug = title.lower().strip()
     slug = re.sub(r"[^\w -]", "", slug)
     return slug.replace(" ", "-")
+
+
+def slugify_tool(name: str) -> str:
+    """Deterministic ASCII anchor slug for per-tool deep links (#tool-<slug>)."""
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return slug or "tool"
 
 
 def format_item_tags(item: dict) -> str:
@@ -108,6 +121,7 @@ def validate_catalog(catalog: dict) -> list[str]:
         return ["catalog.json must define a non-empty 'categories' list."]
 
     seen_names: dict[str, str] = {}
+    seen_slugs: dict[str, str] = {}
     seen_urls: dict[str, str] = {}
 
     for cat in categories:
@@ -136,6 +150,7 @@ def validate_catalog(catalog: dict) -> list[str]:
             desc = str(item.get("description", "")).strip()
             lang = str(item.get("language", "")).strip()
             traits = item.get("traits", [])
+            added = str(item.get("added", "2026-12-24")).strip()
 
             if not name:
                 errors.append(f"Category '{title}' contains an item without 'name'.")
@@ -147,6 +162,13 @@ def validate_catalog(catalog: dict) -> list[str]:
                     f"Duplicate tool name '{name}' in '{title}' (already in '{seen_names[name_key]}')."
                 )
             seen_names[name_key] = title
+
+            tool_slug = slugify_tool(name)
+            if tool_slug in seen_slugs:
+                errors.append(
+                    f"Duplicate tool slug '{tool_slug}' for '{name}' (collides with '{seen_slugs[tool_slug]}')."
+                )
+            seen_slugs[tool_slug] = name
 
             parsed = urlparse(url)
             if parsed.scheme != "https" or not parsed.netloc:
@@ -160,6 +182,9 @@ def validate_catalog(catalog: dict) -> list[str]:
 
             if not lang:
                 errors.append(f"[{name}] Missing 'language' field.")
+
+            if not DATE_RE.match(added):
+                errors.append(f"[{name}] Invalid 'added' date '{added}' (expected YYYY-MM-DD).")
 
             if not isinstance(traits, list) or len(traits) < 1 or len(traits) > 4:
                 errors.append(f"[{name}] 'traits' must be a list of 1 to 4 tags.")
@@ -199,7 +224,9 @@ def render_readme(catalog: dict) -> str:
     lines: list[str] = [
         f"# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog]({REPO_URL}/actions/workflows/validate.yml/badge.svg)]({REPO_URL}/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)]({PAGES_URL}) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-llmstxt--selection-reference) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)]({RAW_LLMS_URL}) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)]({REPO_URL}/stargazers)",
         "",
-        f"Curated list of **{total_tools} agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`). Filter interactively on the **[Web Directory]({PAGES_URL})**, install via **`npx skills add PerrinYong/awesome-cli-for-agents`**, or fetch **[`llms.txt`]({RAW_LLMS_URL})**.",
+        f"Curated list of **{total_tools} agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`).",
+        "",
+        f"**English** · **[简体中文](README.zh-CN.md)** · **[Web Directory]({PAGES_URL})** · **[+ Submit a CLI (30s Form)]({SUBMIT_ISSUE_URL})** · **[Benchmarks](benchmarks/RESULTS.md)** · **[RSS Feed]({FEED_URL})**",
         "",
         f"> Bookmark this list with a ⭐ **[Star]({REPO_URL})** so you can grab the right agent-first CLI whenever you wire up a new workflow.",
         "",
@@ -229,7 +256,7 @@ def render_readme(catalog: dict) -> str:
             "",
             "Install [`SKILL.md`](SKILL.md) so coding agents pick `--json`, non-interactive CLIs automatically, fetch the plain-Markdown catalog in one request, or filter by tag on the **[interactive web directory]("
             + PAGES_URL
-            + ")**:",
+            + ")** (see reproducible stdout-compaction measurements in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md)):",
             "",
             "```bash",
             "# Install as an on-demand Agent Skill (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi)",
@@ -268,9 +295,14 @@ def render_readme(catalog: dict) -> str:
             "",
             "</details>",
             "",
-            "## Contributing & Badge",
+            "## Submit a CLI, Co-Curate & Badge",
             "",
-            "PRs welcome: edit [`data/catalog.json`](data/catalog.json) and run `python3 scripts/build.py` (see [CONTRIBUTING.md](CONTRIBUTING.md)). If your project is listed here, feel free to add the badge to your README:",
+            f"- **30-Second No-Code Submission**: **[Fill out the Submit CLI Issue Form]({SUBMIT_ISSUE_URL})** and our bot will validate the repository, sort `data/catalog.json`, and open a Pull Request automatically.",
+            f"- **Pull Requests & Wanted Tools**: Direct PRs editing [`data/catalog.json`](data/catalog.json) are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md) and open **[`good first issue` curation requests]({GOOD_FIRST_ISSUES_URL})**).",
+            "- **Category Co-Curators**: Contributors who submit or review 2+ verified tools in any workflow domain are invited to join as credited **[Category Co-Curators](CONTRIBUTING.md#category-co-curators)**.",
+            "- **Mentioned Badge**: If your project is listed here, you get a dedicated highlight card (`"
+            + PAGES_URL
+            + "#tool-<name>`) and can add the badge to your README:",
             "",
             "```markdown",
             f"[![Mentioned in Awesome CLI for Agents](https://awesome.re/mentioned-badge.svg)]({REPO_URL})",
@@ -278,12 +310,94 @@ def render_readme(catalog: dict) -> str:
             "",
             "## License",
             "",
-            f"Released under [CC0 1.0 Universal](LICENSE) by [Perrin Yong]({MAINTAINER_URL}) ([`@PerrinYong`](https://github.com/PerrinYong)).If this directory saves you context tokens or research time, a ⭐ **[Star on GitHub]({REPO_URL})** is appreciated.",
+            f"Released under [CC0 1.0 Universal](LICENSE) by [Perrin Yong]({MAINTAINER_URL}) ([`@PerrinYong`](https://github.com/PerrinYong)). If this directory saves you context tokens or research time, a ⭐ **[Star on GitHub]({REPO_URL})** is appreciated.",
             "",
         ]
     )
-    # Fix missing space after period in License line
-    lines[-2] = lines[-2].replace(")).If ", ")). If ")
+    return "\n".join(lines)
+
+
+def render_readme_zh(catalog: dict) -> str:
+    categories = catalog["categories"]
+    total_tools = sum(len(cat["items"]) for cat in categories)
+
+    lines: list[str] = [
+        f"# Awesome CLI for Agents（面向 AI Agent 的命令行与无头工具精选） [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog]({REPO_URL}/actions/workflows/validate.yml/badge.svg)]({REPO_URL}/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-在线可筛选目录-0969da.svg)]({PAGES_URL}) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-安装与-llmstxt-索引) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)]({REPO_URL}/stargazers)",
+        "",
+        f"严选 **{total_tools} 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。",
+        "",
+        f"**[English](README.md)** · **简体中文** · **[在线标签筛选目录]({PAGES_URL})** · **[+ 30 秒提交新工具（免改代码表单）]({SUBMIT_ISSUE_URL})** · **[实测字节压缩基准](benchmarks/RESULTS.md)** · **[RSS 订阅]({FEED_URL})**",
+        "",
+        f"> 建议顺手点一颗 ⭐ **[Star]({REPO_URL})** 作为书签，方便每次搭建新 Agent 工作流或编写 `SKILL.md` 时快速检索。",
+        "",
+        "## 目录导航",
+        "",
+    ]
+
+    for cat in categories:
+        zh_title = cat.get("title_zh") or cat["title"]
+        anchor = slugify_heading(zh_title)
+        lines.append(f"- [{zh_title}](#{anchor})")
+
+    lines.append("")
+
+    for cat in categories:
+        zh_title = cat.get("title_zh") or cat["title"]
+        zh_summary = cat.get("summary_zh") or cat["summary"]
+        lines.append(f"## {zh_title}")
+        lines.append("")
+        lines.append(f"*{zh_summary}*")
+        lines.append("")
+        for item in cat["items"]:
+            trailing_tags = format_item_tags(item)
+            lines.append(f"- **[{item['name']}]({item['url']})** - {item['description']}{trailing_tags}")
+        lines.append("")
+
+    lines.extend(
+        [
+            "---",
+            "",
+            "## Agent Skill 安装与 `llms.txt` 索引",
+            "",
+            "支持一键安装为按需触发的 Agent Skill、单请求拉取纯文本 `llms.txt`，或在 **[在线交互目录]("
+            + PAGES_URL
+            + ")** 按 `--json`、`headless`、`Rust/Go` 实时组合过滤（输出压缩实测见 [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md)）：",
+            "",
+            "```bash",
+            "# 一键安装为按需选型 Agent Skill（支持 Claude Code / Codex / Cursor / OpenCode / Gemini CLI / Pi）",
+            "npx skills add PerrinYong/awesome-cli-for-agents",
+            "",
+            "# 或由编程 Agent 单次请求直接拉取紧凑索引",
+            f"curl -sL {RAW_LLMS_URL}",
+            "```",
+            "",
+            "### 为什么在本地研发内循环优先用 Agent-First CLI（+ `SKILL.md`）？",
+            "",
+            "| 对比维度 | Agent-First CLI（+ `SKILL.md`） | 多工具 MCP Server |",
+            "| :--- | :--- | :--- |",
+            "| **空闲常驻上下文开销** | **约 150 - 600 Tokens**（按需读取 `--help` 或薄 `SKILL.md`） | **15,000 - 55,000+ Tokens**（如未裁剪 `github-mcp-server` 每轮注入 40-90 个 JSON Schema） |",
+            "| **组合与过滤能力** | 原生 Unix 管道（`jq`、`rg`、`duckdb`）、临时文件与退出码 | 独立 JSON-RPC 调用，中间载荷默认经模型上下文中转 |",
+            "| **最佳适用场景** | 本地与容器研发内循环（代码检索、Git、构建排障、浏览器、数据与静态分析） | 企业外部 SaaS 集成（纯聊天无 Shell 客户端、多租户 OAuth 与集中审计网关） |",
+            "",
+            "## 30 秒提交新工具、联合策展人招募与反向徽章",
+            "",
+            f"- **免改代码 30 秒提名**：**[填写 Submit CLI 表单]({SUBMIT_ISSUE_URL})**，GitHub Action 机器人会自动验活仓库、按字母序更新 `data/catalog.json` 并生成合规 PR。",
+            f"- **认领待补空白清单**：欢迎查看 **[`good first issue` 工具征集单]({GOOD_FIRST_ISSUES_URL})** 或直接按 [CONTRIBUTING.md](CONTRIBUTING.md) 提交 PR。",
+            "- **九大工作流联合策展人（Category Co-Curators）**：在任一分类贡献或参与审校 2 款以上优质工具的开发者，欢迎加入联合策展人署名墙（详见 [CONTRIBUTING.md](CONTRIBUTING.md#category-co-curators)）。",
+            "- **收录反向徽章**：已被本目录收录的项目拥有独立高亮分享链接（`"
+            + PAGES_URL
+            + "#tool-<name>`），欢迎在项目 README 顶部挂载徽章：",
+            "",
+            "```markdown",
+            f"[![Mentioned in Awesome CLI for Agents](https://awesome.re/mentioned-badge.svg)]({REPO_URL})",
+            "```",
+            "",
+            "## 许可协议",
+            "",
+            f"采用 [CC0 1.0 Universal](LICENSE) 公共领域协议开源，由 [Perrin Yong]({MAINTAINER_ZH_URL})（[`@PerrinYong`](https://github.com/PerrinYong)）与社区贡献者共同维护。如果本目录帮你省下了上下文 Token 或选型时间，欢迎点亮 ⭐ **[Star]({REPO_URL})** 支持。",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 
@@ -340,6 +454,8 @@ def render_llms_txt(catalog: dict) -> str:
         "",
         f"Repository: {REPO_URL}",
         f"Web Directory: {PAGES_URL}",
+        f"RSS / Atom Feed: {FEED_URL}",
+        f"Skill Manifest: {RAW_SKILL_URL}",
         "Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/data/catalog.json",
         "",
     ]
@@ -359,17 +475,21 @@ def render_llms_txt(catalog: dict) -> str:
 def render_index_html(catalog: dict) -> str:
     categories = catalog["categories"]
     total_tools = sum(len(cat["items"]) for cat in categories)
+    all_dates = [str(item.get("added", "2026-12-24")) for cat in categories for item in cat["items"]]
+    latest_date = max(all_dates) if all_dates else "2026-12-24"
+    has_distinct_recent = len(set(all_dates)) > 1
 
     # Build Schema.org ItemList JSON-LD for SEO & GEO
     item_list_elements = []
     pos = 1
-    flat_items = []
     for cat in categories:
         for item in cat["items"]:
+            slug = slugify_tool(item["name"])
             item_list_elements.append(
                 {
                     "@type": "ListItem",
                     "position": pos,
+                    "url": f"{PAGES_URL}#tool-{slug}",
                     "item": {
                         "@type": "SoftwareApplication",
                         "name": item["name"],
@@ -378,18 +498,6 @@ def render_index_html(catalog: dict) -> str:
                         "operatingSystem": "Cross-platform",
                         "description": item["description"],
                     },
-                }
-            )
-            flat_items.append(
-                {
-                    "name": item["name"],
-                    "url": item["url"],
-                    "command": item.get("command", ""),
-                    "language": item["language"],
-                    "traits": item["traits"],
-                    "description": item["description"],
-                    "category_id": cat["id"],
-                    "category_title": cat["title"],
                 }
             )
             pos += 1
@@ -410,9 +518,9 @@ def render_index_html(catalog: dict) -> str:
         ensure_ascii=False,
     )
 
-    # Pre-render static semantic HTML cards so crawlers without JS index 100% of items,
-    # enhanced with progressive zero-dependency client-side search & tag filtering.
-    cat_options_html = ['<button class="chip active" data-cat="all" type="button">All Categories (' + str(total_tools) + ")</button>"]
+    cat_options_html = [
+        f'<button class="chip active" data-cat="all" type="button">All Categories ({total_tools})</button>'
+    ]
     for cat in categories:
         cid = html.escape(cat["id"])
         ctitle = html.escape(cat["title"])
@@ -427,32 +535,44 @@ def render_index_html(catalog: dict) -> str:
         csummary = html.escape(cat["summary"])
         cards: list[str] = []
         for item in cat["items"]:
+            slug = slugify_tool(item["name"])
+            tool_dom_id = f"tool-{html.escape(slug)}"
+            share_url = f"{PAGES_URL}#{tool_dom_id}"
             name_e = html.escape(item["name"])
             url_e = html.escape(item["url"])
             desc_e = html.escape(item["description"])
             lang_raw = item["language"]
-            lang_norm = "ts-js" if lang_raw in ("TypeScript", "JavaScript", "Rust/TS", "Python/Node") else lang_raw.lower()
+            lang_norm = (
+                "ts-js"
+                if lang_raw in ("TypeScript", "JavaScript", "Rust/TS", "Python/Node")
+                else lang_raw.lower()
+            )
             lang_e = html.escape(lang_raw)
             cmd_raw = str(item.get("command", "")).strip()
             cmd_html = (
-                f'<button class="cmd-pill" type="button" data-copy="{html.escape(cmd_raw)}" title="Click to copy command">$ {html.escape(cmd_raw)}</button>'
+                f'<button class="cmd-pill" type="button" data-copy="{html.escape(cmd_raw)}" title="Click to copy binary name">$ {html.escape(cmd_raw)}</button>'
                 if cmd_raw
                 else ""
             )
-            traits_list = item.get("traits", [])
-            traits_attr = html.escape(",".join(traits_list))
+            is_new = has_distinct_recent and str(item.get("added", "")) == latest_date
+            new_badge = '<span class="tag tag-new" title="Recently added">NEW</span>' if is_new else ""
+            traits_list = list(item.get("traits", []))
+            traits_for_filter = traits_list + (["recent"] if is_new else [])
+            traits_attr = html.escape(",".join(traits_for_filter))
             trait_spans = "".join(f'<span class="tag tag-trait">{html.escape(t)}</span>' for t in traits_list)
             search_blob = html.escape(
                 f"{item['name']} {cmd_raw} {lang_raw} {' '.join(traits_list)} {item['description']} {cat['title']}".lower()
             )
             cards.append(
-                f'<article class="tool-row" data-cat="{cid}" data-lang="{html.escape(lang_norm)}" data-traits="{traits_attr}" data-search="{search_blob}">'
+                f'<article class="tool-row" id="{tool_dom_id}" data-cat="{cid}" data-lang="{html.escape(lang_norm)}" data-traits="{traits_attr}" data-search="{search_blob}">'
                 f'<div class="tool-main">'
                 f'<div class="tool-head">'
                 f'<a class="tool-name" href="{url_e}" target="_blank" rel="noopener">{name_e}</a>'
+                f"{new_badge}"
                 f"{cmd_html}"
                 f'<span class="tag tag-lang">{lang_e}</span>'
                 f"{trait_spans}"
+                f'<button class="anchor-btn" type="button" data-share="{html.escape(share_url)}" data-anchor="{tool_dom_id}" title="Copy direct highlight link to {name_e}">#</button>'
                 f"</div>"
                 f'<p class="tool-desc">{desc_e}</p>'
                 f"</div>"
@@ -464,6 +584,12 @@ def render_index_html(catalog: dict) -> str:
             f'<div class="tool-list">{"".join(cards)}</div>'
             f"</section>"
         )
+
+    recent_chip_html = (
+        '<button class="chip" data-trait="recent" type="button">Recently Added</button>'
+        if has_distinct_recent
+        else ""
+    )
 
     title_str = f"Awesome CLI for Agents — {total_tools} Agent-First CLI Tools & Headless Engines (2026/2027)"
     desc_str = (
@@ -480,6 +606,7 @@ def render_index_html(catalog: dict) -> str:
   <meta name="description" content="{html.escape(desc_str)}">
   <meta name="keywords" content="CLI for AI agents, CLI tools for coding agents, agent-friendly CLI, agent-first CLI, CLI vs MCP token efficiency, headless tools for AI agents, Claude Code CLI tools, SKILL.md">
   <link rel="canonical" href="{PAGES_URL}">
+  <link rel="alternate" type="application/atom+xml" title="Awesome CLI for Agents — New Additions" href="{FEED_URL}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{html.escape(title_str)}">
   <meta property="og:description" content="{html.escape(desc_str)}">
@@ -502,6 +629,8 @@ def render_index_html(catalog: dict) -> str:
       --fg-muted: #59636e;
       --accent: #0969da;
       --accent-bg: #ddf4ff;
+      --new-fg: #1a7f37;
+      --new-bg: #dafbe1;
       --cmd-bg: #f6f8fa;
       --btn-bg: #1f2328;
       --btn-fg: #ffffff;
@@ -516,12 +645,15 @@ def render_index_html(catalog: dict) -> str:
         --fg-muted: #8b949e;
         --accent: #58a6ff;
         --accent-bg: rgba(56, 139, 253, 0.15);
+        --new-fg: #3fb950;
+        --new-bg: rgba(46, 160, 67, 0.18);
         --cmd-bg: #161b22;
         --btn-bg: #f0f6fc;
         --btn-fg: #0d1117;
       }}
     }}
     * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
     body {{
       margin: 0;
       background: var(--bg);
@@ -567,7 +699,8 @@ def render_index_html(catalog: dict) -> str:
     .nav-actions {{
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }}
     .link-btn {{
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -577,8 +710,15 @@ def render_index_html(catalog: dict) -> str:
       padding: 6px 10px;
       border: 1px solid var(--border);
       border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
     }}
     .link-btn:hover {{ color: var(--fg); border-color: var(--fg-muted); }}
+    .submit-btn {{
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }}
     .star-btn {{
       display: inline-flex;
       align-items: center;
@@ -606,7 +746,7 @@ def render_index_html(catalog: dict) -> str:
       margin: 0 0 20px;
       color: var(--fg-muted);
       font-size: 15px;
-      max-width: 820px;
+      max-width: 840px;
     }}
     .controls {{
       background: var(--bg-subtle);
@@ -620,9 +760,11 @@ def render_index_html(catalog: dict) -> str:
       gap: 10px;
       align-items: center;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }}
     .search-input {{
       flex: 1;
+      min-width: 220px;
       padding: 9px 12px;
       font-size: 14px;
       background: var(--bg);
@@ -686,8 +828,15 @@ def render_index_html(catalog: dict) -> str:
       color: var(--fg-muted);
     }}
     .tool-row {{
-      padding: 11px 4px;
+      padding: 11px 8px;
       border-bottom: 1px solid var(--border-muted);
+      border-radius: 6px;
+      scroll-margin-top: 76px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }}
+    .tool-row:target, .tool-row.highlighted {{
+      background: var(--accent-bg);
+      box-shadow: inset 0 0 0 1px var(--accent);
     }}
     .tool-head {{
       display: flex;
@@ -722,6 +871,29 @@ def render_index_html(catalog: dict) -> str:
       color: var(--fg-muted);
     }}
     .tag-lang {{ font-weight: 600; }}
+    .tag-new {{
+      color: var(--new-fg);
+      background: var(--new-bg);
+      border-color: transparent;
+      font-weight: 700;
+      font-size: 10.5px;
+    }}
+    .anchor-btn {{
+      margin-left: auto;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: var(--fg-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 1px 6px;
+      cursor: pointer;
+      opacity: 0.55;
+    }}
+    .tool-row:hover .anchor-btn, .anchor-btn:focus {{
+      opacity: 1;
+      border-color: var(--border);
+    }}
     .tool-desc {{
       margin: 5px 0 0;
       font-size: 14px;
@@ -758,9 +930,10 @@ def render_index_html(catalog: dict) -> str:
         <span class="brand-meta">{total_tools} verified tools</span>
       </a>
       <div class="nav-actions">
+        <a class="link-btn submit-btn" href="{SUBMIT_ISSUE_URL}" target="_blank" rel="noopener">+ Submit CLI (30s)</a>
         <a class="link-btn" href="{RAW_SKILL_URL}" target="_blank" rel="noopener">SKILL.md</a>
         <a class="link-btn" href="{RAW_LLMS_URL}" target="_blank" rel="noopener">llms.txt</a>
-        <a class="link-btn" href="{REPO_URL}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit CLI</a>
+        <a class="link-btn" href="{FEED_URL}" target="_blank" rel="noopener">RSS</a>
         <a class="star-btn" href="{REPO_URL}" target="_blank" rel="noopener">&#9733; Star on GitHub</a>
       </div>
     </div>
@@ -776,10 +949,12 @@ def render_index_html(catalog: dict) -> str:
       <div class="search-row">
         <input id="search" class="search-input" type="search" placeholder="Press / to filter by name, binary, flag, or task (e.g. worktree, json, browser, sarif, ast)..." autocomplete="off">
         <span id="count" class="count-label">{total_tools} / {total_tools}</span>
+        <button id="copy-view" class="link-btn" type="button" title="Copy URL to this filtered view">Share View</button>
       </div>
       <div class="filter-group" id="trait-filters">
         <span class="filter-label">Ergonomics:</span>
         <button class="chip active" data-trait="all" type="button">All</button>
+        {recent_chip_html}
         <button class="chip" data-trait="json" type="button">--json</button>
         <button class="chip" data-trait="non-interactive" type="button">non-interactive</button>
         <button class="chip" data-trait="token-lean" type="button">token-lean</button>
@@ -807,8 +982,8 @@ def render_index_html(catalog: dict) -> str:
     {"".join(sections_html)}
 
     <footer>
-      <div>Curated by <a href="{MAINTAINER_URL}" target="_blank" rel="noopener">Perrin Yong</a> (<a href="https://github.com/PerrinYong" target="_blank" rel="noopener">@PerrinYong</a>) &middot; CC0-1.0 Public Domain</div>
-      <div><a href="{REPO_URL}" target="_blank" rel="noopener">GitHub Repository</a> &middot; <a href="{RAW_LLMS_URL}" target="_blank" rel="noopener">Raw llms.txt</a></div>
+      <div>Curated by <a href="{MAINTAINER_URL}" target="_blank" rel="noopener">Perrin Yong</a> (<a href="https://github.com/PerrinYong" target="_blank" rel="noopener">@PerrinYong</a>) &amp; <a href="{REPO_URL}/blob/main/CONTRIBUTING.md#category-co-curators" target="_blank" rel="noopener">Category Co-Curators</a> &middot; CC0-1.0</div>
+      <div><a href="{SUBMIT_ISSUE_URL}" target="_blank" rel="noopener">Submit a CLI</a> &middot; <a href="{GOOD_FIRST_ISSUES_URL}" target="_blank" rel="noopener">Wanted CLIs</a> &middot; <a href="{FEED_URL}" target="_blank" rel="noopener">Atom Feed</a> &middot; <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a></div>
     </footer>
   </main>
 
@@ -817,6 +992,7 @@ def render_index_html(catalog: dict) -> str:
       const searchEl = document.getElementById('search');
       const countEl = document.getElementById('count');
       const emptyEl = document.getElementById('empty');
+      const copyViewBtn = document.getElementById('copy-view');
       const rows = Array.from(document.querySelectorAll('.tool-row'));
       const sections = Array.from(document.querySelectorAll('.cat-section'));
       const total = rows.length;
@@ -824,7 +1000,28 @@ def render_index_html(catalog: dict) -> str:
       let activeLang = 'all';
       let activeCat = 'all';
 
-      function applyFilters() {{
+      function syncUrlState() {{
+        const params = new URLSearchParams();
+        const q = searchEl.value.trim();
+        if (q) params.set('q', q);
+        if (activeTrait !== 'all') params.set('trait', activeTrait);
+        if (activeLang !== 'all') params.set('lang', activeLang);
+        if (activeCat !== 'all') params.set('cat', activeCat);
+        const qs = params.toString();
+        const nextUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+        window.history.replaceState(null, '', nextUrl);
+      }}
+
+      function activateChip(containerId, attr, val) {{
+        const box = document.getElementById(containerId);
+        const target = box.querySelector('[data-' + attr + '="' + CSS.escape(val) + '"]');
+        if (!target) return false;
+        box.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        target.classList.add('active');
+        return true;
+      }}
+
+      function applyFilters(updateUrl) {{
         const q = searchEl.value.trim().toLowerCase();
         let shown = 0;
         const catCounts = Object.create(null);
@@ -848,6 +1045,7 @@ def render_index_html(catalog: dict) -> str:
         }}
         countEl.textContent = shown + ' / ' + total;
         emptyEl.style.display = shown === 0 ? 'block' : 'none';
+        if (updateUrl !== false) syncUrlState();
       }}
 
       function wireGroup(containerId, attr, setter) {{
@@ -858,14 +1056,45 @@ def render_index_html(catalog: dict) -> str:
           box.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
           btn.classList.add('active');
           setter(btn.dataset[attr]);
-          applyFilters();
+          applyFilters(true);
         }});
       }}
 
       wireGroup('trait-filters', 'trait', v => {{ activeTrait = v; }});
       wireGroup('lang-filters', 'lang', v => {{ activeLang = v; }});
       wireGroup('cat-filters', 'cat', v => {{ activeCat = v; }});
-      searchEl.addEventListener('input', applyFilters);
+      searchEl.addEventListener('input', () => applyFilters(true));
+
+      // Hydrate initial filter state from URL query parameters & hash highlight
+      const initParams = new URLSearchParams(window.location.search);
+      if (initParams.get('q')) searchEl.value = initParams.get('q');
+      if (initParams.get('trait') && activateChip('trait-filters', 'trait', initParams.get('trait'))) {{
+        activeTrait = initParams.get('trait');
+      }}
+      if (initParams.get('lang') && activateChip('lang-filters', 'lang', initParams.get('lang'))) {{
+        activeLang = initParams.get('lang');
+      }}
+      if (initParams.get('cat') && activateChip('cat-filters', 'cat', initParams.get('cat'))) {{
+        activeCat = initParams.get('cat');
+      }}
+      applyFilters(false);
+
+      if (window.location.hash && window.location.hash.startsWith('#tool-')) {{
+        const targetRow = document.getElementById(window.location.hash.slice(1));
+        if (targetRow) {{
+          targetRow.classList.add('highlighted');
+          setTimeout(() => targetRow.scrollIntoView({{ block: 'center', behavior: 'smooth' }}), 60);
+        }}
+      }}
+
+      copyViewBtn.addEventListener('click', function () {{
+        if (navigator.clipboard) {{
+          navigator.clipboard.writeText(window.location.href);
+          const prev = copyViewBtn.textContent;
+          copyViewBtn.textContent = 'URL Copied!';
+          setTimeout(() => {{ copyViewBtn.textContent = prev; }}, 1000);
+        }}
+      }});
 
       document.addEventListener('keydown', function (e) {{
         if (e.key === '/' && document.activeElement !== searchEl) {{
@@ -876,13 +1105,30 @@ def render_index_html(catalog: dict) -> str:
 
       document.addEventListener('click', function (e) {{
         const pill = e.target.closest('.cmd-pill');
-        if (!pill) return;
-        const cmd = pill.dataset.copy;
-        if (navigator.clipboard && cmd) {{
-          navigator.clipboard.writeText(cmd);
-          const prev = pill.textContent;
-          pill.textContent = 'Copied!';
-          setTimeout(() => {{ pill.textContent = prev; }}, 900);
+        if (pill) {{
+          const cmd = pill.dataset.copy;
+          if (navigator.clipboard && cmd) {{
+            navigator.clipboard.writeText(cmd);
+            const prev = pill.textContent;
+            pill.textContent = 'Copied!';
+            setTimeout(() => {{ pill.textContent = prev; }}, 900);
+          }}
+          return;
+        }}
+        const anchorBtn = e.target.closest('.anchor-btn');
+        if (anchorBtn) {{
+          const shareUrl = anchorBtn.dataset.share;
+          const domId = anchorBtn.dataset.anchor;
+          rows.forEach(r => r.classList.remove('highlighted'));
+          const row = document.getElementById(domId);
+          if (row) row.classList.add('highlighted');
+          window.history.replaceState(null, '', window.location.pathname + window.location.search + '#' + domId);
+          if (navigator.clipboard && shareUrl) {{
+            navigator.clipboard.writeText(shareUrl);
+            const prev = anchorBtn.textContent;
+            anchorBtn.textContent = 'Copied';
+            setTimeout(() => {{ anchorBtn.textContent = prev; }}, 900);
+          }}
         }}
       }});
     }})();
@@ -890,6 +1136,51 @@ def render_index_html(catalog: dict) -> str:
 </body>
 </html>
 """
+
+
+def render_feed_xml(catalog: dict) -> str:
+    """Render deterministic Atom 1.0 syndication feed of newest catalog entries."""
+    entries: list[tuple[str, str, dict]] = []
+    for cat in catalog["categories"]:
+        for item in cat["items"]:
+            added = str(item.get("added", "2026-12-24"))
+            entries.append((added, cat["title"], item))
+
+    entries.sort(key=lambda t: (t[0], t[2]["name"].casefold()), reverse=True)
+    feed_updated = (entries[0][0] if entries else "2026-12-24") + "T00:00:00Z"
+
+    xml_lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom">',
+        "  <title>Awesome CLI for Agents — New Additions</title>",
+        "  <subtitle>Agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities for AI coding agents.</subtitle>",
+        f'  <link href="{FEED_URL}" rel="self" type="application/atom+xml"/>',
+        f'  <link href="{PAGES_URL}" rel="alternate" type="text/html"/>',
+        f"  <id>{PAGES_URL}</id>",
+        f"  <updated>{feed_updated}</updated>",
+        "  <author><name>Perrin Yong &amp; Contributors</name></author>",
+    ]
+
+    for added, cat_title, item in entries[:40]:
+        slug = slugify_tool(item["name"])
+        deep_url = f"{PAGES_URL}#tool-{slug}"
+        traits_str = ", ".join(item.get("traits", []))
+        summary = f"[{cat_title} · {item['language']} · {traits_str}] {item['description']} Upstream: {item['url']}"
+        xml_lines.extend(
+            [
+                "  <entry>",
+                f"    <title>{html.escape(item['name'])}</title>",
+                f'    <link href="{html.escape(deep_url)}" rel="alternate" type="text/html"/>',
+                f'    <link href="{html.escape(item["url"])}" rel="related"/>',
+                f"    <id>{html.escape(deep_url)}</id>",
+                f"    <updated>{added}T00:00:00Z</updated>",
+                f"    <summary>{html.escape(summary)}</summary>",
+                "  </entry>",
+            ]
+        )
+
+    xml_lines.append("</feed>\n")
+    return "\n".join(xml_lines)
 
 
 def render_sitemap_xml() -> str:
@@ -900,6 +1191,11 @@ def render_sitemap_xml() -> str:
         f"    <loc>{PAGES_URL}</loc>\n"
         "    <changefreq>weekly</changefreq>\n"
         "    <priority>1.0</priority>\n"
+        "  </url>\n"
+        "  <url>\n"
+        f"    <loc>{FEED_URL}</loc>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>0.6</priority>\n"
         "  </url>\n"
         "</urlset>\n"
     )
@@ -941,13 +1237,14 @@ def main() -> int:
 
     errors = validate_catalog(catalog)
     expected_readme = render_readme(catalog)
+    expected_readme_zh = render_readme_zh(catalog)
     expected_skill = render_skill_md(catalog)
     expected_llms = render_llms_txt(catalog)
     expected_html = render_index_html(catalog)
+    expected_feed = render_feed_xml(catalog)
     expected_sitemap = render_sitemap_xml()
     expected_robots = render_robots_txt()
 
-    # Enforce strict zero-injection & zero-hype hygiene on SKILL.md
     lower_skill = expected_skill.casefold()
     for word in BANNED_WORDS:
         if word in lower_skill:
@@ -959,9 +1256,11 @@ def main() -> int:
     if args.check:
         checks = [
             (README_PATH, expected_readme, "README.md"),
+            (README_ZH_PATH, expected_readme_zh, "README.zh-CN.md"),
             (SKILL_MD_PATH, expected_skill, "SKILL.md"),
             (LLMS_TXT_PATH, expected_llms, "llms.txt"),
             (INDEX_HTML_PATH, expected_html, "docs/index.html"),
+            (FEED_XML_PATH, expected_feed, "docs/feed.xml"),
             (SITEMAP_PATH, expected_sitemap, "docs/sitemap.xml"),
             (ROBOTS_PATH, expected_robots, "docs/robots.txt"),
         ]
@@ -978,7 +1277,10 @@ def main() -> int:
             return 1
 
         total = sum(len(c["items"]) for c in catalog["categories"])
-        print(f"Validation passed: {total} entries across {len(catalog['categories'])} categories (README + SKILL.md + llms.txt + Pages).")
+        print(
+            f"Validation passed: {total} entries across {len(catalog['categories'])} categories "
+            "(README + README.zh-CN + SKILL.md + llms.txt + Pages + Atom Feed)."
+        )
         return 0
 
     if errors:
@@ -989,14 +1291,16 @@ def main() -> int:
 
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     README_PATH.write_text(expected_readme, encoding="utf-8", newline="\n")
+    README_ZH_PATH.write_text(expected_readme_zh, encoding="utf-8", newline="\n")
     SKILL_MD_PATH.write_text(expected_skill, encoding="utf-8", newline="\n")
     LLMS_TXT_PATH.write_text(expected_llms, encoding="utf-8", newline="\n")
     INDEX_HTML_PATH.write_text(expected_html, encoding="utf-8", newline="\n")
+    FEED_XML_PATH.write_text(expected_feed, encoding="utf-8", newline="\n")
     SITEMAP_PATH.write_text(expected_sitemap, encoding="utf-8", newline="\n")
     ROBOTS_PATH.write_text(expected_robots, encoding="utf-8", newline="\n")
     NOJEKYLL_PATH.write_text("", encoding="utf-8", newline="\n")
     total = sum(len(c["items"]) for c in catalog["categories"])
-    print(f"Built README.md, SKILL.md, llms.txt, and docs/ Pages successfully ({total} entries).")
+    print(f"Built README.md, README.zh-CN.md, SKILL.md, llms.txt, docs/index.html & feed.xml ({total} entries).")
     return 0
 
 

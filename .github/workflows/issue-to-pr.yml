@@ -1,0 +1,153 @@
+name: Auto-PR from CLI Submission Issue
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: cli-submission-issue-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  convert-to-pr:
+    if: contains(github.event.issue.labels.*.name, 'cli-submission') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate submission and build catalog
+        id: parse
+        continue-on-error: true
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUBMISSION_OUT_JSON: /tmp/submission_meta.json
+          SUBMISSION_FEEDBACK_MD: /tmp/submission_feedback.md
+        run: |
+          set +e
+          python3 scripts/process_submission_issue.py
+          rc=$?
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Post validation feedback if adjustments needed
+        if: steps.parse.outputs.exit_code == '2'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('/tmp/submission_feedback.md', 'utf8');
+            const marker = '<!-- submission-bot-feedback -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number, per_page: 100,
+            });
+            const existing = comments.find(c => c.user?.login === 'github-actions[bot]' && c.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Fail job on unexpected error
+        if: steps.parse.outputs.exit_code != '0' && steps.parse.outputs.exit_code != '2'
+        run: exit 1
+
+      - name: Commit, push branch, and open/update Pull Request
+        if: steps.parse.outputs.exit_code == '0'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const { execFileSync } = require('child_process');
+            const meta = JSON.parse(fs.readFileSync('/tmp/submission_meta.json', 'utf8'));
+            const { owner, repo } = context.repo;
+            const branch = meta.branch;
+
+            execFileSync('git', ['config', 'user.name', 'github-actions[bot]']);
+            execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
+            execFileSync('git', ['checkout', '-B', branch]);
+            execFileSync('git', ['add', 'data/catalog.json', 'README.md', 'README.zh-CN.md', 'SKILL.md', 'llms.txt', 'docs/']);
+            execFileSync('git', [
+              'commit',
+              '-m',
+              `feat(catalog): add ${meta.name} (#${meta.issue_number})\n\nCo-authored-by: ${meta.issue_author} <${meta.issue_author}@users.noreply.github.com>`
+            ]);
+            execFileSync('git', ['push', '--force', 'origin', branch]);
+
+            const repoStats = meta.repo_meta?.full_name
+              ? `- **GitHub Stats**: \`${meta.repo_meta.full_name}\` (★ ${meta.repo_meta.stars}, License: \`${meta.repo_meta.license}\`)\n`
+              : '';
+            const prTitle = `feat(catalog): add ${meta.name}`;
+            const prBody = [
+              `Automated Pull Request generated from #${meta.issue_number} submitted by @${meta.issue_author}.`,
+              '',
+              `Closes #${meta.issue_number}`,
+              '',
+              '### Submission Details',
+              `- **Tool**: [${meta.name}](${meta.url})`,
+              `- **Category**: ${meta.category}`,
+              `- **Command / Runtime**: \`${meta.command || 'N/A'}\` · \`${meta.language}\``,
+              `- **Agent-First Traits**: ${meta.traits.map(t => '`' + t + '`').join(', ')}`,
+              `- **Maintainer Disclosure**: ${meta.is_maintainer ? 'Submitted by project author/maintainer' : 'Community nomination'}`,
+              repoStats.trimEnd(),
+              `- **Description**: ${meta.description}`,
+              '',
+              'All schema, sorting, prose, and generated-file checks passed via `python3 scripts/build.py --check`.',
+            ].filter(Boolean).join('\n');
+
+            const existingPrs = await github.rest.pulls.list({
+              owner, repo, state: 'open', head: `${owner}:${branch}`,
+            });
+            let prUrl;
+            let prNumber;
+            if (existingPrs.data.length > 0) {
+              const pr = existingPrs.data[0];
+              await github.rest.pulls.update({
+                owner, repo, pull_number: pr.number, title: prTitle, body: prBody,
+              });
+              prUrl = pr.html_url;
+              prNumber = pr.number;
+            } else {
+              const created = await github.rest.pulls.create({
+                owner, repo, title: prTitle, head: branch, base: 'main', body: prBody,
+              });
+              prUrl = created.data.html_url;
+              prNumber = created.data.number;
+            }
+
+            const marker = '<!-- submission-bot-feedback -->';
+            const okBody = [
+              marker,
+              `✅ Validation passed! Opened Pull Request **#${prNumber}** (${prUrl}) crediting @${meta.issue_author} as co-author.`,
+              '',
+              `A maintainer or category co-curator will review and merge it shortly. Once merged, your entry will appear live on the README, \`SKILL.md\`, \`llms.txt\`, Atom feed, and at \`${meta.deep_url}\`.`,
+              '',
+              `*(If you find this directory helpful, a ⭐ **Star** on https://github.com/${owner}/${repo} helps more agent builders discover it!)*`,
+            ].join('\n');
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: Number(meta.issue_number), per_page: 100,
+            });
+            const existingComment = comments.find(c => c.user?.login === 'github-actions[bot]' && c.body?.includes(marker));
+            if (existingComment) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existingComment.id, body: okBody });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: Number(meta.issue_number), body: okBody });
+            }

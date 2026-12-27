@@ -1,0 +1,21 @@
+{
+  "name": "awesome-cli-for-agents",
+  "owner": {
+    "name": "PerrinYong"
+  },
+  "metadata": {
+    "description": "Curated catalog and agent skill for selecting structured (--json), non-interactive, token-lean CLI tools and headless micro-engines."
+  },
+  "plugins": [
+    {
+      "name": "cli-for-agents",
+      "description": "Select and invoke structured (--json), non-interactive, token-lean CLI tools and headless micro-engines across 9 engineering workflows.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/PerrinYong/awesome-cli-for-agents.git",
+        "ref": "main"
+      },
+      "strict": false
+    }
+  ]
+}

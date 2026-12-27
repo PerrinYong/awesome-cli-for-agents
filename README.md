@@ -1,6 +1,8 @@
 # Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-llmstxt--selection-reference) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-Curated list of **94 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`). Filter interactively on the **[Web Directory](https://perrinyong.github.io/awesome-cli-for-agents/)**, install via **`npx skills add PerrinYong/awesome-cli-for-agents`**, or fetch **[`llms.txt`](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt)**.
+Curated list of **94 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`).
+
+**English** · **[简体中文](README.zh-CN.md)** · **[Web Directory](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ Submit a CLI (30s Form)](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[Benchmarks](benchmarks/RESULTS.md)** · **[RSS Feed](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
 
 > Bookmark this list with a ⭐ **[Star](https://github.com/PerrinYong/awesome-cli-for-agents)** so you can grab the right agent-first CLI whenever you wire up a new workflow.
 
@@ -141,7 +143,7 @@ Curated list of **94 agent-friendly CLI tools, headless micro-engines, and token
 
 ## Agent Skill, `llms.txt` & Selection Reference
 
-Install [`SKILL.md`](SKILL.md) so coding agents pick `--json`, non-interactive CLIs automatically, fetch the plain-Markdown catalog in one request, or filter by tag on the **[interactive web directory](https://perrinyong.github.io/awesome-cli-for-agents/)**:
+Install [`SKILL.md`](SKILL.md) so coding agents pick `--json`, non-interactive CLIs automatically, fetch the plain-Markdown catalog in one request, or filter by tag on the **[interactive web directory](https://perrinyong.github.io/awesome-cli-for-agents/)** (see reproducible stdout-compaction measurements in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md)):
 
 ```bash
 # Install as an on-demand Agent Skill (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi)
@@ -180,9 +182,12 @@ curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/mai
 
 </details>
 
-## Contributing & Badge
+## Submit a CLI, Co-Curate & Badge
 
-PRs welcome: edit [`data/catalog.json`](data/catalog.json) and run `python3 scripts/build.py` (see [CONTRIBUTING.md](CONTRIBUTING.md)). If your project is listed here, feel free to add the badge to your README:
+- **30-Second No-Code Submission**: **[Fill out the Submit CLI Issue Form](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** and our bot will validate the repository, sort `data/catalog.json`, and open a Pull Request automatically.
+- **Pull Requests & Wanted Tools**: Direct PRs editing [`data/catalog.json`](data/catalog.json) are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md) and open **[`good first issue` curation requests](https://github.com/PerrinYong/awesome-cli-for-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)**).
+- **Category Co-Curators**: Contributors who submit or review 2+ verified tools in any workflow domain are invited to join as credited **[Category Co-Curators](CONTRIBUTING.md#category-co-curators)**.
+- **Mentioned Badge**: If your project is listed here, you get a dedicated highlight card (`https://perrinyong.github.io/awesome-cli-for-agents/#tool-<name>`) and can add the badge to your README:
 
 ```markdown
 [![Mentioned in Awesome CLI for Agents](https://awesome.re/mentioned-badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents)

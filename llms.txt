@@ -4,6 +4,8 @@
 
 Repository: https://github.com/PerrinYong/awesome-cli-for-agents
 Web Directory: https://perrinyong.github.io/awesome-cli-for-agents/
+RSS / Atom Feed: https://perrinyong.github.io/awesome-cli-for-agents/feed.xml
+Skill Manifest: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/SKILL.md
 Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/data/catalog.json
 
 ## Output Compression, MCP Bridges & Skill Tooling

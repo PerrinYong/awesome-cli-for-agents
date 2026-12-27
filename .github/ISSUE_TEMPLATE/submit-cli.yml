@@ -1,42 +1,107 @@
-name: Suggest an Agent-Friendly CLI
-description: Nominate a CLI tool or headless engine built for AI coding agents
-title: "[CLI]: "
-labels: ["submission"]
+name: "Submit an Agent-First CLI (30s Auto-PR)"
+description: "Nominate a CLI tool or headless micro-engine for AI coding agents. Our bot validates the repo and opens a PR automatically."
+title: "[Submit CLI] "
+labels: ["cli-submission"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping curate **Awesome CLI for Agents**! Fill out the fields below in ~30 seconds — our GitHub Action will verify the repository, sort `data/catalog.json`, rebuild the directory, and open a Pull Request crediting you automatically.
+        *(Optional: if this catalog is useful to your workflow, a ⭐ **Star** on the repo is appreciated!)*
+
   - type: input
     id: name
     attributes:
-      label: Tool Name
-      placeholder: e.g. ast-grep
+      label: "Tool Name"
+      description: "Exact project or tool display name (used for alphabetical sorting)."
+      placeholder: "e.g. Worktrunk"
     validations:
       required: true
+
   - type: input
     id: url
     attributes:
-      label: GitHub Repository or Official URL
-      placeholder: https://github.com/owner/repo
+      label: "Repository or Tool HTTPS URL"
+      description: "Canonical GitHub repository or official documentation HTTPS URL."
+      placeholder: "https://github.com/owner/repo"
     validations:
       required: true
+
   - type: dropdown
     id: category
     attributes:
-      label: Category
+      label: "Workflow Category"
+      description: "Pick the single best-fitting engineering workflow."
       options:
-        - Output Compression, Bridges & Skill Tooling
-        - Codebase Packing, Graphs & Structural Search
-        - Headless Browsers, Web Extraction & Desktop Control
-        - Git, Worktrees & Forge Workflows
-        - CI/CD, Cloud & DevOps Operations
-        - Databases, Docs, Workspace & Structured Data
-        - Headless 3D, Typesetting, Diagrams & Visual Audit
-        - Verification, Benchmarks, Security & Static Analysis
-        - Specifications & Agent-First CLI Design Guides
+        - "Output Compression, MCP Bridges & Skill Tooling"
+        - "Codebase Packing, Knowledge Graphs & Structural Search"
+        - "Headless Browsers, Web Extraction & Desktop Control"
+        - "Git, Worktrees & Code Forge Workflows"
+        - "CI/CD, Cloud & DevOps Operations"
+        - "Databases, Office Docs, Workspace & Structured Data"
+        - "Headless 3D, Typesetting, Diagrams & Visual Audit Engines"
+        - "Verification, Benchmarks, Security & Static Analysis"
+        - "Specifications & Agent-First CLI Design Guides"
     validations:
       required: true
-  - type: textarea
-    id: ergonomics
+
+  - type: input
+    id: command
     attributes:
-      label: Why does it work well for AI agents?
-      description: Mention concrete flags or traits (e.g. --json, --dry-run, non-interactive flags, bundled SKILL.md, token savings) and disclose if you maintain the tool.
+      label: "CLI Binary / Command Name"
+      description: "Executable command invoked in the shell (leave blank for specifications)."
+      placeholder: "e.g. wt"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: "Primary Runtime / Language"
+      options:
+        - "Rust"
+        - "Go"
+        - "TypeScript"
+        - "Python"
+        - "JavaScript"
+        - "C"
+        - "C++"
+        - "Zig"
+        - "Shell"
+        - "Spec"
     validations:
       required: true
+
+  - type: checkboxes
+    id: traits
+    attributes:
+      label: "Agent-First Ergonomics (Select 2 to 4)"
+      description: "Submitted tools should satisfy at least 2 practical agent-friendly contracts."
+      options:
+        - label: "json — Supports --json, NDJSON, SARIF, or typed machine-parsable stdout"
+        - label: "non-interactive — Runs without TTY prompts, interactive pagers, or blocking spinners"
+        - label: "token-lean — Supports field masks, byte caps, compact AXTree/AST output, or output compaction"
+        - label: "headless — Operates without booting heavy desktop GUI applications"
+        - label: "dry-run — Supports --dry-run, plan rehearsal, snapshots, or transactional rollback"
+        - label: "skill-md — Ships a ready-to-install SKILL.md for coding agents"
+        - label: "single-binary — Distributes as a self-contained static or native single binary"
+        - label: "spec — Open specification or agent-first CLI design standard"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "One-Sentence Technical Description (55-230 chars, ending with a period)"
+      description: "Factual summary stating what problem an agent solves with the CLI and which flag/mechanism makes it agent-friendly. Avoid exclamation marks, em-dashes, and promotional adjectives (revolutionary, game-changing, seamless, blazing-fast)."
+      placeholder: "Git worktree manager built for running parallel coding agents with non-interactive branch creation, environment copying, and cleanup hooks."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: "Scope & Maintainer Disclosure"
+      options:
+        - label: "This is a CLI, headless engine, or spec that coding agents invoke (NOT a coding-agent runtime itself, and NOT an anti-bot/CAPTCHA bypass tool)."
+          required: true
+        - label: "I am an author or maintainer of this project (maintainer submissions are welcome)."
+          required: false
