@@ -21,19 +21,29 @@ def approx_tokens(byte_len: int) -> int:
 
 def ruff_diagnostics_fixture() -> tuple[bytes, bytes]:
     """Project real, offline-captured Ruff JSON to the fields needed for triage."""
+    raw, _raw_json, _compact_json, projected = ruff_json_variants()
+    return raw, projected
+
+
+def ruff_json_variants() -> tuple[bytes, bytes, bytes, bytes]:
+    """Return (full_text, raw_json, compact_full_json, projected_5_field_json) from checked-in Ruff fixture."""
     fixture = ROOT / "benchmarks" / "fixtures" / "ruff-diagnostics"
-    raw = (fixture / "full.txt").read_text(encoding="utf-8").encode("utf-8")
-    diagnostics = json.loads((fixture / "json.txt").read_text(encoding="utf-8"))
+    full_text = (fixture / "full.txt").read_text(encoding="utf-8").encode("utf-8")
+    raw_json = (fixture / "json.txt").read_text(encoding="utf-8").encode("utf-8")
+    diagnostics = json.loads(raw_json.decode("utf-8"))
+    compact_full_json = json.dumps(diagnostics, separators=(",", ":")).encode("utf-8")
     projected = [
         {"file": item["filename"], "line": item["location"]["row"],
          "column": item["location"]["column"], "code": item["code"], "message": item["message"]}
         for item in diagnostics
     ]
-    return raw, json.dumps(projected, separators=(",", ":")).encode()
+    projected_json = json.dumps(projected, separators=(",", ":")).encode("utf-8")
+    return full_text, raw_json, compact_full_json, projected_json
 
 
-def build_cases() -> list[dict]:
-    # Case 1: 20-item GitHub PR listing (wide human table vs `gh pr list --json number,title,state`)
+def build_synthetic_cases() -> list[dict]:
+    """Illustrative synthetic payload comparisons (NOT live session measurements)."""
+    # Case 1: 20-item GitHub PR listing (synthetic table vs `gh pr list --json number,title,state`)
     raw_pr_lines = [
         "Showing 20 of 148 open pull requests in example-org/platform-monorepo\n",
         "ID     TITLE                                                                  BRANCH                             CREATED AT\n",
@@ -47,7 +57,7 @@ def build_cases() -> list[dict]:
     raw_pr = "".join(raw_pr_lines).encode("utf-8")
     json_pr = json.dumps(compact_prs, separators=(",", ":")).encode("utf-8")
 
-    # Case 2: Passing test suite log (120 verbose test lines + progress bars vs compacted summary)
+    # Case 2: Passing test suite log (synthetic 120 verbose test lines vs compacted summary)
     raw_test = (
         "\n".join(
             [f"test tests::module_{i // 10}::case_{i:03d}_validates_schema_and_exit_codes ... ok (12ms)" for i in range(120)]
@@ -56,11 +66,7 @@ def build_cases() -> list[dict]:
     ).encode("utf-8")
     compact_test = b"ok: 120 passed, 0 failed (1.42s)\n"
 
-    # Case 3: CI build polling (63 full JSON status polls vs 5 state-change transitions — real Jenkins LTS e2e baseline)
-    raw_ci_len = 17839
-    compact_ci_len = 1685
-
-    # Case 4: Web page DOM vs Accessibility Tree `@eN` snapshot
+    # Case 3: Web page DOM vs Accessibility Tree `@eN` snapshot (synthetic 30-row HTML)
     raw_dom = (
         "\n".join(
             [
@@ -73,7 +79,7 @@ def build_cases() -> list[dict]:
     ).encode("utf-8")
     ax_tree = ("\n".join([f'[row] "Service Node {i}" -> [button @e{i}] "Deploy Build"' for i in range(1, 31)])).encode("utf-8")
 
-    # Case 5: Idle tool initialization (unfiltered 45-tool MCP `tools/list` JSON schemas vs 50-line `SKILL.md`)
+    # Case 4: Repeated mock schema (45 copies of 1 placeholder schema vs root `SKILL.md`)
     single_schema = {
         "name": "manage_repository_workflow_dispatch",
         "description": "Trigger, inspect, or cancel a workflow run across branches with environment matrix inputs and pagination.",
@@ -89,46 +95,31 @@ def build_cases() -> list[dict]:
     raw_mcp_schemas = json.dumps([single_schema for _ in range(45)], indent=2).encode("utf-8")
     skill_bytes = (ROOT / "SKILL.md").read_bytes()
 
-    ruff_raw, ruff_compact = ruff_diagnostics_fixture()
     return [
         {
-            "scenario": "Ruff lint diagnostics (captured full stdout vs projected JSON)",
-            "baseline_label": "Ruff full diagnostics",
-            "agent_cli_label": "File, line, column, code and message",
-            "raw_bytes": len(ruff_raw),
-            "compact_bytes": len(ruff_compact),
-        },
-        {
-            "scenario": "Idle tool definitions per turn (45-tool MCP `tools/list` vs root `SKILL.md`)",
-            "baseline_label": "45 JSON Schemas",
-            "agent_cli_label": "On-demand `SKILL.md`",
+            "scenario": "Mock 45-tool MCP `tools/list` (45 copies of 1 template schema) vs root `SKILL.md`",
+            "baseline_label": "Synthetic schema x45",
+            "agent_cli_label": "Current repo `SKILL.md`",
             "raw_bytes": len(raw_mcp_schemas),
             "compact_bytes": len(skill_bytes),
         },
         {
-            "scenario": "Passing 120-test suite stdout (raw runner vs `rtk` / `tokenjuice` compaction)",
-            "baseline_label": "Verbose test log",
-            "agent_cli_label": "Compacted summary",
+            "scenario": "Synthetic 120-test passing stdout vs summary line",
+            "baseline_label": "Synthetic verbose log",
+            "agent_cli_label": "Summary line",
             "raw_bytes": len(raw_test),
             "compact_bytes": len(compact_test),
         },
         {
-            "scenario": "20-minute CI build tracking (2s full polls vs `jops --follow` state changes)",
-            "baseline_label": "63 full polls",
-            "agent_cli_label": "5 state transitions",
-            "raw_bytes": raw_ci_len,
-            "compact_bytes": compact_ci_len,
-        },
-        {
-            "scenario": "30-row web dashboard inspection (raw HTML DOM vs `agent-browser` AXTree `@eN`)",
-            "baseline_label": "Raw HTML nodes",
-            "agent_cli_label": "AXTree `@eN` refs",
+            "scenario": "Synthetic 30-row HTML DOM vs AXTree `@eN` sketch",
+            "baseline_label": "Synthetic HTML nodes",
+            "agent_cli_label": "AXTree sketch",
             "raw_bytes": len(raw_dom),
             "compact_bytes": len(ax_tree),
         },
         {
-            "scenario": "20-item PR query (padded table vs `gh pr list --json number,title,state`)",
-            "baseline_label": "Aligned ASCII table",
+            "scenario": "Synthetic 20-item PR table vs field-masked JSON",
+            "baseline_label": "Synthetic ASCII table",
             "agent_cli_label": "Field-masked JSON",
             "raw_bytes": len(raw_pr),
             "compact_bytes": len(json_pr),
@@ -137,17 +128,41 @@ def build_cases() -> list[dict]:
 
 
 def main() -> None:
-    cases = build_cases()
+    full_text, raw_json, compact_full_json, projected_json = ruff_json_variants()
+    base_b = len(full_text)
+    raw_json_b = len(raw_json)
+    compact_json_b = len(compact_full_json)
+    proj_b = len(projected_json)
+
     lines = [
-        "# Reproducible Context & Stdout Compaction Reference",
+        "# Stdout Compaction & Payload Projection Reference",
         "",
         "Generated by [`benchmarks/measure_cli_compaction.py`](measure_cli_compaction.py) (zero-dependency Python 3.10+ stdlib).",
-        "Token column uses a uniform `~3.8 UTF-8 bytes/token` code/JSON estimate so ratios reflect deterministic payload reduction rather than model-specific tokenizer quirks.",
+        "Captured real-tool fixtures and illustrative synthetic examples are kept strictly separated below.",
         "",
-        "| Engineering Scenario | Unfiltered Baseline | Agent-First CLI Output | Byte Reduction |",
+        "## 1. Captured Real-Tool Fixtures (Checked-In & Reproducible)",
+        "",
+        "### Ruff `0.17.8` — 16 diagnostics (`benchmarks/fixtures/ruff-diagnostics/`)",
+        "",
+        "Raw unfiltered JSON is **2.05× larger** than human text output. Field projection (and hard output caps) is what actually saves context tokens:",
+        "",
+        "| Output Representation | Bytes | vs. Full Text (`full.txt`) | Est. Tokens (`~3.8 B/tok`) | Verified `o200k_base` (`tiktoken 0.12.0`) |",
+        "| :--- | ---: | ---: | ---: | ---: |",
+        f"| Full text diagnostics (`full.txt`) | `{base_b:,} B` | `baseline` | ~{approx_tokens(base_b):,} | `1,397` (baseline) |",
+        f"| Raw JSON (`--output-format json`, `json.txt`) | `{raw_json_b:,} B` | **+{(raw_json_b / base_b - 1) * 100:.1f}%** | ~{approx_tokens(raw_json_b):,} | `2,770` (+98.3%) |",
+        f"| Minified full-field JSON | `{compact_json_b:,} B` | **+{(compact_json_b / base_b - 1) * 100:.1f}%** | ~{approx_tokens(compact_json_b):,} | `1,659` (+18.8%) |",
+        f"| 5-field projected JSON (`file, line, column, code, message`) | `{proj_b:,} B` | **-{(1 - proj_b / base_b) * 100:.1f}%** (**-{(1 - proj_b / raw_json_b) * 100:.1f}%** vs. raw JSON) | ~{approx_tokens(proj_b):,} | `459` (**-67.1%**) |",
+        "",
+        "> Contributions of additional real-tool captured fixtures (`pytest`, `cargo test`, `tsc`, `eslint`, `kubectl`) are tracked in [Issue #7](https://github.com/PerrinYong/awesome-cli-for-agents/issues/7). Please include `source.txt` / command provenance and avoid synthetic baselines in Section 1.",
+        "",
+        "## 2. Illustrative Synthetic Examples (Not Live Session Measurements)",
+        "",
+        "These rows use generated placeholder strings or local repo files to illustrate formatting trade-offs only. Do **not** cite them as live production benchmark results.",
+        "",
+        "| Illustrative Scenario | Synthetic Baseline | Compact Representation | Byte Delta |",
         "| :--- | :--- | :--- | :--- |",
     ]
-    for c in cases:
+    for c in build_synthetic_cases():
         rb, cb = c["raw_bytes"], c["compact_bytes"]
         rt, ct = approx_tokens(rb), approx_tokens(cb)
         pct = (1.0 - (cb / rb)) * 100.0
@@ -158,16 +173,19 @@ def main() -> None:
     lines.extend(
         [
             "",
+            "> *Note:* A previously listed CI polling comparison (`17,839 B` vs `1,685 B`) used hardcoded reference counts without a checked-in raw log fixture and has been removed from this table until a reproducible capture is committed.",
+            "",
             "## Reproduce Locally",
             "",
             "```bash",
             "python3 benchmarks/measure_cli_compaction.py",
+            "python3 -m unittest discover -s benchmarks",
             "```",
             "",
         ]
     )
     RESULTS_PATH.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    print(f"Wrote {RESULTS_PATH} ({len(cases)} scenarios).")
+    print(f"Wrote {RESULTS_PATH} (1 captured fixture + {len(build_synthetic_cases())} synthetic examples).")
 
 
 if __name__ == "__main__":

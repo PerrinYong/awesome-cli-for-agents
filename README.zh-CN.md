@@ -177,9 +177,18 @@ curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/mai
 
 | 对比维度 | Agent-First CLI（+ `SKILL.md`） | 多工具 MCP Server |
 | :--- | :--- | :--- |
-| **空闲常驻上下文开销** | **约 150 - 600 Tokens**（按需读取 `--help` 或薄 `SKILL.md`） | **15,000 - 55,000+ Tokens**（如未裁剪 `github-mcp-server` 每轮注入 40-90 个 JSON Schema） |
-| **组合与过滤能力** | 原生 Unix 管道（`jq`、`rg`、`duckdb`）、临时文件与退出码 | 独立 JSON-RPC 调用，中间载荷默认经模型上下文中转 |
-| **最佳适用场景** | 本地与容器研发内循环（代码检索、Git、构建排障、浏览器、数据与静态分析） | 企业外部 SaaS 集成（纯聊天无 Shell 客户端、多租户 OAuth 与集中审计网关） |
+| **空闲常驻上下文开销** | 按需读取 `--help` 或 `SKILL.md` frontmatter（取决于技能体积） | 全量预加载时很高（例如 Anthropic 公开案例中 5 个 Server / 58 工具约 55k Tokens）；启用按需 Tool Search 后可显著降低 |
+| **组合与过滤能力** | 原生 Unix 管道（`jq`、`rg`、`duckdb`）、临时文件与退出码 | 独立 JSON-RPC 调用，支持服务端预过滤减少中间载荷回传 |
+| **最佳适用场景** | 本地与容器研发内循环（代码检索、Git、构建排障、浏览器、数据与静态分析） | 企业外部 SaaS 集成（无 Shell 客户端、多租户 OAuth 与集中审计网关） |
+
+### 避免 JSON 输出膨胀的四项设计检查（Projection & Caps）
+
+未筛选的原始 JSON 往往比普通文本**更费 Token**（如本仓 [Ruff `0.17.8` 离线样本](benchmarks/RESULTS.md)：原始 JSON `9,034 B`、全文 `4,414 B`，而筛选 5 个字段后降至 `1,521 B`）。选型或构建 Agent-First CLI 时建议优先核查：
+
+- **字段投影**：支持 `--select`、`--json f1,f2` 或 `--jq`，只回传当前步骤所需的字段。
+- **硬上限与截断标记**：提供 `--limit`、`--max-bytes` 或 `--tail N`，并在截断时给出显式标记或分页游标。
+- **摘要模式**：大测试集默认输出简洁汇总，长列表支持 `--jsonl` 流式筛选。
+- **输出分离与退出码**：结构化数据走 stdout，提示走 stderr，退出码确定可判。
 
 ## 30 秒提交新工具、联合策展人招募与反向徽章
 

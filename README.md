@@ -176,9 +176,18 @@ curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/mai
 
 | Dimension | Agent-First CLI (+ `SKILL.md`) | Multi-Tool MCP Server |
 | :--- | :--- | :--- |
-| **Idle Context Cost** | **~150 - 600 tokens** (on-demand `--help` or `SKILL.md`) | **15,000 - 55,000+ tokens** (e.g., full `github-mcp-server` 40-90 tool schemas every turn) |
-| **Composability** | Unix pipes (`jq`, `rg`, `duckdb`), files, exit codes | Isolated JSON-RPC calls routed through LLM context |
-| **Best Fit** | Developer inner loop (CLI for AI agents: code, git, builds, browsers, DBs) | Enterprise outer loop (multi-tenant OAuth & hosted gateways) |
+| **Idle Context Cost** | On-demand `--help` or `SKILL.md` frontmatter (varies by skill size) | High when schemas are eagerly loaded (e.g., Anthropic reported ~55k tokens for 5 servers / 58 tools); lower with deferred tool search |
+| **Composability** | Unix pipes (`jq`, `rg`, `duckdb`), files, exit codes | Isolated JSON-RPC calls; server-side filtering keeps intermediates off context |
+| **Best Fit** | Developer inner loop (local code, git, builds, browsers, DBs) | Enterprise outer loop (multi-tenant OAuth, hosted gateways, no-shell clients) |
+
+### Output Projection & Cap Checklist (Avoiding JSON Bloat)
+
+Unfiltered JSON is often **larger** than human text (e.g., in the checked-in [Ruff `0.17.8` fixture](benchmarks/RESULTS.md), raw JSON is `9,034 B` vs `4,414 B` full text, while 5-field projected JSON drops to `1,521 B`). When evaluating or building agent-first CLIs, check for:
+
+- **Field projection**: `--select`, `--json field1,field2`, or `--jq` so agents request only the fields needed for the current step.
+- **Hard caps & truncation markers**: `--limit`, `--max-bytes`, or `--tail N` that bound stdout predictably and emit an explicit truncated flag/cursor.
+- **Compact summary modes**: terse pass/fail summaries for large suites and `--jsonl` streaming for large lists.
+- **Clean stdout/stderr & exit codes**: machine-readable stdout, human diagnostics on stderr, deterministic non-zero exit codes.
 
 *(Scope note: This repository tracks **CLI tools for AI agents to invoke**, not coding agent runtimes themselves. Tag legend: `json` structured output · `non-interactive` zero TTY prompts · `token-lean` low context footprint · `dry-run` safe rehearsal/rollback · `headless` no desktop GUI · `skill-md` ships `SKILL.md`.)*
 
