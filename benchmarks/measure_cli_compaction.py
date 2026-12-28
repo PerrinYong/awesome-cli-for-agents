@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS_PATH = ROOT / "benchmarks" / "RESULTS.md"
@@ -39,6 +40,28 @@ def ruff_json_variants() -> tuple[bytes, bytes, bytes, bytes]:
     ]
     projected_json = json.dumps(projected, separators=(",", ":")).encode("utf-8")
     return full_text, raw_json, compact_full_json, projected_json
+
+
+def pytest_suite_variants() -> tuple[bytes, bytes, bytes, bytes]:
+    """Return (full_text, junit_xml, quiet_short, projected_failure_json) from checked-in pytest fixture."""
+    fixture = ROOT / "benchmarks" / "fixtures" / "pytest-suite"
+    full_text = (fixture / "full.txt").read_text(encoding="utf-8").encode("utf-8")
+    junit_xml = (fixture / "junit.xml").read_text(encoding="utf-8").encode("utf-8")
+    quiet_short = (fixture / "quiet_short.txt").read_text(encoding="utf-8").encode("utf-8")
+    root = ET.fromstring(junit_xml)
+    ts = root.find("testsuite")
+    total = int(ts.attrib["tests"])
+    failed = int(ts.attrib["failures"])
+    failures = [
+        {"test": tc.attrib["name"], "message": tc.find("failure").attrib["message"]}
+        for tc in ts.findall("testcase")
+        if tc.find("failure") is not None
+    ]
+    projected_json = json.dumps(
+        {"tests": total, "passed": total - failed, "failed": failed, "failures": failures},
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return full_text, junit_xml, quiet_short, projected_json
 
 
 def build_synthetic_cases() -> list[dict]:
@@ -134,6 +157,9 @@ def main() -> None:
     compact_json_b = len(compact_full_json)
     proj_b = len(projected_json)
 
+    pt_full, pt_xml, pt_qs, pt_proj = pytest_suite_variants()
+    pt_b, pt_xml_b, pt_qs_b, pt_proj_b = len(pt_full), len(pt_xml), len(pt_qs), len(pt_proj)
+
     lines = [
         "# Stdout Compaction & Payload Projection Reference",
         "",
@@ -153,7 +179,18 @@ def main() -> None:
         f"| Minified full-field JSON | `{compact_json_b:,} B` | **+{(compact_json_b / base_b - 1) * 100:.1f}%** | ~{approx_tokens(compact_json_b):,} | `1,659` (+18.8%) |",
         f"| 5-field projected JSON (`file, line, column, code, message`) | `{proj_b:,} B` | **-{(1 - proj_b / base_b) * 100:.1f}%** (**-{(1 - proj_b / raw_json_b) * 100:.1f}%** vs. raw JSON) | ~{approx_tokens(proj_b):,} | `459` (**-67.1%**) |",
         "",
-        "> Contributions of additional real-tool captured fixtures (`pytest`, `cargo test`, `tsc`, `eslint`, `kubectl`) are tracked in [Issue #7](https://github.com/PerrinYong/awesome-cli-for-agents/issues/7). Please include `source.txt` / command provenance and avoid synthetic baselines in Section 1.",
+        "### pytest `8.3.4` — 13 tests: 11 pass, 2 fail (`benchmarks/fixtures/pytest-suite/`)",
+        "",
+        "Raw `junit.xml` is slightly smaller in bytes than `pytest -v`, yet uses **+9.1% more `o200k_base` tokens** due to XML tag overhead. Dropping passing tests and projecting only `{test, message}` delivers the real savings:",
+        "",
+        "| Output Representation | Bytes | vs. Full Text (`full.txt`) | Est. Tokens (`~3.8 B/tok`) | Verified `o200k_base` (`tiktoken 0.12.0`) |",
+        "| :--- | ---: | ---: | ---: | ---: |",
+        f"| Verbose human output (`-v --tb=long`, `full.txt`) | `{pt_b:,} B` | `baseline` | ~{approx_tokens(pt_b):,} | `651` (baseline) |",
+        f"| Raw JUnit XML (`--junitxml`, `junit.xml`) | `{pt_xml_b:,} B` | **-{(1 - pt_xml_b / pt_b) * 100:.1f}%** | ~{approx_tokens(pt_xml_b):,} | `710` (**+9.1%**) |",
+        f"| Quiet short output (`-q --tb=short --no-header`) | `{pt_qs_b:,} B` | **-{(1 - pt_qs_b / pt_b) * 100:.1f}%** | ~{approx_tokens(pt_qs_b):,} | `230` (**-64.7%**) |",
+        f"| Failure-only projected JSON (`{{tests, passed, failed, failures}}`) | `{pt_proj_b:,} B` | **-{(1 - pt_proj_b / pt_b) * 100:.1f}%** (**-{(1 - pt_proj_b / pt_xml_b) * 100:.1f}%** vs. XML) | ~{approx_tokens(pt_proj_b):,} | `120` (**-81.6%**) |",
+        "",
+        "> Contributions of additional real-tool captured fixtures (`cargo test`, `tsc`, `eslint`, `kubectl`) are tracked in [Issue #7](https://github.com/PerrinYong/awesome-cli-for-agents/issues/7). Please include `source.txt` / command provenance and avoid synthetic baselines in Section 1.",
         "",
         "## 2. Illustrative Synthetic Examples (Not Live Session Measurements)",
         "",
@@ -185,7 +222,7 @@ def main() -> None:
         ]
     )
     RESULTS_PATH.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    print(f"Wrote {RESULTS_PATH} (1 captured fixture + {len(build_synthetic_cases())} synthetic examples).")
+    print(f"Wrote {RESULTS_PATH} (2 captured fixtures + {len(build_synthetic_cases())} synthetic examples).")
 
 
 if __name__ == "__main__":

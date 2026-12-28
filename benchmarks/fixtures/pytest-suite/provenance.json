@@ -1,0 +1,36 @@
+{
+  "tool": "pytest 8.3.4",
+  "target": "sample_tests.py",
+  "expected_counts": {
+    "tests": 13,
+    "passed": 11,
+    "failed": 2
+  },
+  "variants": {
+    "full.txt": [
+      "-v",
+      "--tb=long",
+      "--color=no"
+    ],
+    "quiet_short.txt": [
+      "-q",
+      "--tb=short",
+      "--no-header",
+      "--color=no"
+    ],
+    "junit.xml": [
+      "-q",
+      "--tb=short",
+      "--junitxml=junit.xml"
+    ]
+  },
+  "exit_code": 1,
+  "line_endings": "LF",
+  "normalized_fields": [
+    "paths",
+    "durations",
+    "timestamps",
+    "hostname",
+    "platform"
+  ]
+}

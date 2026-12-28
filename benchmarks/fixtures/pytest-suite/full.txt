@@ -1,0 +1,52 @@
+============================= test session starts =============================
+platform <PLATFORM>
+rootdir: <ROOT>
+plugins: anyio-4.12.1
+collecting ... collected 13 items
+
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_normalize_strips_whitespace PASSED [  7%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_normalize_replaces_underscore PASSED [ 15%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_normalize_preserves_hyphens PASSED [ 23%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_normalize_empty_string PASSED [ 30%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_normalize_mixed_case PASSED [ 38%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_sort_catalog_names_ascii PASSED [ 46%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_dedupe_preserves_order PASSED [ 53%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_byte_ratio_rounding PASSED [ 61%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_exit_code_contract_pass PASSED [ 69%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_exit_code_contract_fail PASSED [ 76%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_projection_keeps_required_keys PASSED [ 84%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_max_bytes_flag_contract FAILED [ 92%]
+benchmarks/fixtures/pytest-suite/sample_tests.py::test_catalog_count_guard FAILED [100%]
+
+================================== FAILURES ===================================
+________________________ test_max_bytes_flag_contract _________________________
+
+    def test_max_bytes_flag_contract():
+        expected = {"truncated": True, "limit_bytes": 4096}
+        actual = {"truncated": False, "limit_bytes": 8192}
+>       assert actual == expected
+E       AssertionError: assert {'limit_bytes...cated': False} == {'limit_bytes...ncated': True}
+E         
+E         Differing items:
+E         {'limit_bytes': 8192} != {'limit_bytes': 4096}
+E         {'truncated': False} != {'truncated': True}
+E         
+E         Full diff:
+E           {...
+E         
+E         ...Full output truncated (9 lines hidden), use '-vv' to show
+
+benchmarks\fixtures\pytest-suite\sample_tests.py:58: AssertionError
+__________________________ test_catalog_count_guard ___________________________
+
+    def test_catalog_count_guard():
+        actual_count = 95
+        expected_count = 96
+>       assert actual_count == expected_count
+E       assert 95 == 96
+
+benchmarks\fixtures\pytest-suite\sample_tests.py:64: AssertionError
+=========================== short test summary info ===========================
+FAILED benchmarks/fixtures/pytest-suite/sample_tests.py::test_max_bytes_flag_contract
+FAILED benchmarks/fixtures/pytest-suite/sample_tests.py::test_catalog_count_guard
+======================== 2 failed, 11 passed in 0.00s =========================

@@ -16,7 +16,18 @@ Raw unfiltered JSON is **2.05× larger** than human text output. Field projectio
 | Minified full-field JSON | `5,865 B` | **+32.9%** | ~1,543 | `1,659` (+18.8%) |
 | 5-field projected JSON (`file, line, column, code, message`) | `1,521 B` | **-65.5%** (**-83.2%** vs. raw JSON) | ~400 | `459` (**-67.1%**) |
 
-> Contributions of additional real-tool captured fixtures (`pytest`, `cargo test`, `tsc`, `eslint`, `kubectl`) are tracked in [Issue #7](https://github.com/PerrinYong/awesome-cli-for-agents/issues/7). Please include `source.txt` / command provenance and avoid synthetic baselines in Section 1.
+### pytest `8.3.4` — 13 tests: 11 pass, 2 fail (`benchmarks/fixtures/pytest-suite/`)
+
+Raw `junit.xml` is slightly smaller in bytes than `pytest -v`, yet uses **+9.1% more `o200k_base` tokens** due to XML tag overhead. Dropping passing tests and projecting only `{test, message}` delivers the real savings:
+
+| Output Representation | Bytes | vs. Full Text (`full.txt`) | Est. Tokens (`~3.8 B/tok`) | Verified `o200k_base` (`tiktoken 0.12.0`) |
+| :--- | ---: | ---: | ---: | ---: |
+| Verbose human output (`-v --tb=long`, `full.txt`) | `2,829 B` | `baseline` | ~744 | `651` (baseline) |
+| Raw JUnit XML (`--junitxml`, `junit.xml`) | `2,633 B` | **-6.9%** | ~693 | `710` (**+9.1%**) |
+| Quiet short output (`-q --tb=short --no-header`) | `1,110 B` | **-60.8%** | ~292 | `230` (**-64.7%**) |
+| Failure-only projected JSON (`{tests, passed, failed, failures}`) | `400 B` | **-85.9%** (**-84.8%** vs. XML) | ~105 | `120` (**-81.6%**) |
+
+> Contributions of additional real-tool captured fixtures (`cargo test`, `tsc`, `eslint`, `kubectl`) are tracked in [Issue #7](https://github.com/PerrinYong/awesome-cli-for-agents/issues/7). Please include `source.txt` / command provenance and avoid synthetic baselines in Section 1.
 
 ## 2. Illustrative Synthetic Examples (Not Live Session Measurements)
 
