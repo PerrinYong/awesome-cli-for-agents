@@ -1054,6 +1054,19 @@
           "added": "2026-12-24"
         },
         {
+          "name": "OrkasVideoStudio",
+          "url": "https://github.com/Orkas-AI/Orkas-VideoStudio",
+          "command": "ovs",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "non-interactive",
+            "headless"
+          ],
+          "description": "Headless video editing CLI a coding agent can use to trim and join local footage, add captions, and render MP4s, with JSON results on stdout.",
+          "added": "2026-12-28"
+        },
+        {
           "name": "ProfileCraft",
           "url": "https://github.com/PerrinYong/profile-craft",
           "command": "render_profile.mjs",
