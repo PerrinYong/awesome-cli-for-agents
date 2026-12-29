@@ -1,6 +1,6 @@
 # Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-llmstxt--selection-reference) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-Curated list of **97 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`).
+Curated list of **96 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`).
 
 **English** · **[简体中文](README.zh-CN.md)** · **[Web Directory](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ Submit a CLI (30s Form)](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[Benchmarks](benchmarks/RESULTS.md)** · **[RSS Feed](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
 
@@ -114,7 +114,6 @@ Curated list of **97 agent-friendly CLI tools, headless micro-engines, and token
 - **[mermaid-cli](https://github.com/mermaid-js/mermaid-cli)** - Compiles Mermaid Markdown blocks into validated SVG, PNG, or PDF artifacts from non-interactive agent documentation pipelines. `mmdc` `JS` `headless` `non-interactive`
 - **[Multiplane](https://github.com/LBEILC/Multiplane)** - Local headless HTML-to-video rendering CLI where AI agents compose motion graphics as plain web pages driven by declarative JSON shot manifests. `JS` `json` `headless`
 - **[OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio)** - Headless video editing CLI a coding agent can use to trim and join local footage, add captions, and render MP4s, with JSON results on stdout. `ovs` `TS` `json` `non-interactive`
-- **[ProfileCraft](https://github.com/PerrinYong/profile-craft)** - CLI and SKILL.md toolkit that audits GitHub Profile READMEs and renders 4-mode (Desktop/Mobile x Dark/Light) Playwright screenshots with overflow and broken-image checks. `render_profile.mjs` `Python/Node` `json` `headless`
 - **[Sculta](https://github.com/wrong-nebula/sculta)** - 1.2 MB pure-Rust 3D modeling engine for AI agents featuring compact Sculta-Pipe syntax, watertight manifold checks, automatic transactional rollback, and GLB/STEP export. `Rust` `json` `headless`
 - **[Typst](https://github.com/typst/typst)** - Millisecond document typesetting CLI with clean markup and clear compiler error spans, replacing multi-pass LaTeX logs for agent-authored PDFs. `Rust` `headless` `non-interactive`
 
@@ -137,7 +136,7 @@ Curated list of **97 agent-friendly CLI tools, headless micro-engines, and token
 
 ## Specifications & Agent-First CLI Design Guides
 
-- **[Agent Skills Specification (SKILL.md)](https://agentskills.io)** - Open portable format for packaging domain instructions, CLI invocation invariants, and helper scripts loaded on demand by coding agents. `skill-md`
+- **[Agent Skills Specification (SKILL.md)](https://agentskills.io/home)** - Open portable format for packaging domain instructions, CLI invocation invariants, and helper scripts loaded on demand by coding agents. `skill-md`
 - **[AGENTS.md Specification](https://github.com/agentsmd/agents.md)** - Repository-level convention providing coding agents with exact build, test, lint, and architectural boundary commands alongside human READMEs. `token-lean`
 - **[Command Line Interface Guidelines (clig.dev)](https://github.com/cli-guidelines/cli-guidelines)** - Foundational guide covering Unix stdout/stderr separation, --json flags, environment variables, no-TTY detection, and predictable exit codes. `non-interactive`
 - **[llms.txt Specification](https://github.com/AnswerDotAI/llms-txt)** - Standardizes /llms.txt Markdown index files so CLI fetchers and coding agents retrieve concise documentation maps without HTML clutter. `token-lean`
@@ -168,9 +167,9 @@ curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/mai
 | Map or refactor codebases via AST/graphs | `ast-grep`, `graphify`, `repomix`, `tokei` | Tree-sitter rewrites, symbol graphs & fast JSON repo sizing |
 | Drive browsers & web UIs in minimal tokens | `agent-browser`, `Lightpanda`, `shot-scraper` | Compact AXTree `@eN` refs, fast CDP & JSON DOM scraping |
 | Isolate parallel coding agents across branches | `worktrunk`, `jj`, `gh` | Conflict-tolerant VCS, `jj undo`, & worktree automation |
-| Diagnose CI/CD builds & cloud deployments | `jops`, `dagger`, `act`, `wrangler` | Queue-to-run correlation, local CI parity & JSON logs |
+| Diagnose CI/CD builds & cloud deployments | `dagger`, `act`, `wrangler`, `jops` *(maintainer's tool)* | Local CI parity, JSON deploy logs, Jenkins queue/log correlation |
 | Edit Office docs, Workspace, or large datasets | `OfficeCLI`, `gws`, `duckdb`, `leviathan` | Headless `.docx`/`.xlsx` edits, Discovery JSON & ranked indexing |
-| Model 3D geometry, diagrams, or audit UIs | `Sculta`, `ba` (Baku), `Typst`, `ProfileCraft` | Headless 3D kernels with rollback & 4-mode Playwright checks |
+| Model 3D geometry, diagrams, or render video | `Sculta`, `ba` (Baku), `Typst`, `Multiplane`, `OrkasVideoStudio` | Headless 3D kernels with rollback, fast PDFs & MP4 rendering |
 | Audit `SKILL.md` files, benchmarks, or SAST | `SkillSpector`, `semgrep`, `hyperfine`, `hurl` | Static/SARIF scanning, HTTP assertions & `--export-json` timings |
 
 ### CLI vs. MCP Token Efficiency: Agent-Friendly CLI (+ `SKILL.md`) vs. Multi-Tool MCP Server
@@ -190,7 +189,7 @@ Unfiltered JSON is often **larger** than human text (e.g., in the checked-in [Ru
 - **Compact summary modes**: terse pass/fail summaries for large suites and `--jsonl` streaming for large lists.
 - **Clean stdout/stderr & exit codes**: machine-readable stdout, human diagnostics on stderr, deterministic non-zero exit codes.
 
-*(Scope note: This repository tracks **CLI tools for AI agents to invoke**, not coding agent runtimes themselves. Tag legend: `json` structured output · `non-interactive` zero TTY prompts · `token-lean` low context footprint · `dry-run` safe rehearsal/rollback · `headless` no desktop GUI · `skill-md` ships `SKILL.md`.)*
+*(Scope & verification note: This repository tracks **CLI tools for AI agents to invoke**, not coding agent runtimes themselves. Listings are **link- and metadata-checked** (HTTP reachability, non-archived status, license/flags docs) — not runtime-benchmarked unless a reproducible fixture appears in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md). Entries failing checks are removed. Tag legend: `json` structured output · `non-interactive` zero TTY prompts · `token-lean` low context footprint · `dry-run` safe rehearsal/rollback · `headless` no desktop GUI · `skill-md` ships `SKILL.md`.)*
 
 </details>
 
@@ -198,7 +197,7 @@ Unfiltered JSON is often **larger** than human text (e.g., in the checked-in [Ru
 
 - **30-Second No-Code Submission**: **[Fill out the Submit CLI Issue Form](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** and our bot will validate the repository, sort `data/catalog.json`, and open a Pull Request automatically.
 - **Pull Requests & Wanted Tools**: Direct PRs editing [`data/catalog.json`](data/catalog.json) are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md) and open **[`good first issue` curation requests](https://github.com/PerrinYong/awesome-cli-for-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)**).
-- **Category Co-Curators**: Contributors who submit or review 2+ verified tools in any workflow domain are invited to join as credited **[Category Co-Curators](CONTRIBUTING.md#category-co-curators)**.
+- **Category Co-Curators**: Contributors who submit or review 2+ curated, link-checked tools in any workflow domain are invited to join as credited **[Category Co-Curators](CONTRIBUTING.md#category-co-curators)**.
 - **Mentioned Badge**: If your project is listed here, you get a dedicated highlight card (`https://perrinyong.github.io/awesome-cli-for-agents/#tool-<name>`) and can add the badge to your README:
 
 ```markdown

@@ -1067,20 +1067,6 @@
           "added": "2026-12-28"
         },
         {
-          "name": "ProfileCraft",
-          "url": "https://github.com/PerrinYong/profile-craft",
-          "command": "render_profile.mjs",
-          "language": "Python/Node",
-          "traits": [
-            "json",
-            "headless",
-            "dry-run",
-            "skill-md"
-          ],
-          "description": "CLI and SKILL.md toolkit that audits GitHub Profile READMEs and renders 4-mode (Desktop/Mobile x Dark/Light) Playwright screenshots with overflow and broken-image checks.",
-          "added": "2026-12-24"
-        },
-        {
           "name": "Sculta",
           "url": "https://github.com/wrong-nebula/sculta",
           "command": "sculta",
@@ -1311,7 +1297,7 @@
       "items": [
         {
           "name": "Agent Skills Specification (SKILL.md)",
-          "url": "https://agentskills.io",
+          "url": "https://agentskills.io/home",
           "language": "Spec",
           "traits": [
             "spec",

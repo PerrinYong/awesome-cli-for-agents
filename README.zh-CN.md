@@ -1,6 +1,6 @@
 # Awesome CLI for Agents（面向 AI Agent 的命令行与无头工具精选） [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-在线可筛选目录-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-安装与-llmstxt-索引) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-严选 **97 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
+严选 **96 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
 
 **[English](README.md)** · **简体中文** · **[在线标签筛选目录](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ 30 秒提交新工具（免改代码表单）](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[实测字节压缩基准](benchmarks/RESULTS.md)** · **[RSS 订阅](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
 
@@ -128,7 +128,6 @@
 - **[mermaid-cli](https://github.com/mermaid-js/mermaid-cli)** - Compiles Mermaid Markdown blocks into validated SVG, PNG, or PDF artifacts from non-interactive agent documentation pipelines. `mmdc` `JS` `headless` `non-interactive`
 - **[Multiplane](https://github.com/LBEILC/Multiplane)** - Local headless HTML-to-video rendering CLI where AI agents compose motion graphics as plain web pages driven by declarative JSON shot manifests. `JS` `json` `headless`
 - **[OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio)** - Headless video editing CLI a coding agent can use to trim and join local footage, add captions, and render MP4s, with JSON results on stdout. `ovs` `TS` `json` `non-interactive`
-- **[ProfileCraft](https://github.com/PerrinYong/profile-craft)** - CLI and SKILL.md toolkit that audits GitHub Profile READMEs and renders 4-mode (Desktop/Mobile x Dark/Light) Playwright screenshots with overflow and broken-image checks. `render_profile.mjs` `Python/Node` `json` `headless`
 - **[Sculta](https://github.com/wrong-nebula/sculta)** - 1.2 MB pure-Rust 3D modeling engine for AI agents featuring compact Sculta-Pipe syntax, watertight manifold checks, automatic transactional rollback, and GLB/STEP export. `Rust` `json` `headless`
 - **[Typst](https://github.com/typst/typst)** - Millisecond document typesetting CLI with clean markup and clear compiler error spans, replacing multi-pass LaTeX logs for agent-authored PDFs. `Rust` `headless` `non-interactive`
 
@@ -155,7 +154,7 @@
 
 *定义跨宿主按需技能封装（SKILL.md）、仓库指令（AGENTS.md）、llms.txt 与现代命令行契约。*
 
-- **[Agent Skills Specification (SKILL.md)](https://agentskills.io)** - Open portable format for packaging domain instructions, CLI invocation invariants, and helper scripts loaded on demand by coding agents. `skill-md`
+- **[Agent Skills Specification (SKILL.md)](https://agentskills.io/home)** - Open portable format for packaging domain instructions, CLI invocation invariants, and helper scripts loaded on demand by coding agents. `skill-md`
 - **[AGENTS.md Specification](https://github.com/agentsmd/agents.md)** - Repository-level convention providing coding agents with exact build, test, lint, and architectural boundary commands alongside human READMEs. `token-lean`
 - **[Command Line Interface Guidelines (clig.dev)](https://github.com/cli-guidelines/cli-guidelines)** - Foundational guide covering Unix stdout/stderr separation, --json flags, environment variables, no-TTY detection, and predictable exit codes. `non-interactive`
 - **[llms.txt Specification](https://github.com/AnswerDotAI/llms-txt)** - Standardizes /llms.txt Markdown index files so CLI fetchers and coding agents retrieve concise documentation maps without HTML clutter. `token-lean`

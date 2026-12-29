@@ -35,6 +35,8 @@ Thank you for helping curate `awesome-cli-for-agents`. This repository tracks **
 
 A submitted tool should satisfy **at least two** of the following practical agent ergonomics:
 
+*(**What automated checks cover**: Our audit checks URL/repo reachability, non-archived status, license/metadata, schema formatting, and prose rules. It does **not** claim end-to-end runtime benchmarking unless a reproducible fixture is checked into [`benchmarks/fixtures/`](benchmarks/fixtures/) and listed in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md). Dead, archived, or unreachable entries are removed on audit.)*
+
 1. **Structured Output (`json`)**: Supports `--json`, `--output json`, NDJSON, SARIF, or deterministic machine-parsable output without ANSI table scraping.
 2. **Non-Interactive Execution (`non-interactive`)**: Runs cleanly without TTY prompts, interactive pagers, or blocking spinners via flags (`--yes`, `--no-input`) or environment variables.
 3. **Token Discipline (`token-lean`)**: Supports field selectors (`--fields`, `--jq`), compact accessibility/AST snapshots, output compression, or progressive `--help` / `SKILL.md` discovery.
@@ -50,7 +52,7 @@ Prose rules enforced by `scripts/build.py --check`:
 
 `awesome-cli-for-agents` spans 9 distinct engineering workflows (from AST search and headless browsers to CI/CD, branchable databases, headless 3D kernels, and static analysis). To keep curation sharp and responsive as community submissions grow, we invite domain practitioners and tool builders to join as **Category Co-Curators**:
 
-- **How to join**: Contribute or review **2+ verified entries** in a workflow category (or tackle one of our open [`good first issue` curation requests](https://github.com/PerrinYong/awesome-cli-for-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)) and leave a note on an Issue or PR expressing interest in co-curating that domain.
+- **How to join**: Contribute or review **2+ curated, link-checked entries** in a workflow category (or tackle one of our open [`good first issue` curation requests](https://github.com/PerrinYong/awesome-cli-for-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)) and leave a note on an Issue or PR expressing interest in co-curating that domain.
 - **What Co-Curators do**: Light async review (~5 minutes/week) of new submissions in your specialty category for genuine CLI ergonomics (`--json`, non-interactive behavior, exit codes).
 - **Recognition**: Credited by name, GitHub handle, and personal site/X link in this guide and on the Web Directory.
 
