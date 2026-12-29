@@ -1,0 +1,15 @@
+427c1f6 feat(health): detect permanent 301 and 308 redirects
+6bf548d feat(skill): add copy-paste field projection recipes
+fbfc496 chore(catalog): narrow verification labels to factual tiers
+0886e1a chore(catalog): remove stale redirect from specification URL
+5c38910 feat(benchmarks): add reproducible pytest 8.3.4 fixture
+1c4dfc5 docs(benchmarks): separate captured fixtures from synthetic examples
+f3337bf feat(benchmarks): add offline Ruff 0.17.8 diagnostic fixture
+a7a972e feat(catalog): add Zipline CLI entry from community PR
+fcfd715 feat(catalog): add Firecrawl CLI entry from community PR
+565c2b2 feat(feed): generate deterministic Atom 1.0 feed.xml
+752853a fix(pages): support deep-link highlighting for tool anchors
+7e3d933 feat(pages): sync filter chips to URL query parameters
+02a1f37 docs(readme): link searchable web directory from hero
+809a7ae fix(ci): pin GitHub Actions to immutable commit SHAs
+6e76396 feat(catalog): add structured JSON traits to initial schema

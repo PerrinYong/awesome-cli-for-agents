@@ -1,0 +1,134 @@
+commit 427c1f616d6f0a2c20fb6d6e57562c502597a9c5
+Author: Fixture Author <fixture@example.com>
+Date:   Tue Dec 15 12:00:00 2026 +0000
+
+    feat(health): detect permanent 301 and 308 redirects
+    
+    Disable automatic redirect following for non-GitHub checks.
+    Emit target Location header in patrol report.
+
+commit 6bf548de1077bc7eacd982782d67ccac11565e43
+Author: Fixture Author <fixture@example.com>
+Date:   Mon Dec 14 12:00:00 2026 +0000
+
+    feat(skill): add copy-paste field projection recipes
+    
+    Include gh, rg, ruff, pytest, and duckdb non-interactive examples.
+    Keep instructions focused on output bounding.
+
+commit fbfc49613d91c2a29eb5c45ba669b7d5b317e2e6
+Author: Fixture Author <fixture@example.com>
+Date:   Sun Dec 13 12:00:00 2026 +0000
+
+    chore(catalog): narrow verification labels to factual tiers
+    
+    Replace blanket verified wording with link-checked, source-checked, and benchmarked.
+    Disclose maintainer-maintained entries clearly.
+
+commit 0886e1a8f4f61423a11ecb02a5ecfe4730ebc81f
+Author: Fixture Author <fixture@example.com>
+Date:   Sat Dec 12 12:00:00 2026 +0000
+
+    chore(catalog): remove stale redirect from specification URL
+    
+    Update Agent Skills URL from HTTP 308 root to canonical /home.
+    Verify HTTP 200 status directly.
+
+commit 5c389104ae6f27166c8558c4bdab3d576d325e86
+Author: Fixture Author <fixture@example.com>
+Date:   Fri Dec 11 12:00:00 2026 +0000
+
+    feat(benchmarks): add reproducible pytest 8.3.4 fixture
+    
+    Capture verbose output, JUnit XML, and quiet short output.
+    Verify failure-only JSON drops XML overhead.
+
+commit 1c4dfc5b0da3d33d2134bfd6c9f65bdcc84e354c
+Author: Fixture Author <fixture@example.com>
+Date:   Thu Dec 10 12:00:00 2026 +0000
+
+    docs(benchmarks): separate captured fixtures from synthetic examples
+    
+    Move unbacked hardcoded CI counts out of the main table.
+    Label placeholder examples clearly.
+
+commit f3337bfa12d8e9e5dd22f10a306fa10e643c0937
+Author: Fixture Author <fixture@example.com>
+Date:   Wed Dec 9 12:00:00 2026 +0000
+
+    feat(benchmarks): add offline Ruff 0.17.8 diagnostic fixture
+    
+    Capture full text and JSON stdout offline.
+    Compare 5-field projection against raw unfiltered JSON.
+
+commit a7a972ef4d4c2f206d3f30a93d6e1e39293aada2
+Author: Fixture Author <fixture@example.com>
+Date:   Tue Dec 8 12:00:00 2026 +0000
+
+    feat(catalog): add Zipline CLI entry from community PR
+    
+    Document --json flag and exit-code contract for CI triage.
+    Keep category sorting deterministic.
+
+commit fcfd7155be31a7e939ffc33d8f8c4953d4ad4b2f
+Author: Fixture Author <fixture@example.com>
+Date:   Mon Dec 7 12:00:00 2026 +0000
+
+    feat(catalog): add Firecrawl CLI entry from community PR
+    
+    Document --jsonl --select title,url field projection flags.
+    Rebuild derived README, SKILL.md, llms.txt, and Pages outputs.
+
+commit 565c2b28cd71de5a92e748da7d5268519e56decd
+Author: Fixture Author <fixture@example.com>
+Date:   Sun Dec 6 12:00:00 2026 +0000
+
+    feat(feed): generate deterministic Atom 1.0 feed.xml
+    
+    Sort entries by added date and name for reproducible builds.
+    Include deep-link URLs and upstream repository links.
+
+commit 752853a17d58b8b87da8949aadf99ec1bfde6c55
+Author: Fixture Author <fixture@example.com>
+Date:   Sat Dec 5 12:00:00 2026 +0000
+
+    fix(pages): support deep-link highlighting for tool anchors
+    
+    Scroll smoothly to #tool-<slug> anchors when loaded directly.
+    Reset previous highlights when clicking another tool.
+
+commit 7e3d93311c27eedc9f912969f31b3376c3476928
+Author: Fixture Author <fixture@example.com>
+Date:   Fri Dec 4 12:00:00 2026 +0000
+
+    feat(pages): sync filter chips to URL query parameters
+    
+    Persist trait, language, evidence, and search inputs in URLSearchParams.
+    Add one-click Share View button.
+
+commit 02a1f37a5f74e5ff8bc8142644e348cc0929c5eb
+Author: Fixture Author <fixture@example.com>
+Date:   Thu Dec 3 12:00:00 2026 +0000
+
+    docs(readme): link searchable web directory from hero
+    
+    Move the directory table directly under the badge bar.
+    Keep onboarding prose concise so readers reach the list faster.
+
+commit 809a7ae15ea2e9922b289f3e4cea26ee0d2667e3
+Author: Fixture Author <fixture@example.com>
+Date:   Wed Dec 2 12:00:00 2026 +0000
+
+    fix(ci): pin GitHub Actions to immutable commit SHAs
+    
+    Pin checkout and setup-python actions to full 40-char SHAs.
+    Document update cadence in Dependabot config.
+
+commit 6e763963ceac3fc2cc4e82b1bf36f469c86c50a0
+Author: Fixture Author <fixture@example.com>
+Date:   Tue Dec 1 12:00:00 2026 +0000
+
+    feat(catalog): add structured JSON traits to initial schema
+    
+    Add schema rules for json, non-interactive, token-lean, and headless tags.
+    Keep descriptions factual and capped at 230 characters.

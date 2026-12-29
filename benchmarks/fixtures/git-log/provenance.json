@@ -1,0 +1,35 @@
+{
+  "tool": "git version 2.53.0.windows.1",
+  "commits": 15,
+  "variants": {
+    "full.txt": [
+      "git",
+      "--no-pager",
+      "log",
+      "-n",
+      "15"
+    ],
+    "oneline.txt": [
+      "git",
+      "--no-pager",
+      "log",
+      "-n",
+      "15",
+      "--oneline"
+    ],
+    "full_jsonl.txt": [
+      "sha",
+      "author",
+      "email",
+      "date",
+      "subject",
+      "body"
+    ],
+    "projected_jsonl.txt": [
+      "sha (7-char)",
+      "subject"
+    ]
+  },
+  "line_endings": "LF",
+  "deterministic": true
+}

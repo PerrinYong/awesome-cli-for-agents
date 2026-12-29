@@ -1,0 +1,15 @@
+{"sha":"427c1f6","subject":"feat(health): detect permanent 301 and 308 redirects"}
+{"sha":"6bf548d","subject":"feat(skill): add copy-paste field projection recipes"}
+{"sha":"fbfc496","subject":"chore(catalog): narrow verification labels to factual tiers"}
+{"sha":"0886e1a","subject":"chore(catalog): remove stale redirect from specification URL"}
+{"sha":"5c38910","subject":"feat(benchmarks): add reproducible pytest 8.3.4 fixture"}
+{"sha":"1c4dfc5","subject":"docs(benchmarks): separate captured fixtures from synthetic examples"}
+{"sha":"f3337bf","subject":"feat(benchmarks): add offline Ruff 0.17.8 diagnostic fixture"}
+{"sha":"a7a972e","subject":"feat(catalog): add Zipline CLI entry from community PR"}
+{"sha":"fcfd715","subject":"feat(catalog): add Firecrawl CLI entry from community PR"}
+{"sha":"565c2b2","subject":"feat(feed): generate deterministic Atom 1.0 feed.xml"}
+{"sha":"752853a","subject":"fix(pages): support deep-link highlighting for tool anchors"}
+{"sha":"7e3d933","subject":"feat(pages): sync filter chips to URL query parameters"}
+{"sha":"02a1f37","subject":"docs(readme): link searchable web directory from hero"}
+{"sha":"809a7ae","subject":"fix(ci): pin GitHub Actions to immutable commit SHAs"}
+{"sha":"6e76396","subject":"feat(catalog): add structured JSON traits to initial schema"}

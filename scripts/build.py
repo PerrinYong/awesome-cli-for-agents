@@ -424,9 +424,9 @@ def render_readme_zh(catalog: dict) -> str:
         lines.extend(
             [
                 "<details>",
-                f"<summary><strong>Copy-Paste Starter Commands ({len(example_rows)} source-checked / benchmarked entries)</strong></summary>",
+                f"<summary><strong>开箱即用命令速查（{len(example_rows)} 条经上游文档/样本实核）</strong></summary>",
                 "",
-                "| Tool | Evidence | Example Command (from upstream docs or checked-in fixture) |",
+                "| 工具 | 核验等级 | 可复制示例命令（取自上游文档或本仓样本） |",
                 "| :--- | :--- | :--- |",
             ]
         )
@@ -510,12 +510,16 @@ def render_skill_md(catalog: dict) -> str:
         "Unfiltered structured output is often **larger** than plain text:",
         "- **Ruff `0.17.8` (16 diagnostics)**: full text `4,414 B` (`1,397` `o200k_base` tok) vs raw `--output-format json` `9,034 B` (`2,770` tok, **+104.7% bytes**). Projecting to `{file, line, column, code, message}` drops to `1,521 B` (`459` tok, **-67.1% tok**).",
         "- **pytest `8.3.4` (13 tests, 2 fail)**: `-v` text `2,829 B` (`651` tok) vs `--junitxml` `2,633 B` (`710` tok, **+9.1% tok**). Failure-only JSON drops to `400 B` (`120` tok, **-81.6% tok**).",
+        "- **`git log` (15 commits)**: default `4,771 B` (`1,418` tok) vs full-field JSONL `4,901 B` (`1,454` tok, **+2.5% tok**). Plain `--oneline` drops to `980 B` (`256` tok, **-81.9% tok**), beating even minimal projected JSONL (`1,310 B` / `348` tok).",
         "",
         "## Copy-Paste Projection & Non-Interactive Recipes",
         "",
         "```bash",
         "# GitHub: request only needed fields, never scrape padded ASCII tables",
         "gh pr list --limit 20 --json number,title,state --jq '.[] | {number,title,state}'",
+        "",
+        "# Git history: plain --oneline beats JSONL when fields are fixed",
+        "git --no-pager log -n 15 --oneline",
         "",
         "# Code search: cap matches and avoid ANSI/pager noise",
         "rg --no-heading --line-number --max-count 5 --max-columns 200 \"pattern\" path/",

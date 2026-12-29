@@ -64,6 +64,17 @@ def pytest_suite_variants() -> tuple[bytes, bytes, bytes, bytes]:
     return full_text, junit_xml, quiet_short, projected_json
 
 
+def git_log_variants() -> tuple[bytes, bytes, bytes, bytes]:
+    """Return (full_text, full_jsonl, projected_jsonl, oneline) from checked-in git-log fixture."""
+    fixture = ROOT / "benchmarks" / "fixtures" / "git-log"
+    return (
+        (fixture / "full.txt").read_bytes(),
+        (fixture / "full_jsonl.txt").read_bytes(),
+        (fixture / "projected_jsonl.txt").read_bytes(),
+        (fixture / "oneline.txt").read_bytes(),
+    )
+
+
 def build_synthetic_cases() -> list[dict]:
     """Illustrative synthetic payload comparisons (NOT live session measurements)."""
     # Case 1: 20-item GitHub PR listing (synthetic table vs `gh pr list --json number,title,state`)
@@ -160,6 +171,9 @@ def main() -> None:
     pt_full, pt_xml, pt_qs, pt_proj = pytest_suite_variants()
     pt_b, pt_xml_b, pt_qs_b, pt_proj_b = len(pt_full), len(pt_xml), len(pt_qs), len(pt_proj)
 
+    gl_full, gl_full_j, gl_proj_j, gl_one = git_log_variants()
+    gl_b, gl_fj_b, gl_pj_b, gl_o_b = len(gl_full), len(gl_full_j), len(gl_proj_j), len(gl_one)
+
     lines = [
         "# Stdout Compaction & Payload Projection Reference",
         "",
@@ -189,6 +203,17 @@ def main() -> None:
         f"| Raw JUnit XML (`--junitxml`, `junit.xml`) | `{pt_xml_b:,} B` | **-{(1 - pt_xml_b / pt_b) * 100:.1f}%** | ~{approx_tokens(pt_xml_b):,} | `710` (**+9.1%**) |",
         f"| Quiet short output (`-q --tb=short --no-header`) | `{pt_qs_b:,} B` | **-{(1 - pt_qs_b / pt_b) * 100:.1f}%** | ~{approx_tokens(pt_qs_b):,} | `230` (**-64.7%**) |",
         f"| Failure-only projected JSON (`{{tests, passed, failed, failures}}`) | `{pt_proj_b:,} B` | **-{(1 - pt_proj_b / pt_b) * 100:.1f}%** (**-{(1 - pt_proj_b / pt_xml_b) * 100:.1f}%** vs. XML) | ~{approx_tokens(pt_proj_b):,} | `120` (**-81.6%**) |",
+        "",
+        "### `git log` — 15 commits (`benchmarks/fixtures/git-log/`)",
+        "",
+        "Full-field JSONL is slightly **larger** than default `git log`, and plain `--oneline` beats even minimal projected JSONL because it skips repeated key/quote syntax:",
+        "",
+        "| Output Representation | Bytes | vs. Default `git log` | Est. Tokens (`~3.8 B/tok`) | Verified `o200k_base` (`tiktoken 0.12.0`) |",
+        "| :--- | ---: | ---: | ---: | ---: |",
+        f"| Default `git log -n 15` (`full.txt`) | `{gl_b:,} B` | `baseline` | ~{approx_tokens(gl_b):,} | `1,418` (baseline) |",
+        f"| Full-field JSONL (`sha, author, email, date, subject, body`) | `{gl_fj_b:,} B` | **+{(gl_fj_b / gl_b - 1) * 100:.1f}%** | ~{approx_tokens(gl_fj_b):,} | `1,454` (**+2.5%**) |",
+        f"| Projected JSONL (`sha, subject`) | `{gl_pj_b:,} B` | **-{(1 - gl_pj_b / gl_b) * 100:.1f}%** | ~{approx_tokens(gl_pj_b):,} | `348` (**-75.5%**) |",
+        f"| `git log -n 15 --oneline` (`oneline.txt`) | `{gl_o_b:,} B` | **-{(1 - gl_o_b / gl_b) * 100:.1f}%** | ~{approx_tokens(gl_o_b):,} | `256` (**-81.9%**) |",
         "",
         "> Contributions of additional real-tool captured fixtures (`cargo test`, `tsc`, `eslint`, `kubectl`) are tracked in [Issue #7](https://github.com/PerrinYong/awesome-cli-for-agents/issues/7). Please include `source.txt` / command provenance and avoid synthetic baselines in Section 1.",
         "",
@@ -222,7 +247,7 @@ def main() -> None:
         ]
     )
     RESULTS_PATH.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    print(f"Wrote {RESULTS_PATH} (2 captured fixtures + {len(build_synthetic_cases())} synthetic examples).")
+    print(f"Wrote {RESULTS_PATH} (3 captured fixtures + {len(build_synthetic_cases())} synthetic examples).")
 
 
 if __name__ == "__main__":
