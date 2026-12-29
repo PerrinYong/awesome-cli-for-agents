@@ -1,6 +1,6 @@
 # Awesome CLI for Agents（面向 AI Agent 的命令行与无头工具精选） [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-在线可筛选目录-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-安装与-llmstxt-索引) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-严选 **96 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
+严选 **97 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
 
 **[English](README.md)** · **简体中文** · **[在线标签筛选目录](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ 30 秒提交新工具（免改代码表单）](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[实测字节压缩基准](benchmarks/RESULTS.md)** · **[RSS 订阅](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
 
@@ -129,6 +129,7 @@
 - **[Multiplane](https://github.com/LBEILC/Multiplane)** - Local headless HTML-to-video rendering CLI where AI agents compose motion graphics as plain web pages driven by declarative JSON shot manifests. `JS` `json` `headless` `source-checked`
 - **[OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio)** - Headless video editing CLI a coding agent can use to trim and join local footage, add captions, and render MP4s, with JSON results on stdout. `ovs` `TS` `json` `non-interactive` `source-checked`
 - **[Sculta](https://github.com/wrong-nebula/sculta)** - 1.2 MB pure-Rust 3D modeling engine for AI agents featuring compact Sculta-Pipe syntax, watertight manifold checks, automatic transactional rollback, and GLB/STEP export. `Rust` `json` `headless` `source-checked`
+- **[TabRetake](https://github.com/gnawbit/tabretake)** - Replay web app walkthroughs with preview --headless --json so coding agents can check browser steps after UI changes before rendering README GIFs and MP4 videos. `JS` `json` `non-interactive`
 - **[Typst](https://github.com/typst/typst)** - Millisecond document typesetting CLI with clean markup and clear compiler error spans, replacing multi-pass LaTeX logs for agent-authored PDFs. `Rust` `headless` `non-interactive` `source-checked`
 
 ## 静态验证、基准测试、安全与审计

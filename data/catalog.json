@@ -1282,6 +1282,20 @@
           "example": "sculta eval --out part.glb part.sculta"
         },
         {
+          "name": "TabRetake",
+          "url": "https://github.com/gnawbit/tabretake",
+          "command": "tabretake",
+          "language": "JavaScript",
+          "traits": [
+            "json",
+            "non-interactive",
+            "headless",
+            "skill-md"
+          ],
+          "description": "Replay web app walkthroughs with preview --headless --json so coding agents can check browser steps after UI changes before rendering README GIFs and MP4 videos.",
+          "added": "2026-12-29"
+        },
+        {
           "name": "Typst",
           "url": "https://github.com/typst/typst",
           "command": "typst",
