@@ -56,6 +56,12 @@ ALLOWED_TRAITS = {
     "spec",
 }
 
+ALLOWED_EVIDENCE = {
+    "benchmarked",
+    "source-checked",
+    "link-checked",
+}
+
 BANNED_WORDS = (
     "game-changing",
     "game changing",
@@ -189,6 +195,24 @@ def validate_catalog(catalog: dict) -> list[str]:
             if not DATE_RE.match(added):
                 errors.append(f"[{name}] Invalid 'added' date '{added}' (expected YYYY-MM-DD).")
 
+            evidence = str(item.get("evidence", "link-checked")).strip()
+            if evidence not in ALLOWED_EVIDENCE:
+                errors.append(
+                    f"[{name}] Unknown 'evidence' tier '{evidence}'. Allowed: {sorted(ALLOWED_EVIDENCE)}."
+                )
+
+            if "checked" in item:
+                checked = str(item.get("checked", "")).strip()
+                if not DATE_RE.match(checked):
+                    errors.append(f"[{name}] Invalid 'checked' date '{checked}' (expected YYYY-MM-DD).")
+
+            if "example" in item:
+                example = str(item.get("example", ""))
+                if not example.strip() or "\n" in example or len(example) > 180:
+                    errors.append(
+                        f"[{name}] 'example' must be a non-empty single line <= 180 chars."
+                    )
+
             if not isinstance(traits, list) or len(traits) < 1 or len(traits) > 4:
                 errors.append(f"[{name}] 'traits' must be a list of 1 to 4 tags.")
             else:
@@ -248,8 +272,31 @@ def render_readme(catalog: dict) -> str:
         lines.append("")
         for item in cat["items"]:
             trailing_tags = format_item_tags(item)
-            lines.append(f"- **[{item['name']}]({item['url']})** - {item['description']}{trailing_tags}")
+            ev = str(item.get("evidence", "link-checked"))
+            ev_tag = f" `{ev}`" if ev in ("benchmarked", "source-checked") else ""
+            lines.append(f"- **[{item['name']}]({item['url']})** - {item['description']}{trailing_tags}{ev_tag}")
         lines.append("")
+
+    example_rows = [
+        (item["name"], str(item.get("evidence", "link-checked")), str(item["example"]))
+        for cat in categories
+        for item in cat["items"]
+        if item.get("example")
+    ]
+    if example_rows:
+        lines.extend(
+            [
+                "<details>",
+                f"<summary><strong>Copy-Paste Starter Commands ({len(example_rows)} source-checked / benchmarked entries)</strong></summary>",
+                "",
+                "| Tool | Evidence | Example Command (from upstream docs or checked-in fixture) |",
+                "| :--- | :--- | :--- |",
+            ]
+        )
+        for tname, tev, tex in example_rows:
+            esc = tex.replace("|", "\\|")
+            lines.append(f"| **{tname}** | `{tev}` | `{esc}` |")
+        lines.extend(["", "</details>", ""])
 
     lines.extend(
         [
@@ -362,8 +409,31 @@ def render_readme_zh(catalog: dict) -> str:
         lines.append("")
         for item in cat["items"]:
             trailing_tags = format_item_tags(item)
-            lines.append(f"- **[{item['name']}]({item['url']})** - {item['description']}{trailing_tags}")
+            ev = str(item.get("evidence", "link-checked"))
+            ev_tag = f" `{ev}`" if ev in ("benchmarked", "source-checked") else ""
+            lines.append(f"- **[{item['name']}]({item['url']})** - {item['description']}{trailing_tags}{ev_tag}")
         lines.append("")
+
+    example_rows = [
+        (item["name"], str(item.get("evidence", "link-checked")), str(item["example"]))
+        for cat in categories
+        for item in cat["items"]
+        if item.get("example")
+    ]
+    if example_rows:
+        lines.extend(
+            [
+                "<details>",
+                f"<summary><strong>Copy-Paste Starter Commands ({len(example_rows)} source-checked / benchmarked entries)</strong></summary>",
+                "",
+                "| Tool | Evidence | Example Command (from upstream docs or checked-in fixture) |",
+                "| :--- | :--- | :--- |",
+            ]
+        )
+        for tname, tev, tex in example_rows:
+            esc = tex.replace("|", "\\|")
+            lines.append(f"| **{tname}** | `{tev}` | `{esc}` |")
+        lines.extend(["", "</details>", ""])
 
     lines.extend(
         [
@@ -512,8 +582,10 @@ def render_llms_txt(catalog: dict) -> str:
         for item in cat["items"]:
             cmd = f" (`{item['command']}`)" if item.get("command") else ""
             traits = ", ".join(item["traits"])
+            ev = str(item.get("evidence", "link-checked"))
+            ex = f" | cmd: `{item['example']}`" if item.get("example") else ""
             lines.append(
-                f"- [{item['name']}]({item['url']}){cmd} [{item['language']}; {traits}]: {item['description']}"
+                f"- [{item['name']}]({item['url']}){cmd} [{item['language']}; {traits}; {ev}]: {item['description']}{ex}"
             )
         lines.append("")
     return "\n".join(lines)
@@ -603,25 +675,42 @@ def render_index_html(catalog: dict) -> str:
             )
             is_new = has_distinct_recent and str(item.get("added", "")) == latest_date
             new_badge = '<span class="tag tag-new" title="Recently added">NEW</span>' if is_new else ""
+            ev_raw = str(item.get("evidence", "link-checked")).strip()
+            ev_cls = {"benchmarked": "tag-ev-bench", "source-checked": "tag-ev-src"}.get(ev_raw, "tag-ev-link")
+            ev_title = {
+                "benchmarked": "Reproducible fixture checked into benchmarks/fixtures/",
+                "source-checked": "Example flags checked against upstream README, source, or --help",
+                "link-checked": "URL reachable, non-archived, license & metadata audited",
+            }.get(ev_raw, "")
+            ev_badge = f'<span class="tag {ev_cls}" title="{html.escape(ev_title)}">{html.escape(ev_raw)}</span>'
+            ex_raw = str(item.get("example", "")).strip()
+            ex_html = (
+                f'<div class="tool-example"><code>{html.escape(ex_raw)}</code>'
+                f'<button class="copy-ex-btn" type="button" data-copy="{html.escape(ex_raw)}" title="Copy example command">Copy</button></div>'
+                if ex_raw
+                else ""
+            )
             traits_list = list(item.get("traits", []))
             traits_for_filter = traits_list + (["recent"] if is_new else [])
             traits_attr = html.escape(",".join(traits_for_filter))
             trait_spans = "".join(f'<span class="tag tag-trait">{html.escape(t)}</span>' for t in traits_list)
             search_blob = html.escape(
-                f"{item['name']} {cmd_raw} {lang_raw} {' '.join(traits_list)} {item['description']} {cat['title']}".lower()
+                f"{item['name']} {cmd_raw} {lang_raw} {ev_raw} {ex_raw} {' '.join(traits_list)} {item['description']} {cat['title']}".lower()
             )
             cards.append(
-                f'<article class="tool-row" id="{tool_dom_id}" data-cat="{cid}" data-lang="{html.escape(lang_norm)}" data-traits="{traits_attr}" data-search="{search_blob}">'
+                f'<article class="tool-row" id="{tool_dom_id}" data-cat="{cid}" data-lang="{html.escape(lang_norm)}" data-evidence="{html.escape(ev_raw)}" data-traits="{traits_attr}" data-search="{search_blob}">'
                 f'<div class="tool-main">'
                 f'<div class="tool-head">'
                 f'<a class="tool-name" href="{url_e}" target="_blank" rel="noopener">{name_e}</a>'
                 f"{new_badge}"
+                f"{ev_badge}"
                 f"{cmd_html}"
                 f'<span class="tag tag-lang">{lang_e}</span>'
                 f"{trait_spans}"
                 f'<button class="anchor-btn" type="button" data-share="{html.escape(share_url)}" data-anchor="{tool_dom_id}" title="Copy direct highlight link to {name_e}">#</button>'
                 f"</div>"
                 f'<p class="tool-desc">{desc_e}</p>'
+                f"{ex_html}"
                 f"</div>"
                 f"</article>"
             )
@@ -925,6 +1014,55 @@ def render_index_html(catalog: dict) -> str:
       font-weight: 700;
       font-size: 10.5px;
     }}
+    .tag-ev-bench {{
+      color: #1a7f37;
+      background: #dafbe1;
+      border-color: #82e596;
+      font-weight: 600;
+    }}
+    .tag-ev-src {{
+      color: #0969da;
+      background: #ddf4ff;
+      border-color: #80ccff;
+      font-weight: 600;
+    }}
+    .tag-ev-link {{
+      color: var(--fg-muted);
+      background: transparent;
+    }}
+    @media (prefers-color-scheme: dark) {{
+      .tag-ev-bench {{ color: #3fb950; background: #12261e; border-color: #238636; }}
+      .tag-ev-src {{ color: #58a6ff; background: #121d2f; border-color: #1f6feb; }}
+    }}
+    .tool-example {{
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cmd-bg);
+      border: 1px solid var(--border-muted);
+      border-radius: 5px;
+      padding: 4px 8px;
+      overflow-x: auto;
+    }}
+    .tool-example code {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--fg);
+      white-space: nowrap;
+    }}
+    .copy-ex-btn {{
+      margin-left: auto;
+      flex-shrink: 0;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--fg-muted);
+      font-size: 11px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }}
+    .copy-ex-btn:hover {{ color: var(--fg); border-color: var(--accent); }}
     .anchor-btn {{
       margin-left: auto;
       background: transparent;
@@ -1010,6 +1148,13 @@ def render_index_html(catalog: dict) -> str:
         <button class="chip" data-trait="skill-md" type="button">SKILL.md</button>
         <button class="chip" data-trait="single-binary" type="button">single-binary</button>
       </div>
+      <div class="filter-group" id="ev-filters">
+        <span class="filter-label">Evidence:</span>
+        <button class="chip active" data-ev="all" type="button">All</button>
+        <button class="chip" data-ev="benchmarked" type="button">benchmarked</button>
+        <button class="chip" data-ev="source-checked" type="button">source-checked</button>
+        <button class="chip" data-ev="link-checked" type="button">link-checked</button>
+      </div>
       <div class="filter-group" id="lang-filters">
         <span class="filter-label">Runtime:</span>
         <button class="chip active" data-lang="all" type="button">All</button>
@@ -1046,6 +1191,7 @@ def render_index_html(catalog: dict) -> str:
       let activeTrait = 'all';
       let activeLang = 'all';
       let activeCat = 'all';
+      let activeEv = 'all';
 
       function syncUrlState() {{
         const params = new URLSearchParams();
@@ -1054,6 +1200,7 @@ def render_index_html(catalog: dict) -> str:
         if (activeTrait !== 'all') params.set('trait', activeTrait);
         if (activeLang !== 'all') params.set('lang', activeLang);
         if (activeCat !== 'all') params.set('cat', activeCat);
+        if (activeEv !== 'all') params.set('evidence', activeEv);
         const qs = params.toString();
         const nextUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
         window.history.replaceState(null, '', nextUrl);
@@ -1078,8 +1225,9 @@ def render_index_html(catalog: dict) -> str:
           const okTrait = activeTrait === 'all' || traits.includes(activeTrait);
           const okLang = activeLang === 'all' || row.dataset.lang === activeLang;
           const okCat = activeCat === 'all' || row.dataset.cat === activeCat;
+          const okEv = activeEv === 'all' || row.dataset.evidence === activeEv;
           const okSearch = !q || (row.dataset.search || '').includes(q);
-          const visible = okTrait && okLang && okCat && okSearch;
+          const visible = okTrait && okLang && okCat && okEv && okSearch;
           row.style.display = visible ? '' : 'none';
           if (visible) {{
             shown++;
@@ -1108,6 +1256,7 @@ def render_index_html(catalog: dict) -> str:
       }}
 
       wireGroup('trait-filters', 'trait', v => {{ activeTrait = v; }});
+      wireGroup('ev-filters', 'ev', v => {{ activeEv = v; }});
       wireGroup('lang-filters', 'lang', v => {{ activeLang = v; }});
       wireGroup('cat-filters', 'cat', v => {{ activeCat = v; }});
       searchEl.addEventListener('input', () => applyFilters(true));
@@ -1117,6 +1266,9 @@ def render_index_html(catalog: dict) -> str:
       if (initParams.get('q')) searchEl.value = initParams.get('q');
       if (initParams.get('trait') && activateChip('trait-filters', 'trait', initParams.get('trait'))) {{
         activeTrait = initParams.get('trait');
+      }}
+      if (initParams.get('evidence') && activateChip('ev-filters', 'ev', initParams.get('evidence'))) {{
+        activeEv = initParams.get('evidence');
       }}
       if (initParams.get('lang') && activateChip('lang-filters', 'lang', initParams.get('lang'))) {{
         activeLang = initParams.get('lang');
@@ -1151,7 +1303,7 @@ def render_index_html(catalog: dict) -> str:
       }});
 
       document.addEventListener('click', function (e) {{
-        const pill = e.target.closest('.cmd-pill');
+        const pill = e.target.closest('.cmd-pill, .copy-ex-btn');
         if (pill) {{
           const cmd = pill.dataset.copy;
           if (navigator.clipboard && cmd) {{

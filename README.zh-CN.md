@@ -22,16 +22,16 @@
 
 *消除空闲 Schema 开销、压缩冗长终端日志并将传统命令输出或 MCP 转换为按需结构化 CLI 的工具。*
 
-- **[agnix](https://github.com/agent-sh/agnix)** - Linter and language server that validates CLAUDE.md, AGENTS.md, SKILL.md, hooks, and agent configuration files in CI or local pre-commit checks. `Rust` `json` `non-interactive`
+- **[agnix](https://github.com/agent-sh/agnix)** - Linter and language server that validates CLAUDE.md, AGENTS.md, SKILL.md, hooks, and agent configuration files in CI or local pre-commit checks. `Rust` `json` `non-interactive` `source-checked`
 - **[CLI Printing Press](https://github.com/mvanhorn/cli-printing-press)** - Generates self-contained, agent-friendly command-line clients from discovered HTTP and service endpoints with structured output flags. `Go` `json` `non-interactive`
 - **[Context Mode](https://github.com/mksglu/context-mode)** - Local execution sandbox and output virtualization layer that keeps bulky tool logs out of the active coding agent context window. `JS` `token-lean` `non-interactive`
-- **[jc (JSON Convert)](https://github.com/kellyjonbrazil/jc)** - Converts text output from over 100 classic Unix commands (such as dig, df, ps, netstat, and systemctl) into typed JSON for reliable agent parsing. `Python` `json` `non-interactive`
+- **[jc (JSON Convert)](https://github.com/kellyjonbrazil/jc)** - Converts text output from over 100 classic Unix commands (such as dig, df, ps, netstat, and systemctl) into typed JSON for reliable agent parsing. `Python` `json` `non-interactive` `source-checked`
 - **[KITE](https://github.com/memoket/memoket-kite)** - Local symbolic memory CLI storing source-cited project facts across Claude Code and Codex via kite remember and kite recall --json with per-project access rules. `Python` `json` `non-interactive`
 - **[llm](https://github.com/simonw/llm)** - Composable Unix command-line utility for piping stdin through local or remote models, extracting structured JSON schemas, and logging runs to SQLite. `Python` `json` `non-interactive`
 - **[MCPorter](https://github.com/openclaw/mcporter)** - Compiles and wraps MCP servers into standalone CLIs or lean TypeScript calls so agents invoke tools on demand without preloading full schemas. `TS` `json` `token-lean`
 - **[Ratchet](https://github.com/itsthecsguy/ratchet)** - Turns prose rules inside CLAUDE.md, AGENTS.md, and SKILL.md into deterministic, statically checked guardrails with clear exit codes. `Rust` `non-interactive` `dry-run`
-- **[rtk (Rust Token Killer)](https://github.com/rtk-ai/rtk)** - Transparent CLI proxy that intercepts noisy developer commands (git diff, cargo test, npm test) and cuts LLM output token consumption by 60 to 90 percent. `Rust` `token-lean` `non-interactive`
-- **[skills (Vercel Labs)](https://github.com/vercel-labs/skills)** - Open package manager CLI for installing, updating, and sharing portable SKILL.md bundles across Claude Code, Codex, Cursor, OpenCode, and Gemini CLI. `npx skills` `TS` `non-interactive` `skill-md`
+- **[rtk (Rust Token Killer)](https://github.com/rtk-ai/rtk)** - Transparent CLI proxy that intercepts noisy developer commands (git diff, cargo test, npm test) and cuts LLM output token consumption by 60 to 90 percent. `Rust` `token-lean` `non-interactive` `source-checked`
+- **[skills (Vercel Labs)](https://github.com/vercel-labs/skills)** - Open package manager CLI for installing, updating, and sharing portable SKILL.md bundles across Claude Code, Codex, Cursor, OpenCode, and Gemini CLI. `npx skills` `TS` `non-interactive` `skill-md` `source-checked`
 - **[TokenJuice](https://github.com/vincentkoc/tokenjuice)** - Compacts repetitive log lines, stack traces, and verbose build outputs in terminal-heavy coding agent workflows before they hit the prompt. `TS` `token-lean` `non-interactive`
 - **[x-cmd](https://github.com/x-cmd/x-cmd)** - Lightweight modular POSIX shell toolkit providing hundreds of zero-bloat CLI wrappers, JSON/YAML filters, and portable environment bootstrappers for agents. `POSIX/Awk` `json` `non-interactive`
 
@@ -40,32 +40,32 @@
 *基于 Tree-sitter AST、符号调用图谱与仓库统计快速定位代码结构，避免盲目全库读文件。*
 
 - **[AOCI Code](https://github.com/aoci-spec/aoci-code)** - Maintains a persistent, Git-versioned structural map of codebase modules and database schemas so coding agents skip redundant directory discovery. `Go` `json` `token-lean`
-- **[ast-grep](https://github.com/ast-grep/ast-grep)** - Tree-sitter powered CLI for syntax-aware code search, linting, and deterministic multi-file AST rewrites with --json output and non-interactive batch mode. `sg` `Rust` `json` `non-interactive`
+- **[ast-grep](https://github.com/ast-grep/ast-grep)** - Tree-sitter powered CLI for syntax-aware code search, linting, and deterministic multi-file AST rewrites with --json output and non-interactive batch mode. `sg` `Rust` `json` `non-interactive` `source-checked`
 - **[CocoIndex Code](https://github.com/cocoindex-io/cocoindex-code)** - Embedded AST-based semantic and structural code search CLI that indexes local repositories without external vector database infrastructure. `Python` `json` `token-lean`
 - **[code-review-graph](https://github.com/tirth8205/code-review-graph)** - Local-first code intelligence graph CLI that maps symbol dependencies and blast radius across modified files for targeted agent reviews. `Python` `json` `token-lean`
 - **[code2prompt](https://github.com/mufeedvh/code2prompt)** - Packs source trees, git diffs, and filtered file globs into token-counted Markdown prompts using Handlebars templates and .gitignore rules. `Rust` `token-lean` `non-interactive`
-- **[fd](https://github.com/sharkdp/fd)** - Fast, gitignore-aware file discovery CLI with predictable flag syntax and parallel directory traversal that outperforms legacy find in agent loops. `Rust` `non-interactive` `token-lean`
+- **[fd](https://github.com/sharkdp/fd)** - Fast, gitignore-aware file discovery CLI with predictable flag syntax and parallel directory traversal that outperforms legacy find in agent loops. `Rust` `non-interactive` `token-lean` `source-checked`
 - **[GitIngest](https://github.com/coderamp-labs/gitingest)** - Extracts local directories or remote GitHub repositories into a clean directory tree and token-estimated text digest for rapid context ingestion. `Python` `token-lean` `non-interactive`
 - **[Graphify](https://github.com/Graphify-Labs/graphify)** - Compiles source code, SQL schemas, configuration files, and technical docs into a queryable knowledge graph CLI for cross-layer agent reasoning. `Python` `json` `token-lean`
 - **[OpenWiki](https://github.com/langchain-ai/openwiki)** - Generates and incrementally updates structured, agent-readable architecture documentation directly from repository source trees. `TS` `non-interactive` `token-lean`
 - **[ProjectAtlas](https://github.com/styler-ai/ProjectAtlas)** - Builds a compact local repository map so coding agents can locate entrypoints and symbol owners while opening minimal files. `Rust` `json` `token-lean`
-- **[Repomix](https://github.com/yamadashy/repomix)** - Packages repositories into XML, Markdown, or plain-text context bundles with per-file token accounting, Tree-sitter compression, and secret scanning. `TS` `token-lean` `non-interactive`
-- **[ripgrep](https://github.com/BurntSushi/ripgrep)** - Line-oriented regex search workhorse supporting --json NDJSON match events, gitignore filtering, and deterministic exit statuses. `rg` `Rust` `json` `non-interactive`
+- **[Repomix](https://github.com/yamadashy/repomix)** - Packages repositories into XML, Markdown, or plain-text context bundles with per-file token accounting, Tree-sitter compression, and secret scanning. `TS` `token-lean` `non-interactive` `source-checked`
+- **[ripgrep](https://github.com/BurntSushi/ripgrep)** - Line-oriented regex search workhorse supporting --json NDJSON match events, gitignore filtering, and deterministic exit statuses. `rg` `Rust` `json` `non-interactive` `source-checked`
 - **[ripwire](https://github.com/redhat-et/ripwire)** - Zero-dependency C++23 context retrieval CLI engineered for coding agents to slice exact symbol definitions and call sites with minimal token waste. `C++` `json` `token-lean`
 - **[roam-code](https://github.com/Cranot/roam-code)** - Local code intelligence CLI for tracing callers, comparing symbol implementations, and verifying architectural boundaries during refactors. `Python` `json` `token-lean`
-- **[Tokei](https://github.com/XAMPPRocky/tokei)** - Fast multi-language code statistics CLI emitting --output json breakdowns of files, lines, code, and comments so agents size unfamiliar repos before packing. `Rust` `json` `token-lean`
+- **[Tokei](https://github.com/XAMPPRocky/tokei)** - Fast multi-language code statistics CLI emitting --output json breakdowns of files, lines, code, and comments so agents size unfamiliar repos before packing. `Rust` `json` `token-lean` `source-checked`
 - **[Understand-Anything](https://github.com/KnowifyLab/Understand-Anything)** - Transforms unfamiliar repositories into navigable concept and dependency graphs that accelerate both human onboarding and agent localization. `TS` `json` `token-lean`
 
 ## 无头浏览器、网页提取与桌面控制
 
 *采用紧凑无障碍树（AXTree）引用、轻量 CDP 引擎与结构化正文提取替代原始 DOM 倾倒。*
 
-- **[agent-browser](https://github.com/vercel-labs/agent-browser)** - Vercel Labs browser automation CLI over Chrome DevTools Protocol that exposes compact accessibility-tree snapshots and deterministic @eN element references. `Rust` `json` `token-lean`
+- **[agent-browser](https://github.com/vercel-labs/agent-browser)** - Vercel Labs browser automation CLI over Chrome DevTools Protocol that exposes compact accessibility-tree snapshots and deterministic @eN element references. `Rust` `json` `token-lean` `source-checked`
 - **[agent-desktop](https://github.com/vercel-labs/agent-desktop)** - Cross-platform native computer-use CLI exposing OS window trees, input actions, and screen captures through structured subcommands. `Rust` `json` `non-interactive`
 - **[Agent-Reach](https://github.com/Panniantong/Agent-Reach)** - Unified web reading and search CLI that fetches clean, token-budgeted threads and documentation from GitHub, Reddit, X, YouTube, and technical blogs. `Python` `json` `token-lean`
 - **[browser-control](https://github.com/keon/browser-control)** - Compact Rust CLI driving Chromium over raw Chrome DevTools Protocol for fast DOM inspection, console capture, and local web app smoke testing. `Rust` `json` `headless`
 - **[BrowserSkill](https://github.com/Tencent/BrowserSkill)** - CLI and companion extension bridge allowing local coding agents to inspect and verify pages inside an existing developer browser session safely. `TS` `json` `non-interactive`
-- **[Firecrawl CLI](https://github.com/firecrawl/cli)** - Search the web and scrape pages as Markdown. Pass --jsonl --select title,url to firecrawl search to get one JSON line per result with just its title and URL. `TS` `json` `non-interactive`
+- **[Firecrawl CLI](https://github.com/firecrawl/cli)** - Search the web and scrape pages as Markdown. Pass --jsonl --select title,url to firecrawl search to get one JSON line per result with just its title and URL. `TS` `json` `non-interactive` `source-checked`
 - **[Lightpanda](https://github.com/lightpanda-io/browser)** - Headless browser written in Zig with instant startup and a fraction of Chromium's memory footprint, built for CDP automation and AI agent web tasks. `Zig` `headless` `token-lean`
 - **[Moli](https://github.com/lexmount/moli)** - Lightweight Rust headless browser runtime optimized for fast page loading, DOM serialization, and deterministic agent navigation. `Rust` `headless` `token-lean`
 - **[Obscura](https://github.com/h4ckf0r0day/obscura)** - Headless web engine built in Rust for structured document extraction and automated web workflow verification in agent pipelines. `Rust` `json` `headless`
@@ -73,14 +73,14 @@
 - **[OpenSERP](https://github.com/karust/openserp)** - Self-hosted multi-engine search CLI returning normalized JSON results across major search engines for agent research workflows. `Go` `json` `headless`
 - **[shot-scraper](https://github.com/simonw/shot-scraper)** - Playwright-backed CLI for automated web screenshots, accessibility tree dumps, and JavaScript DOM evaluations returned directly as structured JSON. `Python` `json` `headless`
 - **[Trafilatura](https://github.com/adbar/trafilatura)** - Extracts clean main-body Markdown, JSON, or XML from noisy HTML pages while stripping navigation boilerplate, ads, and script clutter. `Python` `json` `token-lean`
-- **[xh](https://github.com/ducaale/xh)** - Fast Rust HTTP client with intuitive JSON body shorthand, predictable non-TTY stdout behavior, and --check-status exit codes for API probing. `Rust` `json` `non-interactive`
+- **[xh](https://github.com/ducaale/xh)** - Fast Rust HTTP client with intuitive JSON body shorthand, predictable non-TTY stdout behavior, and --check-status exit codes for API probing. `Rust` `json` `non-interactive` `source-checked`
 
 ## Git、并行 Worktree 与代码托管流
 
 *面向多个并行 Coding Agent 的工作树隔离、无冲突暂存回退（jj undo）与字段级代码托管 CLI。*
 
-- **[Difftastic](https://github.com/Wilfred/difftastic)** - Tree-sitter structural diff CLI that compares code by syntax tree rather than line wrapping, isolating real semantic changes for review agents. `Rust` `json` `non-interactive`
-- **[GitHub CLI](https://github.com/cli/cli)** - Reference standard for agentic CLIs: pairs --json field masks with built-in --jq filtering across PRs, issues, workflow runs, and REST/GraphQL APIs. `gh` `Go` `json` `non-interactive`
+- **[Difftastic](https://github.com/Wilfred/difftastic)** - Tree-sitter structural diff CLI that compares code by syntax tree rather than line wrapping, isolating real semantic changes for review agents. `Rust` `json` `non-interactive` `source-checked`
+- **[GitHub CLI](https://github.com/cli/cli)** - Reference standard for agentic CLIs: pairs --json field masks with built-in --jq filtering across PRs, issues, workflow runs, and REST/GraphQL APIs. `gh` `Go` `json` `non-interactive` `source-checked`
 - **[GitLab CLI](https://gitlab.com/gitlab-org/cli)** - Official GitLab command-line tool supporting --output json merge request inspection, CI pipeline log retrieval, and non-interactive release automation. `glab` `Go` `json` `non-interactive`
 - **[Jujutsu (jj)](https://github.com/jj-vcs/jj)** - Git-compatible VCS where the working copy is automatically a commit, rebase conflicts never block commands, and every action is reversible via jj undo. `jj` `Rust` `non-interactive` `dry-run`
 - **[parallel-code](https://github.com/johannesjo/parallel-code)** - Spawns isolated Git worktrees for concurrent Claude Code, Codex, and Copilot runs and aggregates per-branch diffs for side-by-side comparison. `TS` `non-interactive` `headless`
@@ -95,7 +95,7 @@
 - **[Cloudflare Wrangler](https://github.com/cloudflare/workers-sdk)** - Official CLI for developing, dry-run validating, deploying, and tailing structured JSON logs across Cloudflare Workers, D1, R2, and KV. `wrangler` `TS` `json` `non-interactive`
 - **[Dagger](https://github.com/dagger/dagger)** - Containerized programmable CI/CD engine that runs identical build and test DAGs locally and in CI with caching and structured telemetry. `Go` `json` `non-interactive`
 - **[flyctl](https://github.com/superfly/flyctl)** - Fly.io deployment and machine management CLI offering --json status outputs, non-interactive app releases, and ephemeral sandbox machines. `Go` `json` `non-interactive`
-- **[JOps for Jenkins](https://github.com/PerrinYong/jops-for-jenkins)** - Agent-first Go CLI and multi-runtime SKILL.md for Jenkins CI/CD: correlates queued builds, diagnoses stage/test failures, diffs job XML, and verifies artifacts. `Go` `json` `non-interactive`
+- **[JOps for Jenkins](https://github.com/PerrinYong/jops-for-jenkins)** - Agent-first Go CLI and multi-runtime SKILL.md for Jenkins CI/CD: correlates queued builds, diagnoses stage/test failures, diffs job XML, and verifies artifacts. `Go` `json` `non-interactive` `source-checked`
 - **[Railway CLI](https://github.com/railwayapp/cli)** - Deploys services, inspects environment variables, and streams build or runtime logs with --json formatting for full-stack agent deployments. `Rust` `json` `non-interactive`
 - **[Revyl CLI](https://github.com/RevylAI/revyl-cli)** - Provisions cloud iOS simulators and Android emulators from the terminal so coding agents can build, install, and verify mobile apps headlessly. `Go` `json` `headless`
 - **[Stern](https://github.com/stern/stern)** - Tails logs across multiple Kubernetes pods and containers by regex or label selector with --output json and bounded time windows. `Go` `json` `non-interactive`
@@ -107,16 +107,16 @@
 *免桌面 GUI 直接编辑 Office 文档、查询 CSV/Parquet/SQLite、全文检索大数据集与 Schema 演进。*
 
 - **[Atlas](https://github.com/ariga/atlas)** - Declarative database schema management CLI supporting schema inspection, migration linting, --dry-run plans, and custom JSON template formatting. `Go` `json` `non-interactive`
-- **[DuckDB CLI](https://github.com/duckdb/duckdb)** - In-process SQL OLAP binary that queries local or remote Parquet, CSV, JSON, and SQLite files directly in one-liners with -json and -markdown modes. `C++` `json` `non-interactive`
+- **[DuckDB CLI](https://github.com/duckdb/duckdb)** - In-process SQL OLAP binary that queries local or remote Parquet, CSV, JSON, and SQLite files directly in one-liners with -json and -markdown modes. `C++` `json` `non-interactive` `source-checked`
 - **[Google Workspace CLI](https://github.com/googleworkspace/cli)** - Discovery-driven CLI for Gmail, Drive, Docs, Sheets, and Calendar emitting structured JSON payloads with --dry-run support and bundled SKILL.md recipes. `gws` `Rust` `json` `non-interactive`
 - **[jq](https://github.com/jqlang/jq)** - Zero-overhead JSON stream processor that lets agents slice, reshape, and aggregate exact fields before data enters the LLM context window. `C` `json` `non-interactive`
 - **[Leviathan](https://github.com/elstongun/leviathan)** - Single-binary full-text search index over JSONL, CSV, and SQLite exports returning compact source-cited result cards instead of grepping raw datasets. `Rust` `token-lean` `non-interactive`
 - **[Neon CLI](https://github.com/neondatabase/neonctl)** - Creates and tears down instant copy-on-write Postgres database branches with --output json so coding agents can test migrations in isolation. `neonctl` `TS` `json` `non-interactive`
 - **[OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)** - Headless Office document engine built for AI agents to inspect, edit, query, and validate Word, Excel, and PowerPoint files without desktop GUI apps. `C#` `json` `non-interactive`
 - **[qsv](https://github.com/dathere/qsv)** - High-speed tabular CSV/TSV data-wrangling CLI featuring deterministic stats, schema inference, SQL querying, and JSON metadata summaries. `Rust` `json` `non-interactive`
-- **[sqlite-utils](https://github.com/simonw/sqlite-utils)** - Ergonomic CLI for inspecting SQLite schemas, upserting JSON/CSV streams, running full-text searches, and exporting compact JSON rows. `Python` `json` `non-interactive`
+- **[sqlite-utils](https://github.com/simonw/sqlite-utils)** - Ergonomic CLI for inspecting SQLite schemas, upserting JSON/CSV streams, running full-text searches, and exporting compact JSON rows. `Python` `json` `non-interactive` `source-checked`
 - **[Supabase CLI](https://github.com/supabase/cli)** - Manages local Postgres stacks, TypeScript type generation, database diffs, and Edge Function deployments with machine-readable --output json flags. `Go` `json` `non-interactive`
-- **[yq](https://github.com/mikefarah/yq)** - Portable jq-style processor for YAML, JSON, TOML, XML, and INI configuration files enabling deterministic in-place config mutations without formatting drift. `Go` `json` `non-interactive`
+- **[yq](https://github.com/mikefarah/yq)** - Portable jq-style processor for YAML, JSON, TOML, XML, and INI configuration files enabling deterministic in-place config mutations without formatting drift. `Go` `json` `non-interactive` `source-checked`
 
 ## 无头 3D、排版、架构图与视觉审计引擎
 
@@ -124,31 +124,31 @@
 
 - **[Baku](https://github.com/anomalyco/baku)** - Warm-daemon headless Blender CLI evaluating confined scene scripts with exact snapshots, deterministic rollback, and bundled agent skill definitions. `Rust` `headless` `dry-run`
 - **[Bonedry](https://github.com/wrong-nebula/bonedry)** - Pure-Rust headless skeletal rigging, inverse kinematics, and procedural animation engine built for programmatic consumption by AI agents. `Rust` `headless` `non-interactive`
-- **[D2](https://github.com/d2lang/d2)** - Declarative diagram scripting CLI that compiles concise text topology definitions into deterministic SVG, PNG, or PDF architecture diagrams. `Go` `headless` `non-interactive`
-- **[mermaid-cli](https://github.com/mermaid-js/mermaid-cli)** - Compiles Mermaid Markdown blocks into validated SVG, PNG, or PDF artifacts from non-interactive agent documentation pipelines. `mmdc` `JS` `headless` `non-interactive`
+- **[D2](https://github.com/d2lang/d2)** - Declarative diagram scripting CLI that compiles concise text topology definitions into deterministic SVG, PNG, or PDF architecture diagrams. `Go` `headless` `non-interactive` `source-checked`
+- **[mermaid-cli](https://github.com/mermaid-js/mermaid-cli)** - Compiles Mermaid Markdown blocks into validated SVG, PNG, or PDF artifacts from non-interactive agent documentation pipelines. `mmdc` `JS` `headless` `non-interactive` `source-checked`
 - **[Multiplane](https://github.com/LBEILC/Multiplane)** - Local headless HTML-to-video rendering CLI where AI agents compose motion graphics as plain web pages driven by declarative JSON shot manifests. `JS` `json` `headless`
 - **[OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio)** - Headless video editing CLI a coding agent can use to trim and join local footage, add captions, and render MP4s, with JSON results on stdout. `ovs` `TS` `json` `non-interactive`
 - **[Sculta](https://github.com/wrong-nebula/sculta)** - 1.2 MB pure-Rust 3D modeling engine for AI agents featuring compact Sculta-Pipe syntax, watertight manifold checks, automatic transactional rollback, and GLB/STEP export. `Rust` `json` `headless`
-- **[Typst](https://github.com/typst/typst)** - Millisecond document typesetting CLI with clean markup and clear compiler error spans, replacing multi-pass LaTeX logs for agent-authored PDFs. `Rust` `headless` `non-interactive`
+- **[Typst](https://github.com/typst/typst)** - Millisecond document typesetting CLI with clean markup and clear compiler error spans, replacing multi-pass LaTeX logs for agent-authored PDFs. `Rust` `headless` `non-interactive` `source-checked`
 
 ## 静态验证、基准测试、安全与审计
 
 *输出 --json 与 --sarif 的静态规则扫描、统计级性能基准测试以及 SKILL.md 安全审计门禁。*
 
-- **[actionlint](https://github.com/rhysd/actionlint)** - Static checker for GitHub Actions workflows with -format '{{json .}}' output that catches expression type errors and invalid runner keys pre-push. `Go` `json` `non-interactive`
-- **[Biome](https://github.com/biomejs/biome)** - Unified web formatter and linter emitting --reporter=json diagnostics in milliseconds for tight TypeScript, JavaScript, and CSS agent edit loops. `Rust` `json` `non-interactive`
+- **[actionlint](https://github.com/rhysd/actionlint)** - Static checker for GitHub Actions workflows with -format '{{json .}}' output that catches expression type errors and invalid runner keys pre-push. `Go` `json` `non-interactive` `source-checked`
+- **[Biome](https://github.com/biomejs/biome)** - Unified web formatter and linter emitting --reporter=json diagnostics in milliseconds for tight TypeScript, JavaScript, and CSS agent edit loops. `Rust` `json` `non-interactive` `source-checked`
 - **[Fallow](https://github.com/fallow-rs/fallow)** - Rust static analyzer that detects dead code, unused exports, and orphaned files across TypeScript and JavaScript repositories after large agent refactors. `Rust` `json` `non-interactive`
 - **[fast-anything](https://github.com/EL4CTEO/fast-anything)** - Profiles performance bottlenecks, tests candidate optimizations inside an isolated copy, and produces reproducible timing proof diffs. `Rust` `json` `non-interactive`
-- **[Gitleaks](https://github.com/gitleaks/gitleaks)** - Scans working trees and Git commit history for hardcoded secrets with SARIF/JSON reports to block accidental credential leaks by autonomous agents. `Go` `json` `non-interactive`
+- **[Gitleaks](https://github.com/gitleaks/gitleaks)** - Scans working trees and Git commit history for hardcoded secrets with SARIF/JSON reports to block accidental credential leaks by autonomous agents. `Go` `json` `non-interactive` `source-checked`
 - **[Hurl](https://github.com/Orange-OpenSource/hurl)** - Runs chained HTTP requests and response assertions defined in concise plain-text files, giving agents deterministic API integration verification. `Rust` `json` `non-interactive`
-- **[hyperfine](https://github.com/sharkdp/hyperfine)** - Statistical command-line benchmark runner with warmup passes, cache-clearing hooks, and --export-json timing reports to prove performance gains. `Rust` `json` `non-interactive`
+- **[hyperfine](https://github.com/sharkdp/hyperfine)** - Statistical command-line benchmark runner with warmup passes, cache-clearing hooks, and --export-json timing reports to prove performance gains. `Rust` `json` `non-interactive` `source-checked`
 - **[jscpd](https://github.com/kucherenko/jscpd)** - Detects copy-pasted duplicate code blocks across 220+ languages with JSON and SARIF reporters to curb clone bloat in AI-authored pull requests. `Rust/TS` `json` `non-interactive`
 - **[Promptfoo](https://github.com/promptfoo/promptfoo)** - Local-first evaluation and red-teaming CLI for testing prompts, agent tool-call trajectories, and regression matrices with JSON/CI exit gates. `TS` `json` `non-interactive`
-- **[Ruff](https://github.com/astral-sh/ruff)** - Sub-100ms Python linter and formatter supporting --output-format json and --diff so coding agents self-correct imports, types, and style in one pass. `Rust` `json` `non-interactive`
-- **[Semgrep](https://github.com/semgrep/semgrep)** - Syntax-aware multi-language static analysis CLI outputting --json and --sarif findings with --autofix --dryrun patch previews for deterministic code checks. `Python` `json` `dry-run`
-- **[ShellCheck](https://github.com/koalaman/shellcheck)** - Static analysis CLI with --format=json that catches quoting bugs, word-splitting traps, and unsafe shell constructs in agent-generated scripts. `Haskell` `json` `non-interactive`
+- **[Ruff](https://github.com/astral-sh/ruff)** - Sub-100ms Python linter and formatter supporting --output-format json and --diff so coding agents self-correct imports, types, and style in one pass. `Rust` `json` `non-interactive` `benchmarked`
+- **[Semgrep](https://github.com/semgrep/semgrep)** - Syntax-aware multi-language static analysis CLI outputting --json and --sarif findings with --autofix --dryrun patch previews for deterministic code checks. `Python` `json` `dry-run` `source-checked`
+- **[ShellCheck](https://github.com/koalaman/shellcheck)** - Static analysis CLI with --format=json that catches quoting bugs, word-splitting traps, and unsafe shell constructs in agent-generated scripts. `Haskell` `json` `non-interactive` `source-checked`
 - **[SkillSpector](https://github.com/NVIDIA/SkillSpector)** - NVIDIA's hybrid AST, YARA, and semantic security scanner CLI (with SARIF output) that audits SKILL.md packages for prompt injection and data exfiltration. `Python` `json` `non-interactive`
-- **[Trivy](https://github.com/aquasecurity/trivy)** - Comprehensive security scanner CLI producing JSON, CycloneDX, and SARIF reports across filesystems, lockfiles, containers, and IaC configs. `Go` `json` `non-interactive`
+- **[Trivy](https://github.com/aquasecurity/trivy)** - Comprehensive security scanner CLI producing JSON, CycloneDX, and SARIF reports across filesystems, lockfiles, containers, and IaC configs. `Go` `json` `non-interactive` `source-checked`
 
 ## 规范与 Agent-First CLI 设计指南
 
@@ -158,6 +158,43 @@
 - **[AGENTS.md Specification](https://github.com/agentsmd/agents.md)** - Repository-level convention providing coding agents with exact build, test, lint, and architectural boundary commands alongside human READMEs. `token-lean`
 - **[Command Line Interface Guidelines (clig.dev)](https://github.com/cli-guidelines/cli-guidelines)** - Foundational guide covering Unix stdout/stderr separation, --json flags, environment variables, no-TTY detection, and predictable exit codes. `non-interactive`
 - **[llms.txt Specification](https://github.com/AnswerDotAI/llms-txt)** - Standardizes /llms.txt Markdown index files so CLI fetchers and coding agents retrieve concise documentation maps without HTML clutter. `token-lean`
+
+<details>
+<summary><strong>Copy-Paste Starter Commands (29 source-checked / benchmarked entries)</strong></summary>
+
+| Tool | Evidence | Example Command (from upstream docs or checked-in fixture) |
+| :--- | :--- | :--- |
+| **agnix** | `source-checked` | `agnix .` |
+| **jc (JSON Convert)** | `source-checked` | `jc dig example.com \| jq -r '.[].answer[].data'` |
+| **rtk (Rust Token Killer)** | `source-checked` | `rtk init -g --agent claude` |
+| **skills (Vercel Labs)** | `source-checked` | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code` |
+| **ast-grep** | `source-checked` | `ast-grep --pattern 'var code = $PATTERN' --rewrite 'let code = new $PATTERN' --lang ts` |
+| **fd** | `source-checked` | `fd -e h -e cpp -x clang-format -i` |
+| **Repomix** | `source-checked` | `repomix --include "src/**/*.ts,**/*.md"` |
+| **ripgrep** | `source-checked` | `rg --json pattern` |
+| **Tokei** | `source-checked` | `tokei ./foo --output json` |
+| **agent-browser** | `source-checked` | `npx agent-browser open example.com` |
+| **Firecrawl CLI** | `source-checked` | `firecrawl search "..." --jsonl --select title,url` |
+| **xh** | `source-checked` | `xh --check-status https://example.com` |
+| **Difftastic** | `source-checked` | `difft --check-only --exit-code before.js after.js` |
+| **GitHub CLI** | `source-checked` | `gh pr list --limit 20 --json number,title,state --jq '.[]'` |
+| **JOps for Jenkins** | `source-checked` | `jops run find --param BRANCH=main --param VERSION=1.2.0 team/app` |
+| **DuckDB CLI** | `source-checked` | `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"` |
+| **sqlite-utils** | `source-checked` | `sqlite-utils tables dogs.db --counts` |
+| **yq** | `source-checked` | `yq '.a.b[0].c' file.yaml` |
+| **D2** | `source-checked` | `d2 validate hello.d2 --json` |
+| **mermaid-cli** | `source-checked` | `mmdc -i input.mmd -o output.svg` |
+| **Typst** | `source-checked` | `typst compile path/to/source.typ path/to/output.pdf` |
+| **actionlint** | `source-checked` | `actionlint -format '{{json .}}'` |
+| **Biome** | `source-checked` | `npx @biomejs/biome ci` |
+| **Gitleaks** | `source-checked` | `gitleaks dir ~/leaky-repo/ --report-path report.json --report-format json` |
+| **hyperfine** | `source-checked` | `hyperfine --runs 5 'sleep 0.3'` |
+| **Ruff** | `benchmarked` | `ruff check --output-format json --select F401,F821 -` |
+| **Semgrep** | `source-checked` | `semgrep -e '$X == $X' --lang=py path/to/src` |
+| **ShellCheck** | `source-checked` | `shellcheck myscripts/*.sh` |
+| **Trivy** | `source-checked` | `trivy fs --scanners vuln,secret,misconfig myproject/` |
+
+</details>
 
 ---
 

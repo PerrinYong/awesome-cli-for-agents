@@ -61,16 +61,24 @@ def check_item(item: dict, token: str, cutoff_iso: str) -> str | None:
             except Exception:
                 return None
 
-    # Non-GitHub specification/doc URLs
+    # Non-GitHub specification/doc URLs (flag 301/308 permanent redirects too)
+    class _NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    opener = urllib.request.build_opener(_NoRedirect)
     req = urllib.request.Request(
         url,
         headers={"User-Agent": "Mozilla/5.0 (compatible; awesome-cli-for-agents-health-patrol/1.0)"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with opener.open(req, timeout=15) as resp:
             if resp.status >= 400:
                 return f"**[{name}]({url})** returned HTTP `{resp.status}`."
     except urllib.error.HTTPError as exc:
+        if exc.code in (301, 308):
+            loc = exc.headers.get("Location", "")
+            return f"**[{name}]({url})** returned permanent redirect HTTP `{exc.code}` -> `{loc}`."
         if exc.code in (404, 410):
             return f"**[{name}]({url})** returned HTTP `{exc.code}`."
     except Exception:
