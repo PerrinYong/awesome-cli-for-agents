@@ -5,8 +5,16 @@
   <link href="https://perrinyong.github.io/awesome-cli-for-agents/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://perrinyong.github.io/awesome-cli-for-agents/" rel="alternate" type="text/html"/>
   <id>https://perrinyong.github.io/awesome-cli-for-agents/</id>
-  <updated>2026-12-27T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <author><name>Perrin Yong &amp; Contributors</name></author>
+  <entry>
+    <title>OrkasVideoStudio</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-orkasvideostudio" rel="alternate" type="text/html"/>
+    <link href="https://github.com/Orkas-AI/Orkas-VideoStudio" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-orkasvideostudio</id>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · TypeScript · json, non-interactive, headless] Headless video editing CLI a coding agent can use to trim and join local footage, add captions, and render MP4s, with JSON results on stdout. Upstream: https://github.com/Orkas-AI/Orkas-VideoStudio</summary>
+  </entry>
   <entry>
     <title>Zipline CLI</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-zipline-cli" rel="alternate" type="text/html"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-projectatlas</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · Rust · json, token-lean, single-binary] Builds a compact local repository map so coding agents can locate entrypoints and symbol owners while opening minimal files. Upstream: https://github.com/styler-ai/ProjectAtlas</summary>
-  </entry>
-  <entry>
-    <title>ProfileCraft</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-profilecraft" rel="alternate" type="text/html"/>
-    <link href="https://github.com/PerrinYong/profile-craft" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-profilecraft</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · Python/Node · json, headless, dry-run, skill-md] CLI and SKILL.md toolkit that audits GitHub Profile READMEs and renders 4-mode (Desktop/Mobile x Dark/Light) Playwright screenshots with overflow and broken-image checks. Upstream: https://github.com/PerrinYong/profile-craft</summary>
   </entry>
 </feed>
