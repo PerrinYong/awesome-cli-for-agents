@@ -26,8 +26,8 @@ git --no-pager log -n 15 --oneline
 # Code search: cap matches and avoid ANSI/pager noise
 rg --no-heading --line-number --max-count 5 --max-columns 200 "pattern" path/
 
-# Lint (Ruff): project only location + rule + message (keeps exit code via jq pipe)
-ruff check --output-format json . | jq -c '[.[] | {file:.filename,line:.location.row,col:.location.column,code,message}]'
+# Lint (Ruff): project diagnostics and fail if Ruff or jq fails (Bash)
+(set -o pipefail; ruff check --output-format json . | jq -c '[.[] | {file:.filename,line:.location.row,col:.location.column,code,message}]')
 
 # Tests (pytest): drop passing test lines and shorten tracebacks
 pytest -q --tb=short --no-header -p no:cacheprovider
