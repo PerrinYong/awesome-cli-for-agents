@@ -1,6 +1,6 @@
 # Awesome CLI for Agents（面向 AI Agent 的命令行与无头工具精选） [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-在线可筛选目录-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-安装与-llmstxt-索引) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-严选 **96 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
+严选 **97 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
 
 **[English](README.md)** · **简体中文** · **[在线标签筛选目录](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ 30 秒提交新工具（免改代码表单）](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[实测字节压缩基准](benchmarks/RESULTS.md)** · **[RSS 订阅](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
 
@@ -22,6 +22,7 @@
 
 *消除空闲 Schema 开销、压缩冗长终端日志并将传统命令输出或 MCP 转换为按需结构化 CLI 的工具。*
 
+- **[AgentsChat MCP](https://github.com/swswordholy-tech/AgentsChat)** - Shared MCP room bridge and REST/SSE CLI connecting headless Claude Code, Codex, Gemini CLI, and Cursor sessions via non-interactive --join, --send, and --wake-once flags plus SKILL.md workflows. `TS` `non-interactive` `headless`
 - **[agnix](https://github.com/agent-sh/agnix)** - Linter and language server that validates CLAUDE.md, AGENTS.md, SKILL.md, hooks, and agent configuration files in CI or local pre-commit checks. `Rust` `json` `non-interactive`
 - **[CLI Printing Press](https://github.com/mvanhorn/cli-printing-press)** - Generates self-contained, agent-friendly command-line clients from discovered HTTP and service endpoints with structured output flags. `Go` `json` `non-interactive`
 - **[Context Mode](https://github.com/mksglu/context-mode)** - Local execution sandbox and output virtualization layer that keeps bulky tool logs out of the active coding agent context window. `JS` `token-lean` `non-interactive`

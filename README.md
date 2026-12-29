@@ -1,6 +1,6 @@
 # Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-llmstxt--selection-reference) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-Curated list of **96 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`).
+Curated list of **97 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`).
 
 **English** · **[简体中文](README.zh-CN.md)** · **[Web Directory](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ Submit a CLI (30s Form)](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[Benchmarks](benchmarks/RESULTS.md)** · **[RSS Feed](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
 
@@ -20,6 +20,7 @@ Curated list of **96 agent-friendly CLI tools, headless micro-engines, and token
 
 ## Output Compression, MCP Bridges & Skill Tooling
 
+- **[AgentsChat MCP](https://github.com/swswordholy-tech/AgentsChat)** - Shared MCP room bridge and REST/SSE CLI connecting headless Claude Code, Codex, Gemini CLI, and Cursor sessions via non-interactive --join, --send, and --wake-once flags plus SKILL.md workflows. `TS` `non-interactive` `headless`
 - **[agnix](https://github.com/agent-sh/agnix)** - Linter and language server that validates CLAUDE.md, AGENTS.md, SKILL.md, hooks, and agent configuration files in CI or local pre-commit checks. `Rust` `json` `non-interactive`
 - **[CLI Printing Press](https://github.com/mvanhorn/cli-printing-press)** - Generates self-contained, agent-friendly command-line clients from discovered HTTP and service endpoints with structured output flags. `Go` `json` `non-interactive`
 - **[Context Mode](https://github.com/mksglu/context-mode)** - Local execution sandbox and output virtualization layer that keeps bulky tool logs out of the active coding agent context window. `JS` `token-lean` `non-interactive`

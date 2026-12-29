@@ -6,6 +6,19 @@
       "summary": "Shell proxies, JSON converters, MCP-to-CLI compilers, and SKILL.md validators that eliminate idle schema bloat and keep verbose terminal output out of the context window.",
       "items": [
         {
+          "name": "AgentsChat MCP",
+          "url": "https://github.com/swswordholy-tech/AgentsChat",
+          "command": "agentschat-mcp",
+          "language": "TypeScript",
+          "traits": [
+            "non-interactive",
+            "headless",
+            "skill-md"
+          ],
+          "description": "Shared MCP room bridge and REST/SSE CLI connecting headless Claude Code, Codex, Gemini CLI, and Cursor sessions via non-interactive --join, --send, and --wake-once flags plus SKILL.md workflows.",
+          "added": "2026-12-29"
+        },
+        {
           "name": "agnix",
           "url": "https://github.com/agent-sh/agnix",
           "command": "agnix",
