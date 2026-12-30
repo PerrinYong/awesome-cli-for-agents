@@ -1,6 +1,6 @@
 # Awesome CLI for Agents
 
-> 95 entries covering CLI tools, headless engines and design guides for coding agents.
+> 96 entries covering CLI tools, headless engines and design guides for coding agents.
 
 Repository: https://github.com/PerrinYong/awesome-cli-for-agents
 Web Directory: https://perrinyong.github.io/awesome-cli-for-agents/
@@ -82,6 +82,7 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 
 ## Databases, Office Docs, Workspace & Structured Data
 
+- [Agentkit](https://github.com/agikits/agentkit-cli) (`agentkit`) [TypeScript; json, headless; source-checked]: List knowledge sources for a configured Agentkit chatbot with paginated JSON output. Requires workspace authentication. | cmd: `agentkit sources list --limit 10 --json`
 - [Atlas](https://github.com/ariga/atlas) (`atlas`) [Go; json, non-interactive, dry-run, single-binary; source-checked]: Inspect database schemas, lint migrations and preview planned changes before applying them. | cmd: `atlas schema inspect -u "postgres://localhost:5432/mydb"`
 - [DuckDB CLI](https://github.com/duckdb/duckdb) (`duckdb`) [C++; json, non-interactive, token-lean, single-binary; source-checked]: Query Parquet, CSV and JSON files directly with SQL and return rows as JSON. | cmd: `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"`
 - [Google Workspace CLI](https://github.com/googleworkspace/cli) (`gws`) [Rust; json, non-interactive, dry-run, skill-md; source-checked]: Use the community gws client to query Drive, Gmail and Sheets and preview supported changes. | cmd: `gws drive files list --params '{"pageSize": 5}'`

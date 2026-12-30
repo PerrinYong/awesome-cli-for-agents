@@ -1027,6 +1027,22 @@
       "summary": "Schema-as-code database CLIs, branchable Postgres tools, headless Office/Workspace suites, and columnar query engines.",
       "items": [
         {
+          "name": "Agentkit",
+          "url": "https://github.com/agikits/agentkit-cli",
+          "command": "agentkit",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "headless"
+          ],
+          "description": "List knowledge sources for a configured Agentkit chatbot with paginated JSON output. Requires workspace authentication.",
+          "added": "2026-12-30",
+          "description_zh": "登录 Agentkit 工作区并设置默认机器人后，分页查询其知识库来源，以 JSON 返回结果。",
+          "example": "agentkit sources list --limit 10 --json",
+          "checked": "2026-12-30",
+          "evidence": "source-checked"
+        },
+        {
           "name": "Atlas",
           "url": "https://github.com/ariga/atlas",
           "command": "atlas",

@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · **English** · [简体中文](README.zh-CN.md)
 
-**91 tools, 4 guides, 70 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
+**92 tools, 4 guides, 71 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
 
 **[Search and filter](https://perrinyong.github.io/awesome-cli-for-agents/)** · [Use with an agent](#use-with-an-agent) · [Benchmarks](benchmarks/RESULTS.md) · [Submit a tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -17,7 +17,7 @@ Filter by  [Structured output](https://perrinyong.github.io/awesome-cli-for-agen
 | [Inspect pages and automate browsers](#headless-browsers-web-extraction--desktop-control) | `agent-browser` · `bsk` · `xh` | 14 |
 | [Review PRs and manage worktrees](#git-worktrees--code-forge-workflows) | `gh` · `glab` · `wt` | 6 |
 | [Diagnose CI and deployments](#cicd-cloud--devops-operations) | `act` · `fly` · `stern` | 10 |
-| [Query data and edit documents](#databases-office-docs-workspace--structured-data) | `duckdb` · `jq` · `officecli` | 11 |
+| [Query data and edit documents](#databases-office-docs-workspace--structured-data) | `duckdb` · `jq` · `officecli` | 12 |
 | [Render diagrams, video and 3D models](#headless-3d-typesetting-diagrams--visual-audit-engines) | `d2` · `ovs` · `typst` | 9 |
 | [Lint, test and benchmark](#verification-benchmarks-security--static-analysis) | `hyperfine` · `ruff` · `shellcheck` | 14 |
 | [Design CLIs and write agent instructions](#specifications--agent-first-cli-design-guides) | `Agent Skills` · `AGENTS.md` | 4 |
@@ -202,6 +202,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 
 | Project | What it does | Evidence |
 | :--- | :--- | :--- |
+| [Agentkit](https://github.com/agikits/agentkit-cli) | List knowledge sources for a configured Agentkit chatbot with paginated JSON output. Requires workspace authentication. | Upstream |
 | [Atlas](https://github.com/ariga/atlas) | Inspect database schemas, lint migrations and preview planned changes before applying them. | Upstream |
 | [DuckDB CLI](https://github.com/duckdb/duckdb) | Query Parquet, CSV and JSON files directly with SQL and return rows as JSON. | Upstream |
 | [Google Workspace CLI](https://github.com/googleworkspace/cli) | Use the community gws client to query Drive, Gmail and Sheets and preview supported changes. | Upstream |
@@ -215,10 +216,11 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [yq](https://github.com/mikefarah/yq) | Query and edit YAML, JSON, TOML and XML files with jq-style expressions. | Upstream |
 
 <details>
-<summary>Show 8 command examples</summary>
+<summary>Show 9 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
+| Agentkit | `agentkit sources list --limit 10 --json` |
 | Atlas | `atlas schema inspect -u "postgres://localhost:5432/mydb"` |
 | DuckDB CLI | `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"` |
 | Google Workspace CLI | `gws drive files list --params '{"pageSize": 5}'` |

@@ -5,8 +5,16 @@
   <link href="https://perrinyong.github.io/awesome-cli-for-agents/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://perrinyong.github.io/awesome-cli-for-agents/" rel="alternate" type="text/html"/>
   <id>https://perrinyong.github.io/awesome-cli-for-agents/</id>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2026-12-30T00:00:00Z</updated>
   <author><name>Perrin Yong &amp; Contributors</name></author>
+  <entry>
+    <title>Agentkit</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-agentkit" rel="alternate" type="text/html"/>
+    <link href="https://github.com/agikits/agentkit-cli" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-agentkit</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · TypeScript · json, headless] List knowledge sources for a configured Agentkit chatbot with paginated JSON output. Requires workspace authentication. Upstream: https://github.com/agikits/agentkit-cli</summary>
+  </entry>
   <entry>
     <title>TabRetake</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-tabretake" rel="alternate" type="text/html"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-promptfoo</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · TypeScript · json, non-interactive, headless] Run prompt and agent regression cases against expected results in CI. Upstream: https://github.com/promptfoo/promptfoo</summary>
-  </entry>
-  <entry>
-    <title>ProjectAtlas</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-projectatlas" rel="alternate" type="text/html"/>
-    <link href="https://github.com/styler-ai/ProjectAtlas" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-projectatlas</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · Rust · json, token-lean, single-binary] Query a local map of files and symbols. This atlas binary shares its name with the database tool. Upstream: https://github.com/styler-ai/ProjectAtlas</summary>
   </entry>
 </feed>
