@@ -1,280 +1,337 @@
-# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-llmstxt--selection-reference) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
+# Awesome CLI for Agents
 
-Curated list of **97 agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`).
+[![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · **English** · [简体中文](README.zh-CN.md)
 
-**English** · **[简体中文](README.zh-CN.md)** · **[Web Directory](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ Submit a CLI (30s Form)](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[Benchmarks](benchmarks/RESULTS.md)** · **[RSS Feed](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
+**91 tools, 4 guides, 70 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
 
-> Bookmark this list with a ⭐ **[Star](https://github.com/PerrinYong/awesome-cli-for-agents)** so you can grab the right agent-first CLI whenever you wire up a new workflow.
+**[Search and filter](https://perrinyong.github.io/awesome-cli-for-agents/)** · [Use with an agent](#use-with-an-agent) · [Benchmarks](benchmarks/RESULTS.md) · [Submit a tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
-## Contents
+## Find a tool
 
-- [Output Compression, MCP Bridges & Skill Tooling](#output-compression-mcp-bridges--skill-tooling)
-- [Codebase Packing, Knowledge Graphs & Structural Search](#codebase-packing-knowledge-graphs--structural-search)
-- [Headless Browsers, Web Extraction & Desktop Control](#headless-browsers-web-extraction--desktop-control)
-- [Git, Worktrees & Code Forge Workflows](#git-worktrees--code-forge-workflows)
-- [CI/CD, Cloud & DevOps Operations](#cicd-cloud--devops-operations)
-- [Databases, Office Docs, Workspace & Structured Data](#databases-office-docs-workspace--structured-data)
-- [Headless 3D, Typesetting, Diagrams & Visual Audit Engines](#headless-3d-typesetting-diagrams--visual-audit-engines)
-- [Verification, Benchmarks, Security & Static Analysis](#verification-benchmarks-security--static-analysis)
-- [Specifications & Agent-First CLI Design Guides](#specifications--agent-first-cli-design-guides)
+Filter by  [Structured output](https://perrinyong.github.io/awesome-cli-for-agents/?trait=json) · [Non-interactive](https://perrinyong.github.io/awesome-cli-for-agents/?trait=non-interactive) · [Compact output](https://perrinyong.github.io/awesome-cli-for-agents/?trait=token-lean) · [Dry run or preview](https://perrinyong.github.io/awesome-cli-for-agents/?trait=dry-run) · [Headless](https://perrinyong.github.io/awesome-cli-for-agents/?trait=headless)
+
+| Task | Examples | Entries |
+| :--- | :--- | ---: |
+| [Trim logs and manage skills](#output-compression-mcp-bridges--skill-tooling) | `jc` · `rtk` · `npx skills` | 12 |
+| [Search and map a codebase](#codebase-packing-knowledge-graphs--structural-search) | `ast-grep` · `repomix` · `rg` | 15 |
+| [Inspect pages and automate browsers](#headless-browsers-web-extraction--desktop-control) | `agent-browser` · `bsk` · `xh` | 14 |
+| [Review PRs and manage worktrees](#git-worktrees--code-forge-workflows) | `gh` · `glab` · `wt` | 6 |
+| [Diagnose CI and deployments](#cicd-cloud--devops-operations) | `act` · `fly` · `stern` | 10 |
+| [Query data and edit documents](#databases-office-docs-workspace--structured-data) | `duckdb` · `jq` · `officecli` | 11 |
+| [Render diagrams, video and 3D models](#headless-3d-typesetting-diagrams--visual-audit-engines) | `d2` · `ovs` · `typst` | 9 |
+| [Lint, test and benchmark](#verification-benchmarks-security--static-analysis) | `hyperfine` · `ruff` · `shellcheck` | 14 |
+| [Design CLIs and write agent instructions](#specifications--agent-first-cli-design-guides) | `Agent Skills` · `AGENTS.md` | 4 |
+
+**Evidence** · **Link** means we checked the project page. **Upstream** means we compared usage with docs, source or help. **Fixture** links to a reproducible measurement for one task.
+
+Expand the examples under each workflow. Check prerequisites, replace sample paths and review file writes or remote calls before running.
 
 ## Output Compression, MCP Bridges & Skill Tooling
 
-- **[agnix](https://github.com/agent-sh/agnix)** - Linter and language server that validates CLAUDE.md, AGENTS.md, SKILL.md, hooks, and agent configuration files in CI or local pre-commit checks. `Rust` `json` `non-interactive` `source-checked`
-- **[CLI Printing Press](https://github.com/mvanhorn/cli-printing-press)** - Generates self-contained, agent-friendly command-line clients from discovered HTTP and service endpoints with structured output flags. `Go` `json` `non-interactive`
-- **[Context Mode](https://github.com/mksglu/context-mode)** - Local execution sandbox and output virtualization layer that keeps bulky tool logs out of the active coding agent context window. `JS` `token-lean` `non-interactive`
-- **[jc (JSON Convert)](https://github.com/kellyjonbrazil/jc)** - Converts text output from over 100 classic Unix commands (such as dig, df, ps, netstat, and systemctl) into typed JSON for reliable agent parsing. `Python` `json` `non-interactive` `source-checked`
-- **[KITE](https://github.com/memoket/memoket-kite)** - Local symbolic memory CLI storing source-cited project facts across Claude Code and Codex via kite remember and kite recall --json with per-project access rules. `Python` `json` `non-interactive`
-- **[llm](https://github.com/simonw/llm)** - Composable Unix command-line utility for piping stdin through local or remote models, extracting structured JSON schemas, and logging runs to SQLite. `Python` `json` `non-interactive` `source-checked`
-- **[MCPorter](https://github.com/openclaw/mcporter)** - Compiles and wraps MCP servers into standalone CLIs or lean TypeScript calls so agents invoke tools on demand without preloading full schemas. `TS` `json` `token-lean` `source-checked`
-- **[Ratchet](https://github.com/itsthecsguy/ratchet)** - Turns prose rules inside CLAUDE.md, AGENTS.md, and SKILL.md into deterministic, statically checked guardrails with clear exit codes. `Rust` `non-interactive` `dry-run` `source-checked`
-- **[rtk (Rust Token Killer)](https://github.com/rtk-ai/rtk)** - Transparent CLI proxy that intercepts noisy developer commands (git diff, cargo test, npm test) and cuts LLM output token consumption by 60 to 90 percent. `Rust` `token-lean` `non-interactive` `source-checked`
-- **[skills (Vercel Labs)](https://github.com/vercel-labs/skills)** - Open package manager CLI for installing, updating, and sharing portable SKILL.md bundles across Claude Code, Codex, Cursor, OpenCode, and Gemini CLI. `npx skills` `TS` `non-interactive` `skill-md` `source-checked`
-- **[TokenJuice](https://github.com/vincentkoc/tokenjuice)** - Compacts repetitive log lines, stack traces, and verbose build outputs in terminal-heavy coding agent workflows before they hit the prompt. `TS` `token-lean` `non-interactive` `source-checked`
-- **[x-cmd](https://github.com/x-cmd/x-cmd)** - Lightweight modular POSIX shell toolkit providing hundreds of zero-bloat CLI wrappers, JSON/YAML filters, and portable environment bootstrappers for agents. `POSIX/Awk` `json` `non-interactive`
+| Project | What it does | Evidence |
+| :--- | :--- | :--- |
+| [agnix](https://github.com/agent-sh/agnix) | Check agent instructions, hooks and skill files for configuration errors before committing. | Upstream |
+| [CLI Printing Press](https://github.com/mvanhorn/cli-printing-press) | Generate a CLI for a web API with JSON output, field selection and dry runs. | Link |
+| [Context Mode](https://github.com/mksglu/context-mode) | Run commands in a sandbox and search their output without loading the full log into context. | Link |
+| [jc (JSON Convert)](https://github.com/kellyjonbrazil/jc) | Convert output from commands such as dig, df and ps into typed JSON records. | Upstream |
+| [KITE](https://github.com/memoket/memoket-kite) | Store project decisions locally and inspect which memories an agent retrieved with JSON receipts. | Upstream |
+| [llm](https://github.com/simonw/llm) | Pipe input to local or hosted language models and log prompts and responses in SQLite. | Upstream |
+| [MCPorter](https://github.com/openclaw/mcporter) | Call an MCP tool from the shell or generate a standalone CLI for a server. | Upstream |
+| [Ratchet](https://github.com/itsthecsguy/ratchet) | Lint rules in CLAUDE.md, AGENTS.md and SKILL.md and report violations with exit codes. | Upstream |
+| [rtk (Rust Token Killer)](https://github.com/rtk-ai/rtk) | Condense Git diffs, build logs and test results before passing them to an agent. | Upstream |
+| [skills (Vercel Labs)](https://github.com/vercel-labs/skills) | List, install and update SKILL.md packages across coding agents. | Upstream |
+| [TokenJuice](https://github.com/vincentkoc/tokenjuice) | Wrap a command to compact repeated log lines and stack traces in its output. | Upstream |
+| [x-cmd](https://github.com/x-cmd/x-cmd) | Use shell modules to run portable developer tools and filter JSON or YAML in pipelines. | Link |
+
+<details>
+<summary>Show 9 command examples</summary>
+
+| Tool | Example |
+| :--- | :--- |
+| agnix | `agnix .` |
+| jc (JSON Convert) | `jc dig example.com \| jq -r '.[].answer[].data'` |
+| KITE | `kite receipts --json` |
+| llm | `llm "extract text" -a scanned-document.jpg` |
+| MCPorter | `npx mcporter list https://mcp.context7.com/mcp --brief` |
+| Ratchet | `ratchet lint` |
+| rtk (Rust Token Killer) | `rtk git status` |
+| skills (Vercel Labs) | `npx skills list` |
+| TokenJuice | `tokenjuice wrap -- git status` |
+
+</details>
+
+[↑ Find a tool](#find-a-tool)
 
 ## Codebase Packing, Knowledge Graphs & Structural Search
 
-- **[AOCI Code](https://github.com/aoci-spec/aoci-code)** - Maintains a persistent, Git-versioned structural map of codebase modules and database schemas so coding agents skip redundant directory discovery. `Go` `json` `token-lean`
-- **[ast-grep](https://github.com/ast-grep/ast-grep)** - Tree-sitter powered CLI for syntax-aware code search, linting, and deterministic multi-file AST rewrites with --json output and non-interactive batch mode. `sg` `Rust` `json` `non-interactive` `source-checked`
-- **[CocoIndex Code](https://github.com/cocoindex-io/cocoindex-code)** - Embedded AST-based semantic and structural code search CLI that indexes local repositories without external vector database infrastructure. `Python` `json` `token-lean`
-- **[code-review-graph](https://github.com/tirth8205/code-review-graph)** - Local-first code intelligence graph CLI that maps symbol dependencies and blast radius across modified files for targeted agent reviews. `Python` `json` `token-lean` `source-checked`
-- **[code2prompt](https://github.com/mufeedvh/code2prompt)** - Packs source trees, git diffs, and filtered file globs into token-counted Markdown prompts using Handlebars templates and .gitignore rules. `Rust` `token-lean` `non-interactive` `source-checked`
-- **[fd](https://github.com/sharkdp/fd)** - Fast, gitignore-aware file discovery CLI with predictable flag syntax and parallel directory traversal that outperforms legacy find in agent loops. `Rust` `non-interactive` `token-lean` `source-checked`
-- **[GitIngest](https://github.com/coderamp-labs/gitingest)** - Extracts local directories or remote GitHub repositories into a clean directory tree and token-estimated text digest for rapid context ingestion. `Python` `token-lean` `non-interactive`
-- **[Graphify](https://github.com/Graphify-Labs/graphify)** - Compiles source code, SQL schemas, configuration files, and technical docs into a queryable knowledge graph CLI for cross-layer agent reasoning. `Python` `json` `token-lean`
-- **[OpenWiki](https://github.com/langchain-ai/openwiki)** - Generates and incrementally updates structured, agent-readable architecture documentation directly from repository source trees. `TS` `non-interactive` `token-lean`
-- **[ProjectAtlas](https://github.com/styler-ai/ProjectAtlas)** - Builds a compact local repository map so coding agents can locate entrypoints and symbol owners while opening minimal files. `Rust` `json` `token-lean`
-- **[Repomix](https://github.com/yamadashy/repomix)** - Packages repositories into XML, Markdown, or plain-text context bundles with per-file token accounting, Tree-sitter compression, and secret scanning. `TS` `token-lean` `non-interactive` `source-checked`
-- **[ripgrep](https://github.com/BurntSushi/ripgrep)** - Line-oriented regex search workhorse supporting --json NDJSON match events, gitignore filtering, and deterministic exit statuses. `rg` `Rust` `json` `non-interactive` `source-checked`
-- **[ripwire](https://github.com/redhat-et/ripwire)** - Zero-dependency C++23 context retrieval CLI engineered for coding agents to slice exact symbol definitions and call sites with minimal token waste. `C++` `json` `token-lean` `source-checked`
-- **[roam-code](https://github.com/Cranot/roam-code)** - Local code intelligence CLI for tracing callers, comparing symbol implementations, and verifying architectural boundaries during refactors. `Python` `json` `token-lean` `source-checked`
-- **[Tokei](https://github.com/XAMPPRocky/tokei)** - Fast multi-language code statistics CLI emitting --output json breakdowns of files, lines, code, and comments so agents size unfamiliar repos before packing. `Rust` `json` `token-lean` `source-checked`
-- **[Understand-Anything](https://github.com/KnowifyLab/Understand-Anything)** - Transforms unfamiliar repositories into navigable concept and dependency graphs that accelerate both human onboarding and agent localization. `TS` `json` `token-lean`
+| Project | What it does | Evidence |
+| :--- | :--- | :--- |
+| [AOCI Code](https://github.com/aoci-spec/aoci-code) | Track modules and database schemas in a Git-versioned map and check it for drift. | Upstream |
+| [ast-grep](https://github.com/ast-grep/ast-grep) | Find and rewrite syntax patterns across files using Tree-sitter and preview the matched code. | Upstream |
+| [CocoIndex Code](https://github.com/cocoindex-io/cocoindex-code) | Index a local repository for semantic code search and narrow results by path or language. | Upstream |
+| [code-review-graph](https://github.com/tirth8205/code-review-graph) | Trace dependencies from changed files to identify related code and tests for review. | Upstream |
+| [code2prompt](https://github.com/mufeedvh/code2prompt) | Turn selected files and Git diffs into a Markdown prompt with a token count. | Upstream |
+| [fd](https://github.com/sharkdp/fd) | Find files by name, type or extension while respecting Git ignore rules. | Upstream |
+| [GitIngest](https://github.com/coderamp-labs/gitingest) | Turn a local folder or GitHub repository into a directory tree and a plain-text digest. | Link |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | Build a queryable graph linking source code, SQL schemas, configuration and documentation. | Link |
+| [OpenWiki](https://github.com/langchain-ai/openwiki) | Generate architecture notes from a repository and refresh them as the code changes. | Link |
+| [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) | Query a local map of files and symbols. This atlas binary shares its name with the database tool. | Upstream |
+| [Repomix](https://github.com/yamadashy/repomix) | Bundle selected files as XML, Markdown or text with per-file token counts and secret checks. | Upstream |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) | Search file contents with regular expressions and stream matches as newline-delimited JSON. | Upstream |
+| [ripwire](https://github.com/redhat-et/ripwire) | Extract symbol definitions and call sites to review specific code paths without reading entire files. | Upstream |
+| [roam-code](https://github.com/Cranot/roam-code) | Trace callers, compare implementations and check architectural boundaries during refactoring. | Upstream |
+| [Tokei](https://github.com/XAMPPRocky/tokei) | Count files, code, comments and blank lines by language and export the totals as JSON. | Upstream |
+
+<details>
+<summary>Show 12 command examples</summary>
+
+| Tool | Example |
+| :--- | :--- |
+| AOCI Code | `aoci --repo . verify --json` |
+| ast-grep | `ast-grep --pattern 'var code = $PATTERN' --lang ts` |
+| CocoIndex Code | `ccc search "authentication logic"` |
+| code-review-graph | `code-review-graph build` |
+| code2prompt | `code2prompt path/to/project --output-file prompt.txt` |
+| fd | `fd -e md` |
+| ProjectAtlas | `atlas next "where is watch refresh implemented?"` |
+| Repomix | `repomix --include "src/**/*.ts,**/*.md"` |
+| ripgrep | `rg --json pattern .` |
+| ripwire | `ripwire . --test-gate` |
+| roam-code | `roam --json impact calculate_total` |
+| Tokei | `tokei ./foo --output json` |
+
+</details>
+
+[↑ Find a tool](#find-a-tool)
 
 ## Headless Browsers, Web Extraction & Desktop Control
 
-- **[agent-browser](https://github.com/vercel-labs/agent-browser)** - Vercel Labs browser automation CLI over Chrome DevTools Protocol that exposes compact accessibility-tree snapshots and deterministic @eN element references. `Rust` `json` `token-lean` `source-checked`
-- **[agent-desktop](https://github.com/vercel-labs/agent-desktop)** - Cross-platform native computer-use CLI exposing OS window trees, input actions, and screen captures through structured subcommands. `Rust` `json` `non-interactive` `source-checked`
-- **[Agent-Reach](https://github.com/Panniantong/Agent-Reach)** - Unified web reading and search CLI that fetches clean, token-budgeted threads and documentation from GitHub, Reddit, X, YouTube, and technical blogs. `Python` `json` `token-lean`
-- **[browser-control](https://github.com/keon/browser-control)** - Compact Rust CLI driving Chromium over raw Chrome DevTools Protocol for fast DOM inspection, console capture, and local web app smoke testing. `Rust` `json` `headless` `source-checked`
-- **[BrowserSkill](https://github.com/Tencent/BrowserSkill)** - CLI and companion extension bridge allowing local coding agents to inspect and verify pages inside an existing developer browser session safely. `TS` `json` `non-interactive`
-- **[Firecrawl CLI](https://github.com/firecrawl/cli)** - Search the web and scrape pages as Markdown. Pass --jsonl --select title,url to firecrawl search to get one JSON line per result with just its title and URL. `TS` `json` `non-interactive` `source-checked`
-- **[Lightpanda](https://github.com/lightpanda-io/browser)** - Headless browser written in Zig with instant startup and a fraction of Chromium's memory footprint, built for CDP automation and AI agent web tasks. `Zig` `headless` `token-lean` `source-checked`
-- **[Moli](https://github.com/lexmount/moli)** - Lightweight Rust headless browser runtime optimized for fast page loading, DOM serialization, and deterministic agent navigation. `Rust` `headless` `token-lean`
-- **[Obscura](https://github.com/h4ckf0r0day/obscura)** - Headless web engine built in Rust for structured document extraction and automated web workflow verification in agent pipelines. `Rust` `json` `headless`
-- **[OpenCLI](https://github.com/jackwener/OpenCLI)** - Turns web applications into declarative CLI subcommands with structured JSON outputs so coding agents interact via commands rather than raw DOM clicks. `JS` `json` `non-interactive` `source-checked`
-- **[OpenSERP](https://github.com/karust/openserp)** - Self-hosted multi-engine search CLI returning normalized JSON results across major search engines for agent research workflows. `Go` `json` `headless`
-- **[shot-scraper](https://github.com/simonw/shot-scraper)** - Playwright-backed CLI for automated web screenshots, accessibility tree dumps, and JavaScript DOM evaluations returned directly as structured JSON. `Python` `json` `headless`
-- **[Trafilatura](https://github.com/adbar/trafilatura)** - Extracts clean main-body Markdown, JSON, or XML from noisy HTML pages while stripping navigation boilerplate, ads, and script clutter. `Python` `json` `token-lean`
-- **[xh](https://github.com/ducaale/xh)** - Fast Rust HTTP client with intuitive JSON body shorthand, predictable non-TTY stdout behavior, and --check-status exit codes for API probing. `Rust` `json` `non-interactive` `source-checked`
+| Project | What it does | Evidence |
+| :--- | :--- | :--- |
+| [agent-browser](https://github.com/vercel-labs/agent-browser) | Take accessibility snapshots and act on element references in a browser session. | Upstream |
+| [agent-desktop](https://github.com/vercel-labs/agent-desktop) | Inspect application windows, capture screenshots and send input using native desktop controls. | Upstream |
+| [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | Search supported platforms and route a URL to the appropriate reader from one CLI. | Upstream |
+| [browser-control](https://github.com/keon/browser-control) | Inspect Chromium page structure and capture console messages through the DevTools Protocol. | Upstream |
+| [BrowserSkill](https://github.com/Tencent/BrowserSkill) | Use a browser extension to inspect an existing session and correlate page actions with network requests. | Upstream |
+| [Firecrawl CLI](https://github.com/firecrawl/cli) | Fetch pages as Markdown or select specific search result fields for JSON Lines output. | Upstream |
+| [Lightpanda](https://github.com/lightpanda-io/browser) | Run browser scripts in a headless engine that supports the Chrome DevTools Protocol. | Upstream |
+| [Moli](https://github.com/lexmount/moli) | Load pages without a GUI and export the rendered content as HTML or Markdown. | Link |
+| [Obscura](https://github.com/h4ckf0r0day/obscura) | Run JavaScript in a headless browser and extract structured content from the resulting page. | Link |
+| [OpenCLI](https://github.com/jackwener/OpenCLI) | Use site-specific commands to query web applications and return structured results. | Upstream |
+| [OpenSERP](https://github.com/karust/openserp) | Query multiple search engines from a terminal or a self-hosted API with a common result format. | Link |
+| [shot-scraper](https://github.com/simonw/shot-scraper) | Capture screenshots or evaluate JavaScript against a page with Playwright. | Link |
+| [Trafilatura](https://github.com/adbar/trafilatura) | Extract article text and metadata from HTML and export Markdown, JSON or XML. | Link |
+| [xh](https://github.com/ducaale/xh) | Send HTTP requests with JSON bodies and use --check-status to signal HTTP errors to scripts. | Upstream |
+
+<details>
+<summary>Show 9 command examples</summary>
+
+| Tool | Example |
+| :--- | :--- |
+| agent-browser | `npx agent-browser open example.com` |
+| agent-desktop | `agent-desktop snapshot --app Finder -i` |
+| Agent-Reach | `agent-reach channels` |
+| browser-control | `browser-control snapshot` |
+| BrowserSkill | `bsk doctor` |
+| Firecrawl CLI | `firecrawl search "..." --jsonl --select title,url` |
+| Lightpanda | `./lightpanda run session.js` |
+| OpenCLI | `opencli list --site github` |
+| xh | `xh --check-status https://example.com` |
+
+</details>
+
+[↑ Find a tool](#find-a-tool)
 
 ## Git, Worktrees & Code Forge Workflows
 
-- **[Difftastic](https://github.com/Wilfred/difftastic)** - Tree-sitter structural diff CLI that compares code by syntax tree rather than line wrapping, isolating real semantic changes for review agents. `Rust` `json` `non-interactive` `source-checked`
-- **[GitHub CLI](https://github.com/cli/cli)** - Reference standard for agentic CLIs: pairs --json field masks with built-in --jq filtering across PRs, issues, workflow runs, and REST/GraphQL APIs. `gh` `Go` `json` `non-interactive` `source-checked`
-- **[GitLab CLI](https://gitlab.com/gitlab-org/cli)** - Official GitLab command-line tool supporting --output json merge request inspection, CI pipeline log retrieval, and non-interactive release automation. `glab` `Go` `json` `non-interactive`
-- **[Jujutsu (jj)](https://github.com/jj-vcs/jj)** - Git-compatible VCS where the working copy is automatically a commit, rebase conflicts never block commands, and every action is reversible via jj undo. `jj` `Rust` `non-interactive` `dry-run`
-- **[parallel-code](https://github.com/johannesjo/parallel-code)** - Spawns isolated Git worktrees for concurrent Claude Code, Codex, and Copilot runs and aggregates per-branch diffs for side-by-side comparison. `TS` `non-interactive` `headless`
-- **[Worktrunk](https://github.com/max-sixty/worktrunk)** - Git worktree lifecycle CLI purpose-built for parallel AI coding agent sessions, automating branch provisioning, hook setup, and clean teardown. `wt` `Rust` `json` `non-interactive` `source-checked`
-- **[wtp (Worktree Plus)](https://github.com/satococoa/wtp)** - Automates Git worktree creation, upstream branch tracking, and environment file copying when dispatching isolated agent tasks. `Go` `non-interactive` `single-binary` `source-checked`
+| Project | What it does | Evidence |
+| :--- | :--- | :--- |
+| [Difftastic](https://github.com/Wilfred/difftastic) | Compare files by syntax tree to distinguish structural edits from line wrapping. | Upstream |
+| [GitHub CLI](https://github.com/cli/cli) | Inspect pull requests, issues and workflow runs with --json fields and built-in --jq filters. | Upstream |
+| [GitLab CLI](https://gitlab.com/gitlab-org/cli) | Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal. | Link |
+| [Jujutsu (jj)](https://github.com/jj-vcs/jj) | Manage Git-compatible changes, inspect the operation log and undo local operations. | Link |
+| [Worktrunk](https://github.com/max-sixty/worktrunk) | Create, switch and list Git worktrees for tasks that need separate working directories. | Upstream |
+| [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | Create Git worktrees with branch tracking and copy selected environment files during setup. | Upstream |
+
+<details>
+<summary>Show 4 command examples</summary>
+
+| Tool | Example |
+| :--- | :--- |
+| Difftastic | `difft --check-only --exit-code before.js after.js` |
+| GitHub CLI | `gh pr list --limit 20 --json number,title,state --jq '.[]'` |
+| Worktrunk | `wt list` |
+| wtp (Worktree Plus) | `wtp list` |
+
+</details>
+
+[↑ Find a tool](#find-a-tool)
 
 ## CI/CD, Cloud & DevOps Operations
 
-- **[act](https://github.com/nektos/act)** - Executes GitHub Actions workflows locally inside Docker containers so coding agents can verify CI changes before pushing commits. `Go` `non-interactive` `dry-run`
-- **[Cloudflare Wrangler](https://github.com/cloudflare/workers-sdk)** - Official CLI for developing, dry-run validating, deploying, and tailing structured JSON logs across Cloudflare Workers, D1, R2, and KV. `wrangler` `TS` `json` `non-interactive`
-- **[Dagger](https://github.com/dagger/dagger)** - Containerized programmable CI/CD engine that runs identical build and test DAGs locally and in CI with caching and structured telemetry. `Go` `json` `non-interactive`
-- **[flyctl](https://github.com/superfly/flyctl)** - Fly.io deployment and machine management CLI offering --json status outputs, non-interactive app releases, and ephemeral sandbox machines. `Go` `json` `non-interactive` `source-checked`
-- **[JOps for Jenkins](https://github.com/PerrinYong/jops-for-jenkins)** - Agent-first Go CLI and multi-runtime SKILL.md for Jenkins CI/CD: correlates queued builds, diagnoses stage/test failures, diffs job XML, and verifies artifacts. `Go` `json` `non-interactive` `source-checked`
-- **[Railway CLI](https://github.com/railwayapp/cli)** - Deploys services, inspects environment variables, and streams build or runtime logs with --json formatting for full-stack agent deployments. `Rust` `json` `non-interactive` `source-checked`
-- **[Revyl CLI](https://github.com/RevylAI/revyl-cli)** - Provisions cloud iOS simulators and Android emulators from the terminal so coding agents can build, install, and verify mobile apps headlessly. `Go` `json` `headless` `source-checked`
-- **[Stern](https://github.com/stern/stern)** - Tails logs across multiple Kubernetes pods and containers by regex or label selector with --output json and bounded time windows. `Go` `json` `non-interactive`
-- **[Vercel CLI](https://github.com/vercel/vercel)** - Builds, deploys, and inspects preview environments non-interactively via --yes, returning deterministic preview URLs for downstream E2E agent checks. `TS` `json` `non-interactive` `source-checked`
-- **[Zipline CLI](https://zipline.fast/docs/for-agents)** - Reads failed GitHub Actions runs on Zipline runners from the terminal: searches job logs, reruns failed jobs and waits for the result, with --json on every command and documented exit codes. `Rust` `json` `non-interactive`
+| Project | What it does | Evidence |
+| :--- | :--- | :--- |
+| [act](https://github.com/nektos/act) | Run GitHub Actions workflows locally in Docker to reproduce a CI failure. | Link |
+| [Cloudflare Wrangler](https://github.com/cloudflare/workers-sdk) | Preview Workers deployments with a dry run and stream logs from a running Worker. | Link |
+| [Dagger](https://github.com/dagger/dagger) | Define a containerized build and test pipeline that runs locally and in CI. | Link |
+| [flyctl](https://github.com/superfly/flyctl) | Inspect Fly.io app status and manage machines and deployments from the terminal. | Upstream |
+| [JOps for Jenkins](https://github.com/PerrinYong/jops-for-jenkins) (maintainer's project) | Match Jenkins queue items to builds, inspect failed stages and compare job XML. | Upstream |
+| [Railway CLI](https://github.com/railwayapp/cli) | Inspect the linked Railway environment as JSON and stream build or runtime logs. | Upstream |
+| [Revyl CLI](https://github.com/RevylAI/revyl-cli) | Start cloud iOS simulators or Android emulators and test mobile apps from the terminal. | Upstream |
+| [Stern](https://github.com/stern/stern) | Tail Kubernetes logs across pods and containers using labels, regular expressions or time windows. | Link |
+| [Vercel CLI](https://github.com/vercel/vercel) | Build and deploy preview environments and capture their URLs for end-to-end tests. | Upstream |
+| [Zipline CLI](https://zipline.fast/docs/for-agents) | Find failed GitHub Actions jobs on Zipline runners, filter logs and wait for rerun results. | Upstream |
+
+<details>
+<summary>Show 6 command examples</summary>
+
+| Tool | Example |
+| :--- | :--- |
+| flyctl | `fly status` |
+| JOps for Jenkins | `jops run find --param BRANCH=main --param VERSION=1.2.0 team/app` |
+| Railway CLI | `railway status --json` |
+| Revyl CLI | `revyl auth status --json` |
+| Vercel CLI | `vercel upgrade --dry-run --json` |
+| Zipline CLI | `zipline runs --failed` |
+
+</details>
+
+[↑ Find a tool](#find-a-tool)
 
 ## Databases, Office Docs, Workspace & Structured Data
 
-- **[Atlas](https://github.com/ariga/atlas)** - Declarative database schema management CLI supporting schema inspection, migration linting, --dry-run plans, and custom JSON template formatting. `Go` `json` `non-interactive` `source-checked`
-- **[DuckDB CLI](https://github.com/duckdb/duckdb)** - In-process SQL OLAP binary that queries local or remote Parquet, CSV, JSON, and SQLite files directly in one-liners with -json and -markdown modes. `C++` `json` `non-interactive` `source-checked`
-- **[Google Workspace CLI](https://github.com/googleworkspace/cli)** - Discovery-driven CLI for Gmail, Drive, Docs, Sheets, and Calendar emitting structured JSON payloads with --dry-run support and bundled SKILL.md recipes. `gws` `Rust` `json` `non-interactive` `source-checked`
-- **[jq](https://github.com/jqlang/jq)** - Zero-overhead JSON stream processor that lets agents slice, reshape, and aggregate exact fields before data enters the LLM context window. `C` `json` `non-interactive`
-- **[Leviathan](https://github.com/elstongun/leviathan)** - Single-binary full-text search index over JSONL, CSV, and SQLite exports returning compact source-cited result cards instead of grepping raw datasets. `Rust` `token-lean` `non-interactive` `source-checked`
-- **[Neon CLI](https://github.com/neondatabase/neonctl)** - Creates and tears down instant copy-on-write Postgres database branches with --output json so coding agents can test migrations in isolation. `neonctl` `TS` `json` `non-interactive`
-- **[OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)** - Headless Office document engine built for AI agents to inspect, edit, query, and validate Word, Excel, and PowerPoint files without desktop GUI apps. `C#` `json` `non-interactive` `source-checked`
-- **[qsv](https://github.com/dathere/qsv)** - High-speed tabular CSV/TSV data-wrangling CLI featuring deterministic stats, schema inference, SQL querying, and JSON metadata summaries. `Rust` `json` `non-interactive`
-- **[sqlite-utils](https://github.com/simonw/sqlite-utils)** - Ergonomic CLI for inspecting SQLite schemas, upserting JSON/CSV streams, running full-text searches, and exporting compact JSON rows. `Python` `json` `non-interactive` `source-checked`
-- **[Supabase CLI](https://github.com/supabase/cli)** - Manages local Postgres stacks, TypeScript type generation, database diffs, and Edge Function deployments with machine-readable --output json flags. `Go` `json` `non-interactive` `source-checked`
-- **[yq](https://github.com/mikefarah/yq)** - Portable jq-style processor for YAML, JSON, TOML, XML, and INI configuration files enabling deterministic in-place config mutations without formatting drift. `Go` `json` `non-interactive` `source-checked`
+| Project | What it does | Evidence |
+| :--- | :--- | :--- |
+| [Atlas](https://github.com/ariga/atlas) | Inspect database schemas, lint migrations and preview planned changes before applying them. | Upstream |
+| [DuckDB CLI](https://github.com/duckdb/duckdb) | Query Parquet, CSV and JSON files directly with SQL and return rows as JSON. | Upstream |
+| [Google Workspace CLI](https://github.com/googleworkspace/cli) | Use the community gws client to query Drive, Gmail and Sheets and preview supported changes. | Upstream |
+| [jq](https://github.com/jqlang/jq) | Select fields, reshape records and aggregate JSON streams in shell pipelines. | Link |
+| [Leviathan](https://github.com/elstongun/leviathan) | Index JSONL, CSV or SQLite exports and return ranked text matches with source references. | Upstream |
+| [Neon CLI](https://github.com/neondatabase/neonctl) | Manage isolated Postgres branches and inspect project metadata in JSON. | Link |
+| [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | Inspect and edit Word, Excel and PowerPoint files without launching desktop applications. | Upstream |
+| [qsv](https://github.com/dathere/qsv) | Compute statistics, infer schemas and run SQL queries on CSV and TSV files. | Link |
+| [sqlite-utils](https://github.com/simonw/sqlite-utils) | Inspect SQLite schemas, import JSON or CSV records and export query results as JSON. | Upstream |
+| [Supabase CLI](https://github.com/supabase/cli) | Run a local Postgres stack, compare database schemas and generate TypeScript types. | Upstream |
+| [yq](https://github.com/mikefarah/yq) | Query and edit YAML, JSON, TOML and XML files with jq-style expressions. | Upstream |
+
+<details>
+<summary>Show 8 command examples</summary>
+
+| Tool | Example |
+| :--- | :--- |
+| Atlas | `atlas schema inspect -u "postgres://localhost:5432/mydb"` |
+| DuckDB CLI | `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"` |
+| Google Workspace CLI | `gws drive files list --params '{"pageSize": 5}'` |
+| Leviathan | `leviathan search -g acme "sso login loop after password reset"` |
+| OfficeCLI | `officecli get deck.pptx '/slide[1]/shape[1]' --json` |
+| sqlite-utils | `sqlite-utils tables dogs.db --counts` |
+| Supabase CLI | `supabase db diff` |
+| yq | `yq '.a.b[0].c' file.yaml` |
+
+</details>
+
+[↑ Find a tool](#find-a-tool)
 
 ## Headless 3D, Typesetting, Diagrams & Visual Audit Engines
 
-- **[Baku](https://github.com/anomalyco/baku)** - Warm-daemon headless Blender CLI evaluating confined scene scripts with exact snapshots, deterministic rollback, and bundled agent skill definitions. `Rust` `headless` `dry-run`
-- **[Bonedry](https://github.com/wrong-nebula/bonedry)** - Pure-Rust headless skeletal rigging, inverse kinematics, and procedural animation engine built for programmatic consumption by AI agents. `Rust` `headless` `non-interactive` `source-checked`
-- **[D2](https://github.com/d2lang/d2)** - Declarative diagram scripting CLI that compiles concise text topology definitions into deterministic SVG, PNG, or PDF architecture diagrams. `Go` `headless` `non-interactive` `source-checked`
-- **[mermaid-cli](https://github.com/mermaid-js/mermaid-cli)** - Compiles Mermaid Markdown blocks into validated SVG, PNG, or PDF artifacts from non-interactive agent documentation pipelines. `mmdc` `JS` `headless` `non-interactive` `source-checked`
-- **[Multiplane](https://github.com/LBEILC/Multiplane)** - Local headless HTML-to-video rendering CLI where AI agents compose motion graphics as plain web pages driven by declarative JSON shot manifests. `JS` `json` `headless` `source-checked`
-- **[OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio)** - Headless video editing CLI a coding agent can use to trim and join local footage, add captions, and render MP4s, with JSON results on stdout. `ovs` `TS` `json` `non-interactive` `source-checked`
-- **[Sculta](https://github.com/wrong-nebula/sculta)** - 1.2 MB pure-Rust 3D modeling engine for AI agents featuring compact Sculta-Pipe syntax, watertight manifold checks, automatic transactional rollback, and GLB/STEP export. `Rust` `json` `headless` `source-checked`
-- **[TabRetake](https://github.com/gnawbit/tabretake)** - Replay web app walkthroughs with preview --headless --json so coding agents can check browser steps after UI changes before rendering README GIFs and MP4 videos. `JS` `json` `non-interactive`
-- **[Typst](https://github.com/typst/typst)** - Millisecond document typesetting CLI with clean markup and clear compiler error spans, replacing multi-pass LaTeX logs for agent-authored PDFs. `Rust` `headless` `non-interactive` `source-checked`
+| Project | What it does | Evidence |
+| :--- | :--- | :--- |
+| [Baku](https://github.com/anomalyco/baku) | Run scene scripts in a persistent headless Blender process and restore snapshots between edits. | Link |
+| [Bonedry](https://github.com/wrong-nebula/bonedry) | Compute skeletal rigs, inverse kinematics and procedural animation without a GUI. | Upstream |
+| [D2](https://github.com/d2lang/d2) | Validate text diagram definitions and render them as SVG, PNG or PDF. | Upstream |
+| [mermaid-cli](https://github.com/mermaid-js/mermaid-cli) | Render Mermaid definitions or diagrams embedded in Markdown as SVG, PNG or PDF. | Upstream |
+| [Multiplane](https://github.com/LBEILC/Multiplane) | Render HTML scenes to video locally and stream job progress as JSON events. | Upstream |
+| [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) | Trim and join footage, add captions and render MP4 video with JSON results on stdout. | Upstream |
+| [Sculta](https://github.com/wrong-nebula/sculta) | Build 3D geometry from scripts, check meshes and export models to GLB or STEP. | Upstream |
+| [TabRetake](https://github.com/gnawbit/tabretake) | Check a walkthrough file with JSON diagnostics and replay browser steps headlessly before rendering a GIF or MP4. | Upstream |
+| [Typst](https://github.com/typst/typst) | Compile markup into PDF and locate errors using source positions in compiler diagnostics. | Upstream |
+
+<details>
+<summary>Show 8 command examples</summary>
+
+| Tool | Example |
+| :--- | :--- |
+| Bonedry | `./target/release/bonedry eval --out examples/forma_planner/arm.puffer.py examples/forma_planner/arm_rl.bd` |
+| D2 | `d2 validate hello.d2 --json` |
+| mermaid-cli | `mmdc -i input.mmd -o output.svg` |
+| Multiplane | `npx multiplane render examples/alpha.html --format webm --alpha` |
+| OrkasVideoStudio | `ovs doctor` |
+| Sculta | `sculta eval --out part.glb part.sculta` |
+| TabRetake | `tabretake validate --config demo.json --json` |
+| Typst | `typst compile path/to/source.typ path/to/output.pdf` |
+
+</details>
+
+[↑ Find a tool](#find-a-tool)
 
 ## Verification, Benchmarks, Security & Static Analysis
 
-- **[actionlint](https://github.com/rhysd/actionlint)** - Static checker for GitHub Actions workflows with -format '{{json .}}' output that catches expression type errors and invalid runner keys pre-push. `Go` `json` `non-interactive` `source-checked`
-- **[Biome](https://github.com/biomejs/biome)** - Unified web formatter and linter emitting --reporter=json diagnostics in milliseconds for tight TypeScript, JavaScript, and CSS agent edit loops. `Rust` `json` `non-interactive` `source-checked`
-- **[Fallow](https://github.com/fallow-rs/fallow)** - Rust static analyzer that detects dead code, unused exports, and orphaned files across TypeScript and JavaScript repositories after large agent refactors. `Rust` `json` `non-interactive` `source-checked`
-- **[fast-anything](https://github.com/EL4CTEO/fast-anything)** - Profiles performance bottlenecks, tests candidate optimizations inside an isolated copy, and produces reproducible timing proof diffs. `Rust` `json` `non-interactive` `source-checked`
-- **[Gitleaks](https://github.com/gitleaks/gitleaks)** - Scans working trees and Git commit history for hardcoded secrets with SARIF/JSON reports to block accidental credential leaks by autonomous agents. `Go` `json` `non-interactive` `source-checked`
-- **[Hurl](https://github.com/Orange-OpenSource/hurl)** - Runs chained HTTP requests and response assertions defined in concise plain-text files, giving agents deterministic API integration verification. `Rust` `json` `non-interactive` `source-checked`
-- **[hyperfine](https://github.com/sharkdp/hyperfine)** - Statistical command-line benchmark runner with warmup passes, cache-clearing hooks, and --export-json timing reports to prove performance gains. `Rust` `json` `non-interactive` `source-checked`
-- **[jscpd](https://github.com/kucherenko/jscpd)** - Detects copy-pasted duplicate code blocks across 220+ languages with JSON and SARIF reporters to curb clone bloat in AI-authored pull requests. `Rust/TS` `json` `non-interactive` `source-checked`
-- **[Promptfoo](https://github.com/promptfoo/promptfoo)** - Local-first evaluation and red-teaming CLI for testing prompts, agent tool-call trajectories, and regression matrices with JSON/CI exit gates. `TS` `json` `non-interactive` `source-checked`
-- **[Ruff](https://github.com/astral-sh/ruff)** - Sub-100ms Python linter and formatter supporting --output-format json and --diff so coding agents self-correct imports, types, and style in one pass. `Rust` `json` `non-interactive` `benchmarked`
-- **[Semgrep](https://github.com/semgrep/semgrep)** - Syntax-aware multi-language static analysis CLI outputting --json and --sarif findings with --autofix --dryrun patch previews for deterministic code checks. `Python` `json` `dry-run` `source-checked`
-- **[ShellCheck](https://github.com/koalaman/shellcheck)** - Static analysis CLI with --format=json that catches quoting bugs, word-splitting traps, and unsafe shell constructs in agent-generated scripts. `Haskell` `json` `non-interactive` `source-checked`
-- **[SkillSpector](https://github.com/NVIDIA/SkillSpector)** - NVIDIA's hybrid AST, YARA, and semantic security scanner CLI (with SARIF output) that audits SKILL.md packages for prompt injection and data exfiltration. `Python` `json` `non-interactive` `source-checked`
-- **[Trivy](https://github.com/aquasecurity/trivy)** - Comprehensive security scanner CLI producing JSON, CycloneDX, and SARIF reports across filesystems, lockfiles, containers, and IaC configs. `Go` `json` `non-interactive` `source-checked`
+| Project | What it does | Evidence |
+| :--- | :--- | :--- |
+| [actionlint](https://github.com/rhysd/actionlint) | Check GitHub Actions workflows for invalid expressions and runner labels before pushing. | Upstream |
+| [Biome](https://github.com/biomejs/biome) | Check formatting and lint JavaScript, TypeScript and CSS with a JSON diagnostics reporter. | Upstream |
+| [Fallow](https://github.com/fallow-rs/fallow) | Find unused exports, orphaned files and dead code in JavaScript and TypeScript projects. | Upstream |
+| [fast-anything](https://github.com/EL4CTEO/fast-anything) | Profile a workload and compare the timing of a candidate change in a separate working copy. | Upstream |
+| [Gitleaks](https://github.com/gitleaks/gitleaks) | Scan files or Git history for exposed credentials and produce JSON or SARIF reports. | Upstream |
+| [Hurl](https://github.com/Orange-OpenSource/hurl) | Write HTTP requests and response assertions in text files and run them as integration tests. | Upstream |
+| [hyperfine](https://github.com/sharkdp/hyperfine) | Compare command runtimes over repeated trials with warmups and JSON timing reports. | Upstream |
+| [jscpd](https://github.com/kucherenko/jscpd) | Locate duplicated code blocks across files and export findings as JSON or SARIF. | Upstream |
+| [Promptfoo](https://github.com/promptfoo/promptfoo) | Run prompt and agent regression cases against expected results in CI. | Upstream |
+| [Ruff](https://github.com/astral-sh/ruff) | Lint Python files with JSON diagnostics and preview proposed fixes with --diff. | [Fixture](benchmarks/RESULTS.md) |
+| [Semgrep](https://github.com/semgrep/semgrep) | Match code patterns across languages and export static analysis findings as JSON or SARIF. | Upstream |
+| [ShellCheck](https://github.com/koalaman/shellcheck) | Detect quoting and word-splitting errors in shell scripts and report them as JSON. | Upstream |
+| [SkillSpector](https://github.com/NVIDIA/SkillSpector) | Inspect agent skills for signs of prompt injection or data leakage and export SARIF reports. | Upstream |
+| [Trivy](https://github.com/aquasecurity/trivy) | Scan containers, filesystems and infrastructure configuration for vulnerabilities and misconfigurations. | Upstream |
+
+<details>
+<summary>Show 14 command examples</summary>
+
+| Tool | Example |
+| :--- | :--- |
+| actionlint | `actionlint -format '{{json .}}'` |
+| Biome | `npx @biomejs/biome ci` |
+| Fallow | `npx fallow fix --dry-run` |
+| fast-anything | `fast-anything doctor` |
+| Gitleaks | `gitleaks dir ~/leaky-repo/ --report-path report.json --report-format json` |
+| Hurl | `hurl --test integration/*.hurl` |
+| hyperfine | `hyperfine --runs 5 'sleep 0.3'` |
+| jscpd | `jscpd --reporters ai /path/to/source` |
+| Promptfoo | `promptfoo eval` |
+| Ruff | `ruff check --output-format json .` |
+| Semgrep | `semgrep -e '$X == $X' --lang=py path/to/src` |
+| ShellCheck | `shellcheck myscripts/*.sh` |
+| SkillSpector | `skillspector scan /scan --no-llm` |
+| Trivy | `trivy fs --scanners vuln,secret,misconfig myproject/` |
+
+</details>
+
+[↑ Find a tool](#find-a-tool)
 
 ## Specifications & Agent-First CLI Design Guides
 
-- **[Agent Skills Specification (SKILL.md)](https://agentskills.io/home)** - Open portable format for packaging domain instructions, CLI invocation invariants, and helper scripts loaded on demand by coding agents. `skill-md`
-- **[AGENTS.md Specification](https://github.com/agentsmd/agents.md)** - Repository-level convention providing coding agents with exact build, test, lint, and architectural boundary commands alongside human READMEs. `token-lean`
-- **[Command Line Interface Guidelines (clig.dev)](https://github.com/cli-guidelines/cli-guidelines)** - Foundational guide covering Unix stdout/stderr separation, --json flags, environment variables, no-TTY detection, and predictable exit codes. `non-interactive`
-- **[llms.txt Specification](https://github.com/AnswerDotAI/llms-txt)** - Standardizes /llms.txt Markdown index files so CLI fetchers and coding agents retrieve concise documentation maps without HTML clutter. `token-lean`
-
-<details>
-<summary><strong>Copy-Paste Starter Commands (62 source-checked / benchmarked entries)</strong></summary>
-
-| Tool | Evidence | Example Command (from upstream docs or checked-in fixture) |
+| Project | What it does | Evidence |
 | :--- | :--- | :--- |
-| **agnix** | `source-checked` | `agnix .` |
-| **jc (JSON Convert)** | `source-checked` | `jc dig example.com \| jq -r '.[].answer[].data'` |
-| **llm** | `source-checked` | `llm "extract text" -a scanned-document.jpg` |
-| **MCPorter** | `source-checked` | `npx mcporter list https://mcp.context7.com/mcp --brief` |
-| **Ratchet** | `source-checked` | `ratchet lint` |
-| **rtk (Rust Token Killer)** | `source-checked` | `rtk init -g --agent claude` |
-| **skills (Vercel Labs)** | `source-checked` | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code` |
-| **TokenJuice** | `source-checked` | `tokenjuice wrap -- git status` |
-| **ast-grep** | `source-checked` | `ast-grep --pattern 'var code = $PATTERN' --rewrite 'let code = new $PATTERN' --lang ts` |
-| **code-review-graph** | `source-checked` | `code-review-graph build` |
-| **code2prompt** | `source-checked` | `code2prompt path/to/project --output-file prompt.txt` |
-| **fd** | `source-checked` | `fd -e h -e cpp -x clang-format -i` |
-| **Repomix** | `source-checked` | `repomix --include "src/**/*.ts,**/*.md"` |
-| **ripgrep** | `source-checked` | `rg --json pattern` |
-| **ripwire** | `source-checked` | `ripwire . --test-gate` |
-| **roam-code** | `source-checked` | `roam --json impact calculate_total` |
-| **Tokei** | `source-checked` | `tokei ./foo --output json` |
-| **agent-browser** | `source-checked` | `npx agent-browser open example.com` |
-| **agent-desktop** | `source-checked` | `agent-desktop snapshot --app Finder -i` |
-| **browser-control** | `source-checked` | `browser-control snapshot` |
-| **Firecrawl CLI** | `source-checked` | `firecrawl search "..." --jsonl --select title,url` |
-| **Lightpanda** | `source-checked` | `./lightpanda run session.js` |
-| **OpenCLI** | `source-checked` | `opencli list --site github` |
-| **xh** | `source-checked` | `xh --check-status https://example.com` |
-| **Difftastic** | `source-checked` | `difft --check-only --exit-code before.js after.js` |
-| **GitHub CLI** | `source-checked` | `gh pr list --limit 20 --json number,title,state --jq '.[]'` |
-| **Worktrunk** | `source-checked` | `wt switch -x claude -c feature-c -- 'Write tests for the API'` |
-| **wtp (Worktree Plus)** | `source-checked` | `wtp add -b feature/new-feature --exec "npm test"` |
-| **flyctl** | `source-checked` | `fly deploy` |
-| **JOps for Jenkins** | `source-checked` | `jops run find --param BRANCH=main --param VERSION=1.2.0 team/app` |
-| **Railway CLI** | `source-checked` | `railway code --railway --connection-json` |
-| **Revyl CLI** | `source-checked` | `revyl auth status --json` |
-| **Vercel CLI** | `source-checked` | `vercel upgrade --dry-run --json` |
-| **Atlas** | `source-checked` | `atlas schema inspect -u "postgres://localhost:5432/mydb"` |
-| **DuckDB CLI** | `source-checked` | `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"` |
-| **Google Workspace CLI** | `source-checked` | `gws drive files list --params '{"pageSize": 5}'` |
-| **Leviathan** | `source-checked` | `leviathan search -g acme "sso login loop after password reset"` |
-| **OfficeCLI** | `source-checked` | `officecli get deck.pptx '/slide[1]/shape[1]' --json` |
-| **sqlite-utils** | `source-checked` | `sqlite-utils tables dogs.db --counts` |
-| **Supabase CLI** | `source-checked` | `supabase db diff` |
-| **yq** | `source-checked` | `yq '.a.b[0].c' file.yaml` |
-| **Bonedry** | `source-checked` | `./target/release/bonedry eval --out examples/forma_planner/arm.puffer.py examples/forma_planner/arm_rl.bd` |
-| **D2** | `source-checked` | `d2 validate hello.d2 --json` |
-| **mermaid-cli** | `source-checked` | `mmdc -i input.mmd -o output.svg` |
-| **Multiplane** | `source-checked` | `npx multiplane render examples/alpha.html --format webm --alpha` |
-| **OrkasVideoStudio** | `source-checked` | `ovs doctor` |
-| **Sculta** | `source-checked` | `sculta eval --out part.glb part.sculta` |
-| **Typst** | `source-checked` | `typst compile path/to/source.typ path/to/output.pdf` |
-| **actionlint** | `source-checked` | `actionlint -format '{{json .}}'` |
-| **Biome** | `source-checked` | `npx @biomejs/biome ci` |
-| **Fallow** | `source-checked` | `npx fallow fix --dry-run` |
-| **fast-anything** | `source-checked` | `fast-anything scan --script bench` |
-| **Gitleaks** | `source-checked` | `gitleaks dir ~/leaky-repo/ --report-path report.json --report-format json` |
-| **Hurl** | `source-checked` | `hurl --test integration/*.hurl` |
-| **hyperfine** | `source-checked` | `hyperfine --runs 5 'sleep 0.3'` |
-| **jscpd** | `source-checked` | `jscpd --reporters ai /path/to/source` |
-| **Promptfoo** | `source-checked` | `promptfoo eval` |
-| **Ruff** | `benchmarked` | `ruff check --output-format json --select F401,F821 -` |
-| **Semgrep** | `source-checked` | `semgrep -e '$X == $X' --lang=py path/to/src` |
-| **ShellCheck** | `source-checked` | `shellcheck myscripts/*.sh` |
-| **SkillSpector** | `source-checked` | `skillspector scan /scan --no-llm` |
-| **Trivy** | `source-checked` | `trivy fs --scanners vuln,secret,misconfig myproject/` |
+| [Agent Skills Specification (SKILL.md)](https://agentskills.io/home) | Define a portable skill with instructions, metadata and optional helper scripts. | Link |
+| [AGENTS.md Specification](https://github.com/agentsmd/agents.md) | Document repository-specific build, test and contribution instructions for coding agents. | Link |
+| [Command Line Interface Guidelines (clig.dev)](https://github.com/cli-guidelines/cli-guidelines) | Design predictable CLI output, exit codes and behavior without a terminal. | Link |
+| [llms.txt Specification](https://github.com/AnswerDotAI/llms-txt) | Provide a Markdown index of documentation that agents can fetch in one request. | Link |
 
-</details>
+[↑ Find a tool](#find-a-tool)
 
----
+## Use with an agent
 
-## Agent Skill, `llms.txt` & Selection Reference
-
-Install [`SKILL.md`](SKILL.md) so coding agents pick `--json`, non-interactive CLIs automatically, fetch the plain-Markdown catalog in one request, or filter by tag on the **[interactive web directory](https://perrinyong.github.io/awesome-cli-for-agents/)** (see reproducible stdout-compaction measurements in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md)):
+Install the [selection skill](SKILL.md) to give your agent CLI recommendations and recipes for limiting output.
 
 ```bash
-# Install as an on-demand Agent Skill (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi)
 npx skills add PerrinYong/awesome-cli-for-agents
-
-# Or fetch the raw machine-readable index in one request
-curl -sL https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt
 ```
 
-<details>
-<summary><strong>Quick-Pick Matrix &amp; CLI vs. MCP Token Efficiency Reference (2026/2027)</strong></summary>
+For a single lookup, read [llms.txt](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt). For scripts, filter [catalog.json](data/catalog.json) by `traits`, `language` or `evidence`.
 
-### Quick-Pick CLI Tools for Coding Agents
+**Keep output small.** In the [Ruff sample](benchmarks/RESULTS.md), 16 diagnostics took 4,414 bytes as text, 9,034 as JSON and 1,521 with five fields selected. Limit rows, select fields and check the exit status.
 
-| Agent Task | Recommended Agent-First CLIs | Key Agent Ergonomics |
-| :--- | :--- | :--- |
-| Cut noisy shell & test output by 60-90% | `rtk`, `context-mode`, `tokenjuice` | Transparent command hooks & output compaction |
-| Parse legacy Unix command text into JSON | `jc`, `jq`, `yq` | Converts 100+ classic CLI outputs into typed JSON |
-| Map or refactor codebases via AST/graphs | `ast-grep`, `graphify`, `repomix`, `tokei` | Tree-sitter rewrites, symbol graphs & fast JSON repo sizing |
-| Drive browsers & web UIs in minimal tokens | `agent-browser`, `Lightpanda`, `shot-scraper` | Compact AXTree `@eN` refs, fast CDP & JSON DOM scraping |
-| Isolate parallel coding agents across branches | `worktrunk`, `jj`, `gh` | Conflict-tolerant VCS, `jj undo`, & worktree automation |
-| Diagnose CI/CD builds & cloud deployments | `dagger`, `act`, `wrangler`, `jops` *(maintainer's tool)* | Local CI parity, JSON deploy logs, Jenkins queue/log correlation |
-| Edit Office docs, Workspace, or large datasets | `OfficeCLI`, `gws`, `duckdb`, `leviathan` | Headless `.docx`/`.xlsx` edits, Discovery JSON & ranked indexing |
-| Model 3D geometry, diagrams, or render video | `Sculta`, `ba` (Baku), `Typst`, `Multiplane`, `OrkasVideoStudio` | Headless 3D kernels with rollback, fast PDFs & MP4 rendering |
-| Audit `SKILL.md` files, benchmarks, or SAST | `SkillSpector`, `semgrep`, `hyperfine`, `hurl` | Static/SARIF scanning, HTTP assertions & `--export-json` timings |
+## Contribute
 
-### CLI vs. MCP Token Efficiency: Agent-Friendly CLI (+ `SKILL.md`) vs. Multi-Tool MCP Server
+[Nominate a CLI](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) or [review a requested tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). See the [inclusion criteria](CONTRIBUTING.md) for scope, disclosures and co-curation.
 
-| Dimension | Agent-First CLI (+ `SKILL.md`) | Multi-Tool MCP Server |
-| :--- | :--- | :--- |
-| **Idle Context Cost** | On-demand `--help` or `SKILL.md` frontmatter (varies by skill size) | High when schemas are eagerly loaded (e.g., Anthropic reported ~55k tokens for 5 servers / 58 tools); lower with deferred tool search |
-| **Composability** | Unix pipes (`jq`, `rg`, `duckdb`), files, exit codes | Isolated JSON-RPC calls; server-side filtering keeps intermediates off context |
-| **Best Fit** | Developer inner loop (local code, git, builds, browsers, DBs) | Enterprise outer loop (multi-tenant OAuth, hosted gateways, no-shell clients) |
-
-### Output Projection & Cap Checklist (Avoiding JSON Bloat)
-
-Unfiltered JSON is often **larger** than human text (e.g., in the checked-in [Ruff `0.17.8` fixture](benchmarks/RESULTS.md), raw JSON is `9,034 B` vs `4,414 B` full text, while 5-field projected JSON drops to `1,521 B`). When evaluating or building agent-first CLIs, check for:
-
-- **Field projection**: `--select`, `--json field1,field2`, or `--jq` so agents request only the fields needed for the current step.
-- **Hard caps & truncation markers**: `--limit`, `--max-bytes`, or `--tail N` that bound stdout predictably and emit an explicit truncated flag/cursor.
-- **Compact summary modes**: terse pass/fail summaries for large suites and `--jsonl` streaming for large lists.
-- **Clean stdout/stderr & exit codes**: machine-readable stdout, human diagnostics on stderr, deterministic non-zero exit codes.
-
-*(Scope & verification note: This repository tracks **CLI tools for AI agents to invoke**, not coding agent runtimes themselves. Listings are **link- and metadata-checked** (HTTP reachability, non-archived status, license/flags docs) — not runtime-benchmarked unless a reproducible fixture appears in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md). Entries failing checks are removed. Tag legend: `json` structured output · `non-interactive` zero TTY prompts · `token-lean` low context footprint · `dry-run` safe rehearsal/rollback · `headless` no desktop GUI · `skill-md` ships `SKILL.md`.)*
-
-</details>
-
-## Submit a CLI, Co-Curate & Badge
-
-- **30-Second No-Code Submission**: **[Fill out the Submit CLI Issue Form](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** and our bot will validate the repository, sort `data/catalog.json`, and open a Pull Request automatically.
-- **Pull Requests & Wanted Tools**: Direct PRs editing [`data/catalog.json`](data/catalog.json) are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md) and open **[`good first issue` curation requests](https://github.com/PerrinYong/awesome-cli-for-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)**).
-- **Category Co-Curators**: Contributors who submit or review 2+ curated, link-checked tools in any workflow domain are invited to join as credited **[Category Co-Curators](CONTRIBUTING.md#category-co-curators)**.
-- **Mentioned Badge**: If your project is listed here, you get a dedicated highlight card (`https://perrinyong.github.io/awesome-cli-for-agents/#tool-<name>`) and can add the badge to your README:
-
-```markdown
-[![Mentioned in Awesome CLI for Agents](https://awesome.re/mentioned-badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents)
-```
-
-## License
-
-Released under [CC0 1.0 Universal](LICENSE) by [Perrin Yong](https://perrinyong.com/en/) ([`@PerrinYong`](https://github.com/PerrinYong)). If this directory saves you context tokens or research time, a ⭐ **[Star on GitHub](https://github.com/PerrinYong/awesome-cli-for-agents)** is appreciated.
+[Atom feed](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml) · [CC0 1.0](LICENSE) · [Perrin Yong](https://perrinyong.com/en/) and contributors
