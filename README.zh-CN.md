@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · [English](README.md) · **简体中文**
 
-**90 个工具、4 份规范与指南、69 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
+**91 个工具、4 份规范与指南、70 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
 
 **[在线筛选](https://perrinyong.github.io/awesome-cli-for-agents/)** · [接入编程助手](#接入编程助手) · [压缩实测](benchmarks/RESULTS.md) · [提交工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -18,7 +18,7 @@
 | [评审 PR 与管理工作树](#git并行-worktree-与代码托管流) | `gh` · `glab` · `wt` | 6 |
 | [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 10 |
 | [查询数据与编辑文档](#数据库office-文档工作区与结构化数据) | `duckdb` · `jq` · `officecli` | 11 |
-| [渲染图表、视频与三维模型](#无头-3d排版架构图与视觉审计引擎) | `d2` · `ovs` · `typst` | 8 |
+| [渲染图表、视频与三维模型](#无头-3d排版架构图与视觉审计引擎) | `d2` · `ovs` · `typst` | 9 |
 | [静态检查、测试与性能对比](#静态验证基准测试安全与审计) | `hyperfine` · `ruff` · `shellcheck` | 14 |
 | [设计 CLI 与编写 Agent 指令](#规范与-agent-first-cli-设计指南) | `Agent Skills` · `AGENTS.md` | 4 |
 
@@ -243,10 +243,11 @@
 | [Multiplane](https://github.com/LBEILC/Multiplane) | 在本地把 HTML 场景渲染成视频，逐条输出 JSON 进度事件。 | 上游 |
 | [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) | 裁剪和拼接素材、添加字幕、渲染 MP4，通过标准输出返回 JSON 结果。 | 上游 |
 | [Sculta](https://github.com/wrong-nebula/sculta) | 用脚本构造三维几何体，检查网格并导出 GLB 或 STEP 模型。 | 上游 |
+| [TabRetake](https://github.com/gnawbit/tabretake) | 以 JSON 输出演示脚本的校验结果，在无头浏览器中回放操作，确认流程后再渲染 GIF 或 MP4。 | 上游 |
 | [Typst](https://github.com/typst/typst) | 将标记文本编译为 PDF，根据编译器报告的源码位置定位错误。 | 上游 |
 
 <details>
-<summary>查看 7 条命令示例</summary>
+<summary>查看 8 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
@@ -256,6 +257,7 @@
 | Multiplane | `npx multiplane render examples/alpha.html --format webm --alpha` |
 | OrkasVideoStudio | `ovs doctor` |
 | Sculta | `sculta eval --out part.glb part.sculta` |
+| TabRetake | `tabretake validate --config demo.json --json` |
 | Typst | `typst compile path/to/source.typ path/to/output.pdf` |
 
 </details>

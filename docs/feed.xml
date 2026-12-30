@@ -5,8 +5,16 @@
   <link href="https://perrinyong.github.io/awesome-cli-for-agents/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://perrinyong.github.io/awesome-cli-for-agents/" rel="alternate" type="text/html"/>
   <id>https://perrinyong.github.io/awesome-cli-for-agents/</id>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Perrin Yong &amp; Contributors</name></author>
+  <entry>
+    <title>TabRetake</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-tabretake" rel="alternate" type="text/html"/>
+    <link href="https://github.com/gnawbit/tabretake" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-tabretake</id>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · JavaScript · json, non-interactive, headless, skill-md] Check a walkthrough file with JSON diagnostics and replay browser steps headlessly before rendering a GIF or MP4. Upstream: https://github.com/gnawbit/tabretake</summary>
+  </entry>
   <entry>
     <title>OrkasVideoStudio</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-orkasvideostudio" rel="alternate" type="text/html"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-projectatlas</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · Rust · json, token-lean, single-binary] Query a local map of files and symbols. This atlas binary shares its name with the database tool. Upstream: https://github.com/styler-ai/ProjectAtlas</summary>
-  </entry>
-  <entry>
-    <title>OpenWiki</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-openwiki" rel="alternate" type="text/html"/>
-    <link href="https://github.com/langchain-ai/openwiki" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-openwiki</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · TypeScript · non-interactive, token-lean, headless] Generate architecture notes from a repository and refresh them as the code changes. Upstream: https://github.com/langchain-ai/openwiki</summary>
   </entry>
 </feed>

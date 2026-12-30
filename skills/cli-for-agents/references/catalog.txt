@@ -1,6 +1,6 @@
 # Awesome CLI for Agents
 
-> 94 entries covering CLI tools, headless engines and design guides for coding agents.
+> 95 entries covering CLI tools, headless engines and design guides for coding agents.
 
 Repository: https://github.com/PerrinYong/awesome-cli-for-agents
 Web Directory: https://perrinyong.github.io/awesome-cli-for-agents/
@@ -103,6 +103,7 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [Multiplane](https://github.com/LBEILC/Multiplane) (`multiplane`) [JavaScript; json, headless, non-interactive; source-checked]: Render HTML scenes to video locally and stream job progress as JSON events. | cmd: `npx multiplane render examples/alpha.html --format webm --alpha`
 - [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) (`ovs`) [TypeScript; json, non-interactive, headless; source-checked]: Trim and join footage, add captions and render MP4 video with JSON results on stdout. | cmd: `ovs doctor`
 - [Sculta](https://github.com/wrong-nebula/sculta) (`sculta`) [Rust; json, headless, dry-run, single-binary; source-checked]: Build 3D geometry from scripts, check meshes and export models to GLB or STEP. | cmd: `sculta eval --out part.glb part.sculta`
+- [TabRetake](https://github.com/gnawbit/tabretake) (`tabretake`) [JavaScript; json, non-interactive, headless, skill-md; source-checked]: Check a walkthrough file with JSON diagnostics and replay browser steps headlessly before rendering a GIF or MP4. | cmd: `tabretake validate --config demo.json --json`
 - [Typst](https://github.com/typst/typst) (`typst`) [Rust; headless, non-interactive, single-binary; source-checked]: Compile markup into PDF and locate errors using source positions in compiler diagnostics. | cmd: `typst compile path/to/source.typ path/to/output.pdf`
 
 ## Verification, Benchmarks, Security & Static Analysis

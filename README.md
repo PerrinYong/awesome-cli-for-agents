@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · **English** · [简体中文](README.zh-CN.md)
 
-**90 tools, 4 guides, 69 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
+**91 tools, 4 guides, 70 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
 
 **[Search and filter](https://perrinyong.github.io/awesome-cli-for-agents/)** · [Use with an agent](#use-with-an-agent) · [Benchmarks](benchmarks/RESULTS.md) · [Submit a tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -18,7 +18,7 @@ Filter by  [Structured output](https://perrinyong.github.io/awesome-cli-for-agen
 | [Review PRs and manage worktrees](#git-worktrees--code-forge-workflows) | `gh` · `glab` · `wt` | 6 |
 | [Diagnose CI and deployments](#cicd-cloud--devops-operations) | `act` · `fly` · `stern` | 10 |
 | [Query data and edit documents](#databases-office-docs-workspace--structured-data) | `duckdb` · `jq` · `officecli` | 11 |
-| [Render diagrams, video and 3D models](#headless-3d-typesetting-diagrams--visual-audit-engines) | `d2` · `ovs` · `typst` | 8 |
+| [Render diagrams, video and 3D models](#headless-3d-typesetting-diagrams--visual-audit-engines) | `d2` · `ovs` · `typst` | 9 |
 | [Lint, test and benchmark](#verification-benchmarks-security--static-analysis) | `hyperfine` · `ruff` · `shellcheck` | 14 |
 | [Design CLIs and write agent instructions](#specifications--agent-first-cli-design-guides) | `Agent Skills` · `AGENTS.md` | 4 |
 
@@ -243,10 +243,11 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [Multiplane](https://github.com/LBEILC/Multiplane) | Render HTML scenes to video locally and stream job progress as JSON events. | Upstream |
 | [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) | Trim and join footage, add captions and render MP4 video with JSON results on stdout. | Upstream |
 | [Sculta](https://github.com/wrong-nebula/sculta) | Build 3D geometry from scripts, check meshes and export models to GLB or STEP. | Upstream |
+| [TabRetake](https://github.com/gnawbit/tabretake) | Check a walkthrough file with JSON diagnostics and replay browser steps headlessly before rendering a GIF or MP4. | Upstream |
 | [Typst](https://github.com/typst/typst) | Compile markup into PDF and locate errors using source positions in compiler diagnostics. | Upstream |
 
 <details>
-<summary>Show 7 command examples</summary>
+<summary>Show 8 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
@@ -256,6 +257,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | Multiplane | `npx multiplane render examples/alpha.html --format webm --alpha` |
 | OrkasVideoStudio | `ovs doctor` |
 | Sculta | `sculta eval --out part.glb part.sculta` |
+| TabRetake | `tabretake validate --config demo.json --json` |
 | Typst | `typst compile path/to/source.typ path/to/output.pdf` |
 
 </details>

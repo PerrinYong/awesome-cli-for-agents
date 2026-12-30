@@ -1347,6 +1347,24 @@
           "description_zh": "用脚本构造三维几何体，检查网格并导出 GLB 或 STEP 模型。"
         },
         {
+          "name": "TabRetake",
+          "url": "https://github.com/gnawbit/tabretake",
+          "command": "tabretake",
+          "language": "JavaScript",
+          "traits": [
+            "json",
+            "non-interactive",
+            "headless",
+            "skill-md"
+          ],
+          "description": "Check a walkthrough file with JSON diagnostics and replay browser steps headlessly before rendering a GIF or MP4.",
+          "added": "2026-12-29",
+          "description_zh": "以 JSON 输出演示脚本的校验结果，在无头浏览器中回放操作，确认流程后再渲染 GIF 或 MP4。",
+          "example": "tabretake validate --config demo.json --json",
+          "checked": "2026-12-30",
+          "evidence": "source-checked"
+        },
+        {
           "name": "Typst",
           "url": "https://github.com/typst/typst",
           "command": "typst",
