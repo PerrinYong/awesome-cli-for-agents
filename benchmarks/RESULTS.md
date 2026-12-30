@@ -46,7 +46,7 @@ These rows use generated placeholder strings or local repo files to illustrate f
 
 | Illustrative Scenario | Synthetic Baseline | Compact Representation | Byte Delta |
 | :--- | :--- | :--- | :--- |
-| Mock 45-tool MCP `tools/list` (45 copies of 1 template schema) vs root `SKILL.md` | `102,422 B` (~26,953 tok · Synthetic schema x45) | `4,782 B` (~1,258 tok · Current repo `SKILL.md`) | **-95.3%** |
+| Mock 45-tool MCP `tools/list` (45 copies of 1 template schema) vs root `SKILL.md` | `102,422 B` (~26,953 tok · Synthetic schema x45) | `4,784 B` (~1,259 tok · Current repo `SKILL.md`) | **-95.3%** |
 | Synthetic 120-test passing stdout vs summary line | `9,356 B` (~2,462 tok · Synthetic verbose log) | `33 B` (~9 tok · Summary line) | **-99.6%** |
 | Synthetic 30-row HTML DOM vs AXTree `@eN` sketch | `9,701 B` (~2,553 tok · Synthetic HTML nodes) | `1,661 B` (~437 tok · AXTree sketch) | **-82.9%** |
 | Synthetic 20-item PR table vs field-masked JSON | `2,834 B` (~746 tok · Synthetic ASCII table) | `2,201 B` (~579 tok · Field-masked JSON) | **-22.3%** |
