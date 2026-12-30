@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · **English** · [简体中文](README.zh-CN.md)
 
-**92 tools, 4 guides, 71 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
+**92 tools, 4 guides, 76 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
 
 **[Search and filter](https://perrinyong.github.io/awesome-cli-for-agents/)** · [Use with an agent](#use-with-an-agent) · [Benchmarks](benchmarks/RESULTS.md) · [Submit a tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -72,7 +72,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [code-review-graph](https://github.com/tirth8205/code-review-graph) | Trace dependencies from changed files to identify related code and tests for review. | Upstream |
 | [code2prompt](https://github.com/mufeedvh/code2prompt) | Turn selected files and Git diffs into a Markdown prompt with a token count. | Upstream |
 | [fd](https://github.com/sharkdp/fd) | Find files by name, type or extension while respecting Git ignore rules. | Upstream |
-| [GitIngest](https://github.com/coderamp-labs/gitingest) | Turn a local folder or GitHub repository into a directory tree and a plain-text digest. | Link |
+| [GitIngest](https://github.com/coderamp-labs/gitingest) | Turn a local folder or GitHub repository into a directory tree and a plain-text digest. | Upstream |
 | [Graphify](https://github.com/Graphify-Labs/graphify) | Build a queryable graph linking source code, SQL schemas, configuration and documentation. | Link |
 | [OpenWiki](https://github.com/langchain-ai/openwiki) | Generate architecture notes from a repository and refresh them as the code changes. | Link |
 | [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) | Query a local map of files and symbols. This atlas binary shares its name with the database tool. | Upstream |
@@ -83,7 +83,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [Tokei](https://github.com/XAMPPRocky/tokei) | Count files, code, comments and blank lines by language and export the totals as JSON. | Upstream |
 
 <details>
-<summary>Show 12 command examples</summary>
+<summary>Show 13 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
@@ -93,6 +93,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | code-review-graph | `code-review-graph build` |
 | code2prompt | `code2prompt path/to/project --output-file prompt.txt` |
 | fd | `fd -e md` |
+| GitIngest | `gitingest /path/to/directory` |
 | ProjectAtlas | `atlas next "where is watch refresh implemented?"` |
 | Repomix | `repomix --include "src/**/*.ts,**/*.md"` |
 | ripgrep | `rg --json pattern .` |
@@ -118,13 +119,13 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [Moli](https://github.com/lexmount/moli) | Load pages without a GUI and export the rendered content as HTML or Markdown. | Link |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | Run JavaScript in a headless browser and extract structured content from the resulting page. | Link |
 | [OpenCLI](https://github.com/jackwener/OpenCLI) | Use site-specific commands to query web applications and return structured results. | Upstream |
-| [OpenSERP](https://github.com/karust/openserp) | Query multiple search engines from a terminal or a self-hosted API with a common result format. | Link |
+| [OpenSERP](https://github.com/karust/openserp) | Query multiple search engines from a terminal or a self-hosted API with a common result format. | Upstream |
 | [shot-scraper](https://github.com/simonw/shot-scraper) | Capture screenshots or evaluate JavaScript against a page with Playwright. | Link |
 | [Trafilatura](https://github.com/adbar/trafilatura) | Extract article text and metadata from HTML and export Markdown, JSON or XML. | Link |
 | [xh](https://github.com/ducaale/xh) | Send HTTP requests with JSON bodies and use --check-status to signal HTTP errors to scripts. | Upstream |
 
 <details>
-<summary>Show 9 command examples</summary>
+<summary>Show 10 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
@@ -136,6 +137,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | Firecrawl CLI | `firecrawl search "..." --jsonl --select title,url` |
 | Lightpanda | `./lightpanda run session.js` |
 | OpenCLI | `opencli list --site github` |
+| OpenSERP | `openserp serve` |
 | xh | `xh --check-status https://example.com` |
 
 </details>
@@ -148,18 +150,19 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | :--- | :--- | :--- |
 | [Difftastic](https://github.com/Wilfred/difftastic) | Compare files by syntax tree to distinguish structural edits from line wrapping. | Upstream |
 | [GitHub CLI](https://github.com/cli/cli) | Inspect pull requests, issues and workflow runs with --json fields and built-in --jq filters. | Upstream |
-| [GitLab CLI](https://gitlab.com/gitlab-org/cli) | Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal. | Link |
+| [GitLab CLI](https://gitlab.com/gitlab-org/cli) | Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal. | Upstream |
 | [Jujutsu (jj)](https://github.com/jj-vcs/jj) | Manage Git-compatible changes, inspect the operation log and undo local operations. | Link |
 | [Worktrunk](https://github.com/max-sixty/worktrunk) | Create, switch and list Git worktrees for tasks that need separate working directories. | Upstream |
 | [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | Create Git worktrees with branch tracking and copy selected environment files during setup. | Upstream |
 
 <details>
-<summary>Show 4 command examples</summary>
+<summary>Show 5 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
 | Difftastic | `difft --check-only --exit-code before.js after.js` |
 | GitHub CLI | `gh pr list --limit 20 --json number,title,state --jq '.[]'` |
+| GitLab CLI | `glab mr list --assignee=@me` |
 | Worktrunk | `wt list` |
 | wtp (Worktree Plus) | `wtp list` |
 
@@ -208,15 +211,15 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [Google Workspace CLI](https://github.com/googleworkspace/cli) | Use the community gws client to query Drive, Gmail and Sheets and preview supported changes. | Upstream |
 | [jq](https://github.com/jqlang/jq) | Select fields, reshape records and aggregate JSON streams in shell pipelines. | Link |
 | [Leviathan](https://github.com/elstongun/leviathan) | Index JSONL, CSV or SQLite exports and return ranked text matches with source references. | Upstream |
-| [Neon CLI](https://github.com/neondatabase/neonctl) | Manage isolated Postgres branches and inspect project metadata in JSON. | Link |
+| [Neon CLI](https://github.com/neondatabase/neonctl) | Manage isolated Postgres branches and inspect project metadata in JSON. | Upstream |
 | [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | Inspect and edit Word, Excel and PowerPoint files without launching desktop applications. | Upstream |
-| [qsv](https://github.com/dathere/qsv) | Compute statistics, infer schemas and run SQL queries on CSV and TSV files. | Link |
+| [qsv](https://github.com/dathere/qsv) | Compute statistics, infer schemas and run SQL queries on CSV and TSV files. | Upstream |
 | [sqlite-utils](https://github.com/simonw/sqlite-utils) | Inspect SQLite schemas, import JSON or CSV records and export query results as JSON. | Upstream |
 | [Supabase CLI](https://github.com/supabase/cli) | Run a local Postgres stack, compare database schemas and generate TypeScript types. | Upstream |
 | [yq](https://github.com/mikefarah/yq) | Query and edit YAML, JSON, TOML and XML files with jq-style expressions. | Upstream |
 
 <details>
-<summary>Show 9 command examples</summary>
+<summary>Show 11 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
@@ -225,7 +228,9 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | DuckDB CLI | `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"` |
 | Google Workspace CLI | `gws drive files list --params '{"pageSize": 5}'` |
 | Leviathan | `leviathan search -g acme "sso login loop after password reset"` |
+| Neon CLI | `neonctl projects list --api-key <neon_api_key>` |
 | OfficeCLI | `officecli get deck.pptx '/slide[1]/shape[1]' --json` |
+| qsv | `qsv stats --help --format json` |
 | sqlite-utils | `sqlite-utils tables dogs.db --counts` |
 | Supabase CLI | `supabase db diff` |
 | yq | `yq '.a.b[0].c' file.yaml` |
@@ -331,6 +336,8 @@ npx skills add PerrinYong/awesome-cli-for-agents
 For a single lookup, read [llms.txt](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt). For scripts, filter [catalog.json](data/catalog.json) by `traits`, `language` or `evidence`.
 
 **Keep output small.** In the [Ruff sample](benchmarks/RESULTS.md), 16 diagnostics took 4,414 bytes as text, 9,034 as JSON and 1,521 with five fields selected. Limit rows, select fields and check the exit status.
+
+**Further reading:** [MCP, Skills, and CLIs: How Agent Harnesses Wire Tools and Manage Context](https://perrinyong.com/en/notes/mcp-skill-cli-and-agent-harness-architecture/) covers where MCP tool search, progressive skill loading, and CLI projection each fit.
 
 ## Contribute
 

@@ -334,9 +334,10 @@
           ],
           "description": "Turn a local folder or GitHub repository into a directory tree and a plain-text digest.",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "为本地目录或 GitHub 仓库生成目录树和纯文本摘要。"
+          "evidence": "source-checked",
+          "checked": "2026-12-31",
+          "description_zh": "为本地目录或 GitHub 仓库生成目录树和纯文本摘要。",
+          "example": "gitingest /path/to/directory"
         },
         {
           "name": "Graphify",
@@ -669,9 +670,10 @@
           ],
           "description": "Query multiple search engines from a terminal or a self-hosted API with a common result format.",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "通过终端或自托管 API 查询多个搜索引擎，统一结果格式。"
+          "evidence": "source-checked",
+          "checked": "2026-12-31",
+          "description_zh": "通过终端或自托管 API 查询多个搜索引擎，统一结果格式。",
+          "example": "openserp serve"
         },
         {
           "name": "shot-scraper",
@@ -781,9 +783,10 @@
           ],
           "description": "Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal.",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "以 JSON 查看合并请求，从终端读取 GitLab CI 日志。"
+          "evidence": "source-checked",
+          "checked": "2026-12-31",
+          "description_zh": "以 JSON 查看合并请求，从终端读取 GitLab CI 日志。",
+          "example": "glab mr list --assignee=@me"
         },
         {
           "name": "Jujutsu (jj)",
@@ -1141,9 +1144,10 @@
           ],
           "description": "Manage isolated Postgres branches and inspect project metadata in JSON.",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "管理隔离的 Postgres 分支，以 JSON 查看项目元数据。"
+          "evidence": "source-checked",
+          "checked": "2026-12-31",
+          "description_zh": "管理隔离的 Postgres 分支，以 JSON 查看项目元数据。",
+          "example": "neonctl projects list --api-key <neon_api_key>"
         },
         {
           "name": "OfficeCLI",
@@ -1176,9 +1180,10 @@
           ],
           "description": "Compute statistics, infer schemas and run SQL queries on CSV and TSV files.",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "针对 CSV 和 TSV 文件统计数据、推断字段类型并执行 SQL。"
+          "evidence": "source-checked",
+          "checked": "2026-12-31",
+          "description_zh": "针对 CSV 和 TSV 文件统计数据、推断字段类型并执行 SQL。",
+          "example": "qsv stats --help --format json"
         },
         {
           "name": "sqlite-utils",

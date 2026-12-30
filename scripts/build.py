@@ -373,6 +373,11 @@ def render_readme(catalog: dict, *, zh: bool = False) -> str:
             "**控制输出量。** [Ruff 样本](benchmarks/RESULTS.md)中，同样 16 条诊断，纯文本为 4,414 字节，原始 JSON 为 9,034 字节，只保留五个字段后为 1,521 字节。建议限制行数、选择必要字段，并检查退出码。",
         ),
         "",
+        tr(
+            "**Further reading:** [MCP, Skills, and CLIs: How Agent Harnesses Wire Tools and Manage Context](https://perrinyong.com/en/notes/mcp-skill-cli-and-agent-harness-architecture/) covers where MCP tool search, progressive skill loading, and CLI projection each fit.",
+            "**延伸阅读：** [《MCP、Skill 与 CLI 的区别：从 Agent Harness 看工具架构与上下文开销》](https://perrinyong.com/notes/mcp-skill-cli-and-agent-harness-architecture/)拆解了 MCP 按需检索、Skill 渐进披露与 CLI 字段投影各自的适用边界。",
+        ),
+        "",
         f"## {contribute}",
         "",
         tr(

@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · [English](README.md) · **简体中文**
 
-**92 个工具、4 份规范与指南、71 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
+**92 个工具、4 份规范与指南、76 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
 
 **[在线筛选](https://perrinyong.github.io/awesome-cli-for-agents/)** · [接入编程助手](#接入编程助手) · [压缩实测](benchmarks/RESULTS.md) · [提交工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -72,7 +72,7 @@
 | [code-review-graph](https://github.com/tirth8205/code-review-graph) | 从变更文件追踪依赖，定位评审时需要关注的代码和测试。 | 上游 |
 | [code2prompt](https://github.com/mufeedvh/code2prompt) | 将选定文件和 Git 差异整理为 Markdown 提示词，估算 Token 用量。 | 上游 |
 | [fd](https://github.com/sharkdp/fd) | 按名称、类型或扩展名查找文件，默认遵循 Git 忽略规则。 | 上游 |
-| [GitIngest](https://github.com/coderamp-labs/gitingest) | 为本地目录或 GitHub 仓库生成目录树和纯文本摘要。 | 链接 |
+| [GitIngest](https://github.com/coderamp-labs/gitingest) | 为本地目录或 GitHub 仓库生成目录树和纯文本摘要。 | 上游 |
 | [Graphify](https://github.com/Graphify-Labs/graphify) | 把源码、SQL 结构、配置和文档关联为可查询的知识图谱。 | 链接 |
 | [OpenWiki](https://github.com/langchain-ai/openwiki) | 从仓库生成架构文档，随代码变化增量更新。 | 链接 |
 | [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) | 用 atlas 查询本地代码的入口、符号关系和文件摘要。与数据库工具 Atlas 同名。 | 上游 |
@@ -83,7 +83,7 @@
 | [Tokei](https://github.com/XAMPPRocky/tokei) | 按语言统计文件、代码、注释和空行，导出 JSON 汇总。 | 上游 |
 
 <details>
-<summary>查看 12 条命令示例</summary>
+<summary>查看 13 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
@@ -93,6 +93,7 @@
 | code-review-graph | `code-review-graph build` |
 | code2prompt | `code2prompt path/to/project --output-file prompt.txt` |
 | fd | `fd -e md` |
+| GitIngest | `gitingest /path/to/directory` |
 | ProjectAtlas | `atlas next "where is watch refresh implemented?"` |
 | Repomix | `repomix --include "src/**/*.ts,**/*.md"` |
 | ripgrep | `rg --json pattern .` |
@@ -118,13 +119,13 @@
 | [Moli](https://github.com/lexmount/moli) | 无界面加载网页，将渲染后的内容导出为 HTML 或 Markdown。 | 链接 |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | 在无头浏览器中执行 JavaScript，提取页面中的结构化内容。 | 链接 |
 | [OpenCLI](https://github.com/jackwener/OpenCLI) | 通过站点专用子命令查询 Web 应用并返回结构化结果。 | 上游 |
-| [OpenSERP](https://github.com/karust/openserp) | 通过终端或自托管 API 查询多个搜索引擎，统一结果格式。 | 链接 |
+| [OpenSERP](https://github.com/karust/openserp) | 通过终端或自托管 API 查询多个搜索引擎，统一结果格式。 | 上游 |
 | [shot-scraper](https://github.com/simonw/shot-scraper) | 用 Playwright 截取网页或执行 JavaScript 读取页面数据。 | 链接 |
 | [Trafilatura](https://github.com/adbar/trafilatura) | 从 HTML 提取正文和元数据，导出 Markdown、JSON 或 XML。 | 链接 |
 | [xh](https://github.com/ducaale/xh) | 发送带 JSON 请求体的 HTTP 请求，用 --check-status 将 HTTP 错误传给脚本。 | 上游 |
 
 <details>
-<summary>查看 9 条命令示例</summary>
+<summary>查看 10 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
@@ -136,6 +137,7 @@
 | Firecrawl CLI | `firecrawl search "..." --jsonl --select title,url` |
 | Lightpanda | `./lightpanda run session.js` |
 | OpenCLI | `opencli list --site github` |
+| OpenSERP | `openserp serve` |
 | xh | `xh --check-status https://example.com` |
 
 </details>
@@ -148,18 +150,19 @@
 | :--- | :--- | :--- |
 | [Difftastic](https://github.com/Wilfred/difftastic) | 按语法树比较文件，区分结构变化与换行差异。 | 上游 |
 | [GitHub CLI](https://github.com/cli/cli) | 用 --json 选取字段，再用 --jq 筛选 PR、Issue 或工作流记录。 | 上游 |
-| [GitLab CLI](https://gitlab.com/gitlab-org/cli) | 以 JSON 查看合并请求，从终端读取 GitLab CI 日志。 | 链接 |
+| [GitLab CLI](https://gitlab.com/gitlab-org/cli) | 以 JSON 查看合并请求，从终端读取 GitLab CI 日志。 | 上游 |
 | [Jujutsu (jj)](https://github.com/jj-vcs/jj) | 管理兼容 Git 的变更，查看操作日志并撤销本地操作。 | 链接 |
 | [Worktrunk](https://github.com/max-sixty/worktrunk) | 为并行任务创建、切换和列出相互独立的 Git 工作树。 | 上游 |
 | [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | 创建 Git 工作树，设置分支跟踪并复制指定环境文件。 | 上游 |
 
 <details>
-<summary>查看 4 条命令示例</summary>
+<summary>查看 5 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
 | Difftastic | `difft --check-only --exit-code before.js after.js` |
 | GitHub CLI | `gh pr list --limit 20 --json number,title,state --jq '.[]'` |
+| GitLab CLI | `glab mr list --assignee=@me` |
 | Worktrunk | `wt list` |
 | wtp (Worktree Plus) | `wtp list` |
 
@@ -208,15 +211,15 @@
 | [Google Workspace CLI](https://github.com/googleworkspace/cli) | 用社区维护的 gws 查询云端硬盘、Gmail 和表格，并预览支持试运行的操作。 | 上游 |
 | [jq](https://github.com/jqlang/jq) | 在 Shell 管道中选取字段、重组记录并汇总 JSON 数据流。 | 链接 |
 | [Leviathan](https://github.com/elstongun/leviathan) | 索引 JSONL、CSV 或 SQLite 导出数据，按相关度返回带来源的匹配项。 | 上游 |
-| [Neon CLI](https://github.com/neondatabase/neonctl) | 管理隔离的 Postgres 分支，以 JSON 查看项目元数据。 | 链接 |
+| [Neon CLI](https://github.com/neondatabase/neonctl) | 管理隔离的 Postgres 分支，以 JSON 查看项目元数据。 | 上游 |
 | [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | 无需启动 Office 桌面应用即可检查和编辑 Word、Excel 和 PowerPoint 文件。 | 上游 |
-| [qsv](https://github.com/dathere/qsv) | 针对 CSV 和 TSV 文件统计数据、推断字段类型并执行 SQL。 | 链接 |
+| [qsv](https://github.com/dathere/qsv) | 针对 CSV 和 TSV 文件统计数据、推断字段类型并执行 SQL。 | 上游 |
 | [sqlite-utils](https://github.com/simonw/sqlite-utils) | 查看 SQLite 表结构，导入 JSON 或 CSV，并以 JSON 导出查询结果。 | 上游 |
 | [Supabase CLI](https://github.com/supabase/cli) | 在本地运行 Postgres，比较数据库结构并生成 TypeScript 类型。 | 上游 |
 | [yq](https://github.com/mikefarah/yq) | 用类似 jq 的表达式查询和修改 YAML、JSON、TOML 与 XML 文件。 | 上游 |
 
 <details>
-<summary>查看 9 条命令示例</summary>
+<summary>查看 11 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
@@ -225,7 +228,9 @@
 | DuckDB CLI | `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"` |
 | Google Workspace CLI | `gws drive files list --params '{"pageSize": 5}'` |
 | Leviathan | `leviathan search -g acme "sso login loop after password reset"` |
+| Neon CLI | `neonctl projects list --api-key <neon_api_key>` |
 | OfficeCLI | `officecli get deck.pptx '/slide[1]/shape[1]' --json` |
+| qsv | `qsv stats --help --format json` |
 | sqlite-utils | `sqlite-utils tables dogs.db --counts` |
 | Supabase CLI | `supabase db diff` |
 | yq | `yq '.a.b[0].c' file.yaml` |
@@ -331,6 +336,8 @@ npx skills add PerrinYong/awesome-cli-for-agents
 临时查询可直接读取 [llms.txt](https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt)。脚本可按 `traits`、`language` 或 `evidence` 筛选 [catalog.json](data/catalog.json)。
 
 **控制输出量。** [Ruff 样本](benchmarks/RESULTS.md)中，同样 16 条诊断，纯文本为 4,414 字节，原始 JSON 为 9,034 字节，只保留五个字段后为 1,521 字节。建议限制行数、选择必要字段，并检查退出码。
+
+**延伸阅读：** [《MCP、Skill 与 CLI 的区别：从 Agent Harness 看工具架构与上下文开销》](https://perrinyong.com/notes/mcp-skill-cli-and-agent-harness-architecture/)拆解了 MCP 按需检索、Skill 渐进披露与 CLI 字段投影各自的适用边界。
 
 ## 参与维护
 
