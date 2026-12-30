@@ -5,8 +5,16 @@
   <link href="https://perrinyong.github.io/awesome-cli-for-agents/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://perrinyong.github.io/awesome-cli-for-agents/" rel="alternate" type="text/html"/>
   <id>https://perrinyong.github.io/awesome-cli-for-agents/</id>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-30T00:00:00Z</updated>
   <author><name>Perrin Yong &amp; Contributors</name></author>
+  <entry>
+    <title>Agentkit</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-agentkit" rel="alternate" type="text/html"/>
+    <link href="https://github.com/agikits/agentkit-cli" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-agentkit</id>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · TypeScript · json, headless] Manage website chatbot knowledge sources from the terminal and pass structured source lists to coding agents with --json. Upstream: https://github.com/agikits/agentkit-cli</summary>
+  </entry>
   <entry>
     <title>OrkasVideoStudio</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-orkasvideostudio" rel="alternate" type="text/html"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-promptfoo</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · TypeScript · json, non-interactive, headless] Local-first evaluation and red-teaming CLI for testing prompts, agent tool-call trajectories, and regression matrices with JSON/CI exit gates. Upstream: https://github.com/promptfoo/promptfoo</summary>
-  </entry>
-  <entry>
-    <title>ProjectAtlas</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-projectatlas" rel="alternate" type="text/html"/>
-    <link href="https://github.com/styler-ai/ProjectAtlas" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-projectatlas</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · Rust · json, token-lean, single-binary] Builds a compact local repository map so coding agents can locate entrypoints and symbol owners while opening minimal files. Upstream: https://github.com/styler-ai/ProjectAtlas</summary>
   </entry>
 </feed>

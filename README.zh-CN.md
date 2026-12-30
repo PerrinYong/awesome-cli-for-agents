@@ -1,6 +1,6 @@
 # Awesome CLI for Agents（面向 AI Agent 的命令行与无头工具精选） [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-在线可筛选目录-0969da.svg)](https://perrinyong.github.io/awesome-cli-for-agents/) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-安装与-llmstxt-索引) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)](https://github.com/PerrinYong/awesome-cli-for-agents/stargazers)
 
-严选 **96 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
+严选 **97 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。
 
 **[English](README.md)** · **简体中文** · **[在线标签筛选目录](https://perrinyong.github.io/awesome-cli-for-agents/)** · **[+ 30 秒提交新工具（免改代码表单）](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)** · **[实测字节压缩基准](benchmarks/RESULTS.md)** · **[RSS 订阅](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml)**
 
@@ -106,6 +106,7 @@
 
 *免桌面 GUI 直接编辑 Office 文档、查询 CSV/Parquet/SQLite、全文检索大数据集与 Schema 演进。*
 
+- **[Agentkit](https://github.com/agikits/agentkit-cli)** - Manage website chatbot knowledge sources from the terminal and pass structured source lists to coding agents with --json. `TS` `json` `headless`
 - **[Atlas](https://github.com/ariga/atlas)** - Declarative database schema management CLI supporting schema inspection, migration linting, --dry-run plans, and custom JSON template formatting. `Go` `json` `non-interactive` `source-checked`
 - **[DuckDB CLI](https://github.com/duckdb/duckdb)** - In-process SQL OLAP binary that queries local or remote Parquet, CSV, JSON, and SQLite files directly in one-liners with -json and -markdown modes. `C++` `json` `non-interactive` `source-checked`
 - **[Google Workspace CLI](https://github.com/googleworkspace/cli)** - Discovery-driven CLI for Gmail, Drive, Docs, Sheets, and Calendar emitting structured JSON payloads with --dry-run support and bundled SKILL.md recipes. `gws` `Rust` `json` `non-interactive` `source-checked`
