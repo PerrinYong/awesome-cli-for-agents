@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · [English](README.md) · **简体中文**
 
-**92 个工具、4 份规范与指南、76 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
+**96 个工具、4 份规范与指南、79 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
 
 **[在线筛选](https://perrinyong.github.io/awesome-cli-for-agents/)** · [接入编程助手](#接入编程助手) · [压缩实测](benchmarks/RESULTS.md) · [提交工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -16,10 +16,10 @@
 | [检索代码与梳理依赖](#代码库打包知识图谱与结构化检索) | `ast-grep` · `repomix` · `rg` | 15 |
 | [提取网页与自动化浏览器](#无头浏览器网页提取与桌面控制) | `agent-browser` · `bsk` · `xh` | 14 |
 | [评审 PR 与管理工作树](#git并行-worktree-与代码托管流) | `gh` · `glab` · `wt` | 6 |
-| [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 10 |
+| [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 13 |
 | [查询数据与编辑文档](#数据库office-文档工作区与结构化数据) | `duckdb` · `jq` · `officecli` | 12 |
 | [渲染图表、视频与三维模型](#无头-3d排版架构图与视觉审计引擎) | `d2` · `ovs` · `typst` | 9 |
-| [静态检查、测试与性能对比](#静态验证基准测试安全与审计) | `hyperfine` · `ruff` · `shellcheck` | 14 |
+| [静态检查、测试与性能对比](#静态验证基准测试安全与审计) | `hyperfine` · `ruff` · `shellcheck` | 15 |
 | [设计 CLI 与编写 Agent 指令](#规范与-agent-first-cli-设计指南) | `Agent Skills` · `AGENTS.md` | 4 |
 
 **核验范围** · **链接** 表示核对过项目入口。**上游** 表示对照文档、源码或帮助信息核对过用法。**实测** 表示有特定任务的可复现样本。
@@ -178,7 +178,10 @@
 | [Cloudflare Wrangler](https://github.com/cloudflare/workers-sdk) | 试运行 Cloudflare Workers 部署，查看在线 Worker 的实时日志。 | 链接 |
 | [Dagger](https://github.com/dagger/dagger) | 定义容器化构建和测试流程，在本地与 CI 中复用。 | 链接 |
 | [flyctl](https://github.com/superfly/flyctl) | 查询 Fly.io 应用状态，管理机器和部署。 | 上游 |
+| [Helm](https://github.com/helm/helm) | Kubernetes package manager CLI with --output json release inspection and --dry-run upgrade previews for unattended agent deployments. | 上游 |
 | [JOps for Jenkins](https://github.com/PerrinYong/jops-for-jenkins)（维护者项目） | 把 Jenkins 队列项关联到构建，排查失败阶段并比较任务 XML。 | 上游 |
+| [LogCLI (Loki)](https://github.com/grafana/loki) | Grafana Loki CLI for querying structured logs with --output=jsonl, --quiet metadata suppression, and --warnings stderr routing. | 上游 |
+| [OpenTofu](https://github.com/opentofu/opentofu) | Open-source infrastructure-as-code CLI producing machine-readable -json plan artifacts via tofu show so agents review changes before applying. | 上游 |
 | [Railway CLI](https://github.com/railwayapp/cli) | 以 JSON 查看关联的 Railway 环境，读取构建或运行日志。 | 上游 |
 | [Revyl CLI](https://github.com/RevylAI/revyl-cli) | 从终端启动云端 iOS 模拟器或 Android 仿真器并测试应用。 | 上游 |
 | [Stern](https://github.com/stern/stern) | 按标签、正则或时间窗口聚合多个 Kubernetes Pod 和容器的日志。 | 链接 |
@@ -186,12 +189,15 @@
 | [Zipline CLI](https://zipline.fast/docs/for-agents) | 在 Zipline 上查找失败的 GitHub Actions 任务、筛选日志并等待重跑结果。 | 上游 |
 
 <details>
-<summary>查看 6 条命令示例</summary>
+<summary>查看 9 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
 | flyctl | `fly status` |
+| Helm | `helm list --output json` |
 | JOps for Jenkins | `jops run find --param BRANCH=main --param VERSION=1.2.0 team/app` |
+| LogCLI (Loki) | `logcli query --output=jsonl --quiet '{service_name="website"}'` |
+| OpenTofu | `tofu show -json plan.out` |
 | Railway CLI | `railway status --json` |
 | Revyl CLI | `revyl auth status --json` |
 | Vercel CLI | `vercel upgrade --dry-run --json` |
@@ -283,6 +289,7 @@
 | [Hurl](https://github.com/Orange-OpenSource/hurl) | 用文本文件描述 HTTP 请求与响应断言，执行接口集成测试。 | 上游 |
 | [hyperfine](https://github.com/sharkdp/hyperfine) | 预热后多次运行命令，比较耗时并导出 JSON 报告。 | 上游 |
 | [jscpd](https://github.com/kucherenko/jscpd) | 定位跨文件重复代码块，将结果导出为 JSON 或 SARIF。 | 上游 |
+| [Maestro](https://github.com/mobile-dev-inc/Maestro) | Mobile UI automation CLI and MCP toolkit for testing iOS, Android, and web flows from declarative YAML without flaky selectors. | 链接 |
 | [Promptfoo](https://github.com/promptfoo/promptfoo) | 在 CI 中运行提示词和 Agent 回归用例，对照预期结果检查输出。 | 上游 |
 | [Ruff](https://github.com/astral-sh/ruff) | 以 JSON 输出 Python 检查结果，用 --diff 预览建议修复。 | [实测](benchmarks/RESULTS.md) |
 | [Semgrep](https://github.com/semgrep/semgrep) | 跨语言匹配代码模式，将静态分析结果导出为 JSON 或 SARIF。 | 上游 |

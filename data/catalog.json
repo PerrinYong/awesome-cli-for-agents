@@ -915,6 +915,23 @@
           "description_zh": "查询 Fly.io 应用状态，管理机器和部署。"
         },
         {
+          "name": "Helm",
+          "url": "https://github.com/helm/helm",
+          "command": "helm",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Kubernetes package manager CLI with --output json release inspection and --dry-run upgrade previews for unattended agent deployments.",
+          "added": "2026-12-31",
+          "evidence": "source-checked",
+          "example": "helm list --output json",
+          "checked": "2026-12-31"
+        },
+        {
           "name": "JOps for Jenkins",
           "url": "https://github.com/PerrinYong/jops-for-jenkins",
           "command": "jops",
@@ -931,6 +948,40 @@
           "example": "jops run find --param BRANCH=main --param VERSION=1.2.0 team/app",
           "checked": "2026-12-29",
           "description_zh": "把 Jenkins 队列项关联到构建，排查失败阶段并比较任务 XML。"
+        },
+        {
+          "name": "LogCLI (Loki)",
+          "url": "https://github.com/grafana/loki",
+          "command": "logcli",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Grafana Loki CLI for querying structured logs with --output=jsonl, --quiet metadata suppression, and --warnings stderr routing.",
+          "added": "2026-12-31",
+          "evidence": "source-checked",
+          "example": "logcli query --output=jsonl --quiet '{service_name=\"website\"}'",
+          "checked": "2026-12-31"
+        },
+        {
+          "name": "OpenTofu",
+          "url": "https://github.com/opentofu/opentofu",
+          "command": "tofu",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Open-source infrastructure-as-code CLI producing machine-readable -json plan artifacts via tofu show so agents review changes before applying.",
+          "added": "2026-12-31",
+          "evidence": "source-checked",
+          "example": "tofu show -json plan.out",
+          "checked": "2026-12-31"
         },
         {
           "name": "Railway CLI",
@@ -1548,6 +1599,20 @@
           "checked": "2026-12-29",
           "example": "jscpd --reporters ai /path/to/source",
           "description_zh": "定位跨文件重复代码块，将结果导出为 JSON 或 SARIF。"
+        },
+        {
+          "name": "Maestro",
+          "url": "https://github.com/mobile-dev-inc/Maestro",
+          "command": "maestro",
+          "language": "Kotlin",
+          "traits": [
+            "non-interactive",
+            "headless"
+          ],
+          "description": "Mobile UI automation CLI and MCP toolkit for testing iOS, Android, and web flows from declarative YAML without flaky selectors.",
+          "added": "2026-12-31",
+          "evidence": "link-checked",
+          "checked": "2026-12-31"
         },
         {
           "name": "Promptfoo",

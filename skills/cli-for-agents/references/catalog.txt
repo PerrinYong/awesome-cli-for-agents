@@ -1,6 +1,6 @@
 # Awesome CLI for Agents
 
-> 96 entries covering CLI tools, headless engines and design guides for coding agents.
+> 100 entries covering CLI tools, headless engines and design guides for coding agents.
 
 Repository: https://github.com/PerrinYong/awesome-cli-for-agents
 Web Directory: https://perrinyong.github.io/awesome-cli-for-agents/
@@ -73,7 +73,10 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [Cloudflare Wrangler](https://github.com/cloudflare/workers-sdk) (`wrangler`) [TypeScript; json, non-interactive, dry-run; link-checked]: Preview Workers deployments with a dry run and stream logs from a running Worker.
 - [Dagger](https://github.com/dagger/dagger) (`dagger`) [Go; json, non-interactive, headless, single-binary; link-checked]: Define a containerized build and test pipeline that runs locally and in CI.
 - [flyctl](https://github.com/superfly/flyctl) (`fly`) [Go; json, non-interactive, single-binary; source-checked]: Inspect Fly.io app status and manage machines and deployments from the terminal. | cmd: `fly status`
+- [Helm](https://github.com/helm/helm) (`helm`) [Go; json, non-interactive, dry-run, single-binary; source-checked]: Kubernetes package manager CLI with --output json release inspection and --dry-run upgrade previews for unattended agent deployments. | cmd: `helm list --output json`
 - [JOps for Jenkins](https://github.com/PerrinYong/jops-for-jenkins) (`jops`) [Go; json, non-interactive, dry-run, skill-md; source-checked]: Match Jenkins queue items to builds, inspect failed stages and compare job XML. | cmd: `jops run find --param BRANCH=main --param VERSION=1.2.0 team/app`
+- [LogCLI (Loki)](https://github.com/grafana/loki) (`logcli`) [Go; json, non-interactive, token-lean, single-binary; source-checked]: Grafana Loki CLI for querying structured logs with --output=jsonl, --quiet metadata suppression, and --warnings stderr routing. | cmd: `logcli query --output=jsonl --quiet '{service_name="website"}'`
+- [OpenTofu](https://github.com/opentofu/opentofu) (`tofu`) [Go; json, non-interactive, dry-run, single-binary; source-checked]: Open-source infrastructure-as-code CLI producing machine-readable -json plan artifacts via tofu show so agents review changes before applying. | cmd: `tofu show -json plan.out`
 - [Railway CLI](https://github.com/railwayapp/cli) (`railway`) [Rust; json, non-interactive, single-binary; source-checked]: Inspect the linked Railway environment as JSON and stream build or runtime logs. | cmd: `railway status --json`
 - [Revyl CLI](https://github.com/RevylAI/revyl-cli) (`revyl`) [Go; json, headless, skill-md, single-binary; source-checked]: Start cloud iOS simulators or Android emulators and test mobile apps from the terminal. | cmd: `revyl auth status --json`
 - [Stern](https://github.com/stern/stern) (`stern`) [Go; json, non-interactive, token-lean, single-binary; link-checked]: Tail Kubernetes logs across pods and containers using labels, regular expressions or time windows.
@@ -117,6 +120,7 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [Hurl](https://github.com/Orange-OpenSource/hurl) (`hurl`) [Rust; json, non-interactive, single-binary; source-checked]: Write HTTP requests and response assertions in text files and run them as integration tests. | cmd: `hurl --test integration/*.hurl`
 - [hyperfine](https://github.com/sharkdp/hyperfine) (`hyperfine`) [Rust; json, non-interactive, single-binary; source-checked]: Compare command runtimes over repeated trials with warmups and JSON timing reports. | cmd: `hyperfine --runs 5 'sleep 0.3'`
 - [jscpd](https://github.com/kucherenko/jscpd) (`jscpd`) [Rust/TS; json, non-interactive; source-checked]: Locate duplicated code blocks across files and export findings as JSON or SARIF. | cmd: `jscpd --reporters ai /path/to/source`
+- [Maestro](https://github.com/mobile-dev-inc/Maestro) (`maestro`) [Kotlin; non-interactive, headless; link-checked]: Mobile UI automation CLI and MCP toolkit for testing iOS, Android, and web flows from declarative YAML without flaky selectors.
 - [Promptfoo](https://github.com/promptfoo/promptfoo) (`promptfoo`) [TypeScript; json, non-interactive, headless; source-checked]: Run prompt and agent regression cases against expected results in CI. | cmd: `promptfoo eval`
 - [Ruff](https://github.com/astral-sh/ruff) (`ruff`) [Rust; json, non-interactive, dry-run, single-binary; benchmarked]: Lint Python files with JSON diagnostics and preview proposed fixes with --diff. | cmd: `ruff check --output-format json .`
 - [Semgrep](https://github.com/semgrep/semgrep) (`semgrep`) [Python; json, dry-run, non-interactive; source-checked]: Match code patterns across languages and export static analysis findings as JSON or SARIF. | cmd: `semgrep -e '$X == $X' --lang=py path/to/src`

@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · **English** · [简体中文](README.zh-CN.md)
 
-**92 tools, 4 guides, 76 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
+**96 tools, 4 guides, 79 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
 
 **[Search and filter](https://perrinyong.github.io/awesome-cli-for-agents/)** · [Use with an agent](#use-with-an-agent) · [Benchmarks](benchmarks/RESULTS.md) · [Submit a tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -16,10 +16,10 @@ Filter by  [Structured output](https://perrinyong.github.io/awesome-cli-for-agen
 | [Search and map a codebase](#codebase-packing-knowledge-graphs--structural-search) | `ast-grep` · `repomix` · `rg` | 15 |
 | [Inspect pages and automate browsers](#headless-browsers-web-extraction--desktop-control) | `agent-browser` · `bsk` · `xh` | 14 |
 | [Review PRs and manage worktrees](#git-worktrees--code-forge-workflows) | `gh` · `glab` · `wt` | 6 |
-| [Diagnose CI and deployments](#cicd-cloud--devops-operations) | `act` · `fly` · `stern` | 10 |
+| [Diagnose CI and deployments](#cicd-cloud--devops-operations) | `act` · `fly` · `stern` | 13 |
 | [Query data and edit documents](#databases-office-docs-workspace--structured-data) | `duckdb` · `jq` · `officecli` | 12 |
 | [Render diagrams, video and 3D models](#headless-3d-typesetting-diagrams--visual-audit-engines) | `d2` · `ovs` · `typst` | 9 |
-| [Lint, test and benchmark](#verification-benchmarks-security--static-analysis) | `hyperfine` · `ruff` · `shellcheck` | 14 |
+| [Lint, test and benchmark](#verification-benchmarks-security--static-analysis) | `hyperfine` · `ruff` · `shellcheck` | 15 |
 | [Design CLIs and write agent instructions](#specifications--agent-first-cli-design-guides) | `Agent Skills` · `AGENTS.md` | 4 |
 
 **Evidence** · **Link** means we checked the project page. **Upstream** means we compared usage with docs, source or help. **Fixture** links to a reproducible measurement for one task.
@@ -178,7 +178,10 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [Cloudflare Wrangler](https://github.com/cloudflare/workers-sdk) | Preview Workers deployments with a dry run and stream logs from a running Worker. | Link |
 | [Dagger](https://github.com/dagger/dagger) | Define a containerized build and test pipeline that runs locally and in CI. | Link |
 | [flyctl](https://github.com/superfly/flyctl) | Inspect Fly.io app status and manage machines and deployments from the terminal. | Upstream |
+| [Helm](https://github.com/helm/helm) | Kubernetes package manager CLI with --output json release inspection and --dry-run upgrade previews for unattended agent deployments. | Upstream |
 | [JOps for Jenkins](https://github.com/PerrinYong/jops-for-jenkins) (maintainer's project) | Match Jenkins queue items to builds, inspect failed stages and compare job XML. | Upstream |
+| [LogCLI (Loki)](https://github.com/grafana/loki) | Grafana Loki CLI for querying structured logs with --output=jsonl, --quiet metadata suppression, and --warnings stderr routing. | Upstream |
+| [OpenTofu](https://github.com/opentofu/opentofu) | Open-source infrastructure-as-code CLI producing machine-readable -json plan artifacts via tofu show so agents review changes before applying. | Upstream |
 | [Railway CLI](https://github.com/railwayapp/cli) | Inspect the linked Railway environment as JSON and stream build or runtime logs. | Upstream |
 | [Revyl CLI](https://github.com/RevylAI/revyl-cli) | Start cloud iOS simulators or Android emulators and test mobile apps from the terminal. | Upstream |
 | [Stern](https://github.com/stern/stern) | Tail Kubernetes logs across pods and containers using labels, regular expressions or time windows. | Link |
@@ -186,12 +189,15 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [Zipline CLI](https://zipline.fast/docs/for-agents) | Find failed GitHub Actions jobs on Zipline runners, filter logs and wait for rerun results. | Upstream |
 
 <details>
-<summary>Show 6 command examples</summary>
+<summary>Show 9 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
 | flyctl | `fly status` |
+| Helm | `helm list --output json` |
 | JOps for Jenkins | `jops run find --param BRANCH=main --param VERSION=1.2.0 team/app` |
+| LogCLI (Loki) | `logcli query --output=jsonl --quiet '{service_name="website"}'` |
+| OpenTofu | `tofu show -json plan.out` |
 | Railway CLI | `railway status --json` |
 | Revyl CLI | `revyl auth status --json` |
 | Vercel CLI | `vercel upgrade --dry-run --json` |
@@ -283,6 +289,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [Hurl](https://github.com/Orange-OpenSource/hurl) | Write HTTP requests and response assertions in text files and run them as integration tests. | Upstream |
 | [hyperfine](https://github.com/sharkdp/hyperfine) | Compare command runtimes over repeated trials with warmups and JSON timing reports. | Upstream |
 | [jscpd](https://github.com/kucherenko/jscpd) | Locate duplicated code blocks across files and export findings as JSON or SARIF. | Upstream |
+| [Maestro](https://github.com/mobile-dev-inc/Maestro) | Mobile UI automation CLI and MCP toolkit for testing iOS, Android, and web flows from declarative YAML without flaky selectors. | Link |
 | [Promptfoo](https://github.com/promptfoo/promptfoo) | Run prompt and agent regression cases against expected results in CI. | Upstream |
 | [Ruff](https://github.com/astral-sh/ruff) | Lint Python files with JSON diagnostics and preview proposed fixes with --diff. | [Fixture](benchmarks/RESULTS.md) |
 | [Semgrep](https://github.com/semgrep/semgrep) | Match code patterns across languages and export static analysis findings as JSON or SARIF. | Upstream |

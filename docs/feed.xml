@@ -5,8 +5,40 @@
   <link href="https://perrinyong.github.io/awesome-cli-for-agents/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://perrinyong.github.io/awesome-cli-for-agents/" rel="alternate" type="text/html"/>
   <id>https://perrinyong.github.io/awesome-cli-for-agents/</id>
-  <updated>2026-12-30T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Perrin Yong &amp; Contributors</name></author>
+  <entry>
+    <title>OpenTofu</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-opentofu" rel="alternate" type="text/html"/>
+    <link href="https://github.com/opentofu/opentofu" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-opentofu</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, non-interactive, dry-run, single-binary] Open-source infrastructure-as-code CLI producing machine-readable -json plan artifacts via tofu show so agents review changes before applying. Upstream: https://github.com/opentofu/opentofu</summary>
+  </entry>
+  <entry>
+    <title>Maestro</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-maestro" rel="alternate" type="text/html"/>
+    <link href="https://github.com/mobile-dev-inc/Maestro" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-maestro</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Kotlin · non-interactive, headless] Mobile UI automation CLI and MCP toolkit for testing iOS, Android, and web flows from declarative YAML without flaky selectors. Upstream: https://github.com/mobile-dev-inc/Maestro</summary>
+  </entry>
+  <entry>
+    <title>LogCLI (Loki)</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-logcli-loki" rel="alternate" type="text/html"/>
+    <link href="https://github.com/grafana/loki" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-logcli-loki</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, non-interactive, token-lean, single-binary] Grafana Loki CLI for querying structured logs with --output=jsonl, --quiet metadata suppression, and --warnings stderr routing. Upstream: https://github.com/grafana/loki</summary>
+  </entry>
+  <entry>
+    <title>Helm</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-helm" rel="alternate" type="text/html"/>
+    <link href="https://github.com/helm/helm" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-helm</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, non-interactive, dry-run, single-binary] Kubernetes package manager CLI with --output json release inspection and --dry-run upgrade previews for unattended agent deployments. Upstream: https://github.com/helm/helm</summary>
+  </entry>
   <entry>
     <title>Agentkit</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-agentkit" rel="alternate" type="text/html"/>
@@ -294,37 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-repomix</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · TypeScript · token-lean, non-interactive, dry-run] Bundle selected files as XML, Markdown or text with per-file token counts and secret checks. Upstream: https://github.com/yamadashy/repomix</summary>
-  </entry>
-  <entry>
-    <title>Ratchet</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-ratchet" rel="alternate" type="text/html"/>
-    <link href="https://github.com/itsthecsguy/ratchet" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-ratchet</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Output Compression, MCP Bridges &amp; Skill Tooling · Rust · non-interactive, dry-run, skill-md, single-binary] Lint rules in CLAUDE.md, AGENTS.md and SKILL.md and report violations with exit codes. Upstream: https://github.com/itsthecsguy/ratchet</summary>
-  </entry>
-  <entry>
-    <title>Railway CLI</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-railway-cli" rel="alternate" type="text/html"/>
-    <link href="https://github.com/railwayapp/cli" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-railway-cli</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[CI/CD, Cloud &amp; DevOps Operations · Rust · json, non-interactive, single-binary] Inspect the linked Railway environment as JSON and stream build or runtime logs. Upstream: https://github.com/railwayapp/cli</summary>
-  </entry>
-  <entry>
-    <title>qsv</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-qsv" rel="alternate" type="text/html"/>
-    <link href="https://github.com/dathere/qsv" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-qsv</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Rust · json, non-interactive, token-lean, single-binary] Compute statistics, infer schemas and run SQL queries on CSV and TSV files. Upstream: https://github.com/dathere/qsv</summary>
-  </entry>
-  <entry>
-    <title>Promptfoo</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-promptfoo" rel="alternate" type="text/html"/>
-    <link href="https://github.com/promptfoo/promptfoo" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-promptfoo</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · TypeScript · json, non-interactive, headless] Run prompt and agent regression cases against expected results in CI. Upstream: https://github.com/promptfoo/promptfoo</summary>
   </entry>
 </feed>
