@@ -99,7 +99,7 @@ jobs:
             const slug = slugifyTool(first.name);
             const deepUrl = `${pagesUrl}#tool-${slug}`;
             const tweetText = encodeURIComponent(
-              `${first.name} is now listed in Awesome CLI for Agents — a searchable directory & SKILL.md of 95+ structured (--json), headless CLI tools for AI coding agents:\n\n${deepUrl}`
+              `${first.name} is now listed in Awesome CLI for Agents, a searchable directory of command-line tools and guides for coding agents.\n\n${deepUrl}`
             );
             const shareXUrl = `https://x.com/intent/tweet?text=${tweetText}`;
 

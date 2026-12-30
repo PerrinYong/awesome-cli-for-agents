@@ -98,27 +98,6 @@ def slugify_tool(name: str) -> str:
     return slug or "tool"
 
 
-def format_item_tags(item: dict) -> str:
-    """Render compact trailing metadata tags without repeating obvious command names."""
-    tags: list[str] = []
-    cmd = str(item.get("command", "")).strip()
-    name_norm = re.sub(r"[^a-z0-9]", "", str(item.get("name", "")).lower())
-    cmd_norm = re.sub(r"[^a-z0-9]", "", cmd.lower())
-    if cmd and cmd_norm and cmd_norm != name_norm and not name_norm.startswith(cmd_norm):
-        tags.append(f"`{cmd}`")
-
-    lang = str(item.get("language", "")).strip()
-    if lang and lang != "Spec":
-        short_lang = {"JavaScript": "JS", "TypeScript": "TS"}.get(lang, lang)
-        tags.append(f"`{short_lang}`")
-
-    for trait in item.get("traits", [])[:2]:
-        if trait != "spec":
-            tags.append(f"`{trait}`")
-
-    return (" " + " ".join(tags)) if tags else ""
-
-
 def load_catalog() -> dict:
     return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
 
@@ -192,6 +171,12 @@ def validate_catalog(catalog: dict) -> list[str]:
             if not lang:
                 errors.append(f"[{name}] Missing 'language' field.")
 
+            if isinstance(traits, list) and "spec" not in traits:
+                if not str(item.get("command") or "").strip():
+                    errors.append(f"[{name}] Specify the executable used to invoke this tool.")
+                if len({t for t in traits if isinstance(t, str)}) < 2:
+                    errors.append(f"[{name}] Provide at least two distinct agent-friendly traits.")
+
             if not DATE_RE.match(added):
                 errors.append(f"[{name}] Invalid 'added' date '{added}' (expected YYYY-MM-DD).")
 
@@ -208,6 +193,8 @@ def validate_catalog(catalog: dict) -> list[str]:
 
             if "example" in item:
                 example = str(item.get("example", ""))
+                if evidence == "link-checked":
+                    errors.append(f"[{name}] Check the command against upstream or a fixture before listing it.")
                 if not example.strip() or "\n" in example or len(example) > 180:
                     errors.append(
                         f"[{name}] 'example' must be a non-empty single line <= 180 chars."
@@ -216,7 +203,7 @@ def validate_catalog(catalog: dict) -> list[str]:
             if not isinstance(traits, list) or len(traits) < 1 or len(traits) > 4:
                 errors.append(f"[{name}] 'traits' must be a list of 1 to 4 tags.")
             else:
-                invalid_traits = [t for t in traits if t not in ALLOWED_TRAITS]
+                invalid_traits = [t for t in traits if not isinstance(t, str) or t not in ALLOWED_TRAITS]
                 if invalid_traits:
                     errors.append(
                         f"[{name}] Unknown traits {invalid_traits}. Allowed: {sorted(ALLOWED_TRAITS)}."
@@ -244,251 +231,159 @@ def validate_catalog(catalog: dict) -> list[str]:
     return errors
 
 
-def render_readme(catalog: dict) -> str:
+def table_cell(value: str) -> str:
+    return value.replace("|", r"\|").replace("\n", " ")
+
+
+def render_readme(catalog: dict, *, zh: bool = False) -> str:
     categories = catalog["categories"]
-    total_tools = sum(len(cat["items"]) for cat in categories)
+    entries = [item for cat in categories for item in cat["items"]]
+    guides = sum("spec" in item["traits"] for item in entries)
+    tools = len(entries) - guides
+    examples = sum(bool(item.get("example")) for item in entries)
 
-    lines: list[str] = [
-        f"# Awesome CLI for Agents [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog]({REPO_URL}/actions/workflows/validate.yml/badge.svg)]({REPO_URL}/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-searchable_directory-0969da.svg)]({PAGES_URL}) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-llmstxt--selection-reference) [![llms.txt](https://img.shields.io/badge/llms.txt-agent_index-blue.svg)]({RAW_LLMS_URL}) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)]({REPO_URL}/stargazers)",
-        "",
-        f"Curated list of **{total_tools} agent-friendly CLI tools, headless micro-engines, and token-lean shell utilities** built for AI coding agents (`Claude Code`, `Codex`, `Cursor`, `OpenCode`, `Gemini CLI`, `Antigravity`).",
-        "",
-        f"**English** · **[简体中文](README.zh-CN.md)** · **[Web Directory]({PAGES_URL})** · **[+ Submit a CLI (30s Form)]({SUBMIT_ISSUE_URL})** · **[Benchmarks](benchmarks/RESULTS.md)** · **[RSS Feed]({FEED_URL})**",
-        "",
-        f"> Bookmark this list with a ⭐ **[Star]({REPO_URL})** so you can grab the right agent-first CLI whenever you wire up a new workflow.",
-        "",
-        "## Contents",
-        "",
-    ]
+    def tr(en: str, cn: str) -> str:
+        return cn if zh else en
 
-    for cat in categories:
-        anchor = slugify_heading(cat["title"])
-        lines.append(f"- [{cat['title']}](#{anchor})")
+    def title(cat: dict) -> str:
+        return tr(cat["title"], cat.get("title_zh") or cat["title"])
 
-    lines.append("")
-
-    for cat in categories:
-        lines.append(f"## {cat['title']}")
-        lines.append("")
-        for item in cat["items"]:
-            trailing_tags = format_item_tags(item)
-            ev = str(item.get("evidence", "link-checked"))
-            ev_tag = f" `{ev}`" if ev in ("benchmarked", "source-checked") else ""
-            lines.append(f"- **[{item['name']}]({item['url']})** - {item['description']}{trailing_tags}{ev_tag}")
-        lines.append("")
-
-    example_rows = [
-        (item["name"], str(item.get("evidence", "link-checked")), str(item["example"]))
-        for cat in categories
-        for item in cat["items"]
-        if item.get("example")
-    ]
-    if example_rows:
-        lines.extend(
-            [
-                "<details>",
-                f"<summary><strong>Copy-Paste Starter Commands ({len(example_rows)} source-checked / benchmarked entries)</strong></summary>",
-                "",
-                "| Tool | Evidence | Example Command (from upstream docs or checked-in fixture) |",
-                "| :--- | :--- | :--- |",
+    contents = tr("Find a tool", "按任务选工具")
+    setup = tr("Use with an agent", "接入编程助手")
+    contribute = tr("Contribute", "参与维护")
+    evidence = {
+        "link-checked": tr("Link", "链接"),
+        "source-checked": tr("Upstream", "上游"),
+        "benchmarked": tr("[Fixture](benchmarks/RESULTS.md)", "[实测](benchmarks/RESULTS.md)"),
+    }
+    lines = [
+        "# Awesome CLI for Agents",
+        "",
+        f"[![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) "
+        f"[![Validate Catalog]({REPO_URL}/actions/workflows/validate.yml/badge.svg)]({REPO_URL}/actions/workflows/validate.yml) · "
+        + tr("**English** · [简体中文](README.zh-CN.md)", "[English](README.md) · **简体中文**"),
+        "",
+        tr(
+            f"**{tools} tools, {guides} guides, {examples} command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.",
+            f"**{tools} 个工具、{guides} 份规范与指南、{examples} 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。",
+        ),
+        "",
+        f"**[{tr('Search and filter', '在线筛选')}]({PAGES_URL})** · "
+        f"[{setup}](#{slugify_heading(setup)}) · "
+        f"[{tr('Benchmarks', '压缩实测')}](benchmarks/RESULTS.md) · "
+        f"[{tr('Submit a tool', '提交工具')}]({SUBMIT_ISSUE_URL}) · "
+        "[llms.txt](llms.txt)",
+        "",
+        f"## {contents}",
+        "",
+        tr("Filter by", "按特性筛选") + "  "
+        + " · ".join(
+            f"[{label}]({PAGES_URL}?trait={trait})"
+            for trait, label in [
+                ("json", tr("Structured output", "结构化输出")),
+                ("non-interactive", tr("Non-interactive", "非交互")),
+                ("token-lean", tr("Compact output", "精简输出")),
+                ("dry-run", tr("Dry run or preview", "试运行或预览")),
+                ("headless", tr("Headless", "无头运行")),
             ]
-        )
-        for tname, tev, tex in example_rows:
-            esc = tex.replace("|", "\\|")
-            lines.append(f"| **{tname}** | `{tev}` | `{esc}` |")
-        lines.extend(["", "</details>", ""])
-
-    lines.extend(
-        [
-            "---",
-            "",
-            "## Agent Skill, `llms.txt` & Selection Reference",
-            "",
-            "Install [`SKILL.md`](SKILL.md) so coding agents pick `--json`, non-interactive CLIs automatically, fetch the plain-Markdown catalog in one request, or filter by tag on the **[interactive web directory]("
-            + PAGES_URL
-            + ")** (see reproducible stdout-compaction measurements in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md)):",
-            "",
-            "```bash",
-            "# Install as an on-demand Agent Skill (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi)",
-            "npx skills add PerrinYong/awesome-cli-for-agents",
-            "",
-            "# Or fetch the raw machine-readable index in one request",
-            f"curl -sL {RAW_LLMS_URL}",
-            "```",
-            "",
-            "<details>",
-            "<summary><strong>Quick-Pick Matrix &amp; CLI vs. MCP Token Efficiency Reference (2026/2027)</strong></summary>",
-            "",
-            "### Quick-Pick CLI Tools for Coding Agents",
-            "",
-            "| Agent Task | Recommended Agent-First CLIs | Key Agent Ergonomics |",
-            "| :--- | :--- | :--- |",
-            "| Cut noisy shell & test output by 60-90% | `rtk`, `context-mode`, `tokenjuice` | Transparent command hooks & output compaction |",
-            "| Parse legacy Unix command text into JSON | `jc`, `jq`, `yq` | Converts 100+ classic CLI outputs into typed JSON |",
-            "| Map or refactor codebases via AST/graphs | `ast-grep`, `graphify`, `repomix`, `tokei` | Tree-sitter rewrites, symbol graphs & fast JSON repo sizing |",
-            "| Drive browsers & web UIs in minimal tokens | `agent-browser`, `Lightpanda`, `shot-scraper` | Compact AXTree `@eN` refs, fast CDP & JSON DOM scraping |",
-            "| Isolate parallel coding agents across branches | `worktrunk`, `jj`, `gh` | Conflict-tolerant VCS, `jj undo`, & worktree automation |",
-            "| Diagnose CI/CD builds & cloud deployments | `dagger`, `act`, `wrangler`, `jops` *(maintainer's tool)* | Local CI parity, JSON deploy logs, Jenkins queue/log correlation |",
-            "| Edit Office docs, Workspace, or large datasets | `OfficeCLI`, `gws`, `duckdb`, `leviathan` | Headless `.docx`/`.xlsx` edits, Discovery JSON & ranked indexing |",
-            "| Model 3D geometry, diagrams, or render video | `Sculta`, `ba` (Baku), `Typst`, `Multiplane`, `OrkasVideoStudio` | Headless 3D kernels with rollback, fast PDFs & MP4 rendering |",
-            "| Audit `SKILL.md` files, benchmarks, or SAST | `SkillSpector`, `semgrep`, `hyperfine`, `hurl` | Static/SARIF scanning, HTTP assertions & `--export-json` timings |",
-            "",
-            "### CLI vs. MCP Token Efficiency: Agent-Friendly CLI (+ `SKILL.md`) vs. Multi-Tool MCP Server",
-            "",
-            "| Dimension | Agent-First CLI (+ `SKILL.md`) | Multi-Tool MCP Server |",
-            "| :--- | :--- | :--- |",
-            "| **Idle Context Cost** | On-demand `--help` or `SKILL.md` frontmatter (varies by skill size) | High when schemas are eagerly loaded (e.g., Anthropic reported ~55k tokens for 5 servers / 58 tools); lower with deferred tool search |",
-            "| **Composability** | Unix pipes (`jq`, `rg`, `duckdb`), files, exit codes | Isolated JSON-RPC calls; server-side filtering keeps intermediates off context |",
-            "| **Best Fit** | Developer inner loop (local code, git, builds, browsers, DBs) | Enterprise outer loop (multi-tenant OAuth, hosted gateways, no-shell clients) |",
-            "",
-            "### Output Projection & Cap Checklist (Avoiding JSON Bloat)",
-            "",
-            "Unfiltered JSON is often **larger** than human text (e.g., in the checked-in [Ruff `0.17.8` fixture](benchmarks/RESULTS.md), raw JSON is `9,034 B` vs `4,414 B` full text, while 5-field projected JSON drops to `1,521 B`). When evaluating or building agent-first CLIs, check for:",
-            "",
-            "- **Field projection**: `--select`, `--json field1,field2`, or `--jq` so agents request only the fields needed for the current step.",
-            "- **Hard caps & truncation markers**: `--limit`, `--max-bytes`, or `--tail N` that bound stdout predictably and emit an explicit truncated flag/cursor.",
-            "- **Compact summary modes**: terse pass/fail summaries for large suites and `--jsonl` streaming for large lists.",
-            "- **Clean stdout/stderr & exit codes**: machine-readable stdout, human diagnostics on stderr, deterministic non-zero exit codes.",
-            "",
-            "*(Scope & verification note: This repository tracks **CLI tools for AI agents to invoke**, not coding agent runtimes themselves. Listings are **link- and metadata-checked** (HTTP reachability, non-archived status, license/flags docs) — not runtime-benchmarked unless a reproducible fixture appears in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md). Entries failing checks are removed. Tag legend: `json` structured output · `non-interactive` zero TTY prompts · `token-lean` low context footprint · `dry-run` safe rehearsal/rollback · `headless` no desktop GUI · `skill-md` ships `SKILL.md`.)*",
-            "",
-            "</details>",
-            "",
-            "## Submit a CLI, Co-Curate & Badge",
-            "",
-            f"- **30-Second No-Code Submission**: **[Fill out the Submit CLI Issue Form]({SUBMIT_ISSUE_URL})** and our bot will validate the repository, sort `data/catalog.json`, and open a Pull Request automatically.",
-            f"- **Pull Requests & Wanted Tools**: Direct PRs editing [`data/catalog.json`](data/catalog.json) are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md) and open **[`good first issue` curation requests]({GOOD_FIRST_ISSUES_URL})**).",
-            "- **Category Co-Curators**: Contributors who submit or review 2+ curated, link-checked tools in any workflow domain are invited to join as credited **[Category Co-Curators](CONTRIBUTING.md#category-co-curators)**.",
-            "- **Mentioned Badge**: If your project is listed here, you get a dedicated highlight card (`"
-            + PAGES_URL
-            + "#tool-<name>`) and can add the badge to your README:",
-            "",
-            "```markdown",
-            f"[![Mentioned in Awesome CLI for Agents](https://awesome.re/mentioned-badge.svg)]({REPO_URL})",
-            "```",
-            "",
-            "## License",
-            "",
-            f"Released under [CC0 1.0 Universal](LICENSE) by [Perrin Yong]({MAINTAINER_URL}) ([`@PerrinYong`](https://github.com/PerrinYong)). If this directory saves you context tokens or research time, a ⭐ **[Star on GitHub]({REPO_URL})** is appreciated.",
-            "",
-        ]
-    )
-    return "\n".join(lines)
-
-
-def render_readme_zh(catalog: dict) -> str:
-    categories = catalog["categories"]
-    total_tools = sum(len(cat["items"]) for cat in categories)
-
-    lines: list[str] = [
-        f"# Awesome CLI for Agents（面向 AI Agent 的命令行与无头工具精选） [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog]({REPO_URL}/actions/workflows/validate.yml/badge.svg)]({REPO_URL}/actions/workflows/validate.yml) [![Searchable Web Directory](https://img.shields.io/badge/web-在线可筛选目录-0969da.svg)]({PAGES_URL}) [![Agent Skill](https://img.shields.io/badge/SKILL.md-npx_skills_add-0969da.svg)](#agent-skill-安装与-llmstxt-索引) [![GitHub Stars](https://img.shields.io/github/stars/PerrinYong/awesome-cli-for-agents?style=social)]({REPO_URL}/stargazers)",
+        ),
         "",
-        f"严选 **{total_tools} 款专为 AI 编程 Agent（`Claude Code`、`Codex`、`Cursor`、`OpenCode`、`Gemini CLI`、`Antigravity`）调用而设计的命令行工具、无头微引擎与终端输出压缩器**（支持 `--json`、非交互执行、低 Token 占用与 `SKILL.md`）。",
-        "",
-        f"**[English](README.md)** · **简体中文** · **[在线标签筛选目录]({PAGES_URL})** · **[+ 30 秒提交新工具（免改代码表单）]({SUBMIT_ISSUE_URL})** · **[实测字节压缩基准](benchmarks/RESULTS.md)** · **[RSS 订阅]({FEED_URL})**",
-        "",
-        f"> 建议顺手点一颗 ⭐ **[Star]({REPO_URL})** 作为书签，方便每次搭建新 Agent 工作流或编写 `SKILL.md` 时快速检索。",
-        "",
-        "## 目录导航",
-        "",
+        tr("| Task | Examples | Entries |", "| 任务 | 代表工具或规范 | 条目 |"),
+        "| :--- | :--- | ---: |",
     ]
-
+    picks = {
+        "rtk", "jc", "npx skills", "rg", "ast-grep", "repomix", "agent-browser", "bsk", "xh",
+        "gh", "glab", "wt", "act", "stern", "fly", "duckdb", "jq", "officecli",
+        "d2", "typst", "ovs", "ruff", "hyperfine", "shellcheck",
+    }
     for cat in categories:
-        zh_title = cat.get("title_zh") or cat["title"]
-        anchor = slugify_heading(zh_title)
-        lines.append(f"- [{zh_title}](#{anchor})")
+        task = cat.get("task_zh" if zh else "task") or title(cat)
+        names = [i["command"] for i in cat["items"] if i.get("command") in picks]
+        if not names:
+            names = [i["name"].split(" Specification")[0] for i in cat["items"][:2]]
+        preview = " · ".join(f"`{table_cell(name)}`" for name in names)
+        lines.append(f"| [{task}](#{slugify_heading(title(cat))}) | {preview} | {len(cat['items'])} |")
 
-    lines.append("")
-
+    lines.extend([
+        "",
+        tr(
+            "**Evidence** · **Link** means we checked the project page. **Upstream** means we compared usage with docs, source or help. **Fixture** links to a reproducible measurement for one task.",
+            "**核验范围** · **链接** 表示核对过项目入口。**上游** 表示对照文档、源码或帮助信息核对过用法。**实测** 表示有特定任务的可复现样本。",
+        ),
+        "",
+        tr(
+            "Expand the examples under each workflow. Check prerequisites, replace sample paths and review file writes or remote calls before running.",
+            "在工具分类下展开命令示例。运行前请确认依赖和登录状态，替换示例路径，并检查是否会写文件或调用远端服务。",
+        ),
+        "",
+    ])
     for cat in categories:
-        zh_title = cat.get("title_zh") or cat["title"]
-        zh_summary = cat.get("summary_zh") or cat["summary"]
-        lines.append(f"## {zh_title}")
-        lines.append("")
-        lines.append(f"*{zh_summary}*")
-        lines.append("")
+        lines.extend([
+            f"## {title(cat)}",
+            "",
+            tr("| Project | What it does | Evidence |", "| 项目 | 适用场景 | 核验 |"),
+            "| :--- | :--- | :--- |",
+        ])
+        commands = []
         for item in cat["items"]:
-            trailing_tags = format_item_tags(item)
-            ev = str(item.get("evidence", "link-checked"))
-            ev_tag = f" `{ev}`" if ev in ("benchmarked", "source-checked") else ""
-            lines.append(f"- **[{item['name']}]({item['url']})** - {item['description']}{trailing_tags}{ev_tag}")
+            name = table_cell(item["name"])
+            label = f"[{name}]({item['url']})"
+            if item.get("command") == "jops":
+                label += tr(" (maintainer's project)", "（维护者项目）")
+            desc = tr(item["description"], item.get("description_zh") or item["description"])
+            tier = evidence.get(item.get("evidence", "link-checked"), "—")
+            lines.append(f"| {label} | {table_cell(desc)} | {tier} |")
+            if item.get("example"):
+                commands.append(f"| {name} | `{table_cell(item['example'])}` |")
         lines.append("")
-
-    example_rows = [
-        (item["name"], str(item.get("evidence", "link-checked")), str(item["example"]))
-        for cat in categories
-        for item in cat["items"]
-        if item.get("example")
-    ]
-    if example_rows:
-        lines.extend(
-            [
+        if commands:
+            summary = tr(f"Show {len(commands)} command examples", f"查看 {len(commands)} 条命令示例")
+            lines.extend([
                 "<details>",
-                f"<summary><strong>开箱即用命令速查（{len(example_rows)} 条经上游文档/样本实核）</strong></summary>",
+                f"<summary>{summary}</summary>",
                 "",
-                "| 工具 | 核验等级 | 可复制示例命令（取自上游文档或本仓样本） |",
-                "| :--- | :--- | :--- |",
-            ]
-        )
-        for tname, tev, tex in example_rows:
-            esc = tex.replace("|", "\\|")
-            lines.append(f"| **{tname}** | `{tev}` | `{esc}` |")
-        lines.extend(["", "</details>", ""])
+                tr("| Tool | Example |", "| 工具 | 示例命令 |"),
+                "| :--- | :--- |",
+                *commands,
+                "",
+                "</details>",
+                "",
+            ])
+        lines.extend([f"[↑ {contents}](#{slugify_heading(contents)})", ""])
 
-    lines.extend(
-        [
-            "---",
-            "",
-            "## Agent Skill 安装与 `llms.txt` 索引",
-            "",
-            "支持一键安装为按需触发的 Agent Skill、单请求拉取纯文本 `llms.txt`，或在 **[在线交互目录]("
-            + PAGES_URL
-            + ")** 按 `--json`、`headless`、`Rust/Go` 实时组合过滤（输出压缩实测见 [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md)）：",
-            "",
-            "```bash",
-            "# 一键安装为按需选型 Agent Skill（支持 Claude Code / Codex / Cursor / OpenCode / Gemini CLI / Pi）",
-            "npx skills add PerrinYong/awesome-cli-for-agents",
-            "",
-            "# 或由编程 Agent 单次请求直接拉取紧凑索引",
-            f"curl -sL {RAW_LLMS_URL}",
-            "```",
-            "",
-            "### 为什么在本地研发内循环优先用 Agent-First CLI（+ `SKILL.md`）？",
-            "",
-            "| 对比维度 | Agent-First CLI（+ `SKILL.md`） | 多工具 MCP Server |",
-            "| :--- | :--- | :--- |",
-            "| **空闲常驻上下文开销** | 按需读取 `--help` 或 `SKILL.md` frontmatter（取决于技能体积） | 全量预加载时很高（例如 Anthropic 公开案例中 5 个 Server / 58 工具约 55k Tokens）；启用按需 Tool Search 后可显著降低 |",
-            "| **组合与过滤能力** | 原生 Unix 管道（`jq`、`rg`、`duckdb`）、临时文件与退出码 | 独立 JSON-RPC 调用，支持服务端预过滤减少中间载荷回传 |",
-            "| **最佳适用场景** | 本地与容器研发内循环（代码检索、Git、构建排障、浏览器、数据与静态分析） | 企业外部 SaaS 集成（无 Shell 客户端、多租户 OAuth 与集中审计网关） |",
-            "",
-            "### 避免 JSON 输出膨胀的四项设计检查（Projection & Caps）",
-            "",
-            "未筛选的原始 JSON 往往比普通文本**更费 Token**（如本仓 [Ruff `0.17.8` 离线样本](benchmarks/RESULTS.md)：原始 JSON `9,034 B`、全文 `4,414 B`，而筛选 5 个字段后降至 `1,521 B`）。选型或构建 Agent-First CLI 时建议优先核查：",
-            "",
-            "- **字段投影**：支持 `--select`、`--json f1,f2` 或 `--jq`，只回传当前步骤所需的字段。",
-            "- **硬上限与截断标记**：提供 `--limit`、`--max-bytes` 或 `--tail N`，并在截断时给出显式标记或分页游标。",
-            "- **摘要模式**：大测试集默认输出简洁汇总，长列表支持 `--jsonl` 流式筛选。",
-            "- **输出分离与退出码**：结构化数据走 stdout，提示走 stderr，退出码确定可判。",
-            "",
-            "## 30 秒提交新工具、联合策展人招募与反向徽章",
-            "",
-            f"- **免改代码 30 秒提名**：**[填写 Submit CLI 表单]({SUBMIT_ISSUE_URL})**，GitHub Action 机器人会自动验活仓库、按字母序更新 `data/catalog.json` 并生成合规 PR。",
-            f"- **认领待补空白清单**：欢迎查看 **[`good first issue` 工具征集单]({GOOD_FIRST_ISSUES_URL})** 或直接按 [CONTRIBUTING.md](CONTRIBUTING.md) 提交 PR。",
-            "- **九大工作流联合策展人（Category Co-Curators）**：在任一分类贡献或参与审校 2 款以上优质工具的开发者，欢迎加入联合策展人署名墙（详见 [CONTRIBUTING.md](CONTRIBUTING.md#category-co-curators)）。",
-            "- **收录反向徽章**：已被本目录收录的项目拥有独立高亮分享链接（`"
-            + PAGES_URL
-            + "#tool-<name>`），欢迎在项目 README 顶部挂载徽章：",
-            "",
-            "```markdown",
-            f"[![Mentioned in Awesome CLI for Agents](https://awesome.re/mentioned-badge.svg)]({REPO_URL})",
-            "```",
-            "",
-            "## 许可协议",
-            "",
-            f"采用 [CC0 1.0 Universal](LICENSE) 公共领域协议开源，由 [Perrin Yong]({MAINTAINER_ZH_URL})（[`@PerrinYong`](https://github.com/PerrinYong)）与社区贡献者共同维护。如果本目录帮你省下了上下文 Token 或选型时间，欢迎点亮 ⭐ **[Star]({REPO_URL})** 支持。",
-            "",
-        ]
-    )
+    lines.extend([
+        f"## {setup}",
+        "",
+        tr(
+            "Install the [selection skill](SKILL.md) to give your agent CLI recommendations and recipes for limiting output.",
+            "安装[选型技能](SKILL.md)，让编程助手按任务选择工具并控制输出长度。",
+        ),
+        "",
+        "```bash",
+        "npx skills add PerrinYong/awesome-cli-for-agents",
+        "```",
+        "",
+        tr(
+            f"For a single lookup, read [llms.txt]({RAW_LLMS_URL}). For scripts, filter [catalog.json](data/catalog.json) by `traits`, `language` or `evidence`.",
+            f"临时查询可直接读取 [llms.txt]({RAW_LLMS_URL})。脚本可按 `traits`、`language` 或 `evidence` 筛选 [catalog.json](data/catalog.json)。",
+        ),
+        "",
+        tr(
+            "**Keep output small.** In the [Ruff sample](benchmarks/RESULTS.md), 16 diagnostics took 4,414 bytes as text, 9,034 as JSON and 1,521 with five fields selected. Limit rows, select fields and check the exit status.",
+            "**控制输出量。** [Ruff 样本](benchmarks/RESULTS.md)中，同样 16 条诊断，纯文本为 4,414 字节，原始 JSON 为 9,034 字节，只保留五个字段后为 1,521 字节。建议限制行数、选择必要字段，并检查退出码。",
+        ),
+        "",
+        f"## {contribute}",
+        "",
+        tr(
+            f"[Nominate a CLI]({SUBMIT_ISSUE_URL}) or [review a requested tool]({GOOD_FIRST_ISSUES_URL}). See the [inclusion criteria](CONTRIBUTING.md) for scope, disclosures and co-curation.",
+            f"[提名工具]({SUBMIT_ISSUE_URL})或[认领征集任务]({GOOD_FIRST_ISSUES_URL})。收录标准、作者关系披露和联合维护方式见[贡献指南](CONTRIBUTING.md)。",
+        ),
+        "",
+        f"[{tr('Atom feed', '订阅更新')}]({FEED_URL}) · [CC0 1.0](LICENSE) · "
+        f"[Perrin Yong]({tr(MAINTAINER_URL, MAINTAINER_ZH_URL)}) {tr('and contributors', '与社区贡献者')}",
+        "",
+    ])
     return "\n".join(lines)
 
 
@@ -498,7 +393,7 @@ def render_skill_md(catalog: dict) -> str:
     lines: list[str] = [
         "---",
         "name: cli-for-agents",
-        f"description: Choose non-interactive, structured-output CLIs and apply field projection and output-cap recipes across 9 coding-agent workflows (backed by a link-checked catalog of {total_tools} tools).",
+        f"description: Choose non-interactive CLIs and limit output using field selection and size caps. Includes {total_tools} catalog entries across {len(categories)} categories.",
         "---",
         "",
         "# CLI for Agents (`cli-for-agents`)",
@@ -555,10 +450,10 @@ def render_skill_md(catalog: dict) -> str:
         "| Headless 3D, PDFs & video | `Sculta`, `ba` (Baku), `typst`, `d2`, `OrkasVideoStudio` | Confined headless 3D with rollback, fast PDFs, MP4 rendering |",
         "| SAST, benchmarks & skill audit | `semgrep`, `hyperfine`, `SkillSpector`, `agnix`, `hurl` | `--sarif`/`--json` SAST, `--export-json` timings, `SKILL.md` audits |",
         "",
-        f"## Offline Catalog Lookup ({total_tools} Link-Checked Entries)",
+        f"## Offline Catalog Lookup ({total_tools} Entries)",
         "",
         "- Read `references/catalog.txt` (bundled inside this portable skill) or `llms.txt` / `data/catalog.json` (at repository root) to filter entries offline by `language` and `traits` (`json`, `non-interactive`, `token-lean`, `headless`, `dry-run`, `skill-md`, `single-binary`).",
-        "- *Verification scope*: Links, non-archived status, and license/flag metadata are audited; runtime benchmarks apply only where fixtures exist in `benchmarks/RESULTS.md`.",
+        "- Check each entry's evidence. Only `benchmarked` entries have a captured example in `benchmarks/RESULTS.md`. Check installed versions and permissions before running commands.",
         f"- Interactive web directory & Atom feed: {PAGES_URL}",
         "",
     ]
@@ -571,7 +466,7 @@ def render_llms_txt(catalog: dict) -> str:
     lines: list[str] = [
         "# Awesome CLI for Agents",
         "",
-        f"> Machine-readable catalog of {total_tools} agent-friendly CLI tools, headless micro-engines, shell output compressors, and structured wrappers built for AI coding agents to invoke.",
+        f"> {total_tools} entries covering CLI tools, headless engines and design guides for coding agents.",
         "",
         f"Repository: {REPO_URL}",
         f"Web Directory: {PAGES_URL}",
@@ -614,11 +509,9 @@ def render_index_html(catalog: dict) -> str:
                     "position": pos,
                     "url": f"{PAGES_URL}#tool-{slug}",
                     "item": {
-                        "@type": "SoftwareApplication",
+                        "@type": "TechArticle" if "spec" in item["traits"] else "SoftwareApplication",
                         "name": item["name"],
                         "url": item["url"],
-                        "applicationCategory": "DeveloperApplication",
-                        "operatingSystem": "Cross-platform",
                         "description": item["description"],
                     },
                 }
@@ -631,8 +524,7 @@ def render_index_html(catalog: dict) -> str:
             "@type": "ItemList",
             "name": "Awesome CLI for Agents — Agent-Friendly CLI Tools & Headless Micro-Engines",
             "description": (
-                f"Curated directory of {total_tools} agent-friendly CLI tools, headless micro-engines, "
-                "and token-lean shell utilities built for AI coding agents (Claude Code, Codex, Cursor, OpenCode, Gemini CLI)."
+                f"{total_tools} entries covering CLI tools, headless engines and design guides for coding agents."
             ),
             "url": PAGES_URL,
             "numberOfItems": total_tools,
@@ -684,7 +576,7 @@ def render_index_html(catalog: dict) -> str:
             ev_title = {
                 "benchmarked": "Reproducible fixture checked into benchmarks/fixtures/",
                 "source-checked": "Example flags checked against upstream README, source, or --help",
-                "link-checked": "URL reachable, non-archived, license & metadata audited",
+                "link-checked": "Project link checked. Command usage has not been verified here.",
             }.get(ev_raw, "")
             ev_badge = f'<span class="tag {ev_cls}" title="{html.escape(ev_title)}">{html.escape(ev_raw)}</span>'
             ex_raw = str(item.get("example", "")).strip()
@@ -731,10 +623,9 @@ def render_index_html(catalog: dict) -> str:
         else ""
     )
 
-    title_str = f"Awesome CLI for Agents — {total_tools} Agent-First CLI Tools & Headless Engines (2026/2027)"
+    title_str = "Awesome CLI for Agents — CLI Tools, Headless Engines & Guides"
     desc_str = (
-        f"Searchable directory of {total_tools} agent-friendly CLI tools, headless micro-engines, "
-        "and token-lean shell utilities built for AI coding agents (Claude Code, Codex, Cursor, OpenCode, Gemini CLI)."
+        f"Search {total_tools} tools and guides for coding agents by workflow, language, traits and evidence."
     )
 
     return f"""<!DOCTYPE html>
@@ -1116,7 +1007,7 @@ def render_index_html(catalog: dict) -> str:
     <div class="topbar-inner">
       <a class="brand" href="{PAGES_URL}">
         <span class="brand-title">awesome-cli-for-agents</span>
-        <span class="brand-meta">{total_tools} link-checked tools</span>
+        <span class="brand-meta">{total_tools} catalog entries</span>
       </a>
       <div class="nav-actions">
         <a class="link-btn submit-btn" href="{SUBMIT_ISSUE_URL}" target="_blank" rel="noopener">+ Submit CLI (30s)</a>
@@ -1440,7 +1331,7 @@ def main() -> int:
 
     errors = validate_catalog(catalog)
     expected_readme = render_readme(catalog)
-    expected_readme_zh = render_readme_zh(catalog)
+    expected_readme_zh = render_readme(catalog, zh=True)
     expected_skill = render_skill_md(catalog)
     expected_llms = render_llms_txt(catalog)
     expected_html = render_index_html(catalog)
