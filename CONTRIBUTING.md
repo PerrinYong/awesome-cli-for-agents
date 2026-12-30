@@ -33,9 +33,13 @@ Thank you for helping curate `awesome-cli-for-agents`. This repository tracks **
 
 ## Inclusion Criteria (Agent-First Rubric)
 
-A submitted tool should satisfy **at least two** of the following practical agent ergonomics:
+For each tool, provide the executable name in `command` and at least two distinct traits. Link to the upstream CLI usage in your PR so reviewers can distinguish a shell command from a desktop app or a plugin shortcut. Specifications use the `spec` trait and need no executable.
 
-*(**What automated checks cover**: Our audit checks URL/repo reachability, non-archived status, license/metadata, schema formatting, and prose rules. It does **not** claim end-to-end runtime benchmarking unless a reproducible fixture is checked into [`benchmarks/fixtures/`](benchmarks/fixtures/) and listed in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md). Dead, archived, or unreachable entries are removed on audit.)*
+Use `link-checked` for a checked project link. Add an `example` only after comparing the command with upstream documentation, source, or help (`source-checked`), or capturing a reproducible fixture (`benchmarked`). Prefer a read-only first command. An optional `description_zh` supplies the Chinese README text. The generator falls back to the English description.
+
+CI checks catalog structure, prose and generated files. The weekly health check flags dead links and archived or inactive repositories for review. See [benchmark results](benchmarks/RESULTS.md) for the specific workloads we measured.
+
+Choose traits that describe how an agent can use the tool.
 
 1. **Structured Output (`json`)**: Supports `--json`, `--output json`, NDJSON, SARIF, or deterministic machine-parsable output without ANSI table scraping.
 2. **Non-Interactive Execution (`non-interactive`)**: Runs cleanly without TTY prompts, interactive pagers, or blocking spinners via flags (`--yes`, `--no-input`) or environment variables.
