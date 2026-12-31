@@ -2,9 +2,9 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · **English** · [简体中文](README.zh-CN.md)
 
-**98 tools, 4 guides, 81 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
+**96 tools, 4 guides, 79 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
 
-**[Search and filter](https://perrinyong.github.io/awesome-cli-for-agents/)** · [Use with an agent](#use-with-an-agent) · [Benchmarks](benchmarks/RESULTS.md) · [Submit a tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
+**[Search and filter](https://perrinyong.github.io/awesome-cli-for-agents/)** · [Use with an agent](#use-with-an-agent) · [Benchmarks](benchmarks/RESULTS.md) · [Evaluations](EVALUATIONS.md) · [Submit a tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
 ## Find a tool
 
@@ -15,9 +15,9 @@ Filter by  [Structured output](https://perrinyong.github.io/awesome-cli-for-agen
 | [Trim logs and manage skills](#output-compression-mcp-bridges--skill-tooling) | `jc` · `rtk` · `npx skills` | 12 |
 | [Search and map a codebase](#codebase-packing-knowledge-graphs--structural-search) | `ast-grep` · `repomix` · `rg` | 15 |
 | [Inspect pages and automate browsers](#headless-browsers-web-extraction--desktop-control) | `agent-browser` · `bsk` · `xh` | 15 |
-| [Review PRs and manage worktrees](#git-worktrees--code-forge-workflows) | `gh` · `glab` · `wt` | 7 |
+| [Review PRs and manage worktrees](#git-worktrees--code-forge-workflows) | `gh` · `glab` · `wt` | 6 |
 | [Diagnose CI and deployments](#cicd-cloud--devops-operations) | `act` · `fly` · `stern` | 13 |
-| [Query data and edit documents](#databases-office-docs-workspace--structured-data) | `duckdb` · `jq` · `officecli` | 12 |
+| [Query data and edit documents](#databases-office-docs-workspace--structured-data) | `duckdb` · `jq` · `officecli` | 11 |
 | [Render diagrams, video and 3D models](#headless-3d-typesetting-diagrams--visual-audit-engines) | `d2` · `ovs` · `typst` | 9 |
 | [Lint, test and benchmark](#verification-benchmarks-security--static-analysis) | `hyperfine` · `ruff` · `shellcheck` | 15 |
 | [Design CLIs and write agent instructions](#specifications--agent-first-cli-design-guides) | `Agent Skills` · `AGENTS.md` | 4 |
@@ -154,19 +154,17 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [GitHub CLI](https://github.com/cli/cli) | Inspect pull requests, issues and workflow runs with --json fields and built-in --jq filters. | Upstream |
 | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal. | Upstream |
 | [Jujutsu (jj)](https://github.com/jj-vcs/jj) | Manage Git-compatible changes, inspect the operation log and undo local operations. | Link |
-| [Mergestorm CLI](https://github.com/marginsystems/mergestorm-cli) | Review local Git diffs or branches via Mergestorm hosted AI review (account/credits required) and read findings with --json. | Upstream |
 | [Worktrunk](https://github.com/max-sixty/worktrunk) | Create, switch and list Git worktrees for tasks that need separate working directories. | Upstream |
 | [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | Create Git worktrees with branch tracking and copy selected environment files during setup. | Upstream |
 
 <details>
-<summary>Show 6 command examples</summary>
+<summary>Show 5 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
 | Difftastic | `difft --check-only --exit-code before.js after.js` |
 | GitHub CLI | `gh pr list --limit 20 --json number,title,state --jq '.[]'` |
 | GitLab CLI | `glab mr list --assignee=@me` |
-| Mergestorm CLI | `mergestorm status <job_id> --json` |
 | Worktrunk | `wt list` |
 | wtp (Worktree Plus) | `wtp list` |
 
@@ -215,7 +213,6 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 
 | Project | What it does | Evidence |
 | :--- | :--- | :--- |
-| [Agentkit](https://github.com/agikits/agentkit-cli) | List knowledge sources for a configured Agentkit chatbot with paginated JSON output. Requires workspace authentication. | Upstream |
 | [Atlas](https://github.com/ariga/atlas) | Inspect database schemas, lint migrations and preview planned changes before applying them. | Upstream |
 | [DuckDB CLI](https://github.com/duckdb/duckdb) | Query Parquet, CSV and JSON files directly with SQL and return rows as JSON. | Upstream |
 | [Google Workspace CLI](https://github.com/googleworkspace/cli) | Use the community gws client to query Drive, Gmail and Sheets and preview supported changes. | Upstream |
@@ -229,11 +226,10 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [yq](https://github.com/mikefarah/yq) | Query and edit YAML, JSON, TOML and XML files with jq-style expressions. | Upstream |
 
 <details>
-<summary>Show 11 command examples</summary>
+<summary>Show 10 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
-| Agentkit | `agentkit sources list --limit 10 --json` |
 | Atlas | `atlas schema inspect -u "postgres://localhost:5432/mydb"` |
 | DuckDB CLI | `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"` |
 | Google Workspace CLI | `gws drive files list --params '{"pageSize": 5}'` |
@@ -352,6 +348,6 @@ For a single lookup, read [llms.txt](https://raw.githubusercontent.com/PerrinYon
 
 ## Contribute
 
-[Nominate a CLI](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) or [review a requested tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). See the [inclusion criteria](CONTRIBUTING.md) for scope, disclosures and co-curation.
+[Nominate a CLI](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) or [review a requested tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). See the [inclusion criteria](CONTRIBUTING.md) and [scoring rubric](RUBRIC.md) for scope, hands-on evaluations and disclosures.
 
 [Atom feed](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml) · [CC0 1.0](LICENSE) · [Perrin Yong](https://perrinyong.com/en/) and contributors

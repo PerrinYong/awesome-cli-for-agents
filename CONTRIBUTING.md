@@ -30,6 +30,7 @@ Thank you for helping curate `awesome-cli-for-agents`. This repository tracks **
   2. **Anti-bot / CAPTCHA / access-control bypass utilities** or credential-harvesting tools.
   3. **Interactive-only TUIs** that lack non-interactive flags or machine-readable stdout modes, causing unattended agent loops to hang.
   4. **Abandoned, archived, or empty wrapper repositories** without working documentation and an open-source license (or clear public CLI distribution).
+  5. **Thin single-vendor SaaS / credit-gated wrappers** with minimal community adoption (e.g., proprietary chatbot admin CLIs or paid-credit review wrappers that offer no local/offline utility).
 
 ## Inclusion Criteria (Agent-First Rubric)
 
@@ -37,7 +38,7 @@ For each tool, provide the executable name in `command` and at least two distinc
 
 Use `link-checked` for a checked project link. Add an `example` only after comparing the command with upstream documentation, source, or help (`source-checked`), or capturing a reproducible fixture (`benchmarked`). Prefer a read-only first command. An optional `description_zh` supplies the Chinese README text. The generator falls back to the English description.
 
-CI checks catalog structure, prose and generated files. The weekly health check flags dead links and archived or inactive repositories for review. See [benchmark results](benchmarks/RESULTS.md) for the specific workloads we measured.
+CI checks catalog structure, prose and generated files. The weekly health check flags dead links and archived or inactive repositories for review. See [benchmark results](benchmarks/RESULTS.md) for the specific workloads we measured, and [`RUBRIC.md`](RUBRIC.md) / [`EVALUATIONS.md`](EVALUATIONS.md) for our 100-point quality rubric, hands-on local trial scores, and transparent pruning log.
 
 Choose traits that describe how an agent can use the tool.
 

@@ -1,0 +1,122 @@
+{
+  "GitHub CLI": {
+    "date": "2027-01-01",
+    "version": "gh 2.96.0",
+    "command": "gh pr list --limit 6 --json number,title --jq '.[] | \"#\\(.number) \\(.title)\"'",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0/0/0. Default TSV: 605 B/244 tok; 6-field JSON: 1,453 B/487 tok (2x bloat); --jq projected lines: 238 B/82 tok (-66.4% vs TSV, -83.2% vs JSON)."
+  },
+  "Ruff": {
+    "date": "2027-01-01",
+    "version": "ruff 0.15.9",
+    "command": "ruff check --isolated --no-cache --select F401,F821 --output-format json bad.py",
+    "exit_code": 1,
+    "score_c": 29,
+    "summary": "Exit 1/1 on 3 findings. Text: 655 B/249 tok; raw JSON: 1,900 B/604 tok; 3-field projected JSON: 180 B/57 tok (-77.1% vs text, -90.6% vs raw JSON)."
+  },
+  "ast-grep": {
+    "date": "2027-01-01",
+    "version": "uvx ast-grep-cli",
+    "command": "ast-grep run --pattern 'var $X = $Y' --lang ts --json a.ts",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0, 2/2 exact AST matches. Raw --json: 2,267 B/713 tok; projected {line,text}: 67 B/28 tok (-96.1% tok). Note: npx needs --package."
+  },
+  "sqlite-utils": {
+    "date": "2027-01-01",
+    "version": "uvx sqlite-utils",
+    "command": "sqlite-utils tables test.db --counts && sqlite-utils test.db 'select name, lang from tools order by name'",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0/0/0 across JSONL ingest, schema count, and SQL query. Clean minimal JSON output (102 B/40 tok for 3 rows)."
+  },
+  "Biome": {
+    "date": "2027-01-01",
+    "version": "npx @biomejs/biome",
+    "command": "npx --yes @biomejs/biome lint --reporter=json sample.js",
+    "exit_code": 1,
+    "score_c": 27,
+    "summary": "Exit 1 on lint error with valid structured JSON stdout (524 B/156 tok) and separate stderr diagnostics."
+  },
+  "agnix": {
+    "date": "2027-01-01",
+    "version": "uvx agnix",
+    "command": "agnix .",
+    "exit_code": 1,
+    "score_c": 27,
+    "summary": "Exit 1; dogfooding caught real SKILL.md parent-dir name mismatch in this repo (2,753 B/777 tok readable diagnostics)."
+  },
+  "Fallow": {
+    "date": "2027-01-01",
+    "version": "npx fallow 4.2.0",
+    "command": "npx --yes fallow --format json",
+    "exit_code": 0,
+    "score_c": 26,
+    "summary": "Exit 0 in 290 ms with versioned JSON schema and gate_outcomes. Caveat: verbose (7,283 B/1,967 tok even on 2 tiny files); filter before context."
+  },
+  "Repomix": {
+    "date": "2027-01-01",
+    "version": "npx repomix",
+    "command": "npx --yes repomix --include scripts/check_catalog_health.py --output pack.xml",
+    "exit_code": 0,
+    "score_c": 26,
+    "summary": "Exit 0; clean XML pack (7,238 B/1,644 tok) with built-in secret scan. Minor caveat: ANSI colors & web promo footer on stdout."
+  },
+  "jc (JSON Convert)": {
+    "date": "2027-01-01",
+    "version": "jc 1.27.1",
+    "command": "jc --df",
+    "exit_code": 0,
+    "score_c": 26,
+    "summary": "Exit 0; accurate typed numeric JSON (2/2 rows). Adds +25% tokens on tiny 2-row table (246 B/79 tok vs 166 B/63 tok raw), worth it for parsing safety."
+  },
+  "jscpd": {
+    "date": "2027-01-01",
+    "version": "npx jscpd",
+    "command": "npx --yes jscpd scripts --reporters json --silent",
+    "exit_code": 0,
+    "score_c": 25,
+    "summary": "Exit 0; compact stdout summary (146 B/40 tok) finding 1 real clone. Caveat: writes report/ dir into cwd unless --output specifies tmp."
+  },
+  "Trafilatura": {
+    "date": "2027-01-01",
+    "version": "uvx trafilatura",
+    "command": "trafilatura --output-format json",
+    "exit_code": 0,
+    "score_c": 25,
+    "summary": "Exit 0; valid JSON (137 B/32 tok, -50% vs raw HTML 236 B/64 tok). Caveat: tiny <nav> snippet kept nav text inside extracted body."
+  },
+  "ShellCheck": {
+    "date": "2027-01-01",
+    "version": "uvx shellcheck-py",
+    "command": "shellcheck -f json deploy.sh",
+    "exit_code": 1,
+    "score_c": 29,
+    "summary": "Exit 1 on 8 findings. Raw -f json: 2,388 B/760 tok (~1.9x gcc 1,142 B/399 tok); projected {l,c,m}: 634 B/203 tok (-73.3% vs json, -49.1% vs gcc)."
+  },
+  "GitIngest": {
+    "date": "2027-01-01",
+    "version": "uvx gitingest",
+    "command": "gitingest mini_repo -o digest.txt",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Exit 0; clean 2-file digest (395 B/68 tok), matching its own 'Estimated tokens: 68' count. Minor caveat: INFO/JSON logs emitted on stderr."
+  },
+  "llm": {
+    "date": "2027-01-01",
+    "version": "uvx llm",
+    "command": "llm models list",
+    "exit_code": 0,
+    "score_c": 25,
+    "summary": "Exit 0; clean plain-text list (1,056 B/441 tok). Read-only subcommand only (no API completion tested); heavy 30-pkg cold install via uvx."
+  },
+  "skills (Vercel Labs)": {
+    "date": "2027-01-01",
+    "version": "npx skills",
+    "command": "npx --yes skills --help",
+    "exit_code": 0,
+    "score_c": 23,
+    "summary": "Exit 0 on --help only (no install tested). Caveat: verbose top-level help (8,564 B/1,849 tok) dumps full usage into context."
+  }
+}

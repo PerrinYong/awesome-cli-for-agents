@@ -271,6 +271,7 @@ def render_readme(catalog: dict, *, zh: bool = False) -> str:
         f"**[{tr('Search and filter', '在线筛选')}]({PAGES_URL})** · "
         f"[{setup}](#{slugify_heading(setup)}) · "
         f"[{tr('Benchmarks', '压缩实测')}](benchmarks/RESULTS.md) · "
+        f"[{tr('Evaluations', '评分报告')}](EVALUATIONS.md) · "
         f"[{tr('Submit a tool', '提交工具')}]({SUBMIT_ISSUE_URL}) · "
         "[llms.txt](llms.txt)",
         "",
@@ -381,8 +382,8 @@ def render_readme(catalog: dict, *, zh: bool = False) -> str:
         f"## {contribute}",
         "",
         tr(
-            f"[Nominate a CLI]({SUBMIT_ISSUE_URL}) or [review a requested tool]({GOOD_FIRST_ISSUES_URL}). See the [inclusion criteria](CONTRIBUTING.md) for scope, disclosures and co-curation.",
-            f"[提名工具]({SUBMIT_ISSUE_URL})或[认领征集任务]({GOOD_FIRST_ISSUES_URL})。收录标准、作者关系披露和联合维护方式见[贡献指南](CONTRIBUTING.md)。",
+            f"[Nominate a CLI]({SUBMIT_ISSUE_URL}) or [review a requested tool]({GOOD_FIRST_ISSUES_URL}). See the [inclusion criteria](CONTRIBUTING.md) and [scoring rubric](RUBRIC.md) for scope, hands-on evaluations and disclosures.",
+            f"[提名工具]({SUBMIT_ISSUE_URL})或[认领征集任务]({GOOD_FIRST_ISSUES_URL})。收录标准、[评分标准](RUBRIC.md)、实测评估与作者关系披露见[贡献指南](CONTRIBUTING.md)。",
         ),
         "",
         f"[{tr('Atom feed', '订阅更新')}]({FEED_URL}) · [CC0 1.0](LICENSE) · "

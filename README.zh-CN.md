@@ -2,9 +2,9 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · [English](README.md) · **简体中文**
 
-**98 个工具、4 份规范与指南、81 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
+**96 个工具、4 份规范与指南、79 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
 
-**[在线筛选](https://perrinyong.github.io/awesome-cli-for-agents/)** · [接入编程助手](#接入编程助手) · [压缩实测](benchmarks/RESULTS.md) · [提交工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
+**[在线筛选](https://perrinyong.github.io/awesome-cli-for-agents/)** · [接入编程助手](#接入编程助手) · [压缩实测](benchmarks/RESULTS.md) · [评分报告](EVALUATIONS.md) · [提交工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
 ## 按任务选工具
 
@@ -15,9 +15,9 @@
 | [精简日志与管理技能](#输出压缩mcp-桥接与-skill-工具链) | `jc` · `rtk` · `npx skills` | 12 |
 | [检索代码与梳理依赖](#代码库打包知识图谱与结构化检索) | `ast-grep` · `repomix` · `rg` | 15 |
 | [提取网页与自动化浏览器](#无头浏览器网页提取与桌面控制) | `agent-browser` · `bsk` · `xh` | 15 |
-| [评审 PR 与管理工作树](#git并行-worktree-与代码托管流) | `gh` · `glab` · `wt` | 7 |
+| [评审 PR 与管理工作树](#git并行-worktree-与代码托管流) | `gh` · `glab` · `wt` | 6 |
 | [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 13 |
-| [查询数据与编辑文档](#数据库office-文档工作区与结构化数据) | `duckdb` · `jq` · `officecli` | 12 |
+| [查询数据与编辑文档](#数据库office-文档工作区与结构化数据) | `duckdb` · `jq` · `officecli` | 11 |
 | [渲染图表、视频与三维模型](#无头-3d排版架构图与视觉审计引擎) | `d2` · `ovs` · `typst` | 9 |
 | [静态检查、测试与性能对比](#静态验证基准测试安全与审计) | `hyperfine` · `ruff` · `shellcheck` | 15 |
 | [设计 CLI 与编写 Agent 指令](#规范与-agent-first-cli-设计指南) | `Agent Skills` · `AGENTS.md` | 4 |
@@ -154,19 +154,17 @@
 | [GitHub CLI](https://github.com/cli/cli) | 用 --json 选取字段，再用 --jq 筛选 PR、Issue 或工作流记录。 | 上游 |
 | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | 以 JSON 查看合并请求，从终端读取 GitLab CI 日志。 | 上游 |
 | [Jujutsu (jj)](https://github.com/jj-vcs/jj) | 管理兼容 Git 的变更，查看操作日志并撤销本地操作。 | 链接 |
-| [Mergestorm CLI](https://github.com/marginsystems/mergestorm-cli) | 通过 Mergestorm 托管评审服务（需账号/额度）检查本地 Git 差异或分支，并用 --json 读取结果。 | 上游 |
 | [Worktrunk](https://github.com/max-sixty/worktrunk) | 为并行任务创建、切换和列出相互独立的 Git 工作树。 | 上游 |
 | [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | 创建 Git 工作树，设置分支跟踪并复制指定环境文件。 | 上游 |
 
 <details>
-<summary>查看 6 条命令示例</summary>
+<summary>查看 5 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
 | Difftastic | `difft --check-only --exit-code before.js after.js` |
 | GitHub CLI | `gh pr list --limit 20 --json number,title,state --jq '.[]'` |
 | GitLab CLI | `glab mr list --assignee=@me` |
-| Mergestorm CLI | `mergestorm status <job_id> --json` |
 | Worktrunk | `wt list` |
 | wtp (Worktree Plus) | `wtp list` |
 
@@ -215,7 +213,6 @@
 
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
-| [Agentkit](https://github.com/agikits/agentkit-cli) | 登录 Agentkit 工作区并设置默认机器人后，分页查询其知识库来源，以 JSON 返回结果。 | 上游 |
 | [Atlas](https://github.com/ariga/atlas) | 检查数据库结构与迁移脚本，预览将要执行的变更。 | 上游 |
 | [DuckDB CLI](https://github.com/duckdb/duckdb) | 用 SQL 直接查询 Parquet、CSV 和 JSON 文件，以 JSON 返回结果。 | 上游 |
 | [Google Workspace CLI](https://github.com/googleworkspace/cli) | 用社区维护的 gws 查询云端硬盘、Gmail 和表格，并预览支持试运行的操作。 | 上游 |
@@ -229,11 +226,10 @@
 | [yq](https://github.com/mikefarah/yq) | 用类似 jq 的表达式查询和修改 YAML、JSON、TOML 与 XML 文件。 | 上游 |
 
 <details>
-<summary>查看 11 条命令示例</summary>
+<summary>查看 10 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
-| Agentkit | `agentkit sources list --limit 10 --json` |
 | Atlas | `atlas schema inspect -u "postgres://localhost:5432/mydb"` |
 | DuckDB CLI | `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"` |
 | Google Workspace CLI | `gws drive files list --params '{"pageSize": 5}'` |
@@ -352,6 +348,6 @@ npx skills add PerrinYong/awesome-cli-for-agents
 
 ## 参与维护
 
-[提名工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)或[认领征集任务](https://github.com/PerrinYong/awesome-cli-for-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)。收录标准、作者关系披露和联合维护方式见[贡献指南](CONTRIBUTING.md)。
+[提名工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml)或[认领征集任务](https://github.com/PerrinYong/awesome-cli-for-agents/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)。收录标准、[评分标准](RUBRIC.md)、实测评估与作者关系披露见[贡献指南](CONTRIBUTING.md)。
 
 [订阅更新](https://perrinyong.github.io/awesome-cli-for-agents/feed.xml) · [CC0 1.0](LICENSE) · [Perrin Yong](https://perrinyong.com/) 与社区贡献者

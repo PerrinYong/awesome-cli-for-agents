@@ -822,22 +822,6 @@
           "description_zh": "管理兼容 Git 的变更，查看操作日志并撤销本地操作。"
         },
         {
-          "name": "Mergestorm CLI",
-          "url": "https://github.com/marginsystems/mergestorm-cli",
-          "command": "mergestorm",
-          "language": "TypeScript",
-          "traits": [
-            "json",
-            "headless"
-          ],
-          "description": "Review local Git diffs or branches via Mergestorm hosted AI review (account/credits required) and read findings with --json.",
-          "added": "2026-12-31",
-          "description_zh": "通过 Mergestorm 托管评审服务（需账号/额度）检查本地 Git 差异或分支，并用 --json 读取结果。",
-          "evidence": "source-checked",
-          "example": "mergestorm status <job_id> --json",
-          "checked": "2027-01-01"
-        },
-        {
           "name": "Worktrunk",
           "url": "https://github.com/max-sixty/worktrunk",
           "command": "wt",
@@ -1113,22 +1097,6 @@
       "title": "Databases, Office Docs, Workspace & Structured Data",
       "summary": "Schema-as-code database CLIs, branchable Postgres tools, headless Office/Workspace suites, and columnar query engines.",
       "items": [
-        {
-          "name": "Agentkit",
-          "url": "https://github.com/agikits/agentkit-cli",
-          "command": "agentkit",
-          "language": "TypeScript",
-          "traits": [
-            "json",
-            "headless"
-          ],
-          "description": "List knowledge sources for a configured Agentkit chatbot with paginated JSON output. Requires workspace authentication.",
-          "added": "2026-12-30",
-          "description_zh": "登录 Agentkit 工作区并设置默认机器人后，分页查询其知识库来源，以 JSON 返回结果。",
-          "example": "agentkit sources list --limit 10 --json",
-          "checked": "2026-12-30",
-          "evidence": "source-checked"
-        },
         {
           "name": "Atlas",
           "url": "https://github.com/ariga/atlas",

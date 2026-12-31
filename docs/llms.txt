@@ -1,6 +1,6 @@
 # Awesome CLI for Agents
 
-> 102 entries covering CLI tools, headless engines and design guides for coding agents.
+> 100 entries covering CLI tools, headless engines and design guides for coding agents.
 
 Repository: https://github.com/PerrinYong/awesome-cli-for-agents
 Web Directory: https://perrinyong.github.io/awesome-cli-for-agents/
@@ -65,7 +65,6 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [GitHub CLI](https://github.com/cli/cli) (`gh`) [Go; json, non-interactive, token-lean, single-binary; source-checked]: Inspect pull requests, issues and workflow runs with --json fields and built-in --jq filters. | cmd: `gh pr list --limit 20 --json number,title,state --jq '.[]'`
 - [GitLab CLI](https://gitlab.com/gitlab-org/cli) (`glab`) [Go; json, non-interactive, single-binary; source-checked]: Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal. | cmd: `glab mr list --assignee=@me`
 - [Jujutsu (jj)](https://github.com/jj-vcs/jj) (`jj`) [Rust; non-interactive, dry-run, single-binary; link-checked]: Manage Git-compatible changes, inspect the operation log and undo local operations.
-- [Mergestorm CLI](https://github.com/marginsystems/mergestorm-cli) (`mergestorm`) [TypeScript; json, headless; source-checked]: Review local Git diffs or branches via Mergestorm hosted AI review (account/credits required) and read findings with --json. | cmd: `mergestorm status <job_id> --json`
 - [Worktrunk](https://github.com/max-sixty/worktrunk) (`wt`) [Rust; json, non-interactive, single-binary; source-checked]: Create, switch and list Git worktrees for tasks that need separate working directories. | cmd: `wt list`
 - [wtp (Worktree Plus)](https://github.com/satococoa/wtp) (`wtp`) [Go; non-interactive, single-binary; source-checked]: Create Git worktrees with branch tracking and copy selected environment files during setup. | cmd: `wtp list`
 
@@ -87,7 +86,6 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 
 ## Databases, Office Docs, Workspace & Structured Data
 
-- [Agentkit](https://github.com/agikits/agentkit-cli) (`agentkit`) [TypeScript; json, headless; source-checked]: List knowledge sources for a configured Agentkit chatbot with paginated JSON output. Requires workspace authentication. | cmd: `agentkit sources list --limit 10 --json`
 - [Atlas](https://github.com/ariga/atlas) (`atlas`) [Go; json, non-interactive, dry-run, single-binary; source-checked]: Inspect database schemas, lint migrations and preview planned changes before applying them. | cmd: `atlas schema inspect -u "postgres://localhost:5432/mydb"`
 - [DuckDB CLI](https://github.com/duckdb/duckdb) (`duckdb`) [C++; json, non-interactive, token-lean, single-binary; source-checked]: Query Parquet, CSV and JSON files directly with SQL and return rows as JSON. | cmd: `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"`
 - [Google Workspace CLI](https://github.com/googleworkspace/cli) (`gws`) [Rust; json, non-interactive, dry-run, skill-md; source-checked]: Use the community gws client to query Drive, Gmail and Sheets and preview supported changes. | cmd: `gws drive files list --params '{"pageSize": 5}'`
