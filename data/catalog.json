@@ -822,6 +822,22 @@
           "description_zh": "管理兼容 Git 的变更，查看操作日志并撤销本地操作。"
         },
         {
+          "name": "Mergestorm CLI",
+          "url": "https://github.com/marginsystems/mergestorm-cli",
+          "command": "mergestorm",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "headless"
+          ],
+          "description": "Review local Git diffs or branches via Mergestorm hosted AI review (account/credits required) and read findings with --json.",
+          "added": "2026-12-31",
+          "description_zh": "通过 Mergestorm 托管评审服务（需账号/额度）检查本地 Git 差异或分支，并用 --json 读取结果。",
+          "evidence": "source-checked",
+          "example": "mergestorm status <job_id> --json",
+          "checked": "2027-01-01"
+        },
+        {
           "name": "Worktrunk",
           "url": "https://github.com/max-sixty/worktrunk",
           "command": "wt",

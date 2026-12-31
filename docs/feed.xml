@@ -16,6 +16,14 @@
     <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, non-interactive, dry-run, single-binary] Open-source infrastructure-as-code CLI producing machine-readable -json plan artifacts via tofu show so agents review changes before applying. Upstream: https://github.com/opentofu/opentofu</summary>
   </entry>
   <entry>
+    <title>Mergestorm CLI</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-mergestorm-cli" rel="alternate" type="text/html"/>
+    <link href="https://github.com/marginsystems/mergestorm-cli" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-mergestorm-cli</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>[Git, Worktrees &amp; Code Forge Workflows · TypeScript · json, headless] Review local Git diffs or branches via Mergestorm hosted AI review (account/credits required) and read findings with --json. Upstream: https://github.com/marginsystems/mergestorm-cli</summary>
+  </entry>
+  <entry>
     <title>Maestro</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-maestro" rel="alternate" type="text/html"/>
     <link href="https://github.com/mobile-dev-inc/Maestro" rel="related"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-ripgrep</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · Rust · json, non-interactive, token-lean, single-binary] Search file contents with regular expressions and stream matches as newline-delimited JSON. Upstream: https://github.com/BurntSushi/ripgrep</summary>
-  </entry>
-  <entry>
-    <title>Revyl CLI</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-revyl-cli" rel="alternate" type="text/html"/>
-    <link href="https://github.com/RevylAI/revyl-cli" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-revyl-cli</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, headless, skill-md, single-binary] Start cloud iOS simulators or Android emulators and test mobile apps from the terminal. Upstream: https://github.com/RevylAI/revyl-cli</summary>
   </entry>
 </feed>
