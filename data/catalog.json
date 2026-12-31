@@ -592,6 +592,23 @@
           "description_zh": "把网页提取成 Markdown，或选择搜索结果字段后按 JSON Lines 输出。"
         },
         {
+          "name": "Keenable CLI",
+          "url": "https://github.com/keenableai/keenable-cli",
+          "command": "keenable",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Search the web and read pages as Markdown from a script, with --json, --fields and --jq output options.",
+          "added": "2026-12-31",
+          "evidence": "source-checked",
+          "example": "keenable search \"AI news\" --json",
+          "checked": "2026-12-31"
+        },
+        {
           "name": "Lightpanda",
           "url": "https://github.com/lightpanda-io/browser",
           "command": "lightpanda",

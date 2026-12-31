@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · [English](README.md) · **简体中文**
 
-**96 个工具、4 份规范与指南、79 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
+**97 个工具、4 份规范与指南、80 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
 
 **[在线筛选](https://perrinyong.github.io/awesome-cli-for-agents/)** · [接入编程助手](#接入编程助手) · [压缩实测](benchmarks/RESULTS.md) · [提交工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -14,7 +14,7 @@
 | :--- | :--- | ---: |
 | [精简日志与管理技能](#输出压缩mcp-桥接与-skill-工具链) | `jc` · `rtk` · `npx skills` | 12 |
 | [检索代码与梳理依赖](#代码库打包知识图谱与结构化检索) | `ast-grep` · `repomix` · `rg` | 15 |
-| [提取网页与自动化浏览器](#无头浏览器网页提取与桌面控制) | `agent-browser` · `bsk` · `xh` | 14 |
+| [提取网页与自动化浏览器](#无头浏览器网页提取与桌面控制) | `agent-browser` · `bsk` · `xh` | 15 |
 | [评审 PR 与管理工作树](#git并行-worktree-与代码托管流) | `gh` · `glab` · `wt` | 6 |
 | [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 13 |
 | [查询数据与编辑文档](#数据库office-文档工作区与结构化数据) | `duckdb` · `jq` · `officecli` | 12 |
@@ -115,6 +115,7 @@
 | [browser-control](https://github.com/keon/browser-control) | 通过 DevTools 协议检查 Chromium 页面结构并收集控制台消息。 | 上游 |
 | [BrowserSkill](https://github.com/Tencent/BrowserSkill) | 借助扩展检查现有浏览器会话，关联页面操作与网络请求。 | 上游 |
 | [Firecrawl CLI](https://github.com/firecrawl/cli) | 把网页提取成 Markdown，或选择搜索结果字段后按 JSON Lines 输出。 | 上游 |
+| [Keenable CLI](https://github.com/keenableai/keenable-cli) | Search the web and read pages as Markdown from a script, with --json, --fields and --jq output options. | 上游 |
 | [Lightpanda](https://github.com/lightpanda-io/browser) | 用支持 Chrome DevTools 协议的无头浏览器运行脚本。 | 上游 |
 | [Moli](https://github.com/lexmount/moli) | 无界面加载网页，将渲染后的内容导出为 HTML 或 Markdown。 | 链接 |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | 在无头浏览器中执行 JavaScript，提取页面中的结构化内容。 | 链接 |
@@ -125,7 +126,7 @@
 | [xh](https://github.com/ducaale/xh) | 发送带 JSON 请求体的 HTTP 请求，用 --check-status 将 HTTP 错误传给脚本。 | 上游 |
 
 <details>
-<summary>查看 10 条命令示例</summary>
+<summary>查看 11 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
@@ -135,6 +136,7 @@
 | browser-control | `browser-control snapshot` |
 | BrowserSkill | `bsk doctor` |
 | Firecrawl CLI | `firecrawl search "..." --jsonl --select title,url` |
+| Keenable CLI | `keenable search "AI news" --json` |
 | Lightpanda | `./lightpanda run session.js` |
 | OpenCLI | `opencli list --site github` |
 | OpenSERP | `openserp serve` |
