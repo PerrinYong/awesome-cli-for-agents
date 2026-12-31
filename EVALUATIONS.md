@@ -3,26 +3,30 @@
 Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_catalog.py`.
 
 - **Entries audited**: 100
-- **Hands-on local trials recorded (`C`)**: 24 *(untested tools are marked `untested`, never guessed)*
+- **Hands-on local trials recorded (`C`)**: 28 *(untested tools are marked `untested`, never guessed)*
 - **Watchlist / Probation entries flagged**: 3
 
 ## Hands-On Evaluated Tools (Dimensions A + B + C / 100)
 
 | Tool | Stars | License | A: Code (35) | B: Ergonomics (35) | C: Trial (30) | Total | Trial Summary |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
+| **qsv** | 3942 | `MIT` | 35 | 35 | 28 | **98** | Exit 0/0 in 167 ms. Clean CSV stats (1,156 B/484 tok) and JSON Schema inference (1,349 B/403 tok) with zero extra noise. |
 | **jq** | 36589 | `MIT` | 33 | 35 | 30 | **98** | Exit 0 in 82 ms. Projected 71,827 B/17,619 tok catalog.json down to 216 B/53 tok (-99.7% tok) with exact field preservation. |
+| **DuckDB CLI** | 44726 | `MIT` | 33 | 35 | 29 | **97** | Exit 0 in 159 ms. -json: 136 B/59 tok vs ASCII table 477 B/124 tok (-52.4% tok). Caveat: SUM(stars) HUGEINT serializes as a JSON string. |
 | **ripgrep** | 71465 | `Unlicense` | 33 | 35 | 29 | **97** | Exit 0 in 127 ms. Bounded text: 966 B/279 tok vs --json: 3,233 B/950 tok (3.4x bloat). Prefer plain bounded text unless parsing events. |
 | **yq** | 16523 | `MIT` | 33 | 35 | 29 | **97** | Exit 0 in 119 ms. Clean JSON slice (123 B/46 tok) and exact scalar extraction ('echo $FOO', 5 tok) with zero extra noise. |
 | **jc (JSON Convert)** | 8728 | `MIT` | 33 | 35 | 26 | **94** | Exit 0; accurate typed numeric JSON (2/2 rows). Adds +25% tokens on tiny 2-row table (246 B/79 tok vs 166 B/63 tok raw), worth it for parsing safety. |
 | **Biome** | 26633 | `Apache-2.0` | 35 | 31 | 27 | **93** | Exit 1 on lint error with valid structured JSON stdout (524 B/156 tok) and separate stderr diagnostics. |
 | **Difftastic** | 26438 | `MIT` | 31 | 35 | 27 | **93** | Exit 0 in 350 ms. Inline text: 180 B/67 tok vs JSON: 706 B/215 tok (3.2x bloat). Caveat: JSON output requires DFT_UNSTABLE=yes. |
 | **fd** | 45703 | `Apache-2.0` | 35 | 30 | 28 | **93** | Exit 0 in 155 ms. Exact path listing (4 .py files, 674 B/205 tok; 7 root .md files) with zero banner or color noise. |
+| **rtk (Rust Token Killer)** | 91998 | `Apache-2.0` | 35 | 30 | 28 | **93** | Exit 0 in 508 ms. Compact output: 49 B/12 tok vs git status 100 B/23 tok (-47.8% tok). Caveat: prints 'No hook installed' nag on stderr. |
 | **GitHub CLI** | 47952 | `MIT` | 29 | 35 | 29 | **93** | Exit 0/0/0. Default TSV: 605 B/244 tok; 6-field JSON: 1,453 B/487 tok (2x bloat); --jq projected lines: 238 B/82 tok (-66.4% vs TSV, -83.2% vs JSON). |
 | **Ruff** | 52375 | `MIT` | 33 | 31 | 29 | **93** | Exit 1/1 on 3 findings. Text: 655 B/249 tok; raw JSON: 1,900 B/604 tok; 3-field projected JSON: 180 B/57 tok (-77.1% vs text, -90.6% vs raw JSON). |
 | **Fallow** | 5619 | `MIT` | 35 | 31 | 26 | **92** | Exit 0 in 290 ms with versioned JSON schema and gate_outcomes. Caveat: verbose (7,283 B/1,967 tok even on 2 tiny files); filter before context. |
 | **agnix** | 537 | `Apache-2.0` | 34 | 31 | 27 | **92** | Exit 1; dogfooding caught real SKILL.md parent-dir name mismatch in this repo (2,753 B/777 tok readable diagnostics). |
 | **GitIngest** | 16468 | `MIT` | 35 | 30 | 27 | **92** | Exit 0; clean 2-file digest (395 B/68 tok), matching its own 'Estimated tokens: 68' count. Minor caveat: INFO/JSON logs emitted on stderr. |
 | **ast-grep** | 17314 | `MIT` | 33 | 31 | 28 | **92** | Exit 0, 2/2 exact AST matches. Raw --json: 2,267 B/713 tok; projected {line,text}: 67 B/28 tok (-96.1% tok). Note: npx needs --package. |
+| **Hurl** | 19496 | `Apache-2.0` | 33 | 31 | 28 | **92** | Exit 0/0 in 155 ms against local HTTP server (4/4 assertions pass). --json dumps full headers (1,065 B/360 tok); plain --test is a 1-line summary. |
 | **sqlite-utils** | 2296 | `Apache-2.0` | 29 | 35 | 28 | **92** | Exit 0/0/0 across JSONL ingest, schema count, and SQL query. Clean minimal JSON output (102 B/40 tok for 3 rows). |
 | **Trafilatura** | 7416 | `Apache-2.0` | 31 | 35 | 25 | **91** | Exit 0; valid JSON (137 B/32 tok, -50% vs raw HTML 236 B/64 tok). Caveat: tiny <nav> snippet kept nav text inside extracted body. |
 | **actionlint** | 4522 | `MIT` | 31 | 31 | 29 | **91** | Exit 1 in 226 ms catching real invalid checkout input. Text: 530 B/158 tok vs JSON: 646 B/175 tok (+10.8% tok, unusually compact JSON). |
@@ -47,19 +51,23 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 
 | Tool | Category | Stars | License | A (35) | B (35) | A+B (70) | C (30) | Flags |
 | :--- | :--- | ---: | :--- | ---: | ---: | ---: | :--- | :--- |
+| qsv | Databases | 3942 | `MIT` | 35 | 35 | 70 | 28 | — |
 | jq | Databases | 36589 | `MIT` | 33 | 35 | 68 | 30 | — |
+| DuckDB CLI | Databases | 44726 | `MIT` | 33 | 35 | 68 | 29 | — |
 | ripgrep | Codebase Packing | 71465 | `Unlicense` | 33 | 35 | 68 | 29 | — |
 | yq | Databases | 16523 | `MIT` | 33 | 35 | 68 | 29 | — |
 | jc (JSON Convert) | Output Compression | 8728 | `MIT` | 33 | 35 | 68 | 26 | — |
 | Biome | Verification | 26633 | `Apache-2.0` | 35 | 31 | 66 | 27 | — |
 | Difftastic | Git | 26438 | `MIT` | 31 | 35 | 66 | 27 | — |
 | fd | Codebase Packing | 45703 | `Apache-2.0` | 35 | 30 | 65 | 28 | — |
+| rtk (Rust Token Killer) | Output Compression | 91998 | `Apache-2.0` | 35 | 30 | 65 | 28 | — |
 | GitHub CLI | Git | 47952 | `MIT` | 29 | 35 | 64 | 29 | — |
 | Ruff | Verification | 52375 | `MIT` | 33 | 31 | 64 | 29 | — |
 | Fallow | Verification | 5619 | `MIT` | 35 | 31 | 66 | 26 | — |
 | agnix | Output Compression | 537 | `Apache-2.0` | 34 | 31 | 65 | 27 | — |
 | GitIngest | Codebase Packing | 16468 | `MIT` | 35 | 30 | 65 | 27 | — |
 | ast-grep | Codebase Packing | 17314 | `MIT` | 33 | 31 | 64 | 28 | — |
+| Hurl | Verification | 19496 | `Apache-2.0` | 33 | 31 | 64 | 28 | — |
 | sqlite-utils | Databases | 2296 | `Apache-2.0` | 29 | 35 | 64 | 28 | — |
 | Trafilatura | Headless Browsers | 7416 | `Apache-2.0` | 31 | 35 | 66 | 25 | — |
 | actionlint | Verification | 4522 | `MIT` | 31 | 31 | 62 | 29 | — |
@@ -74,11 +82,9 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | CLI Printing Press | Output Compression | 5173 | `MIT` | 35 | 35 | 70 | untested | — |
 | code-review-graph | Codebase Packing | 33348 | `MIT` | 35 | 35 | 70 | untested | — |
 | Graphify | Codebase Packing | 167544 | `Apache-2.0` | 35 | 35 | 70 | untested | — |
-| qsv | Databases | 3942 | `MIT` | 35 | 35 | 70 | untested | — |
 | ripwire | Codebase Packing | 2663 | `Apache-2.0` | 35 | 35 | 70 | untested | — |
 | KITE | Output Compression | 367 | `Apache-2.0` | 34 | 35 | 69 | untested | — |
 | CocoIndex Code | Codebase Packing | 3030 | `Apache-2.0` | 33 | 35 | 68 | untested | — |
-| DuckDB CLI | Databases | 44726 | `MIT` | 33 | 35 | 68 | untested | — |
 | LogCLI (Loki) | CI/CD | 29696 | `AGPL-3.0` | 33 | 35 | 68 | untested | — |
 | Stern | CI/CD | 4950 | `Apache-2.0` | 33 | 35 | 68 | untested | — |
 | Keenable CLI | Headless Browsers | 15 | `MIT` | 32 | 35 | 67 | untested | — |
@@ -93,9 +99,7 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | SkillSpector | Verification | 31373 | `Apache-2.0` | 35 | 31 | 66 | untested | — |
 | Trivy | Verification | 41532 | `Apache-2.0` | 35 | 31 | 66 | untested | — |
 | AOCI Code | Codebase Packing | 3443 | `FSL-1.1-MIT` | 30 | 35 | 65 | untested | `source-available-FSL-1.1` |
-| rtk (Rust Token Killer) | Output Compression | 91998 | `Apache-2.0` | 35 | 30 | 65 | untested | — |
 | Helm | CI/CD | 30832 | `Apache-2.0` | 33 | 31 | 64 | untested | — |
-| Hurl | Verification | 19496 | `Apache-2.0` | 33 | 31 | 64 | untested | — |
 | Leviathan | Databases | 891 | `Apache-2.0` | 34 | 30 | 64 | untested | — |
 | Obscura | Headless Browsers | 47268 | `Apache-2.0` | 33 | 31 | 64 | untested | — |
 | Supabase CLI | Databases | 2490 | `MIT` | 33 | 31 | 64 | untested | — |

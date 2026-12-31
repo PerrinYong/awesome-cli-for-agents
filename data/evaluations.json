@@ -190,5 +190,37 @@
     "exit_code": 0,
     "score_c": 25,
     "summary": "Exit 0 in 389 ms (10.6 ms scan). Note: AWS doc example key was allowlisted (0 findings); ANSI colors still emitted on stderr."
+  },
+  "DuckDB CLI": {
+    "date": "2027-01-01",
+    "version": "duckdb v2.0.1",
+    "command": "duckdb -json -c \"SELECT lang, count(*) AS n, sum(stars) AS s FROM read_csv_auto('tools.csv') GROUP BY 1 ORDER BY 3 DESC\"",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 159 ms. -json: 136 B/59 tok vs ASCII table 477 B/124 tok (-52.4% tok). Caveat: SUM(stars) HUGEINT serializes as a JSON string."
+  },
+  "qsv": {
+    "date": "2027-01-01",
+    "version": "qsv 30.0.0",
+    "command": "qsv stats --everything tools.csv && qsv schema --stdout tools.csv",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0/0 in 167 ms. Clean CSV stats (1,156 B/484 tok) and JSON Schema inference (1,349 B/403 tok) with zero extra noise."
+  },
+  "rtk (Rust Token Killer)": {
+    "date": "2027-01-01",
+    "version": "rtk v1.4.0",
+    "command": "rtk git status",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0 in 508 ms. Compact output: 49 B/12 tok vs git status 100 B/23 tok (-47.8% tok). Caveat: prints 'No hook installed' nag on stderr."
+  },
+  "Hurl": {
+    "date": "2027-01-01",
+    "version": "hurl 8.1.0",
+    "command": "hurl --test --json check.hurl",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0/0 in 155 ms against local HTTP server (4/4 assertions pass). --json dumps full headers (1,065 B/360 tok); plain --test is a 1-line summary."
   }
 }
