@@ -21,6 +21,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "data" / "catalog.json"
+EVALS_PATH = ROOT / "data" / "evaluations.json"
 README_PATH = ROOT / "README.md"
 README_ZH_PATH = ROOT / "README.zh-CN.md"
 SKILL_MD_PATH = ROOT / "SKILL.md"
@@ -100,6 +101,12 @@ def slugify_tool(name: str) -> str:
 
 def load_catalog() -> dict:
     return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+
+
+def load_evaluations() -> dict:
+    if not EVALS_PATH.exists():
+        return {}
+    return json.loads(EVALS_PATH.read_text(encoding="utf-8"))
 
 
 def validate_catalog(catalog: dict) -> list[str]:
@@ -393,13 +400,13 @@ def render_readme(catalog: dict, *, zh: bool = False) -> str:
     return "\n".join(lines)
 
 
-def render_skill_md(catalog: dict) -> str:
+def render_skill_md(catalog: dict, *, skill_name: str = "cli-for-agents") -> str:
     categories = catalog["categories"]
     total_tools = sum(len(cat["items"]) for cat in categories)
     lines: list[str] = [
         "---",
-        "name: cli-for-agents",
-        f"description: Choose non-interactive CLIs and limit output using field selection and size caps. Includes {total_tools} catalog entries across {len(categories)} categories.",
+        f"name: {skill_name}",
+        f"description: Use when choosing non-interactive CLIs for a coding agent or trimming noisy stdout with field selectors and size caps. Covers {total_tools} entries across {len(categories)} categories.",
         "---",
         "",
         "# CLI for Agents (`cli-for-agents`)",
@@ -496,9 +503,13 @@ def render_llms_txt(catalog: dict) -> str:
     return "\n".join(lines)
 
 
-def render_index_html(catalog: dict) -> str:
+def render_index_html(catalog: dict, evals: dict | None = None) -> str:
+    evals = evals or {}
     categories = catalog["categories"]
     total_tools = sum(len(cat["items"]) for cat in categories)
+    evaluated_count = sum(
+        1 for cat in categories for item in cat["items"] if item["name"] in evals
+    )
     all_dates = [str(item.get("added", "2026-12-24")) for cat in categories for item in cat["items"]]
     latest_date = max(all_dates) if all_dates else "2026-12-24"
     has_distinct_recent = len(set(all_dates)) > 1
@@ -585,6 +596,11 @@ def render_index_html(catalog: dict) -> str:
                 "link-checked": "Project link checked. Command usage has not been verified here.",
             }.get(ev_raw, "")
             ev_badge = f'<span class="tag {ev_cls}" title="{html.escape(ev_title)}">{html.escape(ev_raw)}</span>'
+            trial = evals.get(item["name"])
+            trial_badge = ""
+            if trial and "score_c" in trial:
+                t_tip = f"Hands-on local trial ({trial.get('version', '?')}, {trial.get('date', '')}): {trial.get('summary', '')}"
+                trial_badge = f'<span class="tag tag-trial" title="{html.escape(t_tip)}">trial {trial["score_c"]}/30</span>'
             ex_raw = str(item.get("example", "")).strip()
             ex_html = (
                 f'<div class="tool-example"><code>{html.escape(ex_raw)}</code>'
@@ -593,11 +609,11 @@ def render_index_html(catalog: dict) -> str:
                 else ""
             )
             traits_list = list(item.get("traits", []))
-            traits_for_filter = traits_list + (["recent"] if is_new else [])
+            traits_for_filter = traits_list + (["recent"] if is_new else []) + (["evaluated"] if trial else [])
             traits_attr = html.escape(",".join(traits_for_filter))
             trait_spans = "".join(f'<span class="tag tag-trait">{html.escape(t)}</span>' for t in traits_list)
             search_blob = html.escape(
-                f"{item['name']} {cmd_raw} {lang_raw} {ev_raw} {ex_raw} {' '.join(traits_list)} {item['description']} {cat['title']}".lower()
+                f"{item['name']} {cmd_raw} {lang_raw} {ev_raw} {ex_raw} {' '.join(traits_list)} {item['description']} {cat['title']} {'trial tested' if trial else ''}".lower()
             )
             cards.append(
                 f'<article class="tool-row" id="{tool_dom_id}" data-cat="{cid}" data-lang="{html.escape(lang_norm)}" data-evidence="{html.escape(ev_raw)}" data-traits="{traits_attr}" data-search="{search_blob}">'
@@ -605,6 +621,7 @@ def render_index_html(catalog: dict) -> str:
                 f'<div class="tool-head">'
                 f'<a class="tool-name" href="{url_e}" target="_blank" rel="noopener">{name_e}</a>'
                 f"{new_badge}"
+                f"{trial_badge}"
                 f"{ev_badge}"
                 f"{cmd_html}"
                 f'<span class="tag tag-lang">{lang_e}</span>'
@@ -931,9 +948,16 @@ def render_index_html(catalog: dict) -> str:
       color: var(--fg-muted);
       background: transparent;
     }}
+    .tag-trial {{
+      color: #6639ba;
+      background: #fbefff;
+      border-color: #d8b9ff;
+      font-weight: 700;
+    }}
     @media (prefers-color-scheme: dark) {{
       .tag-ev-bench {{ color: #3fb950; background: #12261e; border-color: #238636; }}
       .tag-ev-src {{ color: #58a6ff; background: #121d2f; border-color: #1f6feb; }}
+      .tag-trial {{ color: #d2a8ff; background: #271b3d; border-color: #6e40c9; }}
     }}
     .tool-example {{
       margin-top: 7px;
@@ -1017,6 +1041,7 @@ def render_index_html(catalog: dict) -> str:
       </a>
       <div class="nav-actions">
         <a class="link-btn submit-btn" href="{SUBMIT_ISSUE_URL}" target="_blank" rel="noopener">+ Submit CLI (30s)</a>
+        <a class="link-btn" href="{REPO_URL}/blob/main/EVALUATIONS.md" target="_blank" rel="noopener">Evaluations</a>
         <a class="link-btn" href="{RAW_SKILL_URL}" target="_blank" rel="noopener">SKILL.md</a>
         <a class="link-btn" href="{RAW_LLMS_URL}" target="_blank" rel="noopener">llms.txt</a>
         <a class="link-btn" href="{FEED_URL}" target="_blank" rel="noopener">RSS</a>
@@ -1040,6 +1065,7 @@ def render_index_html(catalog: dict) -> str:
       <div class="filter-group" id="trait-filters">
         <span class="filter-label">Ergonomics:</span>
         <button class="chip active" data-trait="all" type="button">All</button>
+        <button class="chip" data-trait="evaluated" type="button">Hands-on tested ({evaluated_count})</button>
         {recent_chip_html}
         <button class="chip" data-trait="json" type="button">--json</button>
         <button class="chip" data-trait="non-interactive" type="button">non-interactive</button>
@@ -1326,6 +1352,7 @@ def main() -> int:
         return 1
 
     catalog = load_catalog()
+    evals = load_evaluations()
 
     if args.sort:
         sort_catalog_in_place(catalog)
@@ -1338,14 +1365,15 @@ def main() -> int:
     errors = validate_catalog(catalog)
     expected_readme = render_readme(catalog)
     expected_readme_zh = render_readme(catalog, zh=True)
-    expected_skill = render_skill_md(catalog)
+    expected_root_skill = render_skill_md(catalog, skill_name="awesome-cli-for-agents")
+    expected_portable_skill = render_skill_md(catalog, skill_name="cli-for-agents")
     expected_llms = render_llms_txt(catalog)
-    expected_html = render_index_html(catalog)
+    expected_html = render_index_html(catalog, evals)
     expected_feed = render_feed_xml(catalog)
     expected_sitemap = render_sitemap_xml()
     expected_robots = render_robots_txt()
 
-    lower_skill = expected_skill.casefold()
+    lower_skill = expected_root_skill.casefold()
     for word in BANNED_WORDS:
         if word in lower_skill:
             errors.append(f"SKILL.md contains banned promotional term '{word}'.")
@@ -1357,8 +1385,8 @@ def main() -> int:
         checks = [
             (README_PATH, expected_readme, "README.md"),
             (README_ZH_PATH, expected_readme_zh, "README.zh-CN.md"),
-            (SKILL_MD_PATH, expected_skill, "SKILL.md"),
-            (PORTABLE_SKILL_MD_PATH, expected_skill, "skills/cli-for-agents/SKILL.md"),
+            (SKILL_MD_PATH, expected_root_skill, "SKILL.md"),
+            (PORTABLE_SKILL_MD_PATH, expected_portable_skill, "skills/cli-for-agents/SKILL.md"),
             (PORTABLE_CATALOG_TXT_PATH, expected_llms, "skills/cli-for-agents/references/catalog.txt"),
             (LLMS_TXT_PATH, expected_llms, "llms.txt"),
             (DOCS_LLMS_TXT_PATH, expected_llms, "docs/llms.txt"),
@@ -1397,8 +1425,8 @@ def main() -> int:
     PORTABLE_CATALOG_TXT_PATH.parent.mkdir(parents=True, exist_ok=True)
     README_PATH.write_text(expected_readme, encoding="utf-8", newline="\n")
     README_ZH_PATH.write_text(expected_readme_zh, encoding="utf-8", newline="\n")
-    SKILL_MD_PATH.write_text(expected_skill, encoding="utf-8", newline="\n")
-    PORTABLE_SKILL_MD_PATH.write_text(expected_skill, encoding="utf-8", newline="\n")
+    SKILL_MD_PATH.write_text(expected_root_skill, encoding="utf-8", newline="\n")
+    PORTABLE_SKILL_MD_PATH.write_text(expected_portable_skill, encoding="utf-8", newline="\n")
     PORTABLE_CATALOG_TXT_PATH.write_text(expected_llms, encoding="utf-8", newline="\n")
     LLMS_TXT_PATH.write_text(expected_llms, encoding="utf-8", newline="\n")
     DOCS_LLMS_TXT_PATH.write_text(expected_llms, encoding="utf-8", newline="\n")

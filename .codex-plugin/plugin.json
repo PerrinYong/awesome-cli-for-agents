@@ -21,7 +21,7 @@
   ],
   "interface": {
     "displayName": "Awesome CLI for Agents",
-    "shortDescription": "Pick --json, token-lean CLIs for agents",
+    "shortDescription": "Pick compact CLIs for agents",
     "longDescription": "A searchable catalog and read-only skill for choosing CLI tools and headless engines, with command examples, evidence labels and reproducible output benchmarks.",
     "composerIcon": "./assets/icon.svg",
     "logo": "./assets/icon.svg",
@@ -34,7 +34,7 @@
     "supportURL": "https://github.com/PerrinYong/awesome-cli-for-agents/issues",
     "defaultPrompt": [
       "Recommend a fast, non-interactive --json CLI tool for AST search and codebase mapping instead of loading an MCP server.",
-      "Which headless CLI tools should a coding agent use to inspect web pages, edit .docx/.xlsx files, or manage parallel Git worktrees?"
+      "Which headless CLIs should a coding agent use to read web pages, edit .docx/.xlsx files, or manage Git worktrees?"
     ]
   }
 }

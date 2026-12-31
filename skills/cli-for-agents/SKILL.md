@@ -1,6 +1,6 @@
 ---
 name: cli-for-agents
-description: Choose non-interactive CLIs and limit output using field selection and size caps. Includes 100 catalog entries across 9 categories.
+description: Use when choosing non-interactive CLIs for a coding agent or trimming noisy stdout with field selectors and size caps. Covers 100 entries across 9 categories.
 ---
 
 # CLI for Agents (`cli-for-agents`)

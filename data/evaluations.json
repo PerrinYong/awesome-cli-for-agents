@@ -118,5 +118,77 @@
     "exit_code": 0,
     "score_c": 23,
     "summary": "Exit 0 on --help only (no install tested). Caveat: verbose top-level help (8,564 B/1,849 tok) dumps full usage into context."
+  },
+  "jq": {
+    "date": "2027-01-01",
+    "version": "jq-1.8.2",
+    "command": "jq -c '[.categories[].items[] | {name,language}] | .[:5]' data/catalog.json",
+    "exit_code": 0,
+    "score_c": 30,
+    "summary": "Exit 0 in 82 ms. Projected 71,827 B/17,619 tok catalog.json down to 216 B/53 tok (-99.7% tok) with exact field preservation."
+  },
+  "ripgrep": {
+    "date": "2027-01-01",
+    "version": "ripgrep 16.0.0",
+    "command": "rg --no-heading --line-number --max-count 3 ALLOWED_TRAITS scripts/",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 127 ms. Bounded text: 966 B/279 tok vs --json: 3,233 B/950 tok (3.4x bloat). Prefer plain bounded text unless parsing events."
+  },
+  "yq": {
+    "date": "2027-01-01",
+    "version": "yq v4.55.1",
+    "command": "yq -o=json '.jobs.build.steps' sample.yml",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 119 ms. Clean JSON slice (123 B/46 tok) and exact scalar extraction ('echo $FOO', 5 tok) with zero extra noise."
+  },
+  "actionlint": {
+    "date": "2027-01-01",
+    "version": "actionlint v1.7.12",
+    "command": "actionlint -format '{{json .}}' sample.yml",
+    "exit_code": 1,
+    "score_c": 29,
+    "summary": "Exit 1 in 226 ms catching real invalid checkout input. Text: 530 B/158 tok vs JSON: 646 B/175 tok (+10.8% tok, unusually compact JSON)."
+  },
+  "Typst": {
+    "date": "2027-01-01",
+    "version": "typst v0.15.1",
+    "command": "typst compile doc.typ doc.pdf",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 1,387 ms; produced valid 9,180 B PDF with 0 B stdout and 0 B stderr (clean silent-success ergonomics)."
+  },
+  "fd": {
+    "date": "2027-01-01",
+    "version": "fd v10.5.2",
+    "command": "fd --extension py . scripts/",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0 in 155 ms. Exact path listing (4 .py files, 674 B/205 tok; 7 root .md files) with zero banner or color noise."
+  },
+  "hyperfine": {
+    "date": "2027-01-01",
+    "version": "hyperfine v2.0.0",
+    "command": "hyperfine --warmup 1 --runs 3 --export-json hf.json \"python -c pass\"",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0 in 224 ms. Stdout summary: 175 B/59 tok; --export-json: 2,696 B/791 tok (13.4x bloat due to raw run arrays; summarize before context)."
+  },
+  "Difftastic": {
+    "date": "2027-01-01",
+    "version": "difft 0.72.0",
+    "command": "DFT_UNSTABLE=yes difft --display=json a.py b.py",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Exit 0 in 350 ms. Inline text: 180 B/67 tok vs JSON: 706 B/215 tok (3.2x bloat). Caveat: JSON output requires DFT_UNSTABLE=yes."
+  },
+  "Gitleaks": {
+    "date": "2027-01-01",
+    "version": "gitleaks v8.30.1",
+    "command": "gitleaks dir secret_repo --no-banner --report-format json --report-path gl.json",
+    "exit_code": 0,
+    "score_c": 25,
+    "summary": "Exit 0 in 389 ms (10.6 ms scan). Note: AWS doc example key was allowlisted (0 findings); ANSI colors still emitted on stderr."
   }
 }

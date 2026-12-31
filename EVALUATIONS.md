@@ -3,27 +3,36 @@
 Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_catalog.py`.
 
 - **Entries audited**: 100
-- **Hands-on local trials recorded (`C`)**: 15 *(untested tools are marked `untested`, never guessed)*
+- **Hands-on local trials recorded (`C`)**: 24 *(untested tools are marked `untested`, never guessed)*
 - **Watchlist / Probation entries flagged**: 3
 
 ## Hands-On Evaluated Tools (Dimensions A + B + C / 100)
 
 | Tool | Stars | License | A: Code (35) | B: Ergonomics (35) | C: Trial (30) | Total | Trial Summary |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: | :--- |
+| **jq** | 36589 | `MIT` | 33 | 35 | 30 | **98** | Exit 0 in 82 ms. Projected 71,827 B/17,619 tok catalog.json down to 216 B/53 tok (-99.7% tok) with exact field preservation. |
+| **ripgrep** | 71465 | `Unlicense` | 33 | 35 | 29 | **97** | Exit 0 in 127 ms. Bounded text: 966 B/279 tok vs --json: 3,233 B/950 tok (3.4x bloat). Prefer plain bounded text unless parsing events. |
+| **yq** | 16523 | `MIT` | 33 | 35 | 29 | **97** | Exit 0 in 119 ms. Clean JSON slice (123 B/46 tok) and exact scalar extraction ('echo $FOO', 5 tok) with zero extra noise. |
 | **jc (JSON Convert)** | 8728 | `MIT` | 33 | 35 | 26 | **94** | Exit 0; accurate typed numeric JSON (2/2 rows). Adds +25% tokens on tiny 2-row table (246 B/79 tok vs 166 B/63 tok raw), worth it for parsing safety. |
+| **Biome** | 26633 | `Apache-2.0` | 35 | 31 | 27 | **93** | Exit 1 on lint error with valid structured JSON stdout (524 B/156 tok) and separate stderr diagnostics. |
+| **Difftastic** | 26438 | `MIT` | 31 | 35 | 27 | **93** | Exit 0 in 350 ms. Inline text: 180 B/67 tok vs JSON: 706 B/215 tok (3.2x bloat). Caveat: JSON output requires DFT_UNSTABLE=yes. |
+| **fd** | 45703 | `Apache-2.0` | 35 | 30 | 28 | **93** | Exit 0 in 155 ms. Exact path listing (4 .py files, 674 B/205 tok; 7 root .md files) with zero banner or color noise. |
 | **GitHub CLI** | 47952 | `MIT` | 29 | 35 | 29 | **93** | Exit 0/0/0. Default TSV: 605 B/244 tok; 6-field JSON: 1,453 B/487 tok (2x bloat); --jq projected lines: 238 B/82 tok (-66.4% vs TSV, -83.2% vs JSON). |
+| **Ruff** | 52375 | `MIT` | 33 | 31 | 29 | **93** | Exit 1/1 on 3 findings. Text: 655 B/249 tok; raw JSON: 1,900 B/604 tok; 3-field projected JSON: 180 B/57 tok (-77.1% vs text, -90.6% vs raw JSON). |
 | **Fallow** | 5619 | `MIT` | 35 | 31 | 26 | **92** | Exit 0 in 290 ms with versioned JSON schema and gate_outcomes. Caveat: verbose (7,283 B/1,967 tok even on 2 tiny files); filter before context. |
 | **agnix** | 537 | `Apache-2.0` | 34 | 31 | 27 | **92** | Exit 1; dogfooding caught real SKILL.md parent-dir name mismatch in this repo (2,753 B/777 tok readable diagnostics). |
 | **GitIngest** | 16468 | `MIT` | 35 | 30 | 27 | **92** | Exit 0; clean 2-file digest (395 B/68 tok), matching its own 'Estimated tokens: 68' count. Minor caveat: INFO/JSON logs emitted on stderr. |
+| **ast-grep** | 17314 | `MIT` | 33 | 31 | 28 | **92** | Exit 0, 2/2 exact AST matches. Raw --json: 2,267 B/713 tok; projected {line,text}: 67 B/28 tok (-96.1% tok). Note: npx needs --package. |
 | **sqlite-utils** | 2296 | `Apache-2.0` | 29 | 35 | 28 | **92** | Exit 0/0/0 across JSONL ingest, schema count, and SQL query. Clean minimal JSON output (102 B/40 tok for 3 rows). |
 | **Trafilatura** | 7416 | `Apache-2.0` | 31 | 35 | 25 | **91** | Exit 0; valid JSON (137 B/32 tok, -50% vs raw HTML 236 B/64 tok). Caveat: tiny <nav> snippet kept nav text inside extracted body. |
+| **actionlint** | 4522 | `MIT` | 31 | 31 | 29 | **91** | Exit 1 in 226 ms catching real invalid checkout input. Text: 530 B/158 tok vs JSON: 646 B/175 tok (+10.8% tok, unusually compact JSON). |
 | **ShellCheck** | 40685 | `GPL-3.0` | 31 | 31 | 29 | **91** | Exit 1 on 8 findings. Raw -f json: 2,388 B/760 tok (~1.9x gcc 1,142 B/399 tok); projected {l,c,m}: 634 B/203 tok (-73.3% vs json, -49.1% vs gcc). |
+| **hyperfine** | 29587 | `Apache-2.0` | 31 | 31 | 28 | **90** | Exit 0 in 224 ms. Stdout summary: 175 B/59 tok; --export-json: 2,696 B/791 tok (13.4x bloat due to raw run arrays; summarize before context). |
+| **Gitleaks** | 32292 | `MIT` | 33 | 31 | 25 | **89** | Exit 0 in 389 ms (10.6 ms scan). Note: AWS doc example key was allowlisted (0 findings); ANSI colors still emitted on stderr. |
+| **jscpd** | 6769 | `MIT` | 33 | 31 | 25 | **89** | Exit 0; compact stdout summary (146 B/40 tok) finding 1 real clone. Caveat: writes report/ dir into cwd unless --output specifies tmp. |
 | **llm** | 13011 | `Apache-2.0` | 29 | 35 | 25 | **89** | Exit 0; clean plain-text list (1,056 B/441 tok). Read-only subcommand only (no API completion tested); heavy 30-pkg cold install via uvx. |
 | **Repomix** | 30249 | `MIT` | 33 | 30 | 26 | **89** | Exit 0; clean XML pack (7,238 B/1,644 tok) with built-in secret scan. Minor caveat: ANSI colors & web promo footer on stdout. |
-| **Biome** | 26633 | `Apache-2.0` | 31 | 31 | 27 | **89** | Exit 1 on lint error with valid structured JSON stdout (524 B/156 tok) and separate stderr diagnostics. |
-| **Ruff** | 52375 | `MIT` | 29 | 31 | 29 | **89** | Exit 1/1 on 3 findings. Text: 655 B/249 tok; raw JSON: 1,900 B/604 tok; 3-field projected JSON: 180 B/57 tok (-77.1% vs text, -90.6% vs raw JSON). |
-| **ast-grep** | 17314 | `MIT` | 29 | 31 | 28 | **88** | Exit 0, 2/2 exact AST matches. Raw --json: 2,267 B/713 tok; projected {line,text}: 67 B/28 tok (-96.1% tok). Note: npx needs --package. |
-| **jscpd** | 6769 | `MIT` | 29 | 31 | 25 | **85** | Exit 0; compact stdout summary (146 B/40 tok) finding 1 real clone. Caveat: writes report/ dir into cwd unless --output specifies tmp. |
+| **Typst** | 58206 | `Apache-2.0` | 31 | 23 | 29 | **83** | Exit 0 in 1,387 ms; produced valid 9,180 B PDF with 0 B stdout and 0 B stderr (clean silent-success ergonomics). |
 | **skills (Vercel Labs)** | 45960 | `MIT` | 29 | 30 | 23 | **82** | Exit 0 on --help only (no install tested). Caveat: verbose top-level help (8,564 B/1,849 tok) dumps full usage into context. |
 
 ## Watchlist / Scrutinize (Low Score, Low Stars, Missing License, or Hosted Wrapper)
@@ -38,21 +47,31 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 
 | Tool | Category | Stars | License | A (35) | B (35) | A+B (70) | C (30) | Flags |
 | :--- | :--- | ---: | :--- | ---: | ---: | ---: | :--- | :--- |
+| jq | Databases | 36589 | `MIT` | 33 | 35 | 68 | 30 | — |
+| ripgrep | Codebase Packing | 71465 | `Unlicense` | 33 | 35 | 68 | 29 | — |
+| yq | Databases | 16523 | `MIT` | 33 | 35 | 68 | 29 | — |
 | jc (JSON Convert) | Output Compression | 8728 | `MIT` | 33 | 35 | 68 | 26 | — |
+| Biome | Verification | 26633 | `Apache-2.0` | 35 | 31 | 66 | 27 | — |
+| Difftastic | Git | 26438 | `MIT` | 31 | 35 | 66 | 27 | — |
+| fd | Codebase Packing | 45703 | `Apache-2.0` | 35 | 30 | 65 | 28 | — |
 | GitHub CLI | Git | 47952 | `MIT` | 29 | 35 | 64 | 29 | — |
+| Ruff | Verification | 52375 | `MIT` | 33 | 31 | 64 | 29 | — |
 | Fallow | Verification | 5619 | `MIT` | 35 | 31 | 66 | 26 | — |
 | agnix | Output Compression | 537 | `Apache-2.0` | 34 | 31 | 65 | 27 | — |
 | GitIngest | Codebase Packing | 16468 | `MIT` | 35 | 30 | 65 | 27 | — |
+| ast-grep | Codebase Packing | 17314 | `MIT` | 33 | 31 | 64 | 28 | — |
 | sqlite-utils | Databases | 2296 | `Apache-2.0` | 29 | 35 | 64 | 28 | — |
 | Trafilatura | Headless Browsers | 7416 | `Apache-2.0` | 31 | 35 | 66 | 25 | — |
+| actionlint | Verification | 4522 | `MIT` | 31 | 31 | 62 | 29 | — |
 | ShellCheck | Verification | 40685 | `GPL-3.0` | 31 | 31 | 62 | 29 | — |
+| hyperfine | Verification | 29587 | `Apache-2.0` | 31 | 31 | 62 | 28 | — |
+| Gitleaks | Verification | 32292 | `MIT` | 33 | 31 | 64 | 25 | — |
+| jscpd | Verification | 6769 | `MIT` | 33 | 31 | 64 | 25 | — |
 | llm | Output Compression | 13011 | `Apache-2.0` | 29 | 35 | 64 | 25 | — |
 | Repomix | Codebase Packing | 30249 | `MIT` | 33 | 30 | 63 | 26 | — |
-| Biome | Verification | 26633 | `Apache-2.0` | 31 | 31 | 62 | 27 | `no-top-level-tests-dir` |
-| Ruff | Verification | 52375 | `MIT` | 29 | 31 | 60 | 29 | `no-top-level-tests-dir` |
-| ast-grep | Codebase Packing | 17314 | `MIT` | 29 | 31 | 60 | 28 | `no-top-level-tests-dir` |
-| jscpd | Verification | 6769 | `MIT` | 29 | 31 | 60 | 25 | `no-top-level-tests-dir` |
+| Typst | Headless 3D | 58206 | `Apache-2.0` | 31 | 23 | 54 | 29 | — |
 | skills (Vercel Labs) | Output Compression | 45960 | `MIT` | 29 | 30 | 59 | 23 | — |
+| CLI Printing Press | Output Compression | 5173 | `MIT` | 35 | 35 | 70 | untested | — |
 | code-review-graph | Codebase Packing | 33348 | `MIT` | 35 | 35 | 70 | untested | — |
 | Graphify | Codebase Packing | 167544 | `Apache-2.0` | 35 | 35 | 70 | untested | — |
 | qsv | Databases | 3942 | `MIT` | 35 | 35 | 70 | untested | — |
@@ -60,15 +79,12 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | KITE | Output Compression | 367 | `Apache-2.0` | 34 | 35 | 69 | untested | — |
 | CocoIndex Code | Codebase Packing | 3030 | `Apache-2.0` | 33 | 35 | 68 | untested | — |
 | DuckDB CLI | Databases | 44726 | `MIT` | 33 | 35 | 68 | untested | — |
-| jq | Databases | 36589 | `MIT` | 33 | 35 | 68 | untested | — |
-| ripgrep | Codebase Packing | 71465 | `Unlicense` | 33 | 35 | 68 | untested | — |
-| yq | Databases | 16523 | `MIT` | 33 | 35 | 68 | untested | — |
+| LogCLI (Loki) | CI/CD | 29696 | `AGPL-3.0` | 33 | 35 | 68 | untested | — |
+| Stern | CI/CD | 4950 | `Apache-2.0` | 33 | 35 | 68 | untested | — |
 | Keenable CLI | Headless Browsers | 15 | `MIT` | 32 | 35 | 67 | untested | — |
 | roam-code | Codebase Packing | 519 | `Apache-2.0` | 32 | 35 | 67 | untested | — |
 | agent-desktop | Headless Browsers | 29794 | `Apache-2.0` | 35 | 31 | 66 | untested | — |
 | Agent-Reach | Headless Browsers | 131748 | `MIT` | 35 | 31 | 66 | untested | — |
-| CLI Printing Press | Output Compression | 5173 | `MIT` | 31 | 35 | 66 | untested | `no-top-level-tests-dir` |
-| Difftastic | Git | 26438 | `MIT` | 31 | 35 | 66 | untested | — |
 | MCPorter | Output Compression | 5199 | `MIT` | 31 | 35 | 66 | untested | — |
 | OpenCLI | Headless Browsers | 33999 | `Apache-2.0` | 35 | 31 | 66 | untested | — |
 | OpenTofu | CI/CD | 31392 | `MPL-2.0` | 35 | 31 | 66 | untested | — |
@@ -77,62 +93,55 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | SkillSpector | Verification | 31373 | `Apache-2.0` | 35 | 31 | 66 | untested | — |
 | Trivy | Verification | 41532 | `Apache-2.0` | 35 | 31 | 66 | untested | — |
 | AOCI Code | Codebase Packing | 3443 | `FSL-1.1-MIT` | 30 | 35 | 65 | untested | `source-available-FSL-1.1` |
-| fd | Codebase Packing | 45703 | `Apache-2.0` | 35 | 30 | 65 | untested | — |
 | rtk (Rust Token Killer) | Output Compression | 91998 | `Apache-2.0` | 35 | 30 | 65 | untested | — |
 | Helm | CI/CD | 30832 | `Apache-2.0` | 33 | 31 | 64 | untested | — |
+| Hurl | Verification | 19496 | `Apache-2.0` | 33 | 31 | 64 | untested | — |
 | Leviathan | Databases | 891 | `Apache-2.0` | 34 | 30 | 64 | untested | — |
-| LogCLI (Loki) | CI/CD | 29696 | `AGPL-3.0` | 29 | 35 | 64 | untested | `no-top-level-tests-dir` |
-| Stern | CI/CD | 4950 | `Apache-2.0` | 29 | 35 | 64 | untested | `no-top-level-tests-dir` |
+| Obscura | Headless Browsers | 47268 | `Apache-2.0` | 33 | 31 | 64 | untested | — |
+| Supabase CLI | Databases | 2490 | `MIT` | 33 | 31 | 64 | untested | — |
 | TabRetake | Headless 3D | 195 | `MIT` | 33 | 31 | 64 | untested | — |
 | TokenJuice | Output Compression | 561 | `MIT` | 34 | 30 | 64 | untested | — |
 | xh | Headless Browsers | 8342 | `MIT` | 33 | 31 | 64 | untested | — |
 | Firecrawl CLI | Headless Browsers | 730 | `ISC` | 28 | 35 | 63 | untested | `pkg-json-only-no-LICENSE-file` |
 | OpenWiki | Codebase Packing | 18517 | `MIT` | 33 | 30 | 63 | untested | — |
 | agent-browser | Headless Browsers | 57158 | `Apache-2.0` | 31 | 31 | 62 | untested | — |
+| BrowserSkill | Headless Browsers | 11299 | `MIT` | 31 | 31 | 62 | untested | — |
 | fast-anything | Verification | 8757 | `Apache-2.0` | 31 | 31 | 62 | untested | — |
 | flyctl | CI/CD | 1736 | `Apache-2.0` | 31 | 31 | 62 | untested | — |
-| hyperfine | Verification | 29587 | `Apache-2.0` | 31 | 31 | 62 | untested | — |
 | Worktrunk | Git | 13219 | `Apache-2.0` | 31 | 31 | 62 | untested | — |
 | x-cmd | Output Compression | 4787 | `Apache-2.0` | 27 | 35 | 62 | untested | `no-top-level-tests-dir` |
+| Cloudflare Wrangler | CI/CD | 4875 | `Apache-2.0` | 33 | 28 | 61 | untested | — |
 | Dagger | CI/CD | 16891 | `Apache-2.0` | 33 | 28 | 61 | untested | — |
 | llms.txt Specification | Specifications & Agent-First CLI Design Guides | 2761 | `Apache-2.0` | 31 | 30 | 61 | untested | `spec-guide` |
+| OrkasVideoStudio | Headless 3D | 908 | `MIT` | 30 | 31 | 61 | untested | — |
 | Railway CLI | CI/CD | 641 | `MIT` | 30 | 31 | 61 | untested | — |
-| Gitleaks | Verification | 32292 | `MIT` | 29 | 31 | 60 | untested | `no-top-level-tests-dir` |
+| Atlas | Databases | 8889 | `Apache-2.0` | 29 | 31 | 60 | untested | — |
 | Google Workspace CLI | Databases | 32987 | `Apache-2.0` | 29 | 31 | 60 | untested | `no-top-level-tests-dir` |
-| Hurl | Verification | 19496 | `Apache-2.0` | 29 | 31 | 60 | untested | `no-top-level-tests-dir` |
-| Obscura | Headless Browsers | 47268 | `Apache-2.0` | 29 | 31 | 60 | untested | `no-top-level-tests-dir` |
 | OfficeCLI | Databases | 34417 | `Apache-2.0` | 29 | 31 | 60 | untested | `no-top-level-tests-dir` |
+| ProjectAtlas | Codebase Packing | 518 | `MIT` | 32 | 28 | 60 | untested | — |
 | Sculta | Headless 3D | 43069 | `MIT` | 33 | 27 | 60 | untested | — |
-| Supabase CLI | Databases | 2490 | `MIT` | 29 | 31 | 60 | untested | `no-top-level-tests-dir` |
 | Vercel CLI | CI/CD | 16835 | `Apache-2.0` | 29 | 31 | 60 | untested | — |
+| code2prompt | Codebase Packing | 7804 | `MIT` | 29 | 30 | 59 | untested | — |
 | Lightpanda | Headless Browsers | 44145 | `AGPL-3.0` | 33 | 26 | 59 | untested | — |
 | Tokei | Codebase Packing | 15279 | `Apache-2.0 OR MIT` | 31 | 28 | 59 | untested | — |
-| actionlint | Verification | 4522 | `MIT` | 27 | 31 | 58 | untested | `no-top-level-tests-dir` |
-| BrowserSkill | Headless Browsers | 11299 | `MIT` | 27 | 31 | 58 | untested | `no-top-level-tests-dir` |
 | JOps for Jenkins | CI/CD | 6 | `Apache-2.0` | 27 | 31 | 58 | untested | — |
 | Multiplane | Headless 3D | 177 | `Apache-2.0` | 27 | 31 | 58 | untested | — |
 | Neon CLI | Databases | 123 | `Apache-2.0` | 27 | 31 | 58 | untested | — |
-| Cloudflare Wrangler | CI/CD | 4875 | `Apache-2.0` | 29 | 28 | 57 | untested | `no-top-level-tests-dir` |
-| OrkasVideoStudio | Headless 3D | 908 | `MIT` | 26 | 31 | 57 | untested | `no-top-level-tests-dir` |
 | Ratchet | Output Compression | 620 | `MIT` | 34 | 23 | 57 | untested | — |
 | shot-scraper | Headless Browsers | 2650 | `Apache-2.0` | 29 | 28 | 57 | untested | — |
-| Atlas | Databases | 8889 | `Apache-2.0` | 25 | 31 | 56 | untested | `no-top-level-tests-dir` |
 | browser-control | Headless Browsers | 3169 | `MIT` | 29 | 27 | 56 | untested | — |
 | Context Mode | Output Compression | 45460 | `ELv2` | 26 | 30 | 56 | untested | `source-available-ELv2` |
-| ProjectAtlas | Codebase Packing | 518 | `MIT` | 28 | 28 | 56 | untested | `no-top-level-tests-dir` |
-| code2prompt | Codebase Packing | 7804 | `MIT` | 25 | 30 | 55 | untested | `no-top-level-tests-dir` |
+| OpenSERP | Headless Browsers | 1721 | `MIT` | 29 | 27 | 56 | untested | — |
+| Moli | Headless Browsers | 25762 | `Apache-2.0` | 29 | 26 | 55 | untested | — |
 | Revyl CLI | CI/CD | 527 | `MIT` | 28 | 27 | 55 | untested | — |
-| Typst | Headless 3D | 58206 | `Apache-2.0` | 31 | 23 | 54 | untested | — |
+| mermaid-cli | Headless 3D | 5241 | `MIT` | 31 | 23 | 54 | untested | — |
+| act | CI/CD | 73083 | `MIT` | 33 | 20 | 53 | untested | — |
+| Jujutsu (jj) | Git | 33075 | `Apache-2.0` | 33 | 20 | 53 | untested | — |
 | Maestro | Verification | 16918 | `Apache-2.0` | 33 | 20 | 53 | untested | — |
 | wtp (Worktree Plus) | Git | 641 | `MIT` | 30 | 23 | 53 | untested | — |
-| OpenSERP | Headless Browsers | 1721 | `MIT` | 25 | 27 | 52 | untested | `no-top-level-tests-dir` |
+| D2 | Headless 3D | 26336 | `MPL-2.0` | 29 | 23 | 52 | untested | — |
 | Bonedry | Headless 3D | 279 | `MIT` | 28 | 23 | 51 | untested | — |
-| Moli | Headless Browsers | 25762 | `Apache-2.0` | 25 | 26 | 51 | untested | `no-top-level-tests-dir` |
-| mermaid-cli | Headless 3D | 5241 | `MIT` | 27 | 23 | 50 | untested | `no-top-level-tests-dir` |
-| act | CI/CD | 73083 | `MIT` | 29 | 20 | 49 | untested | `no-top-level-tests-dir` |
 | AGENTS.md Specification | Specifications & Agent-First CLI Design Guides | 26310 | `MIT` | 19 | 30 | 49 | untested | `no-top-level-tests-dir, no-.github, spec-guide` |
-| Jujutsu (jj) | Git | 33075 | `Apache-2.0` | 29 | 20 | 49 | untested | `no-top-level-tests-dir` |
-| D2 | Headless 3D | 26336 | `MPL-2.0` | 25 | 23 | 48 | untested | `no-top-level-tests-dir` |
 | Baku | Headless 3D | 1832 | `GPL-3.0` | 31 | 16 | 47 | untested | — |
 | Command Line Interface Guidelines (clig.dev) | Specifications & Agent-First CLI Design Guides | 3957 | `CC-BY-SA-4.0` | 17 | 30 | 47 | untested | `no-top-level-tests-dir, no-.github, spec-guide` |
 | GitLab CLI | Git | - | `-` | N/A | 31 | 31 | untested | `no-github-repo` |

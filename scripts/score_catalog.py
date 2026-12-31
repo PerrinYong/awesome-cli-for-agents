@@ -41,11 +41,36 @@ VERIFIED_LICENSE_OVERRIDES = {
     "AOCI Code": ("FSL-1.1-MIT", "source-available-FSL-1.1"),
 }
 
-# Verified non-root test suites (co-located *.test.ts, crate integration tests, etc.).
+# Verified non-root test suites via recursive GitHub tree audit (2027-01-01).
+# Avoids penalizing Rust/Go/TS monorepos whose tests live under crates/, cmd/, src/, etc.
 VERIFIED_NESTED_TESTS = {
-    "Baku": 425,
-    "Firecrawl CLI": 61,
+    "CLI Printing Press": 819,
+    "ast-grep": 33,
+    "code2prompt": 69,
+    "ProjectAtlas": 29,
+    "BrowserSkill": 353,
+    "Firecrawl CLI": 63,
+    "Moli": 2985,
+    "Obscura": 204,
+    "OpenSERP": 114,
+    "Jujutsu (jj)": 187,
+    "act": 303,
+    "Cloudflare Wrangler": 1312,
+    "LogCLI (Loki)": 1230,
+    "Stern": 25,
+    "Atlas": 363,
+    "Supabase CLI": 1394,
+    "Baku": 445,
     "Bonedry": 24,
+    "D2": 1658,
+    "mermaid-cli": 2,
+    "OrkasVideoStudio": 60,
+    "actionlint": 128,
+    "Biome": 34490,
+    "Gitleaks": 19,
+    "Hurl": 48,
+    "jscpd": 80,
+    "Ruff": 1181,
 }
 
 REMOVED_ENTRIES = [
