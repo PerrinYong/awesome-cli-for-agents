@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · **English** · [简体中文](README.zh-CN.md)
 
-**96 tools, 4 guides, 79 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
+**97 tools, 4 guides, 79 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
 
 **[Search and filter](https://perrinyong.github.io/awesome-cli-for-agents/)** · [Use with an agent](#use-with-an-agent) · [Benchmarks](benchmarks/RESULTS.md) · [Submit a tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -15,7 +15,7 @@ Filter by  [Structured output](https://perrinyong.github.io/awesome-cli-for-agen
 | [Trim logs and manage skills](#output-compression-mcp-bridges--skill-tooling) | `jc` · `rtk` · `npx skills` | 12 |
 | [Search and map a codebase](#codebase-packing-knowledge-graphs--structural-search) | `ast-grep` · `repomix` · `rg` | 15 |
 | [Inspect pages and automate browsers](#headless-browsers-web-extraction--desktop-control) | `agent-browser` · `bsk` · `xh` | 14 |
-| [Review PRs and manage worktrees](#git-worktrees--code-forge-workflows) | `gh` · `glab` · `wt` | 6 |
+| [Review PRs and manage worktrees](#git-worktrees--code-forge-workflows) | `gh` · `glab` · `wt` | 7 |
 | [Diagnose CI and deployments](#cicd-cloud--devops-operations) | `act` · `fly` · `stern` | 13 |
 | [Query data and edit documents](#databases-office-docs-workspace--structured-data) | `duckdb` · `jq` · `officecli` | 12 |
 | [Render diagrams, video and 3D models](#headless-3d-typesetting-diagrams--visual-audit-engines) | `d2` · `ovs` · `typst` | 9 |
@@ -152,6 +152,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [GitHub CLI](https://github.com/cli/cli) | Inspect pull requests, issues and workflow runs with --json fields and built-in --jq filters. | Upstream |
 | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal. | Upstream |
 | [Jujutsu (jj)](https://github.com/jj-vcs/jj) | Manage Git-compatible changes, inspect the operation log and undo local operations. | Link |
+| [Mergestorm CLI](https://github.com/marginsystems/mergestorm-cli) | Agents can submit a branch for Vortex review and use `mergestorm status <job_id> --json` to read findings before opening a GitHub pull request. | Link |
 | [Worktrunk](https://github.com/max-sixty/worktrunk) | Create, switch and list Git worktrees for tasks that need separate working directories. | Upstream |
 | [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | Create Git worktrees with branch tracking and copy selected environment files during setup. | Upstream |
 

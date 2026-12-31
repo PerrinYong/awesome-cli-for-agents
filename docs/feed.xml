@@ -16,6 +16,14 @@
     <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, non-interactive, dry-run, single-binary] Open-source infrastructure-as-code CLI producing machine-readable -json plan artifacts via tofu show so agents review changes before applying. Upstream: https://github.com/opentofu/opentofu</summary>
   </entry>
   <entry>
+    <title>Mergestorm CLI</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-mergestorm-cli" rel="alternate" type="text/html"/>
+    <link href="https://github.com/marginsystems/mergestorm-cli" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-mergestorm-cli</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>[Git, Worktrees &amp; Code Forge Workflows · TypeScript · json, headless] Agents can submit a branch for Vortex review and use `mergestorm status &lt;job_id&gt; --json` to read findings before opening a GitHub pull request. Upstream: https://github.com/marginsystems/mergestorm-cli</summary>
+  </entry>
+  <entry>
     <title>Maestro</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-maestro" rel="alternate" type="text/html"/>
     <link href="https://github.com/mobile-dev-inc/Maestro" rel="related"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-revyl-cli</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, headless, skill-md, single-binary] Start cloud iOS simulators or Android emulators and test mobile apps from the terminal. Upstream: https://github.com/RevylAI/revyl-cli</summary>
-  </entry>
-  <entry>
-    <title>Repomix</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-repomix" rel="alternate" type="text/html"/>
-    <link href="https://github.com/yamadashy/repomix" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-repomix</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · TypeScript · token-lean, non-interactive, dry-run] Bundle selected files as XML, Markdown or text with per-file token counts and secret checks. Upstream: https://github.com/yamadashy/repomix</summary>
   </entry>
 </feed>

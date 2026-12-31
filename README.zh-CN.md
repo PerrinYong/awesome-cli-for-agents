@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · [English](README.md) · **简体中文**
 
-**96 个工具、4 份规范与指南、79 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
+**97 个工具、4 份规范与指南、79 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
 
 **[在线筛选](https://perrinyong.github.io/awesome-cli-for-agents/)** · [接入编程助手](#接入编程助手) · [压缩实测](benchmarks/RESULTS.md) · [提交工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -15,7 +15,7 @@
 | [精简日志与管理技能](#输出压缩mcp-桥接与-skill-工具链) | `jc` · `rtk` · `npx skills` | 12 |
 | [检索代码与梳理依赖](#代码库打包知识图谱与结构化检索) | `ast-grep` · `repomix` · `rg` | 15 |
 | [提取网页与自动化浏览器](#无头浏览器网页提取与桌面控制) | `agent-browser` · `bsk` · `xh` | 14 |
-| [评审 PR 与管理工作树](#git并行-worktree-与代码托管流) | `gh` · `glab` · `wt` | 6 |
+| [评审 PR 与管理工作树](#git并行-worktree-与代码托管流) | `gh` · `glab` · `wt` | 7 |
 | [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 13 |
 | [查询数据与编辑文档](#数据库office-文档工作区与结构化数据) | `duckdb` · `jq` · `officecli` | 12 |
 | [渲染图表、视频与三维模型](#无头-3d排版架构图与视觉审计引擎) | `d2` · `ovs` · `typst` | 9 |
@@ -152,6 +152,7 @@
 | [GitHub CLI](https://github.com/cli/cli) | 用 --json 选取字段，再用 --jq 筛选 PR、Issue 或工作流记录。 | 上游 |
 | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | 以 JSON 查看合并请求，从终端读取 GitLab CI 日志。 | 上游 |
 | [Jujutsu (jj)](https://github.com/jj-vcs/jj) | 管理兼容 Git 的变更，查看操作日志并撤销本地操作。 | 链接 |
+| [Mergestorm CLI](https://github.com/marginsystems/mergestorm-cli) | Agents can submit a branch for Vortex review and use `mergestorm status <job_id> --json` to read findings before opening a GitHub pull request. | 链接 |
 | [Worktrunk](https://github.com/max-sixty/worktrunk) | 为并行任务创建、切换和列出相互独立的 Git 工作树。 | 上游 |
 | [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | 创建 Git 工作树，设置分支跟踪并复制指定环境文件。 | 上游 |
 

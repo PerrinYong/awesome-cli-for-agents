@@ -1,6 +1,6 @@
 # Awesome CLI for Agents
 
-> 100 entries covering CLI tools, headless engines and design guides for coding agents.
+> 101 entries covering CLI tools, headless engines and design guides for coding agents.
 
 Repository: https://github.com/PerrinYong/awesome-cli-for-agents
 Web Directory: https://perrinyong.github.io/awesome-cli-for-agents/
@@ -64,6 +64,7 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [GitHub CLI](https://github.com/cli/cli) (`gh`) [Go; json, non-interactive, token-lean, single-binary; source-checked]: Inspect pull requests, issues and workflow runs with --json fields and built-in --jq filters. | cmd: `gh pr list --limit 20 --json number,title,state --jq '.[]'`
 - [GitLab CLI](https://gitlab.com/gitlab-org/cli) (`glab`) [Go; json, non-interactive, single-binary; source-checked]: Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal. | cmd: `glab mr list --assignee=@me`
 - [Jujutsu (jj)](https://github.com/jj-vcs/jj) (`jj`) [Rust; non-interactive, dry-run, single-binary; link-checked]: Manage Git-compatible changes, inspect the operation log and undo local operations.
+- [Mergestorm CLI](https://github.com/marginsystems/mergestorm-cli) (`mergestorm`) [TypeScript; json, headless; link-checked]: Agents can submit a branch for Vortex review and use `mergestorm status <job_id> --json` to read findings before opening a GitHub pull request.
 - [Worktrunk](https://github.com/max-sixty/worktrunk) (`wt`) [Rust; json, non-interactive, single-binary; source-checked]: Create, switch and list Git worktrees for tasks that need separate working directories. | cmd: `wt list`
 - [wtp (Worktree Plus)](https://github.com/satococoa/wtp) (`wtp`) [Go; non-interactive, single-binary; source-checked]: Create Git worktrees with branch tracking and copy selected environment files during setup. | cmd: `wtp list`
 

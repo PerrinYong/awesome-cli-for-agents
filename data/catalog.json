@@ -805,6 +805,18 @@
           "description_zh": "管理兼容 Git 的变更，查看操作日志并撤销本地操作。"
         },
         {
+          "name": "Mergestorm CLI",
+          "url": "https://github.com/marginsystems/mergestorm-cli",
+          "command": "mergestorm",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "headless"
+          ],
+          "description": "Agents can submit a branch for Vortex review and use `mergestorm status <job_id> --json` to read findings before opening a GitHub pull request.",
+          "added": "2026-12-31"
+        },
+        {
           "name": "Worktrunk",
           "url": "https://github.com/max-sixty/worktrunk",
           "command": "wt",
