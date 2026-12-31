@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · **English** · [简体中文](README.zh-CN.md)
 
-**97 tools, 4 guides, 79 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
+**98 tools, 4 guides, 81 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
 
 **[Search and filter](https://perrinyong.github.io/awesome-cli-for-agents/)** · [Use with an agent](#use-with-an-agent) · [Benchmarks](benchmarks/RESULTS.md) · [Submit a tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -14,7 +14,7 @@ Filter by  [Structured output](https://perrinyong.github.io/awesome-cli-for-agen
 | :--- | :--- | ---: |
 | [Trim logs and manage skills](#output-compression-mcp-bridges--skill-tooling) | `jc` · `rtk` · `npx skills` | 12 |
 | [Search and map a codebase](#codebase-packing-knowledge-graphs--structural-search) | `ast-grep` · `repomix` · `rg` | 15 |
-| [Inspect pages and automate browsers](#headless-browsers-web-extraction--desktop-control) | `agent-browser` · `bsk` · `xh` | 14 |
+| [Inspect pages and automate browsers](#headless-browsers-web-extraction--desktop-control) | `agent-browser` · `bsk` · `xh` | 15 |
 | [Review PRs and manage worktrees](#git-worktrees--code-forge-workflows) | `gh` · `glab` · `wt` | 7 |
 | [Diagnose CI and deployments](#cicd-cloud--devops-operations) | `act` · `fly` · `stern` | 13 |
 | [Query data and edit documents](#databases-office-docs-workspace--structured-data) | `duckdb` · `jq` · `officecli` | 12 |
@@ -115,6 +115,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [browser-control](https://github.com/keon/browser-control) | Inspect Chromium page structure and capture console messages through the DevTools Protocol. | Upstream |
 | [BrowserSkill](https://github.com/Tencent/BrowserSkill) | Use a browser extension to inspect an existing session and correlate page actions with network requests. | Upstream |
 | [Firecrawl CLI](https://github.com/firecrawl/cli) | Fetch pages as Markdown or select specific search result fields for JSON Lines output. | Upstream |
+| [Keenable CLI](https://github.com/keenableai/keenable-cli) | Search the web and read pages as Markdown from a script, with --json, --fields and --jq output options. | Upstream |
 | [Lightpanda](https://github.com/lightpanda-io/browser) | Run browser scripts in a headless engine that supports the Chrome DevTools Protocol. | Upstream |
 | [Moli](https://github.com/lexmount/moli) | Load pages without a GUI and export the rendered content as HTML or Markdown. | Link |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | Run JavaScript in a headless browser and extract structured content from the resulting page. | Link |
@@ -125,7 +126,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [xh](https://github.com/ducaale/xh) | Send HTTP requests with JSON bodies and use --check-status to signal HTTP errors to scripts. | Upstream |
 
 <details>
-<summary>Show 10 command examples</summary>
+<summary>Show 11 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
@@ -135,6 +136,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | browser-control | `browser-control snapshot` |
 | BrowserSkill | `bsk doctor` |
 | Firecrawl CLI | `firecrawl search "..." --jsonl --select title,url` |
+| Keenable CLI | `keenable search "AI news" --json` |
 | Lightpanda | `./lightpanda run session.js` |
 | OpenCLI | `opencli list --site github` |
 | OpenSERP | `openserp serve` |
@@ -152,18 +154,19 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [GitHub CLI](https://github.com/cli/cli) | Inspect pull requests, issues and workflow runs with --json fields and built-in --jq filters. | Upstream |
 | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal. | Upstream |
 | [Jujutsu (jj)](https://github.com/jj-vcs/jj) | Manage Git-compatible changes, inspect the operation log and undo local operations. | Link |
-| [Mergestorm CLI](https://github.com/marginsystems/mergestorm-cli) | Agents can submit a branch for Vortex review and use `mergestorm status <job_id> --json` to read findings before opening a GitHub pull request. | Link |
+| [Mergestorm CLI](https://github.com/marginsystems/mergestorm-cli) | Review local Git diffs or branches via Mergestorm hosted AI review (account/credits required) and read findings with --json. | Upstream |
 | [Worktrunk](https://github.com/max-sixty/worktrunk) | Create, switch and list Git worktrees for tasks that need separate working directories. | Upstream |
 | [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | Create Git worktrees with branch tracking and copy selected environment files during setup. | Upstream |
 
 <details>
-<summary>Show 5 command examples</summary>
+<summary>Show 6 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
 | Difftastic | `difft --check-only --exit-code before.js after.js` |
 | GitHub CLI | `gh pr list --limit 20 --json number,title,state --jq '.[]'` |
 | GitLab CLI | `glab mr list --assignee=@me` |
+| Mergestorm CLI | `mergestorm status <job_id> --json` |
 | Worktrunk | `wt list` |
 | wtp (Worktree Plus) | `wtp list` |
 

@@ -21,7 +21,7 @@
     <link href="https://github.com/marginsystems/mergestorm-cli" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-mergestorm-cli</id>
     <updated>2026-12-31T00:00:00Z</updated>
-    <summary>[Git, Worktrees &amp; Code Forge Workflows · TypeScript · json, headless] Agents can submit a branch for Vortex review and use `mergestorm status &lt;job_id&gt; --json` to read findings before opening a GitHub pull request. Upstream: https://github.com/marginsystems/mergestorm-cli</summary>
+    <summary>[Git, Worktrees &amp; Code Forge Workflows · TypeScript · json, headless] Review local Git diffs or branches via Mergestorm hosted AI review (account/credits required) and read findings with --json. Upstream: https://github.com/marginsystems/mergestorm-cli</summary>
   </entry>
   <entry>
     <title>Maestro</title>
@@ -38,6 +38,14 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-logcli-loki</id>
     <updated>2026-12-31T00:00:00Z</updated>
     <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, non-interactive, token-lean, single-binary] Grafana Loki CLI for querying structured logs with --output=jsonl, --quiet metadata suppression, and --warnings stderr routing. Upstream: https://github.com/grafana/loki</summary>
+  </entry>
+  <entry>
+    <title>Keenable CLI</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-keenable-cli" rel="alternate" type="text/html"/>
+    <link href="https://github.com/keenableai/keenable-cli" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-keenable-cli</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>[Headless Browsers, Web Extraction &amp; Desktop Control · Rust · json, non-interactive, token-lean, single-binary] Search the web and read pages as Markdown from a script, with --json, --fields and --jq output options. Upstream: https://github.com/keenableai/keenable-cli</summary>
   </entry>
   <entry>
     <title>Helm</title>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-ripgrep</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · Rust · json, non-interactive, token-lean, single-binary] Search file contents with regular expressions and stream matches as newline-delimited JSON. Upstream: https://github.com/BurntSushi/ripgrep</summary>
-  </entry>
-  <entry>
-    <title>Revyl CLI</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-revyl-cli" rel="alternate" type="text/html"/>
-    <link href="https://github.com/RevylAI/revyl-cli" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-revyl-cli</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, headless, skill-md, single-binary] Start cloud iOS simulators or Android emulators and test mobile apps from the terminal. Upstream: https://github.com/RevylAI/revyl-cli</summary>
   </entry>
 </feed>

@@ -1,6 +1,6 @@
 # Awesome CLI for Agents
 
-> 101 entries covering CLI tools, headless engines and design guides for coding agents.
+> 102 entries covering CLI tools, headless engines and design guides for coding agents.
 
 Repository: https://github.com/PerrinYong/awesome-cli-for-agents
 Web Directory: https://perrinyong.github.io/awesome-cli-for-agents/
@@ -49,6 +49,7 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [browser-control](https://github.com/keon/browser-control) (`browser-control`) [Rust; json, headless, single-binary; source-checked]: Inspect Chromium page structure and capture console messages through the DevTools Protocol. | cmd: `browser-control snapshot`
 - [BrowserSkill](https://github.com/Tencent/BrowserSkill) (`bsk`) [TypeScript; json, non-interactive, skill-md; source-checked]: Use a browser extension to inspect an existing session and correlate page actions with network requests. | cmd: `bsk doctor`
 - [Firecrawl CLI](https://github.com/firecrawl/cli) (`firecrawl`) [TypeScript; json, non-interactive, token-lean, skill-md; source-checked]: Fetch pages as Markdown or select specific search result fields for JSON Lines output. | cmd: `firecrawl search "..." --jsonl --select title,url`
+- [Keenable CLI](https://github.com/keenableai/keenable-cli) (`keenable`) [Rust; json, non-interactive, token-lean, single-binary; source-checked]: Search the web and read pages as Markdown from a script, with --json, --fields and --jq output options. | cmd: `keenable search "AI news" --json`
 - [Lightpanda](https://github.com/lightpanda-io/browser) (`lightpanda`) [Zig; headless, token-lean, single-binary; source-checked]: Run browser scripts in a headless engine that supports the Chrome DevTools Protocol. | cmd: `./lightpanda run session.js`
 - [Moli](https://github.com/lexmount/moli) (`moli`) [Rust; headless, token-lean, single-binary; link-checked]: Load pages without a GUI and export the rendered content as HTML or Markdown.
 - [Obscura](https://github.com/h4ckf0r0day/obscura) (`obscura`) [Rust; json, headless, token-lean, single-binary; link-checked]: Run JavaScript in a headless browser and extract structured content from the resulting page.
@@ -64,7 +65,7 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [GitHub CLI](https://github.com/cli/cli) (`gh`) [Go; json, non-interactive, token-lean, single-binary; source-checked]: Inspect pull requests, issues and workflow runs with --json fields and built-in --jq filters. | cmd: `gh pr list --limit 20 --json number,title,state --jq '.[]'`
 - [GitLab CLI](https://gitlab.com/gitlab-org/cli) (`glab`) [Go; json, non-interactive, single-binary; source-checked]: Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal. | cmd: `glab mr list --assignee=@me`
 - [Jujutsu (jj)](https://github.com/jj-vcs/jj) (`jj`) [Rust; non-interactive, dry-run, single-binary; link-checked]: Manage Git-compatible changes, inspect the operation log and undo local operations.
-- [Mergestorm CLI](https://github.com/marginsystems/mergestorm-cli) (`mergestorm`) [TypeScript; json, headless; link-checked]: Agents can submit a branch for Vortex review and use `mergestorm status <job_id> --json` to read findings before opening a GitHub pull request.
+- [Mergestorm CLI](https://github.com/marginsystems/mergestorm-cli) (`mergestorm`) [TypeScript; json, headless; source-checked]: Review local Git diffs or branches via Mergestorm hosted AI review (account/credits required) and read findings with --json. | cmd: `mergestorm status <job_id> --json`
 - [Worktrunk](https://github.com/max-sixty/worktrunk) (`wt`) [Rust; json, non-interactive, single-binary; source-checked]: Create, switch and list Git worktrees for tasks that need separate working directories. | cmd: `wt list`
 - [wtp (Worktree Plus)](https://github.com/satococoa/wtp) (`wtp`) [Go; non-interactive, single-binary; source-checked]: Create Git worktrees with branch tracking and copy selected environment files during setup. | cmd: `wtp list`
 
