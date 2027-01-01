@@ -1,16 +1,16 @@
 # Hands-On Testing & Candidate Admission Plan
 
-Updated: `2027-01-01` · Catalog: **116 entries** · Hands-on evaluated (`data/evaluations.json`): **53 (45.7%)** · Remaining untested: **63**
+Updated: `2027-01-01` · Catalog: **116 entries** · Hands-on evaluated (`data/evaluations.json`): **59 (50.9%)** · Remaining untested: **57**
 
 This document tracks two repeatable pipelines so `awesome-cli-for-agents` stays **signal over volume**:
-1. **Existing-Catalog Evaluation Sweep** (closing the gap from `53` to full coverage across testability lanes A–E);
+1. **Existing-Catalog Evaluation Sweep** (closing the gap from `59` to full coverage across testability lanes A–E);
 2. **New-Tool Discovery, Pre-Admission Trial & Pruning Gate** (testing candidates *before* they enter `data/catalog.json`).
 
-## 1. Testability Lanes for Remaining Untested Entries (63)
+## 1. Testability Lanes for Remaining Untested Entries (57)
 
 Every untested tool stays marked `untested` in [`EVALUATIONS.md`](EVALUATIONS.md) until a real, recorded command is executed. We split them by the environment required so weekly sweeps stay fast and honest.
 
-### Lane A — Local Offline Sandbox (`20` tools · Priority 1)
+### Lane A — Local Offline Sandbox (`14` tools · Priority 1)
 
 Runnable via official release binary, `uvx`, or `npx` in an isolated temp directory with **no cloud credentials, no cluster, and no Docker**:
 
@@ -19,30 +19,24 @@ Runnable via official release binary, `uvx`, or `npx` in an isolated temp direct
 | CLI Printing Press | `cli-printing-press` | Go | Output Compression |
 | CocoIndex Code | `ccc` | Python | Codebase Packing |
 | Context Mode | `context-mode` | JavaScript | Output Compression |
-| D2 | `d2` | Go | Headless 3D |
 | fast-anything | `fast-anything` | Rust/TS | Verification |
 | Graphify | `graphify` | Python | Codebase Packing |
 | KITE | `kite` | Python | Output Compression |
-| Leviathan | `leviathan` | Rust | Databases |
 | MCPorter | `mcporter` | TypeScript | Output Compression |
-| OfficeCLI | `officecli` | C# | Databases |
 | OpenWiki | `openwiki` | TypeScript | Codebase Packing |
-| ProjectAtlas | `atlas` | Rust | Codebase Packing |
 | Promptfoo | `promptfoo` | TypeScript | Verification |
 | ripwire | `ripwire` | C++ | Codebase Packing |
-| Semgrep | `semgrep` | Python | Verification |
 | SkillSpector | `skillspector` | Python | Verification |
 | Tokei | `tokei` | Rust | Codebase Packing |
-| TokenJuice | `tokenjuice` | TypeScript | Output Compression |
 | wtp (Worktree Plus) | `wtp` | Go | Git |
 | x-cmd | `x` | POSIX/Awk | Output Compression |
 
 *Weekly cadence*: test **5–8 Lane A tools per sweep** on a tiny deterministic fixture; record exit code, latency, `o200k_base` byte/token counts (raw vs projected/text), and any gotchas (stderr noise, breaking flags, cross-platform issues).
 
 *Verified sweep notes*:
-- `Leviathan v0.3.0`: `index` rejected `-g` flag (requires updated syntax fixture).
-- `ProjectAtlas v0.5.1`: Windows zip ships `projectatlas.exe` instead of `atlas.exe` (`--help` `633 tok`).
-- `OfficeCLI v1.0.169`: `--help` verified (`1,734 tok` verbose help); awaiting `.docx`/`.xlsx` fixture test.
+- `CLI Printing Press v4.36.2`: `--help` verified (`655 tok`); awaiting sample OpenAPI spec fixture.
+- `MCPorter`: `npx mcporter --help` exited `0` with `0 B` stdout and Node SQLite warning on stderr.
+- `Tokei`: no Windows `.exe` asset in last 8 releases (Linux/macOS or `cargo` build needed).
 - `wtp v2.11.2`: no Windows release asset (macOS/Linux only).
 
 ### Lane B — Local Container / Headless Browser / Media Runtime (`14` tools · Priority 2)

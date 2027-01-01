@@ -1324,8 +1324,8 @@
           "description": "Search large JSONL, CSV or SQLite exports locally and return only ranked matching snippets with source citations.",
           "added": "2026-12-27",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
-          "example": "leviathan search -g acme \"sso login loop after password reset\"",
+          "checked": "2027-01-01",
+          "example": "leviathan index tickets.jsonl && leviathan search \"sso login loop\"",
           "description_zh": "本地索引大体积 JSONL、CSV 或 SQLite 导出文件，只返回带来源引用的高相关匹配片段。"
         },
         {

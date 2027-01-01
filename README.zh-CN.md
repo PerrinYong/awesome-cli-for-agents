@@ -253,7 +253,7 @@
 | Google Workspace CLI | `gws drive files list --params '{"pageSize": 5}'` |
 | gron | `gron data.json \| grep tested` |
 | jq | `jq -c '[.categories[].items[] \| {name,language}] \| .[:5]' data/catalog.json` |
-| Leviathan | `leviathan search -g acme "sso login loop after password reset"` |
+| Leviathan | `leviathan index tickets.jsonl && leviathan search "sso login loop"` |
 | Miller (mlr) | `mlr --icsv --ojson filter '$stars > 40000' tools.csv` |
 | Neon CLI | `neonctl projects list --api-key <neon_api_key>` |
 | OfficeCLI | `officecli get deck.pptx '/slide[1]/shape[1]' --json` |

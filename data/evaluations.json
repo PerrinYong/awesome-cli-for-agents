@@ -422,5 +422,53 @@
     "exit_code": 1,
     "score_c": 28,
     "summary": "Exit 0 (valid) / Exit 1 (bad PromQL) in 137 ms with concise 97-tok line/col error. Note: no --json flag on check rules."
+  },
+  "Leviathan": {
+    "date": "2027-01-01",
+    "version": "leviathan v0.3.0",
+    "command": "leviathan index tickets.jsonl && leviathan search \"sso login loop\"",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0/0 in 38 ms. Ranked citation output (180 B/61 tok) with built-in 'next:' follow-up hint. Note: v0.3.0 rejects -g flag."
+  },
+  "OfficeCLI": {
+    "date": "2027-01-01",
+    "version": "officecli v1.0.169",
+    "command": "officecli create demo.xlsx && officecli set demo.xlsx /Sheet1/A1 --prop value=Hello && officecli get demo.xlsx /Sheet1/A1 --json",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0/0/0 in 2.1 s creating, editing, and querying a real .xlsx cell as clean JSON (306 B/92 tok, 0 B stderr)."
+  },
+  "D2": {
+    "date": "2027-01-01",
+    "version": "d2 v0.12.2",
+    "command": "d2 validate flow.d2 && d2 flow.d2 flow.svg",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0/0 in 129 ms validating syntax and rendering a 6,560 B SVG cleanly. Note: Windows release ships .msi (msiexec /a extracts cleanly)."
+  },
+  "ProjectAtlas": {
+    "date": "2027-01-01",
+    "version": "projectatlas v0.5.1",
+    "command": "projectatlas init && projectatlas map",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Exit 0/0 in 449 ms with 0 B stderr. Caveat: verbose repo map (2,018 B/939 tok even on 2 files); Windows exe is projectatlas.exe."
+  },
+  "Semgrep": {
+    "date": "2027-01-01",
+    "version": "semgrep 1.190.0",
+    "command": "semgrep -e '$X == $X' --lang=py --json --quiet buggy.py",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Exit 0 in 2.7 s catching 1 real bug (1,822 B/584 tok JSON). Caveat: pass --error so CI/agents get non-zero exit on findings."
+  },
+  "TokenJuice": {
+    "date": "2027-01-01",
+    "version": "npx tokenjuice",
+    "command": "npx --yes tokenjuice wrap -- git status",
+    "exit_code": 0,
+    "score_c": 26,
+    "summary": "Exit 0 in 6.5 s compacting git status (204 B/52 tok -> 169 B/41 tok, -21.2%). Minor caveat: keeps git hint line + compaction footer."
   }
 }
