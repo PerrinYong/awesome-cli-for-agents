@@ -310,5 +310,61 @@
     "exit_code": 1,
     "score_c": 24,
     "summary": "Exit 1 in 89 ms emitting valid JSON error (283 B/82 tok). Real Windows caveat: cross-drive --chdir fails (use cwd instead)."
+  },
+  "code2prompt": {
+    "date": "2027-01-01",
+    "version": "code2prompt v5.0.0",
+    "command": "code2prompt mini -O c2p.md --no-clipboard --token-map --encoding o200k",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Exit 0 in 547 ms (200 B/69 tok pack + stderr token-share bar chart). Caveat: v5 removed --tokens in favor of --token-map."
+  },
+  "Pandoc": {
+    "date": "2027-01-01",
+    "version": "pandoc 3.15",
+    "command": "pandoc page.html -t gfm",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0/0 in 328 ms. HTML->GFM Markdown: 45 B/15 tok vs JSON AST: 370 B/138 tok (9.2x larger; prefer -t gfm for reading)."
+  },
+  "OpenTofu": {
+    "date": "2027-01-01",
+    "version": "tofu v1.13.14",
+    "command": "tofu validate -json",
+    "exit_code": 1,
+    "score_c": 29,
+    "summary": "Exit 1 in 177 ms catching HCL syntax error offline (no cloud creds needed). Clean structured diagnostics: 733 B/207 tok."
+  },
+  "SQLFluff": {
+    "date": "2027-01-01",
+    "version": "uvx sqlfluff",
+    "command": "sqlfluff lint --dialect postgres --format json bad.sql",
+    "exit_code": 1,
+    "score_c": 26,
+    "summary": "Exit 1 in 14.4 s (cold install) catching SQL lint bugs. Caveat: verbose JSON (4,973 B/2,095 tok for 1 line); project fields first."
+  },
+  "zizmor": {
+    "date": "2027-01-01",
+    "version": "zizmor v1.34.0",
+    "command": "zizmor --offline --format json ci.yml",
+    "exit_code": 14,
+    "score_c": 27,
+    "summary": "Exit 14 in 557 ms catching 4 real Actions security issues (pull_request_target, write-all, injection). Caveat: verbose JSON (10,961 B/2,554 tok)."
+  },
+  "Pyright": {
+    "date": "2027-01-01",
+    "version": "pyright 1.1.414",
+    "command": "pyright --outputjson bad.py",
+    "exit_code": 1,
+    "score_c": 28,
+    "summary": "Exit 1 catching real Python type error (int + str) with compact JSON diagnostics (806 B/209 tok). Cold uvx install ~17.8 s."
+  },
+  "syft": {
+    "date": "2027-01-01",
+    "version": "syft v1.58.0",
+    "command": "syft dir:mini -o cyclonedx-json -q",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0 in 2.4 s emitting valid CycloneDX JSON SBOM (474 B/170 tok) with 0 B stderr noise."
   }
 }

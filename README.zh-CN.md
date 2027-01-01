@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · [English](README.md) · **简体中文**
 
-**108 个工具、4 份规范与指南、93 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
+**111 个工具、4 份规范与指南、96 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
 
 **[在线筛选](https://perrinyong.github.io/awesome-cli-for-agents/)** · [接入编程助手](#接入编程助手) · [压缩实测](benchmarks/RESULTS.md) · [评分报告](EVALUATIONS.md) · [提交工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -19,7 +19,7 @@
 | [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 18 |
 | [查询数据与编辑文档](#数据库office-文档工作区与结构化数据) | `duckdb` · `jq` · `officecli` | 14 |
 | [渲染图表、视频与三维模型](#无头-3d排版架构图与视觉审计引擎) | `d2` · `ovs` · `typst` | 9 |
-| [静态检查、测试与性能对比](#静态验证基准测试安全与审计) | `hyperfine` · `ruff` · `shellcheck` | 18 |
+| [静态检查、测试与性能对比](#静态验证基准测试安全与审计) | `hyperfine` · `ruff` · `shellcheck` | 21 |
 | [设计 CLI 与编写 Agent 指令](#规范与-agent-first-cli-设计指南) | `Agent Skills` · `AGENTS.md` | 4 |
 
 **核验范围** · **链接** 表示核对过项目入口。**上游** 表示对照文档、源码或帮助信息核对过用法。**实测** 表示有特定任务的可复现样本。
@@ -31,17 +31,17 @@
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
 | [agnix](https://github.com/agent-sh/agnix) | 提交前检查 AGENTS.md、钩子与 SKILL.md 配置错误，确保 Agent 技能按预期加载。 | 上游 |
-| [CLI Printing Press](https://github.com/mvanhorn/cli-printing-press) | 为 Web API 生成支持 JSON 输出、字段筛选和试运行的命令行客户端。 | 链接 |
-| [Context Mode](https://github.com/mksglu/context-mode) | 在沙箱中运行命令，按需检索日志，避免把全文送入上下文。 | 链接 |
+| [CLI Printing Press](https://github.com/mvanhorn/cli-printing-press) | 当 Web API 缺少适合 Agent 的命令行客户端时，一键生成带 JSON、字段筛选与试运行的 CLI。 | 链接 |
+| [Context Mode](https://github.com/mksglu/context-mode) | 避免长命令日志撑爆上下文，先在沙箱内执行命令，再按需检索所需片段。 | 链接 |
 | [jc (JSON Convert)](https://github.com/kellyjonbrazil/jc) | 将 dig、df、ps 等传统命令输出转为带类型 JSON，让 Agent 直接取值而少写脆弱正则。 | 上游 |
-| [KITE](https://github.com/memoket/memoket-kite) | 在本地保存项目决策，用 JSON 记录核对 Agent 检索过哪些记忆。 | 上游 |
-| [llm](https://github.com/simonw/llm) | 通过管道调用本地或远程模型，将提示词与回答记录到 SQLite。 | 上游 |
-| [MCPorter](https://github.com/openclaw/mcporter) | 从终端调用 MCP 工具，或为指定服务器生成独立 CLI。 | 上游 |
-| [Ratchet](https://github.com/itsthecsguy/ratchet) | 静态检查 CLAUDE.md、AGENTS.md 与 SKILL.md 中的规则，用退出码报告违规项。 | 上游 |
+| [KITE](https://github.com/memoket/memoket-kite) | 在本地保存项目决策并用 JSON 回执追踪 Agent 检索过哪些记忆，便于排查上下文来源。 | 上游 |
+| [llm](https://github.com/simonw/llm) | 把终端数据通过管道送入本地或云端模型做单次提取，自动将提示与结果存入 SQLite。 | 上游 |
+| [MCPorter](https://github.com/openclaw/mcporter) | 避免常驻 MCP Schema 占用上下文，直接从终端调用 MCP 工具或导出独立 CLI。 | 上游 |
+| [Ratchet](https://github.com/itsthecsguy/ratchet) | 在合并前静态校验 CLAUDE.md、AGENTS.md 与 SKILL.md 中的规则，以退出码拦截违规配置。 | 上游 |
 | [rtk (Rust Token Killer)](https://github.com/rtk-ai/rtk) | 包装冗长的 Git、构建与测试命令，先剔除重复样板输出再送入 Agent 上下文。 | 上游 |
-| [skills (Vercel Labs)](https://github.com/vercel-labs/skills) | 跨编程助手查看、安装和更新 SKILL.md 技能包。 | 上游 |
-| [TokenJuice](https://github.com/vincentkoc/tokenjuice) | 包装已有命令，合并重复日志行并精简堆栈信息。 | 上游 |
-| [x-cmd](https://github.com/x-cmd/x-cmd) | 通过 Shell 模块运行开发工具，在管道里筛选 JSON 或 YAML 数据。 | 链接 |
+| [skills (Vercel Labs)](https://github.com/vercel-labs/skills) | 用统一命令跨多个编程助手安装、查看和更新可复用的 SKILL.md 技能包。 | 上游 |
+| [TokenJuice](https://github.com/vincentkoc/tokenjuice) | 包装已有命令行工具，自动折叠重复日志行并精简堆栈信息以减少上下文噪声。 | 上游 |
+| [x-cmd](https://github.com/x-cmd/x-cmd) | 借助自包含 Shell 模块快速调用便携开发工具，并在管道中筛选 JSON 或 YAML 数据。 | 链接 |
 
 <details>
 <summary>查看 9 条命令示例</summary>
@@ -66,20 +66,20 @@
 
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
-| [AOCI Code](https://github.com/aoci-spec/aoci-code) | 用 Git 管理模块和数据库结构图，检查它与代码是否一致。 | 上游 |
+| [AOCI Code](https://github.com/aoci-spec/aoci-code) | 把模块结构与数据库 Schema 地图纳入 Git 管理，在 Agent 重构后检测是否与代码漂移。 | 上游 |
 | [ast-grep](https://github.com/ast-grep/ast-grep) | 按语法树精准搜索并批量改写代码模式，替代脆弱正则，支持修改前预览匹配结果。 | 上游 |
-| [CocoIndex Code](https://github.com/cocoindex-io/cocoindex-code) | 为本地仓库建立语义索引，按路径或语言缩小搜索范围。 | 上游 |
-| [code-review-graph](https://github.com/tirth8205/code-review-graph) | 从变更文件追踪依赖，定位评审时需要关注的代码和测试。 | 上游 |
-| [code2prompt](https://github.com/mufeedvh/code2prompt) | 将选定文件和 Git 差异整理为 Markdown 提示词，估算 Token 用量。 | 上游 |
+| [CocoIndex Code](https://github.com/cocoindex-io/cocoindex-code) | 关键词搜不到语义相关代码时，查询本地语义索引并按路径或语言缩小结果范围。 | 上游 |
+| [code-review-graph](https://github.com/tirth8205/code-review-graph) | 评审改动前从变更文件追踪依赖关系，直接锁定受影响的调用方与测试文件。 | 上游 |
+| [code2prompt](https://github.com/mufeedvh/code2prompt) | 将选定源码与 Git 差异打包成带 Token 分布统计的 Markdown 提示词，方便控制输入预算。 | 上游 |
 | [fd](https://github.com/sharkdp/fd) | 按文件名、扩展名或类型快速定位文件，自动跳过构建产物与忽略目录。 | 上游 |
 | [GitIngest](https://github.com/coderamp-labs/gitingest) | 把本地目录或 GitHub 仓库一键整理为目录树与纯文本摘要，并给出 Token 估算。 | 上游 |
-| [Graphify](https://github.com/Graphify-Labs/graphify) | 把源码、SQL 结构、配置和文档关联为可查询的知识图谱。 | 链接 |
-| [OpenWiki](https://github.com/langchain-ai/openwiki) | 从仓库生成架构文档，随代码变化增量更新。 | 链接 |
-| [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) | 用 atlas 查询本地代码的入口、符号关系和文件摘要。与数据库工具 Atlas 同名。 | 上游 |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | 把源码、SQL 表结构、配置与文档连成统一图谱，方便跨层追问依赖与影响范围。 | 链接 |
+| [OpenWiki](https://github.com/langchain-ai/openwiki) | 为陌生仓库自动生成架构说明文档，并随代码演进增量刷新，减少重复冷启动阅读。 | 链接 |
+| [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) | 无需通读全文即可查询本地代码的入口与符号关系；注意其命令 atlas 与数据库工具重名。 | 上游 |
 | [Repomix](https://github.com/yamadashy/repomix) | 将选定源码打包为 XML 或 Markdown，附带逐文件 Token 统计与敏感信息检查。 | 上游 |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | 在大型仓库中高速定位匹配行，默认遵循 .gitignore 并限制命中数量，避免盲目读全文。 | 上游 |
-| [ripwire](https://github.com/redhat-et/ripwire) | 提取符号定义和调用位置，聚焦需要评审的代码路径。 | 上游 |
-| [roam-code](https://github.com/Cranot/roam-code) | 重构时追踪调用方、比较实现并检查架构边界。 | 上游 |
+| [ripwire](https://github.com/redhat-et/ripwire) | 只提取目标路径上的符号定义和调用点，避免为了看一个逻辑而加载整个源文件。 | 上游 |
+| [roam-code](https://github.com/Cranot/roam-code) | 重构或拆分模块前追踪调用链、对比实现差异并检查架构边界约束。 | 上游 |
 | [sd](https://github.com/chmln/sd) | 用标准正则替代易错的 sed 转义做跨文件替换，并先用 --preview 安全预览改动。 | 上游 |
 | [Tokei](https://github.com/XAMPPRocky/tokei) | 动手修改陌生仓库前，按语言统计代码、注释和空行并导出 JSON，快速判断项目体量。 | 上游 |
 
@@ -92,7 +92,7 @@
 | ast-grep | `ast-grep --pattern 'var code = $PATTERN' --lang ts` |
 | CocoIndex Code | `ccc search "authentication logic"` |
 | code-review-graph | `code-review-graph build` |
-| code2prompt | `code2prompt path/to/project --output-file prompt.txt` |
+| code2prompt | `code2prompt path/to/project --output-file prompt.txt --token-map` |
 | fd | `fd -e md` |
 | GitIngest | `gitingest /path/to/directory` |
 | ProjectAtlas | `atlas next "where is watch refresh implemented?"` |
@@ -111,21 +111,21 @@
 
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
-| [agent-browser](https://github.com/vercel-labs/agent-browser) | 获取浏览器无障碍树快照，通过元素引用执行操作。 | 上游 |
-| [agent-desktop](https://github.com/vercel-labs/agent-desktop) | 检查原生应用窗口、抓取屏幕并模拟输入。 | 上游 |
-| [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 通过统一命令检索多个平台，按链接选择对应的内容读取器。 | 上游 |
-| [browser-control](https://github.com/keon/browser-control) | 通过 DevTools 协议检查 Chromium 页面结构并收集控制台消息。 | 上游 |
-| [BrowserSkill](https://github.com/Tencent/BrowserSkill) | 借助扩展检查现有浏览器会话，关联页面操作与网络请求。 | 上游 |
-| [Firecrawl CLI](https://github.com/firecrawl/cli) | 把网页提取成 Markdown，或选择搜索结果字段后按 JSON Lines 输出。 | 上游 |
+| [agent-browser](https://github.com/vercel-labs/agent-browser) | 读取紧凑无障碍树快照并通过元素引用点击输入，免去脆弱的坐标截图猜测。 | 上游 |
+| [agent-desktop](https://github.com/vercel-labs/agent-desktop) | 针对没有 Web 界面的桌面应用，检查窗口控件树、截图并发送原生输入操作。 | 上游 |
+| [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 用一个 CLI 按链接自动分发给对应读取器，跨平台检索并提取可读正文内容。 | 上游 |
+| [browser-control](https://github.com/keon/browser-control) | 通过 DevTools 协议在终端查看实时 Chromium 页面结构与控制台报错信息。 | 上游 |
+| [BrowserSkill](https://github.com/Tencent/BrowserSkill) | 复用当前已登录浏览器会话，关联页面操作与网络请求以排查真实业务流程。 | 上游 |
+| [Firecrawl CLI](https://github.com/firecrawl/cli) | 把动态网页提取为干净 Markdown，或挑选搜索结果字段导出精简 JSON Lines。 | 上游 |
 | [Keenable CLI](https://github.com/keenableai/keenable-cli) | 在无需先配 API Key 的场景下搜索网页并抓取干净 Markdown，支持 --json、--fields 与 --jq 输出。 | 上游 |
-| [Lightpanda](https://github.com/lightpanda-io/browser) | 用支持 Chrome DevTools 协议的无头浏览器运行脚本。 | 上游 |
-| [Moli](https://github.com/lexmount/moli) | 无界面加载网页，将渲染后的内容导出为 HTML 或 Markdown。 | 链接 |
-| [Obscura](https://github.com/h4ckf0r0day/obscura) | 在无头浏览器中执行 JavaScript，提取页面中的结构化内容。 | 链接 |
-| [OpenCLI](https://github.com/jackwener/OpenCLI) | 通过站点专用子命令查询 Web 应用并返回结构化结果。 | 上游 |
-| [OpenSERP](https://github.com/karust/openserp) | 通过终端或自托管 API 查询多个搜索引擎，统一结果格式。 | 上游 |
-| [shot-scraper](https://github.com/simonw/shot-scraper) | 用 Playwright 截取网页或执行 JavaScript 读取页面数据。 | 链接 |
+| [Lightpanda](https://github.com/lightpanda-io/browser) | 在全量 Chromium 启动过慢或占内存过高时，用轻量无头 CDP 引擎高速跑浏览器脚本。 | 上游 |
+| [Moli](https://github.com/lexmount/moli) | 无图形界面渲染含 JS 的网页，导出 HTML 或 Markdown 供后续解析阅读。 | 链接 |
+| [Obscura](https://github.com/h4ckf0r0day/obscura) | 在无头环境中执行页面 JS 并直接提取结构化字段，避免把整段原始 HTML 塞入上下文。 | 链接 |
+| [OpenCLI](https://github.com/jackwener/OpenCLI) | 通过站点专属子命令直接查询常见 Web 应用并返回结构化数据，减少临时爬虫脚本。 | 上游 |
+| [OpenSERP](https://github.com/karust/openserp) | 在终端或自托管 API 中聚合多个搜索引擎，以统一格式返回结果而减少单厂商绑定。 | 上游 |
+| [shot-scraper](https://github.com/simonw/shot-scraper) | 一条命令用 Playwright 无头截取网页视觉变化，或执行 JS 提取页面实时数据。 | 链接 |
 | [Trafilatura](https://github.com/adbar/trafilatura) | 剥离网页导航栏、广告和模板噪声，提取干净的正文与元数据并导出 JSON 或 Markdown。 | 上游 |
-| [xh](https://github.com/ducaale/xh) | 发送带 JSON 请求体的 HTTP 请求，用 --check-status 将 HTTP 错误传给脚本。 | 上游 |
+| [xh](https://github.com/ducaale/xh) | 简洁地发送带 JSON 请求体的 HTTP 请求，加 --check-status 让 4xx/5xx 错误准确返回非零退出码。 | 上游 |
 
 <details>
 <summary>查看 12 条命令示例</summary>
@@ -155,10 +155,10 @@
 | :--- | :--- | :--- |
 | [Difftastic](https://github.com/Wilfred/difftastic) | 按语法树对比代码变更，区分真实逻辑改动与纯排版换行，减少评审噪声。 | 上游 |
 | [GitHub CLI](https://github.com/cli/cli) | 用 --json 与内置 --jq 精准拉取 PR、Issue 和失败工作流记录，免去解析对齐文本表。 | 上游 |
-| [GitLab CLI](https://gitlab.com/gitlab-org/cli) | 以 JSON 查看合并请求，从终端读取 GitLab CI 日志。 | 上游 |
-| [Jujutsu (jj)](https://github.com/jj-vcs/jj) | 管理兼容 Git 的变更，查看操作日志并撤销本地操作。 | 链接 |
-| [Worktrunk](https://github.com/max-sixty/worktrunk) | 为并行任务创建、切换和列出相互独立的 Git 工作树。 | 上游 |
-| [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | 创建 Git 工作树，设置分支跟踪并复制指定环境文件。 | 上游 |
+| [GitLab CLI](https://gitlab.com/gitlab-org/cli) | 无需切浏览器，直接在终端以 JSON 审阅 GitLab 合并请求并拉取失败 CI 日志。 | 上游 |
+| [Jujutsu (jj)](https://github.com/jj-vcs/jj) | 提供兼容 Git 的无痛回滚体验，靠操作日志随时一键撤销误操作或失败实验。 | 链接 |
+| [Worktrunk](https://github.com/max-sixty/worktrunk) | 为同一仓库下的多个并行 Agent 任务分配独立 Git 工作树目录，避免互相覆盖改动。 | 上游 |
+| [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | 创建带分支跟踪的 Git 工作树并自动复制指定环境文件，让并行任务开箱即用。 | 上游 |
 
 <details>
 <summary>查看 5 条命令示例</summary>
@@ -179,10 +179,10 @@
 
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
-| [act](https://github.com/nektos/act) | 在本地 Docker 中运行 GitHub Actions 工作流，复现 CI 故障。 | 链接 |
-| [Cloudflare Wrangler](https://github.com/cloudflare/workers-sdk) | 试运行 Cloudflare Workers 部署，查看在线 Worker 的实时日志。 | 链接 |
-| [Dagger](https://github.com/dagger/dagger) | 定义容器化构建和测试流程，在本地与 CI 中复用。 | 链接 |
-| [flyctl](https://github.com/superfly/flyctl) | 查询 Fly.io 应用状态，管理机器和部署。 | 上游 |
+| [act](https://github.com/nektos/act) | 在盲目推送修复提交前，先用本地 Docker 复现失败的 GitHub Actions 工作流。 | 链接 |
+| [Cloudflare Wrangler](https://github.com/cloudflare/workers-sdk) | 先用试运行预演 Cloudflare Workers 部署，再在终端实时追踪线上运行日志。 | 链接 |
+| [Dagger](https://github.com/dagger/dagger) | 用同一套容器化流水线定义本地与 CI 构建测试，减少环境差异导致的反复失败。 | 链接 |
+| [flyctl](https://github.com/superfly/flyctl) | 通过非交互命令检查 Fly.io 应用健康状态、管理机器实例并核对部署结果。 | 上游 |
 | [Helm](https://github.com/helm/helm) | 无交互管理 Kubernetes Release，用 --output json 查看状态并用 --dry-run 预演升级改动。 | 上游 |
 | [JOps for Jenkins](https://github.com/PerrinYong/jops-for-jenkins)（维护者项目） | 无需反复点击网页，直接将 Jenkins 队列项关联到构建、切片失败阶段日志并对比任务 XML。 | 上游 |
 | [just](https://github.com/casey/just) | 把项目常用构建、检查和测试命令固化在 justfile 中，让 Agent 先发现再调用，避免乱猜参数。 | 上游 |
@@ -190,13 +190,13 @@
 | [LogCLI (Loki)](https://github.com/grafana/loki) | 排查 Grafana Loki 后端故障时输出精简 JSONL 日志，用 --quiet 抑制无关元数据干扰。 | 上游 |
 | [OpenTofu](https://github.com/opentofu/opentofu) | 应用基础设施变更前，用 tofu show -json 导出变更计划，让 Agent 先审查影响范围。 | 上游 |
 | [otel-cli](https://github.com/equinix-labs/otel-cli) | 从 CI 任务或 Shell 脚本直接发送 OpenTelemetry Span 与事件，无需改业务代码即可验证链路追踪。 | 上游 |
-| [Railway CLI](https://github.com/railwayapp/cli) | 以 JSON 查看关联的 Railway 环境，读取构建或运行日志。 | 上游 |
-| [Revyl CLI](https://github.com/RevylAI/revyl-cli) | 从终端启动云端 iOS 模拟器或 Android 仿真器并测试应用。 | 上游 |
-| [Stern](https://github.com/stern/stern) | 按标签、正则或时间窗口聚合多个 Kubernetes Pod 和容器的日志。 | 链接 |
+| [Railway CLI](https://github.com/railwayapp/cli) | 排查 Railway 云端部署故障时，以 JSON 查看关联服务状态并拉取构建与运行日志。 | 上游 |
+| [Revyl CLI](https://github.com/RevylAI/revyl-cli) | 本地缺少模拟器时，直接从终端拉起云端 iOS 或 Android 设备执行移动应用测试。 | 上游 |
+| [Stern](https://github.com/stern/stern) | 排查 Kubernetes 微服务问题时，按标签、正则或时间窗聚合多 Pod 与多容器实时日志。 | 链接 |
 | [uv](https://github.com/astral-sh/uv) | 用 uv run 和 uvx 在隔离环境中快速运行 Python 脚本与临时 CLI 工具，避免污染全局环境。 | 上游 |
-| [Vercel CLI](https://github.com/vercel/vercel) | 构建并部署预览环境，获取地址供端到端测试使用。 | 上游 |
+| [Vercel CLI](https://github.com/vercel/vercel) | 为当前分支快速构建预览部署并捕获地址，供端到端测试验证真实构建产物。 | 上游 |
 | [XcodeGen](https://github.com/yonaskolb/XcodeGen) | 从可读的 YAML 规范重新生成 .xcodeproj，避免 Agent 手改 XML 工程文件导致损坏或冲突。 | 上游 |
-| [Zipline CLI](https://zipline.fast/docs/for-agents) | 在 Zipline 上查找失败的 GitHub Actions 任务、筛选日志并等待重跑结果。 | 上游 |
+| [Zipline CLI](https://zipline.fast/docs/for-agents) | 在 Zipline 运行器出现 GitHub Actions 失败时，定位失败任务、筛选日志并等待重跑结果。 | 上游 |
 
 <details>
 <summary>查看 14 条命令示例</summary>
@@ -226,19 +226,19 @@
 
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
-| [Atlas](https://github.com/ariga/atlas) | 检查数据库结构与迁移脚本，预览将要执行的变更。 | 上游 |
+| [Atlas](https://github.com/ariga/atlas) | 在真实数据库执行迁移前，检查表结构差异并预览风险变更以防误删或锁表。 | 上游 |
 | [DuckDB CLI](https://github.com/duckdb/duckdb) | 在本地用 SQL 聚合筛选大体积 CSV、JSON 或 Parquet 文件，避免整张原始表进入上下文。 | 上游 |
-| [Google Workspace CLI](https://github.com/googleworkspace/cli) | 用社区维护的 gws 查询云端硬盘、Gmail 和表格，并预览支持试运行的操作。 | 上游 |
+| [Google Workspace CLI](https://github.com/googleworkspace/cli) | 通过社区维护的 gws 在终端读取云端硬盘、Gmail 与表格，并安全预览支持的写入操作。 | 上游 |
 | [gron](https://github.com/tomnomnom/gron) | 在 jq 表达式过于复杂时把深层嵌套 JSON 拍平为可 grep 的赋值行，筛选后再用 --ungron 还原。 | 上游 |
 | [jq](https://github.com/jqlang/jq) | 把冗长的 JSON 响应裁剪到真正需要的几个字段，避免原始 API 返回值挤爆上下文。 | 上游 |
-| [Leviathan](https://github.com/elstongun/leviathan) | 索引 JSONL、CSV 或 SQLite 导出数据，按相关度返回带来源的匹配项。 | 上游 |
+| [Leviathan](https://github.com/elstongun/leviathan) | 本地索引大体积 JSONL、CSV 或 SQLite 导出文件，只返回带来源引用的高相关匹配片段。 | 上游 |
 | [Miller (mlr)](https://github.com/johnkerl/miller) | 流式过滤、关联、重塑并互转 CSV、TSV、JSON 和 JSONL 记录，免去把整张表塞进上下文。 | 上游 |
-| [Neon CLI](https://github.com/neondatabase/neonctl) | 管理隔离的 Postgres 分支，以 JSON 查看项目元数据。 | 上游 |
-| [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | 无需启动 Office 桌面应用即可检查和编辑 Word、Excel 和 PowerPoint 文件。 | 上游 |
+| [Neon CLI](https://github.com/neondatabase/neonctl) | 为高风险 Schema 验证或 Agent 实验创建隔离 Postgres 分支，并以 JSON 读取元数据。 | 上游 |
+| [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | 在自动化流程中免启动桌面 Office，直接读取和修改 Word、Excel 与 PowerPoint 文件。 | 上游 |
 | [Pandoc](https://github.com/jgm/pandoc) | 把 DOCX、HTML、LaTeX 与 EPUB 转成干净的 Markdown 或 JSON AST，方便 Agent 直接阅读文档。 | 上游 |
 | [qsv](https://github.com/dathere/qsv) | 在读入行数据前先探查混乱 CSV/TSV 的空值、类型分布与异常值，并按需做 SQL 切片。 | 上游 |
 | [sqlite-utils](https://github.com/simonw/sqlite-utils) | 一条命令完成本地 SQLite 表结构查看、CSV/JSON 导入及精简 JSON 查询导出。 | 上游 |
-| [Supabase CLI](https://github.com/supabase/cli) | 在本地运行 Postgres，比较数据库结构并生成 TypeScript 类型。 | 上游 |
+| [Supabase CLI](https://github.com/supabase/cli) | 基于本地 Postgres 安全测试迁移、比对结构差异并在改动后重新生成 TypeScript 类型。 | 上游 |
 | [yq](https://github.com/mikefarah/yq) | 用类似 jq 的表达式精准读写 YAML、TOML、XML 和 JSON 配置，减少整文件手改出错。 | 上游 |
 
 <details>
@@ -269,14 +269,14 @@
 
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
-| [Baku](https://github.com/anomalyco/baku) | 在常驻的无头 Blender 进程中执行场景脚本，通过快照恢复编辑前的状态。 | 链接 |
-| [Bonedry](https://github.com/wrong-nebula/bonedry) | 在无界面环境中处理骨骼绑定、逆向运动学和程序化动画。 | 上游 |
-| [D2](https://github.com/d2lang/d2) | 校验文本图表定义，渲染为 SVG、PNG 或 PDF。 | 上游 |
-| [mermaid-cli](https://github.com/mermaid-js/mermaid-cli) | 将 Mermaid 定义或 Markdown 中的图表渲染为 SVG、PNG 或 PDF。 | 上游 |
-| [Multiplane](https://github.com/LBEILC/Multiplane) | 在本地把 HTML 场景渲染成视频，逐条输出 JSON 进度事件。 | 上游 |
-| [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) | 裁剪和拼接素材、添加字幕、渲染 MP4，通过标准输出返回 JSON 结果。 | 上游 |
-| [Sculta](https://github.com/wrong-nebula/sculta) | 用脚本构造三维几何体，检查网格并导出 GLB 或 STEP 模型。 | 上游 |
-| [TabRetake](https://github.com/gnawbit/tabretake) | 以 JSON 输出演示脚本的校验结果，在无头浏览器中回放操作，确认流程后再渲染 GIF 或 MP4。 | 上游 |
+| [Baku](https://github.com/anomalyco/baku) | 在常驻无头 Blender 进程中安全迭代三维场景，编辑不理想时可一键回滚至此前快照。 | 链接 |
+| [Bonedry](https://github.com/wrong-nebula/bonedry) | 无需打开三维界面软件，通过脚本自动化计算骨骼绑定、逆向运动学与程序化动画。 | 上游 |
+| [D2](https://github.com/d2lang/d2) | 把架构图维护为文本代码，校验语法后自动编译成 SVG、PNG 或 PDF 融入 CI 与文档。 | 上游 |
+| [mermaid-cli](https://github.com/mermaid-js/mermaid-cli) | 无需打开浏览器界面，将独立 Mermaid 或 Markdown 内嵌图表渲染为 SVG、PNG 或 PDF。 | 上游 |
+| [Multiplane](https://github.com/LBEILC/Multiplane) | 在本地将 HTML 场景渲染为视频，并通过逐条 JSON 进度事件可靠追踪任务状态。 | 上游 |
+| [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) | 用脚本自动完成视频裁剪、拼接、加字幕与 MP4 导出，在标准输出返回 JSON 结果。 | 上游 |
+| [Sculta](https://github.com/wrong-nebula/sculta) | 用代码构建参数化三维几何体，校验网格质量后直接导出 GLB 或 STEP 资产。 | 上游 |
+| [TabRetake](https://github.com/gnawbit/tabretake) | 渲染演示 GIF 或 MP4 前先以 JSON 校验脚本步骤并在无头浏览器中回放排错。 | 上游 |
 | [Typst](https://github.com/typst/typst) | 将简洁标记文本快速编译为 PDF，出错时返回精确源码行号，便于 Agent 闭环修正。 | 上游 |
 
 <details>
@@ -304,24 +304,27 @@
 | [actionlint](https://github.com/rhysd/actionlint) | 推送前本地拦截错误的 GitHub Actions 表达式、运行器标签和非法参数，省去反复等待 CI。 | 上游 |
 | [Biome](https://github.com/biomejs/biome) | 用单一高速命令统一 JS/TS/CSS 格式化与静态检查，并输出结构化 JSON 诊断。 | 上游 |
 | [Fallow](https://github.com/fallow-rs/fallow) | 在重构或瘦身前快速定位 JS/TS 仓库中的未用导出、孤立文件和死代码。 | 上游 |
-| [fast-anything](https://github.com/EL4CTEO/fast-anything) | 测量工作负载，在独立副本中比较候选改动前后的耗时。 | 上游 |
+| [fast-anything](https://github.com/EL4CTEO/fast-anything) | 测量基线性能并在独立副本中验证候选优化方案，用数据确认改动是否真的变快。 | 上游 |
 | [Gitleaks](https://github.com/gitleaks/gitleaks) | 在工作区或 Git 历史中提前拦截泄露的密钥和令牌，生成 JSON 或 SARIF 报告。 | 上游 |
 | [hadolint](https://github.com/hadolint/hadolint) | 在耗时构建镜像前检查 Dockerfile 的未固定标签、不安全指令和内联 Shell 问题，支持 JSON 输出。 | 上游 |
 | [Hurl](https://github.com/Orange-OpenSource/hurl) | 把接口冒烟测试写成纯文本请求与断言文件，让 Agent 直接运行、阅读、修改并凭退出码判断。 | 上游 |
 | [hyperfine](https://github.com/sharkdp/hyperfine) | 通过预热后的多次采样验证重构是否真的更快，并导出结构化耗时统计 JSON。 | 上游 |
-| [jscpd](https://github.com/kucherenko/jscpd) | 定位跨文件重复代码块，将结果导出为 JSON 或 SARIF。 | 上游 |
+| [jscpd](https://github.com/kucherenko/jscpd) | 重构或评审前扫描跨文件重复代码块，导出 JSON 或 SARIF 报告定位可合并逻辑。 | 上游 |
 | [Maestro](https://github.com/mobile-dev-inc/Maestro) | 用可读的 YAML 描述端到端操作流，自动化验证 iOS、Android 和 Web 界面而减少易碎选择器。 | 链接 |
-| [Promptfoo](https://github.com/promptfoo/promptfoo) | 在 CI 中运行提示词和 Agent 回归用例，对照预期结果检查输出。 | 上游 |
+| [Promptfoo](https://github.com/promptfoo/promptfoo) | 把提示词和 Agent 行为固化为回归测试用例，在 CI 中自动拦截质量退化。 | 上游 |
+| [Pyright](https://github.com/microsoft/pyright) | 补足 Ruff 之外的 Python 静态类型检查，用 --outputjson 输出精简且定位精确的类型错误诊断。 | 上游 |
 | [Ruff](https://github.com/astral-sh/ruff) | 毫秒级发现 Python 代码问题，支持 JSON 诊断与 --diff 预览修复，配合字段投影大幅省 Token。 | [实测](benchmarks/RESULTS.md) |
-| [Semgrep](https://github.com/semgrep/semgrep) | 跨语言匹配代码模式，将静态分析结果导出为 JSON 或 SARIF。 | 上游 |
+| [Semgrep](https://github.com/semgrep/semgrep) | 跨多语言强制执行自定义安全与规范规则，导出便于自动修复的 JSON 或 SARIF 报告。 | 上游 |
 | [ShellCheck](https://github.com/koalaman/shellcheck) | 在 CI 运行前发现 Shell 脚本中的引号、通配和分词隐患，输出 JSON 或 gcc 诊断。 | 上游 |
-| [SkillSpector](https://github.com/NVIDIA/SkillSpector) | 检查技能包中的提示注入和数据泄露风险，导出 SARIF 报告。 | 上游 |
+| [SkillSpector](https://github.com/NVIDIA/SkillSpector) | 引入第三方 SKILL.md 技能包前先扫描提示注入与数据外泄风险，导出 SARIF 审计报告。 | 上游 |
 | [SQLFluff](https://github.com/sqlfluff/sqlfluff) | 按 Postgres、BigQuery、Snowflake 等方言检查并自动格式化 SQL，以 JSON 报告违规项。 | 上游 |
+| [syft](https://github.com/anchore/syft) | 从仓库或容器镜像生成 CycloneDX/SPDX JSON 物料清单（SBOM），便于合规审计与联动漏洞扫描。 | 上游 |
 | [tflint](https://github.com/terraform-linters/tflint) | 在执行计划前提前发现错误的 Terraform 资源类型、未用变量和废弃语法，输出结构化 JSON。 | 上游 |
-| [Trivy](https://github.com/aquasecurity/trivy) | 检查容器、文件系统和基础设施配置中的漏洞与错误配置。 | 上游 |
+| [Trivy](https://github.com/aquasecurity/trivy) | 一次扫描识别依赖漏洞、泄露密钥与容器错误配置，输出结构化 JSON 或 SARIF 报告。 | 上游 |
+| [zizmor](https://github.com/zizmorcore/zizmor) | 审计 GitHub Actions 工作流中的注入、越权等安全风险，输出结构化 JSON 诊断。 | 上游 |
 
 <details>
-<summary>查看 17 条命令示例</summary>
+<summary>查看 20 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
@@ -335,13 +338,16 @@
 | hyperfine | `hyperfine --runs 5 'sleep 0.3'` |
 | jscpd | `jscpd --reporters ai /path/to/source` |
 | Promptfoo | `promptfoo eval` |
+| Pyright | `pyright --outputjson src/` |
 | Ruff | `ruff check --output-format json .` |
 | Semgrep | `semgrep -e '$X == $X' --lang=py path/to/src` |
 | ShellCheck | `shellcheck myscripts/*.sh` |
 | SkillSpector | `skillspector scan /scan --no-llm` |
 | SQLFluff | `sqlfluff lint --dialect postgres --format json query.sql` |
+| syft | `syft dir:. -o cyclonedx-json -q` |
 | tflint | `tflint --format json` |
 | Trivy | `trivy fs --scanners vuln,secret,misconfig myproject/` |
+| zizmor | `zizmor --offline --format json .github/workflows/` |
 
 </details>
 
@@ -351,10 +357,10 @@
 
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
-| [Agent Skills Specification (SKILL.md)](https://agentskills.io/home) | 定义可移植的技能包，包含指令、元数据和可选辅助脚本。 | 链接 |
-| [AGENTS.md Specification](https://github.com/agentsmd/agents.md) | 记录仓库特有的构建、测试与协作规则，供编程助手读取。 | 链接 |
-| [Command Line Interface Guidelines (clig.dev)](https://github.com/cli-guidelines/cli-guidelines) | 设计可预测的命令输出、退出码和无终端环境下的行为。 | 链接 |
-| [llms.txt Specification](https://github.com/AnswerDotAI/llms-txt) | 用 Markdown 提供一次请求即可获取的文档索引。 | 链接 |
+| [Agent Skills Specification (SKILL.md)](https://agentskills.io/home) | 按统一规范封装可复用的指令、元数据与辅助脚本，让技能按需渐进加载并跨工具迁移。 | 链接 |
+| [AGENTS.md Specification](https://github.com/agentsmd/agents.md) | 在仓库中提供统一入口存放构建、测试与规范说明，让编程助手动手前先看清规则。 | 链接 |
+| [Command Line Interface Guidelines (clig.dev)](https://github.com/cli-guidelines/cli-guidelines) | 开发新 CLI 时参考可预测退出码、帮助文本与无终端行为等实战设计准则。 | 链接 |
+| [llms.txt Specification](https://github.com/AnswerDotAI/llms-txt) | 为站点发布精简 Markdown 文档索引，让 Agent 一次请求直达关键页面而少抓冗余 HTML。 | 链接 |
 
 [↑ 按任务选工具](#按任务选工具)
 

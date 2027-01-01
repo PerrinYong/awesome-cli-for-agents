@@ -40,6 +40,7 @@ VERIFIED_LICENSE_OVERRIDES = {
     "Context Mode": ("ELv2", "source-available-ELv2"),
     "AOCI Code": ("FSL-1.1-MIT", "source-available-FSL-1.1"),
     "Miller (mlr)": ("BSD-2-Clause", "verified-license-file"),
+    "Pyright": ("MIT", "verified-license-file"),
 }
 
 # Verified non-root test suites via recursive GitHub tree audit (2027-01-01).

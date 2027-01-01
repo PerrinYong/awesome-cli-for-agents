@@ -55,3 +55,5 @@ Verified from source code, `--help`, or official upstream documentation:
 1. **Zero invented scores**: Unrun tools are marked `trial: untested`, never guessed.
 2. **Code inspection matters**: Before pruning or promoting a borderline tool, inspect its actual source layout, error handling, tests, and CLI parser.
 3. **Every removal is logged transparently** with commit history and factual reason (no silent edits).
+
+See [`TESTING_PLAN.md`](TESTING_PLAN.md) for the full lane-by-lane testing roadmap of untested entries and the 6-gate new-tool admission pipeline.

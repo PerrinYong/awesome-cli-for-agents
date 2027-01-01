@@ -2,8 +2,8 @@
 
 Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_catalog.py`.
 
-- **Entries audited**: 112
-- **Hands-on local trials recorded (`C`)**: 39 *(untested tools are marked `untested`, never guessed)*
+- **Entries audited**: 115
+- **Hands-on local trials recorded (`C`)**: 46 *(untested tools are marked `untested`, never guessed)*
 - **Watchlist / Probation entries flagged**: 4
 
 ## Hands-On Evaluated Tools (Dimensions A + B + C / 100)
@@ -16,6 +16,8 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | **Miller (mlr)** | 10083 | `BSD-2-Clause` | 33 | 35 | 29 | **97** | Exit 0 in 81 ms. Filtered CSV to typed JSON (115 B/51 tok; numeric fields stay integers, not strings) with zero noise. |
 | **ripgrep** | 71465 | `Unlicense` | 33 | 35 | 29 | **97** | Exit 0 in 127 ms. Bounded text: 966 B/279 tok vs --json: 3,233 B/950 tok (3.4x bloat). Prefer plain bounded text unless parsing events. |
 | **yq** | 16523 | `MIT` | 33 | 35 | 29 | **97** | Exit 0 in 119 ms. Clean JSON slice (123 B/46 tok) and exact scalar extraction ('echo $FOO', 5 tok) with zero extra noise. |
+| **OpenTofu** | 31392 | `MPL-2.0` | 35 | 31 | 29 | **95** | Exit 1 in 177 ms catching HCL syntax error offline (no cloud creds needed). Clean structured diagnostics: 733 B/207 tok. |
+| **Pandoc** | 47469 | `GPL-2.0` | 35 | 31 | 29 | **95** | Exit 0/0 in 328 ms. HTML->GFM Markdown: 45 B/15 tok vs JSON AST: 370 B/138 tok (9.2x larger; prefer -t gfm for reading). |
 | **jc (JSON Convert)** | 8728 | `MIT` | 33 | 35 | 26 | **94** | Exit 0; accurate typed numeric JSON (2/2 rows). Adds +25% tokens on tiny 2-row table (246 B/79 tok vs 166 B/63 tok raw), worth it for parsing safety. |
 | **uv** | 94154 | `Apache-2.0` | 35 | 30 | 29 | **94** | Exit 0/0 in 355 ms. Fast isolated Python execution with clean stdout and predictable non-interactive behavior. |
 | **Biome** | 26633 | `Apache-2.0` | 35 | 31 | 27 | **93** | Exit 1 on lint error with valid structured JSON stdout (524 B/156 tok) and separate stderr diagnostics. |
@@ -32,16 +34,21 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | **ast-grep** | 17314 | `MIT` | 33 | 31 | 28 | **92** | Exit 0, 2/2 exact AST matches. Raw --json: 2,267 B/713 tok; projected {line,text}: 67 B/28 tok (-96.1% tok). Note: npx needs --package. |
 | **Hurl** | 19496 | `Apache-2.0` | 33 | 31 | 28 | **92** | Exit 0/0 in 155 ms against local HTTP server (4/4 assertions pass). --json dumps full headers (1,065 B/360 tok); plain --test is a 1-line summary. |
 | **sqlite-utils** | 2296 | `Apache-2.0` | 29 | 35 | 28 | **92** | Exit 0/0/0 across JSONL ingest, schema count, and SQL query. Clean minimal JSON output (102 B/40 tok for 3 rows). |
+| **syft** | 10161 | `Apache-2.0` | 33 | 31 | 28 | **92** | Exit 0 in 2.4 s emitting valid CycloneDX JSON SBOM (474 B/170 tok) with 0 B stderr noise. |
 | **Trafilatura** | 7416 | `Apache-2.0` | 31 | 35 | 25 | **91** | Exit 0; valid JSON (137 B/32 tok, -50% vs raw HTML 236 B/64 tok). Caveat: tiny <nav> snippet kept nav text inside extracted body. |
 | **actionlint** | 4522 | `MIT` | 31 | 31 | 29 | **91** | Exit 1 in 226 ms catching real invalid checkout input. Text: 530 B/158 tok vs JSON: 646 B/175 tok (+10.8% tok, unusually compact JSON). |
 | **ShellCheck** | 40685 | `GPL-3.0` | 31 | 31 | 29 | **91** | Exit 1 on 8 findings. Raw -f json: 2,388 B/760 tok (~1.9x gcc 1,142 B/399 tok); projected {l,c,m}: 634 B/203 tok (-73.3% vs json, -49.1% vs gcc). |
+| **SQLFluff** | 10088 | `MIT` | 33 | 31 | 26 | **90** | Exit 1 in 14.4 s (cold install) catching SQL lint bugs. Caveat: verbose JSON (4,973 B/2,095 tok for 1 line); project fields first. |
 | **hyperfine** | 29587 | `Apache-2.0` | 31 | 31 | 28 | **90** | Exit 0 in 224 ms. Stdout summary: 175 B/59 tok; --export-json: 2,696 B/791 tok (13.4x bloat due to raw run arrays; summarize before context). |
 | **Gitleaks** | 32292 | `MIT` | 33 | 31 | 25 | **89** | Exit 0 in 389 ms (10.6 ms scan). Note: AWS doc example key was allowlisted (0 findings); ANSI colors still emitted on stderr. |
 | **jscpd** | 6769 | `MIT` | 33 | 31 | 25 | **89** | Exit 0; compact stdout summary (146 B/40 tok) finding 1 real clone. Caveat: writes report/ dir into cwd unless --output specifies tmp. |
 | **llm** | 13011 | `Apache-2.0` | 29 | 35 | 25 | **89** | Exit 0; clean plain-text list (1,056 B/441 tok). Read-only subcommand only (no API completion tested); heavy 30-pkg cold install via uvx. |
 | **Repomix** | 30249 | `MIT` | 33 | 30 | 26 | **89** | Exit 0; clean XML pack (7,238 B/1,644 tok) with built-in secret scan. Minor caveat: ANSI colors & web promo footer on stdout. |
 | **hadolint** | 12633 | `GPL-3.0` | 29 | 31 | 29 | **89** | Exit 1 in 303 ms catching 4 Dockerfile bugs. -f json: 918 B/278 tok vs text 697 B/245 tok (+13.5% tok, unusually compact JSON). |
+| **Pyright** | 15796 | `MIT` | 29 | 31 | 28 | **88** | Exit 1 catching real Python type error (int + str) with compact JSON diagnostics (806 B/209 tok). Cold uvx install ~17.8 s. |
 | **tflint** | 5878 | `MPL-2.0` | 31 | 31 | 24 | **86** | Exit 1 in 89 ms emitting valid JSON error (283 B/82 tok). Real Windows caveat: cross-drive --chdir fails (use cwd instead). |
+| **code2prompt** | 7804 | `MIT` | 29 | 30 | 27 | **86** | Exit 0 in 547 ms (200 B/69 tok pack + stderr token-share bar chart). Caveat: v5 removed --tokens in favor of --token-map. |
+| **zizmor** | 7412 | `MIT` | 27 | 31 | 27 | **85** | Exit 14 in 557 ms catching 4 real Actions security issues (pull_request_target, write-all, injection). Caveat: verbose JSON (10,961 B/2,554 tok). |
 | **kubeconform** | 3301 | `Apache-2.0` | 25 | 31 | 29 | **85** | Exit 1 in 756 ms catching invalid replicas string offline (no cluster needed). Compact JSON diagnostics: 665 B/175 tok. |
 | **gron** | 14552 | `MIT` | 20 | 35 | 29 | **84** | Exit 0 in 248 ms. Flattened nested JSON into 219 B/62 tok grep-able lines and cleanly reconstructed minimal valid JSON via --ungron. |
 | **Typst** | 58206 | `Apache-2.0` | 31 | 23 | 29 | **83** | Exit 0 in 1,387 ms; produced valid 9,180 B PDF with 0 B stdout and 0 B stderr (clean silent-success ergonomics). |
@@ -69,6 +76,8 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | Miller (mlr) | Databases | 10083 | `BSD-2-Clause` | 33 | 35 | 68 | 29 | — |
 | ripgrep | Codebase Packing | 71465 | `Unlicense` | 33 | 35 | 68 | 29 | — |
 | yq | Databases | 16523 | `MIT` | 33 | 35 | 68 | 29 | — |
+| OpenTofu | CI/CD | 31392 | `MPL-2.0` | 35 | 31 | 66 | 29 | — |
+| Pandoc | Databases | 47469 | `GPL-2.0` | 35 | 31 | 66 | 29 | — |
 | jc (JSON Convert) | Output Compression | 8728 | `MIT` | 33 | 35 | 68 | 26 | — |
 | uv | CI/CD | 94154 | `Apache-2.0` | 35 | 30 | 65 | 29 | — |
 | Biome | Verification | 26633 | `Apache-2.0` | 35 | 31 | 66 | 27 | — |
@@ -85,16 +94,21 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | ast-grep | Codebase Packing | 17314 | `MIT` | 33 | 31 | 64 | 28 | — |
 | Hurl | Verification | 19496 | `Apache-2.0` | 33 | 31 | 64 | 28 | — |
 | sqlite-utils | Databases | 2296 | `Apache-2.0` | 29 | 35 | 64 | 28 | — |
+| syft | Verification | 10161 | `Apache-2.0` | 33 | 31 | 64 | 28 | — |
 | Trafilatura | Headless Browsers | 7416 | `Apache-2.0` | 31 | 35 | 66 | 25 | — |
 | actionlint | Verification | 4522 | `MIT` | 31 | 31 | 62 | 29 | — |
 | ShellCheck | Verification | 40685 | `GPL-3.0` | 31 | 31 | 62 | 29 | — |
+| SQLFluff | Verification | 10088 | `MIT` | 33 | 31 | 64 | 26 | — |
 | hyperfine | Verification | 29587 | `Apache-2.0` | 31 | 31 | 62 | 28 | — |
 | Gitleaks | Verification | 32292 | `MIT` | 33 | 31 | 64 | 25 | — |
 | jscpd | Verification | 6769 | `MIT` | 33 | 31 | 64 | 25 | — |
 | llm | Output Compression | 13011 | `Apache-2.0` | 29 | 35 | 64 | 25 | — |
 | Repomix | Codebase Packing | 30249 | `MIT` | 33 | 30 | 63 | 26 | — |
 | hadolint | Verification | 12633 | `GPL-3.0` | 29 | 31 | 60 | 29 | — |
+| Pyright | Verification | 15796 | `MIT` | 29 | 31 | 60 | 28 | `no-top-level-tests-dir` |
 | tflint | Verification | 5878 | `MPL-2.0` | 31 | 31 | 62 | 24 | `no-top-level-tests-dir` |
+| code2prompt | Codebase Packing | 7804 | `MIT` | 29 | 30 | 59 | 27 | — |
+| zizmor | Verification | 7412 | `MIT` | 27 | 31 | 58 | 27 | `no-top-level-tests-dir` |
 | kubeconform | CI/CD | 3301 | `Apache-2.0` | 25 | 31 | 56 | 29 | `no-top-level-tests-dir` |
 | gron | Databases | 14552 | `MIT` | 20 | 35 | 55 | 29 | `stale:580d, no-top-level-tests-dir` |
 | Typst | Headless 3D | 58206 | `Apache-2.0` | 31 | 23 | 54 | 29 | — |
@@ -116,8 +130,6 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | Agent-Reach | Headless Browsers | 131748 | `MIT` | 35 | 31 | 66 | untested | — |
 | MCPorter | Output Compression | 5199 | `MIT` | 31 | 35 | 66 | untested | — |
 | OpenCLI | Headless Browsers | 33999 | `Apache-2.0` | 35 | 31 | 66 | untested | — |
-| OpenTofu | CI/CD | 31392 | `MPL-2.0` | 35 | 31 | 66 | untested | — |
-| Pandoc | Databases | 47469 | `GPL-2.0` | 35 | 31 | 66 | untested | — |
 | Promptfoo | Verification | 29095 | `MIT` | 35 | 31 | 66 | untested | — |
 | Semgrep | Verification | 18621 | `LGPL-2.1` | 35 | 31 | 66 | untested | — |
 | SkillSpector | Verification | 31373 | `Apache-2.0` | 35 | 31 | 66 | untested | — |
@@ -125,7 +137,6 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | Helm | CI/CD | 30832 | `Apache-2.0` | 33 | 31 | 64 | untested | — |
 | Leviathan | Databases | 891 | `Apache-2.0` | 34 | 30 | 64 | untested | — |
 | Obscura | Headless Browsers | 47268 | `Apache-2.0` | 33 | 31 | 64 | untested | — |
-| SQLFluff | Verification | 10088 | `MIT` | 33 | 31 | 64 | untested | — |
 | Supabase CLI | Databases | 2490 | `MIT` | 33 | 31 | 64 | untested | — |
 | TabRetake | Headless 3D | 195 | `MIT` | 33 | 31 | 64 | untested | — |
 | TokenJuice | Output Compression | 561 | `MIT` | 34 | 30 | 64 | untested | — |
@@ -149,7 +160,6 @@ Generated on `2027-01-01` using [`RUBRIC.md`](RUBRIC.md) and `scripts/score_cata
 | ProjectAtlas | Codebase Packing | 518 | `MIT` | 32 | 28 | 60 | untested | — |
 | Sculta | Headless 3D | 43069 | `MIT` | 33 | 27 | 60 | untested | — |
 | Vercel CLI | CI/CD | 16835 | `Apache-2.0` | 29 | 31 | 60 | untested | — |
-| code2prompt | Codebase Packing | 7804 | `MIT` | 29 | 30 | 59 | untested | — |
 | Lightpanda | Headless Browsers | 44145 | `AGPL-3.0` | 33 | 26 | 59 | untested | — |
 | Tokei | Codebase Packing | 15279 | `Apache-2.0 OR MIT` | 31 | 28 | 59 | untested | — |
 | JOps for Jenkins | CI/CD | 6 | `Apache-2.0` | 27 | 31 | 58 | untested | — |

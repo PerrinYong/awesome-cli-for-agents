@@ -34,11 +34,11 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Generate a CLI for a web API with JSON output, field selection and dry runs.",
+          "description": "When a web API lacks an agent-friendly CLI, generate one with JSON output, field selectors and --dry-run support.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "为 Web API 生成支持 JSON 输出、字段筛选和试运行的命令行客户端。"
+          "description_zh": "当 Web API 缺少适合 Agent 的命令行客户端时，一键生成带 JSON、字段筛选与试运行的 CLI。"
         },
         {
           "name": "Context Mode",
@@ -50,11 +50,11 @@
             "non-interactive",
             "headless"
           ],
-          "description": "Run commands in a sandbox and search their output without loading the full log into context.",
+          "description": "Keep massive command logs out of the context window by running commands in a sandbox and searching output on demand.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "在沙箱中运行命令，按需检索日志，避免把全文送入上下文。"
+          "description_zh": "避免长命令日志撑爆上下文，先在沙箱内执行命令，再按需检索所需片段。"
         },
         {
           "name": "jc (JSON Convert)",
@@ -83,11 +83,11 @@
             "non-interactive",
             "token-lean"
           ],
-          "description": "Store project decisions locally and inspect which memories an agent retrieved with JSON receipts.",
+          "description": "When debugging why an agent recalled stale facts, store project decisions locally and inspect retrieval receipts as JSON.",
           "added": "2026-12-27",
           "evidence": "source-checked",
           "checked": "2026-12-29",
-          "description_zh": "在本地保存项目决策，用 JSON 记录核对 Agent 检索过哪些记忆。",
+          "description_zh": "在本地保存项目决策并用 JSON 回执追踪 Agent 检索过哪些记忆，便于排查上下文来源。",
           "example": "kite receipts --json"
         },
         {
@@ -100,12 +100,12 @@
             "non-interactive",
             "token-lean"
           ],
-          "description": "Pipe input to local or hosted language models and log prompts and responses in SQLite.",
+          "description": "Pipe shell data straight to local or remote models for one-off extraction, with prompts and outputs logged in SQLite.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "llm \"extract text\" -a scanned-document.jpg",
-          "description_zh": "通过管道调用本地或远程模型，将提示词与回答记录到 SQLite。"
+          "description_zh": "把终端数据通过管道送入本地或云端模型做单次提取，自动将提示与结果存入 SQLite。"
         },
         {
           "name": "MCPorter",
@@ -117,12 +117,12 @@
             "token-lean",
             "non-interactive"
           ],
-          "description": "Call an MCP tool from the shell or generate a standalone CLI for a server.",
+          "description": "Use MCP servers from the shell without idle schema bloat by calling tools directly or emitting a standalone CLI.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "npx mcporter list https://mcp.context7.com/mcp --brief",
-          "description_zh": "从终端调用 MCP 工具，或为指定服务器生成独立 CLI。"
+          "description_zh": "避免常驻 MCP Schema 占用上下文，直接从终端调用 MCP 工具或导出独立 CLI。"
         },
         {
           "name": "Ratchet",
@@ -135,12 +135,12 @@
             "skill-md",
             "single-binary"
           ],
-          "description": "Lint rules in CLAUDE.md, AGENTS.md and SKILL.md and report violations with exit codes.",
+          "description": "Catch broken rules in CLAUDE.md, AGENTS.md and SKILL.md before merging, failing CI cleanly with exit codes.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "ratchet lint",
-          "description_zh": "静态检查 CLAUDE.md、AGENTS.md 与 SKILL.md 中的规则，用退出码报告违规项。"
+          "description_zh": "在合并前静态校验 CLAUDE.md、AGENTS.md 与 SKILL.md 中的规则，以退出码拦截违规配置。"
         },
         {
           "name": "rtk (Rust Token Killer)",
@@ -169,12 +169,12 @@
             "skill-md",
             "token-lean"
           ],
-          "description": "List, install and update SKILL.md packages across coding agents.",
+          "description": "Install, list and update reusable SKILL.md packages across multiple coding agents from one shared CLI.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "npx skills list",
           "checked": "2026-12-29",
-          "description_zh": "跨编程助手查看、安装和更新 SKILL.md 技能包。"
+          "description_zh": "用统一命令跨多个编程助手安装、查看和更新可复用的 SKILL.md 技能包。"
         },
         {
           "name": "TokenJuice",
@@ -185,12 +185,12 @@
             "token-lean",
             "non-interactive"
           ],
-          "description": "Wrap a command to compact repeated log lines and stack traces in its output.",
+          "description": "Shrink noisy command output by wrapping existing tools to fold repeated log lines and trim stack traces.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "tokenjuice wrap -- git status",
-          "description_zh": "包装已有命令，合并重复日志行并精简堆栈信息。"
+          "description_zh": "包装已有命令行工具，自动折叠重复日志行并精简堆栈信息以减少上下文噪声。"
         },
         {
           "name": "x-cmd",
@@ -202,11 +202,11 @@
             "non-interactive",
             "token-lean"
           ],
-          "description": "Use shell modules to run portable developer tools and filter JSON or YAML in pipelines.",
+          "description": "Bootstrap portable developer tools and slice JSON or YAML in CI pipelines using self-contained shell modules.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "通过 Shell 模块运行开发工具，在管道里筛选 JSON 或 YAML 数据。"
+          "description_zh": "借助自包含 Shell 模块快速调用便携开发工具，并在管道中筛选 JSON 或 YAML 数据。"
         }
       ],
       "title_zh": "输出压缩、MCP 桥接与 Skill 工具链",
@@ -230,11 +230,11 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Track modules and database schemas in a Git-versioned map and check it for drift.",
+          "description": "Keep an architecture and database-schema map versioned in Git, checking for drift after agents refactor code.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
-          "description_zh": "用 Git 管理模块和数据库结构图，检查它与代码是否一致。",
+          "description_zh": "把模块结构与数据库 Schema 地图纳入 Git 管理，在 Agent 重构后检测是否与代码漂移。",
           "example": "aoci --repo . verify --json"
         },
         {
@@ -265,11 +265,11 @@
             "token-lean",
             "non-interactive"
           ],
-          "description": "Index a local repository for semantic code search and narrow results by path or language.",
+          "description": "When keyword grep misses conceptually related code, query a local semantic index filtered by path or language.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
-          "description_zh": "为本地仓库建立语义索引，按路径或语言缩小搜索范围。",
+          "description_zh": "关键词搜不到语义相关代码时，查询本地语义索引并按路径或语言缩小结果范围。",
           "example": "ccc search \"authentication logic\""
         },
         {
@@ -282,12 +282,12 @@
             "token-lean",
             "non-interactive"
           ],
-          "description": "Trace dependencies from changed files to identify related code and tests for review.",
+          "description": "Before reviewing a PR, trace dependencies from changed files to pinpoint the callers and tests that actually matter.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "code-review-graph build",
-          "description_zh": "从变更文件追踪依赖，定位评审时需要关注的代码和测试。"
+          "description_zh": "评审改动前从变更文件追踪依赖关系，直接锁定受影响的调用方与测试文件。"
         },
         {
           "name": "code2prompt",
@@ -299,12 +299,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Turn selected files and Git diffs into a Markdown prompt with a token count.",
+          "description": "Turn a chosen subset of files and Git diffs into one Markdown prompt with a token breakdown before pasting to an LLM.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
-          "example": "code2prompt path/to/project --output-file prompt.txt",
-          "description_zh": "将选定文件和 Git 差异整理为 Markdown 提示词，估算 Token 用量。"
+          "checked": "2027-01-01",
+          "example": "code2prompt path/to/project --output-file prompt.txt --token-map",
+          "description_zh": "将选定源码与 Git 差异打包成带 Token 分布统计的 Markdown 提示词，方便控制输入预算。"
         },
         {
           "name": "fd",
@@ -349,11 +349,11 @@
             "token-lean",
             "non-interactive"
           ],
-          "description": "Build a queryable graph linking source code, SQL schemas, configuration and documentation.",
+          "description": "Answer cross-layer questions across code, SQL schemas, configs and docs by querying a single linked graph.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "把源码、SQL 结构、配置和文档关联为可查询的知识图谱。"
+          "description_zh": "把源码、SQL 表结构、配置与文档连成统一图谱，方便跨层追问依赖与影响范围。"
         },
         {
           "name": "OpenWiki",
@@ -365,11 +365,11 @@
             "token-lean",
             "headless"
           ],
-          "description": "Generate architecture notes from a repository and refresh them as the code changes.",
+          "description": "Onboard agents to an unfamiliar codebase with generated architecture notes that refresh incrementally as code changes.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "从仓库生成架构文档，随代码变化增量更新。"
+          "description_zh": "为陌生仓库自动生成架构说明文档，并随代码演进增量刷新，减少重复冷启动阅读。"
         },
         {
           "name": "ProjectAtlas",
@@ -381,11 +381,11 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Query a local map of files and symbols. This atlas binary shares its name with the database tool.",
+          "description": "Locate entry points and symbol relations locally without reading whole files. Binary shares name atlas with the DB tool.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
-          "description_zh": "用 atlas 查询本地代码的入口、符号关系和文件摘要。与数据库工具 Atlas 同名。",
+          "description_zh": "无需通读全文即可查询本地代码的入口与符号关系；注意其命令 atlas 与数据库工具重名。",
           "example": "atlas next \"where is watch refresh implemented?\""
         },
         {
@@ -434,12 +434,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Extract symbol definitions and call sites to review specific code paths without reading entire files.",
+          "description": "Read only the symbol definitions and call sites on a specific code path instead of loading entire source files.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "ripwire . --test-gate",
-          "description_zh": "提取符号定义和调用位置，聚焦需要评审的代码路径。"
+          "description_zh": "只提取目标路径上的符号定义和调用点，避免为了看一个逻辑而加载整个源文件。"
         },
         {
           "name": "roam-code",
@@ -451,12 +451,12 @@
             "token-lean",
             "non-interactive"
           ],
-          "description": "Trace callers, compare implementations and check architectural boundaries during refactoring.",
+          "description": "Before renaming or splitting a module, trace callers, compare implementations and check architecture boundaries.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "roam --json impact calculate_total",
-          "description_zh": "重构时追踪调用方、比较实现并检查架构边界。"
+          "description_zh": "重构或拆分模块前追踪调用链、对比实现差异并检查架构边界约束。"
         },
         {
           "name": "sd",
@@ -514,12 +514,12 @@
             "headless",
             "single-binary"
           ],
-          "description": "Take accessibility snapshots and act on element references in a browser session.",
+          "description": "Drive interactive web apps without pixel guessing by reading compact accessibility snapshots and acting on element refs.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "npx agent-browser open example.com",
           "checked": "2026-12-29",
-          "description_zh": "获取浏览器无障碍树快照，通过元素引用执行操作。"
+          "description_zh": "读取紧凑无障碍树快照并通过元素引用点击输入，免去脆弱的坐标截图猜测。"
         },
         {
           "name": "agent-desktop",
@@ -531,12 +531,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Inspect application windows, capture screenshots and send input using native desktop controls.",
+          "description": "Automate native desktop apps that lack a web UI by inspecting window trees, capturing screenshots and sending input.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "agent-desktop snapshot --app Finder -i",
-          "description_zh": "检查原生应用窗口、抓取屏幕并模拟输入。"
+          "description_zh": "针对没有 Web 界面的桌面应用，检查窗口控件树、截图并发送原生输入操作。"
         },
         {
           "name": "Agent-Reach",
@@ -549,11 +549,11 @@
             "headless",
             "skill-md"
           ],
-          "description": "Search supported platforms and route a URL to the appropriate reader from one CLI.",
+          "description": "Pull readable content from different social and web platforms through one CLI that routes each URL to the right reader.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
-          "description_zh": "通过统一命令检索多个平台，按链接选择对应的内容读取器。",
+          "description_zh": "用一个 CLI 按链接自动分发给对应读取器，跨平台检索并提取可读正文内容。",
           "example": "agent-reach channels"
         },
         {
@@ -566,12 +566,12 @@
             "headless",
             "single-binary"
           ],
-          "description": "Inspect Chromium page structure and capture console messages through the DevTools Protocol.",
+          "description": "Debug live Chromium pages from the terminal by reading page structure and console errors over the DevTools Protocol.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "browser-control snapshot",
-          "description_zh": "通过 DevTools 协议检查 Chromium 页面结构并收集控制台消息。"
+          "description_zh": "通过 DevTools 协议在终端查看实时 Chromium 页面结构与控制台报错信息。"
         },
         {
           "name": "BrowserSkill",
@@ -583,11 +583,11 @@
             "non-interactive",
             "skill-md"
           ],
-          "description": "Use a browser extension to inspect an existing session and correlate page actions with network requests.",
+          "description": "Debug logged-in web workflows without re-authenticating by pairing page actions with network logs inside your browser.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
-          "description_zh": "借助扩展检查现有浏览器会话，关联页面操作与网络请求。",
+          "description_zh": "复用当前已登录浏览器会话，关联页面操作与网络请求以排查真实业务流程。",
           "example": "bsk doctor"
         },
         {
@@ -601,12 +601,12 @@
             "token-lean",
             "skill-md"
           ],
-          "description": "Fetch pages as Markdown or select specific search result fields for JSON Lines output.",
+          "description": "Read dynamic web pages as clean Markdown or select specific search result fields into compact JSON Lines.",
           "added": "2026-12-27",
           "evidence": "source-checked",
           "example": "firecrawl search \"...\" --jsonl --select title,url",
           "checked": "2026-12-29",
-          "description_zh": "把网页提取成 Markdown，或选择搜索结果字段后按 JSON Lines 输出。"
+          "description_zh": "把动态网页提取为干净 Markdown，或挑选搜索结果字段导出精简 JSON Lines。"
         },
         {
           "name": "Keenable CLI",
@@ -636,12 +636,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Run browser scripts in a headless engine that supports the Chrome DevTools Protocol.",
+          "description": "Run automated CDP browser scripts fast with low memory when booting full Chromium would bottleneck agent loops.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "./lightpanda run session.js",
-          "description_zh": "用支持 Chrome DevTools 协议的无头浏览器运行脚本。"
+          "description_zh": "在全量 Chromium 启动过慢或占内存过高时，用轻量无头 CDP 引擎高速跑浏览器脚本。"
         },
         {
           "name": "Moli",
@@ -653,11 +653,11 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Load pages without a GUI and export the rendered content as HTML or Markdown.",
+          "description": "Fetch JS-rendered pages without a desktop GUI and save clean HTML or Markdown for downstream extraction.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "无界面加载网页，将渲染后的内容导出为 HTML 或 Markdown。"
+          "description_zh": "无图形界面渲染含 JS 的网页，导出 HTML 或 Markdown 供后续解析阅读。"
         },
         {
           "name": "Obscura",
@@ -670,11 +670,11 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Run JavaScript in a headless browser and extract structured content from the resulting page.",
+          "description": "Execute page JavaScript headlessly and pull structured fields out of dynamic sites without shipping raw HTML.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "在无头浏览器中执行 JavaScript，提取页面中的结构化内容。"
+          "description_zh": "在无头环境中执行页面 JS 并直接提取结构化字段，避免把整段原始 HTML 塞入上下文。"
         },
         {
           "name": "OpenCLI",
@@ -686,12 +686,12 @@
             "non-interactive",
             "skill-md"
           ],
-          "description": "Use site-specific commands to query web applications and return structured results.",
+          "description": "Query supported web apps through site-specific subcommands returning structured data instead of ad-hoc scraping.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "opencli list --site github",
-          "description_zh": "通过站点专用子命令查询 Web 应用并返回结构化结果。"
+          "description_zh": "通过站点专属子命令直接查询常见 Web 应用并返回结构化数据，减少临时爬虫脚本。"
         },
         {
           "name": "OpenSERP",
@@ -703,11 +703,11 @@
             "headless",
             "single-binary"
           ],
-          "description": "Query multiple search engines from a terminal or a self-hosted API with a common result format.",
+          "description": "Give agents multi-engine search in one uniform JSON format from the terminal or a self-hosted API without vendor lock-in.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-31",
-          "description_zh": "通过终端或自托管 API 查询多个搜索引擎，统一结果格式。",
+          "description_zh": "在终端或自托管 API 中聚合多个搜索引擎，以统一格式返回结果而减少单厂商绑定。",
           "example": "openserp serve"
         },
         {
@@ -720,11 +720,11 @@
             "headless",
             "non-interactive"
           ],
-          "description": "Capture screenshots or evaluate JavaScript against a page with Playwright.",
+          "description": "Verify visual layout changes or evaluate DOM JavaScript on a target URL headlessly with Playwright in one command.",
           "added": "2026-12-27",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "用 Playwright 截取网页或执行 JavaScript 读取页面数据。"
+          "description_zh": "一条命令用 Playwright 无头截取网页视觉变化，或执行 JS 提取页面实时数据。"
         },
         {
           "name": "Trafilatura",
@@ -753,12 +753,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Send HTTP requests with JSON bodies and use --check-status to signal HTTP errors to scripts.",
+          "description": "Test REST APIs cleanly with JSON bodies and pass --check-status so HTTP 4xx/5xx failures break scripts loudly.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "xh --check-status https://example.com",
           "checked": "2026-12-29",
-          "description_zh": "发送带 JSON 请求体的 HTTP 请求，用 --check-status 将 HTTP 错误传给脚本。"
+          "description_zh": "简洁地发送带 JSON 请求体的 HTTP 请求，加 --check-status 让 4xx/5xx 错误准确返回非零退出码。"
         }
       ],
       "title_zh": "无头浏览器、网页提取与桌面控制",
@@ -817,11 +817,11 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Inspect merge requests as JSON and retrieve GitLab CI logs from the terminal.",
+          "description": "Review GitLab merge requests as JSON and fetch failed CI job logs right from the shell without opening a browser.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-31",
-          "description_zh": "以 JSON 查看合并请求，从终端读取 GitLab CI 日志。",
+          "description_zh": "无需切浏览器，直接在终端以 JSON 审阅 GitLab 合并请求并拉取失败 CI 日志。",
           "example": "glab mr list --assignee=@me"
         },
         {
@@ -834,11 +834,11 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Manage Git-compatible changes, inspect the operation log and undo local operations.",
+          "description": "Give agents fearless Git-compatible editing with an operation log and instant local undo when an experiment goes wrong.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "管理兼容 Git 的变更，查看操作日志并撤销本地操作。"
+          "description_zh": "提供兼容 Git 的无痛回滚体验，靠操作日志随时一键撤销误操作或失败实验。"
         },
         {
           "name": "Worktrunk",
@@ -850,12 +850,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Create, switch and list Git worktrees for tasks that need separate working directories.",
+          "description": "Run multiple coding agents in parallel on the same repo by giving each task its own isolated Git worktree directory.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "wt list",
-          "description_zh": "为并行任务创建、切换和列出相互独立的 Git 工作树。"
+          "description_zh": "为同一仓库下的多个并行 Agent 任务分配独立 Git 工作树目录，避免互相覆盖改动。"
         },
         {
           "name": "wtp (Worktree Plus)",
@@ -866,12 +866,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Create Git worktrees with branch tracking and copy selected environment files during setup.",
+          "description": "Spin up isolated Git worktrees with branch tracking and auto-copied .env files so parallel tasks start ready to run.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "wtp list",
-          "description_zh": "创建 Git 工作树，设置分支跟踪并复制指定环境文件。"
+          "description_zh": "创建带分支跟踪的 Git 工作树并自动复制指定环境文件，让并行任务开箱即用。"
         }
       ],
       "title_zh": "Git、并行 Worktree 与代码托管流",
@@ -894,11 +894,11 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Run GitHub Actions workflows locally in Docker to reproduce a CI failure.",
+          "description": "Reproduce failing GitHub Actions workflows locally in Docker before pushing another blind fix commit.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "在本地 Docker 中运行 GitHub Actions 工作流，复现 CI 故障。"
+          "description_zh": "在盲目推送修复提交前，先用本地 Docker 复现失败的 GitHub Actions 工作流。"
         },
         {
           "name": "Cloudflare Wrangler",
@@ -910,11 +910,11 @@
             "non-interactive",
             "dry-run"
           ],
-          "description": "Preview Workers deployments with a dry run and stream logs from a running Worker.",
+          "description": "Rehearse Cloudflare Workers deployments with a dry run and tail live runtime errors without leaving the terminal.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "试运行 Cloudflare Workers 部署，查看在线 Worker 的实时日志。"
+          "description_zh": "先用试运行预演 Cloudflare Workers 部署，再在终端实时追踪线上运行日志。"
         },
         {
           "name": "Dagger",
@@ -927,11 +927,11 @@
             "headless",
             "single-binary"
           ],
-          "description": "Define a containerized build and test pipeline that runs locally and in CI.",
+          "description": "Avoid 'works on my machine' CI loops by defining containerized build and test pipelines shared by local runs and CI.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "定义容器化构建和测试流程，在本地与 CI 中复用。"
+          "description_zh": "用同一套容器化流水线定义本地与 CI 构建测试，减少环境差异导致的反复失败。"
         },
         {
           "name": "flyctl",
@@ -943,12 +943,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Inspect Fly.io app status and manage machines and deployments from the terminal.",
+          "description": "Check Fly.io app health, inspect machines and verify deployments from non-interactive shell commands.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "fly status",
-          "description_zh": "查询 Fly.io 应用状态，管理机器和部署。"
+          "description_zh": "通过非交互命令检查 Fly.io 应用健康状态、管理机器实例并核对部署结果。"
         },
         {
           "name": "Helm",
@@ -1083,12 +1083,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Inspect the linked Railway environment as JSON and stream build or runtime logs.",
+          "description": "Inspect linked Railway services as JSON and pull build or runtime logs when diagnosing failing cloud deploys.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "railway status --json",
-          "description_zh": "以 JSON 查看关联的 Railway 环境，读取构建或运行日志。"
+          "description_zh": "排查 Railway 云端部署故障时，以 JSON 查看关联服务状态并拉取构建与运行日志。"
         },
         {
           "name": "Revyl CLI",
@@ -1101,12 +1101,12 @@
             "skill-md",
             "single-binary"
           ],
-          "description": "Start cloud iOS simulators or Android emulators and test mobile apps from the terminal.",
+          "description": "When local machines lack simulators, boot cloud iOS or Android devices from the terminal to test mobile changes.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "revyl auth status --json",
-          "description_zh": "从终端启动云端 iOS 模拟器或 Android 仿真器并测试应用。"
+          "description_zh": "本地缺少模拟器时，直接从终端拉起云端 iOS 或 Android 设备执行移动应用测试。"
         },
         {
           "name": "Stern",
@@ -1119,11 +1119,11 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Tail Kubernetes logs across pods and containers using labels, regular expressions or time windows.",
+          "description": "Debug microservices in Kubernetes by tailing logs across matching pods and containers using labels, regex or time windows.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "按标签、正则或时间窗口聚合多个 Kubernetes Pod 和容器的日志。"
+          "description_zh": "排查 Kubernetes 微服务问题时，按标签、正则或时间窗聚合多 Pod 与多容器实时日志。"
         },
         {
           "name": "uv",
@@ -1152,12 +1152,12 @@
             "non-interactive",
             "headless"
           ],
-          "description": "Build and deploy preview environments and capture their URLs for end-to-end tests.",
+          "description": "Spin up preview deployments for a branch and capture the preview URL so automated E2E checks test real builds.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "vercel upgrade --dry-run --json",
-          "description_zh": "构建并部署预览环境，获取地址供端到端测试使用。"
+          "description_zh": "为当前分支快速构建预览部署并捕获地址，供端到端测试验证真实构建产物。"
         },
         {
           "name": "XcodeGen",
@@ -1186,11 +1186,11 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Find failed GitHub Actions jobs on Zipline runners, filter logs and wait for rerun results.",
+          "description": "When GitHub Actions jobs fail on Zipline runners, locate failing steps, filter logs and wait for reruns from the CLI.",
           "added": "2026-12-27",
           "evidence": "source-checked",
           "checked": "2026-12-29",
-          "description_zh": "在 Zipline 上查找失败的 GitHub Actions 任务、筛选日志并等待重跑结果。",
+          "description_zh": "在 Zipline 运行器出现 GitHub Actions 失败时，定位失败任务、筛选日志并等待重跑结果。",
           "example": "zipline runs --failed"
         }
       ],
@@ -1215,12 +1215,12 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Inspect database schemas, lint migrations and preview planned changes before applying them.",
+          "description": "Preview database schema diffs and lint risky SQL migrations before an agent applies changes to a real database.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "atlas schema inspect -u \"postgres://localhost:5432/mydb\"",
-          "description_zh": "检查数据库结构与迁移脚本，预览将要执行的变更。"
+          "description_zh": "在真实数据库执行迁移前，检查表结构差异并预览风险变更以防误删或锁表。"
         },
         {
           "name": "DuckDB CLI",
@@ -1251,12 +1251,12 @@
             "dry-run",
             "skill-md"
           ],
-          "description": "Use the community gws client to query Drive, Gmail and Sheets and preview supported changes.",
+          "description": "Read Drive files, Gmail threads and Sheets from the terminal via community gws, previewing supported writes safely.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "gws drive files list --params '{\"pageSize\": 5}'",
-          "description_zh": "用社区维护的 gws 查询云端硬盘、Gmail 和表格，并预览支持试运行的操作。"
+          "description_zh": "通过社区维护的 gws 在终端读取云端硬盘、Gmail 与表格，并安全预览支持的写入操作。"
         },
         {
           "name": "gron",
@@ -1304,12 +1304,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Index JSONL, CSV or SQLite exports and return ranked text matches with source references.",
+          "description": "Search large JSONL, CSV or SQLite exports locally and return only ranked matching snippets with source citations.",
           "added": "2026-12-27",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "leviathan search -g acme \"sso login loop after password reset\"",
-          "description_zh": "索引 JSONL、CSV 或 SQLite 导出数据，按相关度返回带来源的匹配项。"
+          "description_zh": "本地索引大体积 JSONL、CSV 或 SQLite 导出文件，只返回带来源引用的高相关匹配片段。"
         },
         {
           "name": "Miller (mlr)",
@@ -1338,11 +1338,11 @@
             "json",
             "non-interactive"
           ],
-          "description": "Manage isolated Postgres branches and inspect project metadata in JSON.",
+          "description": "Create isolated Postgres branches for risky schema tests or agent experiments and inspect metadata as JSON.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-31",
-          "description_zh": "管理隔离的 Postgres 分支，以 JSON 查看项目元数据。",
+          "description_zh": "为高风险 Schema 验证或 Agent 实验创建隔离 Postgres 分支，并以 JSON 读取元数据。",
           "example": "neonctl projects list --api-key <neon_api_key>"
         },
         {
@@ -1356,12 +1356,12 @@
             "headless",
             "single-binary"
           ],
-          "description": "Inspect and edit Word, Excel and PowerPoint files without launching desktop applications.",
+          "description": "Read and patch Word, Excel and PowerPoint files in automated workflows without opening heavy desktop Office apps.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "officecli get deck.pptx '/slide[1]/shape[1]' --json",
-          "description_zh": "无需启动 Office 桌面应用即可检查和编辑 Word、Excel 和 PowerPoint 文件。"
+          "description_zh": "在自动化流程中免启动桌面 Office，直接读取和修改 Word、Excel 与 PowerPoint 文件。"
         },
         {
           "name": "Pandoc",
@@ -1426,12 +1426,12 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Run a local Postgres stack, compare database schemas and generate TypeScript types.",
+          "description": "Test migrations safely against a local Postgres stack, diff schemas and regenerate TypeScript types after edits.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "supabase db diff",
-          "description_zh": "在本地运行 Postgres，比较数据库结构并生成 TypeScript 类型。"
+          "description_zh": "基于本地 Postgres 安全测试迁移、比对结构差异并在改动后重新生成 TypeScript 类型。"
         },
         {
           "name": "yq",
@@ -1472,11 +1472,11 @@
             "dry-run",
             "skill-md"
           ],
-          "description": "Run scene scripts in a persistent headless Blender process and restore snapshots between edits.",
+          "description": "Iterate on 3D scenes safely in a persistent headless Blender worker, rolling back snapshots when an edit misses.",
           "added": "2026-12-27",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "在常驻的无头 Blender 进程中执行场景脚本，通过快照恢复编辑前的状态。"
+          "description_zh": "在常驻无头 Blender 进程中安全迭代三维场景，编辑不理想时可一键回滚至此前快照。"
         },
         {
           "name": "Bonedry",
@@ -1488,12 +1488,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Compute skeletal rigs, inverse kinematics and procedural animation without a GUI.",
+          "description": "Automate skeletal rigging, inverse kinematics and procedural animation from headless scripts without a 3D GUI.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "./target/release/bonedry eval --out examples/forma_planner/arm.puffer.py examples/forma_planner/arm_rl.bd",
-          "description_zh": "在无界面环境中处理骨骼绑定、逆向运动学和程序化动画。"
+          "description_zh": "无需打开三维界面软件，通过脚本自动化计算骨骼绑定、逆向运动学与程序化动画。"
         },
         {
           "name": "D2",
@@ -1505,12 +1505,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Validate text diagram definitions and render them as SVG, PNG or PDF.",
+          "description": "Validate architecture diagrams stored as text and compile them cleanly to SVG, PNG or PDF inside CI or docs pipelines.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "d2 validate hello.d2 --json",
           "checked": "2026-12-29",
-          "description_zh": "校验文本图表定义，渲染为 SVG、PNG 或 PDF。"
+          "description_zh": "把架构图维护为文本代码，校验语法后自动编译成 SVG、PNG 或 PDF 融入 CI 与文档。"
         },
         {
           "name": "mermaid-cli",
@@ -1521,12 +1521,12 @@
             "headless",
             "non-interactive"
           ],
-          "description": "Render Mermaid definitions or diagrams embedded in Markdown as SVG, PNG or PDF.",
+          "description": "Render standalone Mermaid files or diagrams embedded in Markdown into SVG, PNG or PDF without opening a browser UI.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "mmdc -i input.mmd -o output.svg",
           "checked": "2026-12-29",
-          "description_zh": "将 Mermaid 定义或 Markdown 中的图表渲染为 SVG、PNG 或 PDF。"
+          "description_zh": "无需打开浏览器界面，将独立 Mermaid 或 Markdown 内嵌图表渲染为 SVG、PNG 或 PDF。"
         },
         {
           "name": "Multiplane",
@@ -1538,12 +1538,12 @@
             "headless",
             "non-interactive"
           ],
-          "description": "Render HTML scenes to video locally and stream job progress as JSON events.",
+          "description": "Turn HTML animations into video locally while monitoring deterministic JSON progress events from a script.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "npx multiplane render examples/alpha.html --format webm --alpha",
-          "description_zh": "在本地把 HTML 场景渲染成视频，逐条输出 JSON 进度事件。"
+          "description_zh": "在本地将 HTML 场景渲染为视频，并通过逐条 JSON 进度事件可靠追踪任务状态。"
         },
         {
           "name": "OrkasVideoStudio",
@@ -1555,12 +1555,12 @@
             "non-interactive",
             "headless"
           ],
-          "description": "Trim and join footage, add captions and render MP4 video with JSON results on stdout.",
+          "description": "Automate clipping, stitching, captioning and MP4 export from scripts with structured JSON results on stdout.",
           "added": "2026-12-28",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "ovs doctor",
-          "description_zh": "裁剪和拼接素材、添加字幕、渲染 MP4，通过标准输出返回 JSON 结果。"
+          "description_zh": "用脚本自动完成视频裁剪、拼接、加字幕与 MP4 导出，在标准输出返回 JSON 结果。"
         },
         {
           "name": "Sculta",
@@ -1573,12 +1573,12 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Build 3D geometry from scripts, check meshes and export models to GLB or STEP.",
+          "description": "Generate parametric 3D geometry from code, validate meshes and export GLB or STEP assets without a CAD GUI.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "sculta eval --out part.glb part.sculta",
-          "description_zh": "用脚本构造三维几何体，检查网格并导出 GLB 或 STEP 模型。"
+          "description_zh": "用代码构建参数化三维几何体，校验网格质量后直接导出 GLB 或 STEP 资产。"
         },
         {
           "name": "TabRetake",
@@ -1591,9 +1591,9 @@
             "headless",
             "skill-md"
           ],
-          "description": "Check a walkthrough file with JSON diagnostics and replay browser steps headlessly before rendering a GIF or MP4.",
+          "description": "Validate scripted browser walkthroughs as JSON and replay steps headlessly before rendering polished GIF or MP4 demos.",
           "added": "2026-12-29",
-          "description_zh": "以 JSON 输出演示脚本的校验结果，在无头浏览器中回放操作，确认流程后再渲染 GIF 或 MP4。",
+          "description_zh": "渲染演示 GIF 或 MP4 前先以 JSON 校验脚本步骤并在无头浏览器中回放排错。",
           "example": "tabretake validate --config demo.json --json",
           "checked": "2026-12-30",
           "evidence": "source-checked"
@@ -1688,12 +1688,12 @@
             "non-interactive",
             "dry-run"
           ],
-          "description": "Profile a workload and compare the timing of a candidate change in a separate working copy.",
+          "description": "Verify a performance optimization idea by profiling baseline speed and testing candidate changes in an isolated copy.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "fast-anything doctor",
-          "description_zh": "测量工作负载，在独立副本中比较候选改动前后的耗时。"
+          "description_zh": "测量基线性能并在独立副本中验证候选优化方案，用数据确认改动是否真的变快。"
         },
         {
           "name": "Gitleaks",
@@ -1772,12 +1772,12 @@
             "json",
             "non-interactive"
           ],
-          "description": "Locate duplicated code blocks across files and export findings as JSON or SARIF.",
+          "description": "Find copy-pasted code blocks before refactoring or PR review, exporting duplicate locations as JSON or SARIF.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "jscpd --reporters ai /path/to/source",
-          "description_zh": "定位跨文件重复代码块，将结果导出为 JSON 或 SARIF。"
+          "description_zh": "重构或评审前扫描跨文件重复代码块，导出 JSON 或 SARIF 报告定位可合并逻辑。"
         },
         {
           "name": "Maestro",
@@ -1804,12 +1804,28 @@
             "non-interactive",
             "headless"
           ],
-          "description": "Run prompt and agent regression cases against expected results in CI.",
+          "description": "Catch prompt and agent regressions automatically in CI by scoring outputs against repeatable test cases.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "promptfoo eval",
-          "description_zh": "在 CI 中运行提示词和 Agent 回归用例，对照预期结果检查输出。"
+          "description_zh": "把提示词和 Agent 行为固化为回归测试用例，在 CI 中自动拦截质量退化。"
+        },
+        {
+          "name": "Pyright",
+          "url": "https://github.com/microsoft/pyright",
+          "command": "pyright",
+          "language": "TypeScript",
+          "traits": [
+            "json",
+            "non-interactive"
+          ],
+          "description": "Catch Python type mismatches that linters like Ruff miss, emitting compact --outputjson diagnostics with exact line spans.",
+          "description_zh": "补足 Ruff 之外的 Python 静态类型检查，用 --outputjson 输出精简且定位精确的类型错误诊断。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "pyright --outputjson src/"
         },
         {
           "name": "Ruff",
@@ -1839,12 +1855,12 @@
             "dry-run",
             "non-interactive"
           ],
-          "description": "Match code patterns across languages and export static analysis findings as JSON or SARIF.",
+          "description": "Enforce custom security and code-quality patterns across languages, exporting actionable JSON or SARIF findings.",
           "added": "2026-12-27",
           "evidence": "source-checked",
           "example": "semgrep -e '$X == $X' --lang=py path/to/src",
           "checked": "2026-12-29",
-          "description_zh": "跨语言匹配代码模式，将静态分析结果导出为 JSON 或 SARIF。"
+          "description_zh": "跨多语言强制执行自定义安全与规范规则，导出便于自动修复的 JSON 或 SARIF 报告。"
         },
         {
           "name": "ShellCheck",
@@ -1873,12 +1889,12 @@
             "non-interactive",
             "skill-md"
           ],
-          "description": "Inspect agent skills for signs of prompt injection or data leakage and export SARIF reports.",
+          "description": "Audit third-party SKILL.md packages for prompt injection or data leaks before trusting them in an agent workflow.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "skillspector scan /scan --no-llm",
-          "description_zh": "检查技能包中的提示注入和数据泄露风险，导出 SARIF 报告。"
+          "description_zh": "引入第三方 SKILL.md 技能包前先扫描提示注入与数据外泄风险，导出 SARIF 审计报告。"
         },
         {
           "name": "SQLFluff",
@@ -1896,6 +1912,23 @@
           "evidence": "source-checked",
           "checked": "2027-01-01",
           "example": "sqlfluff lint --dialect postgres --format json query.sql"
+        },
+        {
+          "name": "syft",
+          "url": "https://github.com/anchore/syft",
+          "command": "syft",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Generate CycloneDX or SPDX JSON software bills of materials from repos or containers before compliance reviews or vuln scans.",
+          "description_zh": "从仓库或容器镜像生成 CycloneDX/SPDX JSON 物料清单（SBOM），便于合规审计与联动漏洞扫描。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "syft dir:. -o cyclonedx-json -q"
         },
         {
           "name": "tflint",
@@ -1924,12 +1957,29 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Scan containers, filesystems and infrastructure configuration for vulnerabilities and misconfigurations.",
+          "description": "Catch dependency CVEs, secrets and container misconfigurations in one scan with structured JSON or SARIF output.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "trivy fs --scanners vuln,secret,misconfig myproject/",
           "checked": "2026-12-29",
-          "description_zh": "检查容器、文件系统和基础设施配置中的漏洞与错误配置。"
+          "description_zh": "一次扫描识别依赖漏洞、泄露密钥与容器错误配置，输出结构化 JSON 或 SARIF 报告。"
+        },
+        {
+          "name": "zizmor",
+          "url": "https://github.com/zizmorcore/zizmor",
+          "command": "zizmor",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Audit GitHub Actions workflows for security risks like pull_request_target injection or excessive permissions with JSON findings.",
+          "description_zh": "审计 GitHub Actions 工作流中的注入、越权等安全风险，输出结构化 JSON 诊断。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "zizmor --offline --format json .github/workflows/"
         }
       ],
       "title_zh": "静态验证、基准测试、安全与审计",
@@ -1951,11 +2001,11 @@
             "skill-md",
             "token-lean"
           ],
-          "description": "Define a portable skill with instructions, metadata and optional helper scripts.",
+          "description": "Package reusable agent instructions, metadata and helper scripts once so workflows load progressively across tools.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "定义可移植的技能包，包含指令、元数据和可选辅助脚本。"
+          "description_zh": "按统一规范封装可复用的指令、元数据与辅助脚本，让技能按需渐进加载并跨工具迁移。"
         },
         {
           "name": "AGENTS.md Specification",
@@ -1965,11 +2015,11 @@
             "spec",
             "token-lean"
           ],
-          "description": "Document repository-specific build, test and contribution instructions for coding agents.",
+          "description": "Give coding agents one predictable place in a repo to read build, test and style rules before touching code.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "记录仓库特有的构建、测试与协作规则，供编程助手读取。"
+          "description_zh": "在仓库中提供统一入口存放构建、测试与规范说明，让编程助手动手前先看清规则。"
         },
         {
           "name": "Command Line Interface Guidelines (clig.dev)",
@@ -1980,11 +2030,11 @@
             "non-interactive",
             "json"
           ],
-          "description": "Design predictable CLI output, exit codes and behavior without a terminal.",
+          "description": "Use practical design patterns for predictable exit codes, help text and stdout behavior when building new CLIs.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "设计可预测的命令输出、退出码和无终端环境下的行为。"
+          "description_zh": "开发新 CLI 时参考可预测退出码、帮助文本与无终端行为等实战设计准则。"
         },
         {
           "name": "llms.txt Specification",
@@ -1994,11 +2044,11 @@
             "spec",
             "token-lean"
           ],
-          "description": "Provide a Markdown index of documentation that agents can fetch in one request.",
+          "description": "Publish a compact Markdown index of your docs so agents find the right pages in one fetch instead of crawling HTML.",
           "added": "2026-12-24",
           "evidence": "link-checked",
           "checked": "2026-12-29",
-          "description_zh": "用 Markdown 提供一次请求即可获取的文档索引。"
+          "description_zh": "为站点发布精简 Markdown 文档索引，让 Agent 一次请求直达关键页面而少抓冗余 HTML。"
         }
       ],
       "title_zh": "规范与 Agent-First CLI 设计指南",

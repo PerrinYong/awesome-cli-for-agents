@@ -1,0 +1,162 @@
+# Hands-On Testing & Candidate Admission Plan
+
+Updated: `2027-01-01` · Catalog: **115 entries** · Hands-on evaluated (`data/evaluations.json`): **46 (40.0%)** · Remaining untested: **69**
+
+This document tracks two repeatable pipelines so `awesome-cli-for-agents` stays **signal over volume**:
+1. **Existing-Catalog Evaluation Sweep** (closing the gap from `46` to full coverage across testability lanes A–E);
+2. **New-Tool Discovery, Pre-Admission Trial & Pruning Gate** (testing candidates *before* they enter `data/catalog.json`).
+
+## 1. Testability Lanes for Remaining Untested Entries (69)
+
+Every untested tool stays marked `untested` in [`EVALUATIONS.md`](EVALUATIONS.md) until a real, recorded command is executed. We split them by the environment required so weekly sweeps stay fast and honest.
+
+### Lane A — Local Offline Sandbox (`26` tools · Priority 1)
+
+Runnable via official release binary, `uvx`, or `npx` in an isolated temp directory with **no cloud credentials, no cluster, and no Docker**:
+
+| Tool | Binary | Runtime | Category |
+| :--- | :--- | :--- | :--- |
+| AOCI Code | `aoci` | Go | Codebase Packing |
+| CLI Printing Press | `cli-printing-press` | Go | Output Compression |
+| CocoIndex Code | `ccc` | Python | Codebase Packing |
+| code-review-graph | `code-review-graph` | Python | Codebase Packing |
+| Context Mode | `context-mode` | JavaScript | Output Compression |
+| D2 | `d2` | Go | Headless 3D |
+| fast-anything | `fast-anything` | Rust/TS | Verification |
+| Graphify | `graphify` | Python | Codebase Packing |
+| KITE | `kite` | Python | Output Compression |
+| Leviathan | `leviathan` | Rust | Databases |
+| MCPorter | `mcporter` | TypeScript | Output Compression |
+| OfficeCLI | `officecli` | C# | Databases |
+| OpenWiki | `openwiki` | TypeScript | Codebase Packing |
+| ProjectAtlas | `atlas` | Rust | Codebase Packing |
+| Promptfoo | `promptfoo` | TypeScript | Verification |
+| Ratchet | `ratchet` | Rust | Output Compression |
+| ripwire | `ripwire` | C++ | Codebase Packing |
+| roam-code | `roam` | Python | Codebase Packing |
+| Semgrep | `semgrep` | Python | Verification |
+| SkillSpector | `skillspector` | Python | Verification |
+| Tokei | `tokei` | Rust | Codebase Packing |
+| TokenJuice | `tokenjuice` | TypeScript | Output Compression |
+| Worktrunk | `wt` | Rust | Git |
+| wtp (Worktree Plus) | `wtp` | Go | Git |
+| x-cmd | `x` | POSIX/Awk | Output Compression |
+| xh | `xh` | Rust | Headless Browsers |
+
+*Weekly cadence*: test **5–8 Lane A tools per sweep** on a tiny deterministic fixture; record exit code, latency, `o200k_base` byte/token counts (raw vs projected/text), and any gotchas (stderr noise, breaking flags, cross-platform issues).
+
+### Lane B — Local Container / Headless Browser / Media Runtime (`14` tools · Priority 2)
+
+Requires Docker, Chromium/Playwright, Node native addons, or FFmpeg in a dedicated runner:
+
+| Tool | Binary | Runtime | Category |
+| :--- | :--- | :--- | :--- |
+| agent-browser | `agent-browser` | Rust | Headless Browsers |
+| agent-desktop | `agent-desktop` | Rust | Headless Browsers |
+| browser-control | `browser-control` | Rust | Headless Browsers |
+| BrowserSkill | `bsk` | TypeScript | Headless Browsers |
+| Dagger | `dagger` | Go | CI/CD |
+| Lightpanda | `lightpanda` | Zig | Headless Browsers |
+| mermaid-cli | `mmdc` | JavaScript | Headless 3D |
+| Moli | `moli` | Rust | Headless Browsers |
+| Multiplane | `multiplane` | JavaScript | Headless 3D |
+| Obscura | `obscura` | Rust | Headless Browsers |
+| OrkasVideoStudio | `ovs` | TypeScript | Headless 3D |
+| shot-scraper | `shot-scraper` | Python | Headless Browsers |
+| Supabase CLI | `supabase` | Go | Databases |
+| TabRetake | `tabretake` | JavaScript | Headless 3D |
+
+*Cadence*: run monthly (or via contributor PR with CI/container fixture) verifying cold-start time, memory footprint, exit codes, and JSON/AXTree compactness.
+
+### Lane C — External Auth, Cloud Account, Cluster, or Live API (`19` tools)
+
+Requires live cloud credentials, a Kubernetes cluster, a running Loki/Jenkins server, or paid search/crawl quotas. **Never fabricate mock results as real trials.**
+
+| Tool | Binary | Runtime | Category |
+| :--- | :--- | :--- | :--- |
+| Agent-Reach | `agent-reach` | Python | Headless Browsers |
+| Atlas | `atlas` | Go | Databases |
+| Cloudflare Wrangler | `wrangler` | TypeScript | CI/CD |
+| Firecrawl CLI | `firecrawl` | TypeScript | Headless Browsers |
+| flyctl | `fly` | Go | CI/CD |
+| GitLab CLI | `glab` | Go | Git |
+| Google Workspace CLI | `gws` | Rust | Databases |
+| Helm | `helm` | Go | CI/CD |
+| JOps for Jenkins | `jops` | Go | CI/CD |
+| Keenable CLI | `keenable` | Rust | Headless Browsers |
+| LogCLI (Loki) | `logcli` | Go | CI/CD |
+| Neon CLI | `neonctl` | TypeScript | Databases |
+| OpenCLI | `opencli` | JavaScript | Headless Browsers |
+| OpenSERP | `openserp` | Go | Headless Browsers |
+| Railway CLI | `railway` | Rust | CI/CD |
+| Revyl CLI | `revyl` | Go | CI/CD |
+| Stern | `stern` | Go | CI/CD |
+| Vercel CLI | `vercel` | TypeScript | CI/CD |
+| Zipline CLI | `zipline` | Rust | CI/CD |
+
+*Verification path*: test read-only commands (`--dry-run`, `status`, `list`, `--help`) using maintainer/contributor opt-in sandboxes or local emulators (e.g., `kind` for `Helm`/`Stern`), noting exactly what was and was not executed.
+
+### Lane D — Platform-Specific or Specialized Engine (`6` tools)
+
+Requires macOS (`XcodeGen`), Blender (`Baku`), mobile simulator/emulator (`Maestro`), or an OTLP collector (`otel-cli`):
+
+| Tool | Binary | Runtime | Category |
+| :--- | :--- | :--- | :--- |
+| Baku | `ba` | Rust | Headless 3D |
+| Bonedry | `bonedry` | Rust | Headless 3D |
+| Maestro | `maestro` | Kotlin | Verification |
+| otel-cli | `otel-cli` | Go | CI/CD |
+| Sculta | `sculta` | Rust | Headless 3D |
+| XcodeGen | `xcodegen` | Swift | CI/CD |
+
+### Lane E — Specifications & Design Guides (`4` entries)
+
+Document specs rather than executable CLIs. Audited via link health, license clarity, and upstream revision freshness instead of runtime score `C`:
+
+| Tool | Binary | Runtime | Category |
+| :--- | :--- | :--- | :--- |
+| Agent Skills Specification (SKILL.md) | `-` | Spec | Specifications & Agent-First CLI Design Guides |
+| AGENTS.md Specification | `-` | Spec | Specifications & Agent-First CLI Design Guides |
+| Command Line Interface Guidelines (clig.dev) | `-` | Spec | Specifications & Agent-First CLI Design Guides |
+| llms.txt Specification | `-` | Spec | Specifications & Agent-First CLI Design Guides |
+
+---
+
+## 2. New-Tool Discovery & Pre-Admission Pipeline
+
+Every candidate goes through **6 sequential gates *before* admission** (no README-only additions for new discoveries):
+
+1. **Discover** from open `[Wanted CLIs]` issues (`#1`, `#2`, `#3`, `#6`), GitHub trending / release notes, Hacker News, Mastodon/Bluesky/X builder threads, and community PRs.
+2. **Scope Check**: must be invoked *by* coding agents for inner-loop engineering tasks (reject coding-agent runtimes themselves, anti-bot/CAPTCHA bypasses, interactive-only TUIs, and thin paid-credit SaaS/chatbot admin wrappers).
+3. **Deduplication Check**: confirm it fills a *distinct* user scenario rather than duplicating a stronger, better-maintained entry already listed.
+4. **Metadata & Code Audit**: verify live GitHub API health (not archived, active push within 12 months, clear OSI or documented license, CI/test suite depth, release artifacts).
+5. **Hands-On Pre-Admission Trial**: execute the real binary/package in an isolated temp dir on a realistic input; capture exit code, latency, `o200k_base` token count, and real caveats. Require **`A + B >= 55`** and **`C >= 25`** (or documented exception for rare platform-only essentials like `XcodeGen` / `otel-cli`).
+6. **Scenario-First Write-Up & Admission**: write both `description` and `description_zh` from the **user scenario perspective** (*"when you need X, do Y"*), record the trial in `data/evaluations.json`, run `scripts/score_catalog.py`, `scripts/build.py --sort && --check`, and `uvx agnix .` (`0 errors, 0 warnings`).
+
+### Recent Candidate Gate Decisions (`2027-01-01`)
+
+| Candidate | Decision | Real Evidence & Rationale |
+| :--- | :--- | :--- |
+| **Pyright** (`microsoft/pyright`) | **Admitted** | `★15.8k`, MIT, pushed `2026-12-31`. Trial `1.1.414` (`C=28`): caught real `int + str` error with compact `806 B / 209 tok` `--outputjson`. Distinct from Ruff (lint vs type check). |
+| **syft** (`anchore/syft`) | **Admitted** | `★10.2k`, Apache-2.0, pushed `2026-12-31`. Trial `v1.58.0` (`C=28`): clean CycloneDX JSON SBOM (`474 B / 170 tok`, `0 B` stderr). Distinct from Trivy (SBOM vs vuln scan). |
+| **zizmor** (`zizmorcore/zizmor`) | **Admitted** | `★7.4k`, MIT, pushed `2026-12-29`. Trial `v1.34.0` (`C=27`): exit `14` catching 4 real Actions security risks. Distinct from actionlint (security vs syntax). |
+| **dasel** (`TomWright/dasel`) | **Deferred (overlap)** | `★8.2k`, MIT, `v3.12.1` works (`110 ms`), but overlaps heavily with `jq` (`98/100`) and `yq` (`97/100`). Keeping catalog lean. |
+| **checkov** (`bridgecrewio/checkov`) | **Deferred (overlap)** | Heavy Python install overlapping `Trivy` (`93/100`) + `tflint` (`86/100`) + `hadolint` (`89/100`). |
+| **popeye** (`derailed/popeye`) | **Deferred (stale)** | Last pushed `2025-12-08` (>12 months inactive); `kubeconform` + `Stern` + `Helm` cover current K8s needs. |
+| **xcbeautify** (`cpisciotta/xcbeautify`) | **Deferred (macOS-only)** | `★1.6k`, MIT; useful for raw `xcodebuild` log formatting, queued for next macOS contributor test (`#2`). |
+
+### Priority Exploration Backlog (Next Discovery Cycle)
+
+- **Issue `#1` (Kubernetes drift & diagnostics)**: `kubescape`, `kustomize` (`kubectl kustomize` diff workflows)
+- **Issue `#2` (Xcode & Android build diagnostics)**: `xcbeautify` (macOS), `adb logcat` structured wrappers, Gradle `--scan`/JSON error parsers
+- **Issue `#3` (Local DB branching & safe SQL previews)**: `pgslice`, `sqldef`, `dblab` (Database Lab Engine)
+- **Issue `#6` (OpenTelemetry & structured trace queries)**: `jaeger` CLI query tools, `promtool` (`prometheus/prometheus` — offline rule/query checks!)
+- **Developer workflow staples**: `cargo-nextest` (`nextest-rs/nextest`), `bats-core` (`bats-core/bats-core`), `grpcurl` (`fullstorydev/grpcurl`)
+
+---
+
+## 3. How Contributors Can Submit a Trial Result
+
+1. Run the tool on a small, reproducible, credential-free fixture (never include secrets or internal data).
+2. Measure stdout size in bytes and `o200k_base` tokens (compare raw JSON vs plain/projected output when applicable).
+3. Open a PR adding your entry to [`data/evaluations.json`](data/evaluations.json) using the existing schema (`date`, `version`, `command`, `exit_code`, `score_c`, `summary`) and score strictly against [`RUBRIC.md`](RUBRIC.md).

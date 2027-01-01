@@ -8,6 +8,14 @@
   <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Perrin Yong &amp; Contributors</name></author>
   <entry>
+    <title>zizmor</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-zizmor" rel="alternate" type="text/html"/>
+    <link href="https://github.com/zizmorcore/zizmor" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-zizmor</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Rust · json, non-interactive, single-binary] Audit GitHub Actions workflows for security risks like pull_request_target injection or excessive permissions with JSON findings. Upstream: https://github.com/zizmorcore/zizmor</summary>
+  </entry>
+  <entry>
     <title>XcodeGen</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-xcodegen" rel="alternate" type="text/html"/>
     <link href="https://github.com/yonaskolb/XcodeGen" rel="related"/>
@@ -32,6 +40,14 @@
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Go · json, non-interactive, single-binary] Catch invalid Terraform instance types, unused variables and deprecated syntax early with structured JSON diagnostics. Upstream: https://github.com/terraform-linters/tflint</summary>
   </entry>
   <entry>
+    <title>syft</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-syft" rel="alternate" type="text/html"/>
+    <link href="https://github.com/anchore/syft" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-syft</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Go · json, non-interactive, single-binary] Generate CycloneDX or SPDX JSON software bills of materials from repos or containers before compliance reviews or vuln scans. Upstream: https://github.com/anchore/syft</summary>
+  </entry>
+  <entry>
     <title>SQLFluff</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-sqlfluff" rel="alternate" type="text/html"/>
     <link href="https://github.com/sqlfluff/sqlfluff" rel="related"/>
@@ -46,6 +62,14 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-sd</id>
     <updated>2027-01-01T00:00:00Z</updated>
     <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · Rust · non-interactive, dry-run, single-binary] Replace text across files with standard regex instead of tricky sed escaping, and preview diffs safely with --preview. Upstream: https://github.com/chmln/sd</summary>
+  </entry>
+  <entry>
+    <title>Pyright</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-pyright" rel="alternate" type="text/html"/>
+    <link href="https://github.com/microsoft/pyright" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-pyright</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · TypeScript · json, non-interactive] Catch Python type mismatches that linters like Ruff miss, emitting compact --outputjson diagnostics with exact line spans. Upstream: https://github.com/microsoft/pyright</summary>
   </entry>
   <entry>
     <title>Pandoc</title>
@@ -149,7 +173,7 @@
     <link href="https://github.com/gnawbit/tabretake" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-tabretake</id>
     <updated>2026-12-29T00:00:00Z</updated>
-    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · JavaScript · json, non-interactive, headless, skill-md] Check a walkthrough file with JSON diagnostics and replay browser steps headlessly before rendering a GIF or MP4. Upstream: https://github.com/gnawbit/tabretake</summary>
+    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · JavaScript · json, non-interactive, headless, skill-md] Validate scripted browser walkthroughs as JSON and replay steps headlessly before rendering polished GIF or MP4 demos. Upstream: https://github.com/gnawbit/tabretake</summary>
   </entry>
   <entry>
     <title>OrkasVideoStudio</title>
@@ -157,7 +181,7 @@
     <link href="https://github.com/Orkas-AI/Orkas-VideoStudio" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-orkasvideostudio</id>
     <updated>2026-12-28T00:00:00Z</updated>
-    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · TypeScript · json, non-interactive, headless] Trim and join footage, add captions and render MP4 video with JSON results on stdout. Upstream: https://github.com/Orkas-AI/Orkas-VideoStudio</summary>
+    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · TypeScript · json, non-interactive, headless] Automate clipping, stitching, captioning and MP4 export from scripts with structured JSON results on stdout. Upstream: https://github.com/Orkas-AI/Orkas-VideoStudio</summary>
   </entry>
   <entry>
     <title>Zipline CLI</title>
@@ -165,7 +189,7 @@
     <link href="https://zipline.fast/docs/for-agents" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-zipline-cli</id>
     <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[CI/CD, Cloud &amp; DevOps Operations · Rust · json, non-interactive, single-binary] Find failed GitHub Actions jobs on Zipline runners, filter logs and wait for rerun results. Upstream: https://zipline.fast/docs/for-agents</summary>
+    <summary>[CI/CD, Cloud &amp; DevOps Operations · Rust · json, non-interactive, single-binary] When GitHub Actions jobs fail on Zipline runners, locate failing steps, filter logs and wait for reruns from the CLI. Upstream: https://zipline.fast/docs/for-agents</summary>
   </entry>
   <entry>
     <title>Tokei</title>
@@ -181,7 +205,7 @@
     <link href="https://github.com/simonw/shot-scraper" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-shot-scraper</id>
     <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Headless Browsers, Web Extraction &amp; Desktop Control · Python · json, headless, non-interactive] Capture screenshots or evaluate JavaScript against a page with Playwright. Upstream: https://github.com/simonw/shot-scraper</summary>
+    <summary>[Headless Browsers, Web Extraction &amp; Desktop Control · Python · json, headless, non-interactive] Verify visual layout changes or evaluate DOM JavaScript on a target URL headlessly with Playwright in one command. Upstream: https://github.com/simonw/shot-scraper</summary>
   </entry>
   <entry>
     <title>Semgrep</title>
@@ -189,7 +213,7 @@
     <link href="https://github.com/semgrep/semgrep" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-semgrep</id>
     <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Python · json, dry-run, non-interactive] Match code patterns across languages and export static analysis findings as JSON or SARIF. Upstream: https://github.com/semgrep/semgrep</summary>
+    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Python · json, dry-run, non-interactive] Enforce custom security and code-quality patterns across languages, exporting actionable JSON or SARIF findings. Upstream: https://github.com/semgrep/semgrep</summary>
   </entry>
   <entry>
     <title>Leviathan</title>
@@ -197,7 +221,7 @@
     <link href="https://github.com/elstongun/leviathan" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-leviathan</id>
     <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Rust · token-lean, non-interactive, single-binary] Index JSONL, CSV or SQLite exports and return ranked text matches with source references. Upstream: https://github.com/elstongun/leviathan</summary>
+    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Rust · token-lean, non-interactive, single-binary] Search large JSONL, CSV or SQLite exports locally and return only ranked matching snippets with source citations. Upstream: https://github.com/elstongun/leviathan</summary>
   </entry>
   <entry>
     <title>KITE</title>
@@ -205,7 +229,7 @@
     <link href="https://github.com/memoket/memoket-kite" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-kite</id>
     <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Output Compression, MCP Bridges &amp; Skill Tooling · Python · json, non-interactive, token-lean] Store project decisions locally and inspect which memories an agent retrieved with JSON receipts. Upstream: https://github.com/memoket/memoket-kite</summary>
+    <summary>[Output Compression, MCP Bridges &amp; Skill Tooling · Python · json, non-interactive, token-lean] When debugging why an agent recalled stale facts, store project decisions locally and inspect retrieval receipts as JSON. Upstream: https://github.com/memoket/memoket-kite</summary>
   </entry>
   <entry>
     <title>hyperfine</title>
@@ -221,7 +245,7 @@
     <link href="https://github.com/firecrawl/cli" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-firecrawl-cli</id>
     <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Headless Browsers, Web Extraction &amp; Desktop Control · TypeScript · json, non-interactive, token-lean, skill-md] Fetch pages as Markdown or select specific search result fields for JSON Lines output. Upstream: https://github.com/firecrawl/cli</summary>
+    <summary>[Headless Browsers, Web Extraction &amp; Desktop Control · TypeScript · json, non-interactive, token-lean, skill-md] Read dynamic web pages as clean Markdown or select specific search result fields into compact JSON Lines. Upstream: https://github.com/firecrawl/cli</summary>
   </entry>
   <entry>
     <title>Baku</title>
@@ -229,7 +253,7 @@
     <link href="https://github.com/anomalyco/baku" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-baku</id>
     <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · Rust · headless, dry-run, skill-md] Run scene scripts in a persistent headless Blender process and restore snapshots between edits. Upstream: https://github.com/anomalyco/baku</summary>
+    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · Rust · headless, dry-run, skill-md] Iterate on 3D scenes safely in a persistent headless Blender worker, rolling back snapshots when an edit misses. Upstream: https://github.com/anomalyco/baku</summary>
   </entry>
   <entry>
     <title>yq</title>
@@ -245,7 +269,7 @@
     <link href="https://github.com/ducaale/xh" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-xh</id>
     <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Headless Browsers, Web Extraction &amp; Desktop Control · Rust · json, non-interactive, single-binary] Send HTTP requests with JSON bodies and use --check-status to signal HTTP errors to scripts. Upstream: https://github.com/ducaale/xh</summary>
+    <summary>[Headless Browsers, Web Extraction &amp; Desktop Control · Rust · json, non-interactive, single-binary] Test REST APIs cleanly with JSON bodies and pass --check-status so HTTP 4xx/5xx failures break scripts loudly. Upstream: https://github.com/ducaale/xh</summary>
   </entry>
   <entry>
     <title>x-cmd</title>
@@ -253,7 +277,7 @@
     <link href="https://github.com/x-cmd/x-cmd" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-x-cmd</id>
     <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Output Compression, MCP Bridges &amp; Skill Tooling · POSIX/Awk · json, non-interactive, token-lean] Use shell modules to run portable developer tools and filter JSON or YAML in pipelines. Upstream: https://github.com/x-cmd/x-cmd</summary>
+    <summary>[Output Compression, MCP Bridges &amp; Skill Tooling · POSIX/Awk · json, non-interactive, token-lean] Bootstrap portable developer tools and slice JSON or YAML in CI pipelines using self-contained shell modules. Upstream: https://github.com/x-cmd/x-cmd</summary>
   </entry>
   <entry>
     <title>wtp (Worktree Plus)</title>
@@ -261,7 +285,7 @@
     <link href="https://github.com/satococoa/wtp" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-wtp-worktree-plus</id>
     <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Git, Worktrees &amp; Code Forge Workflows · Go · non-interactive, single-binary] Create Git worktrees with branch tracking and copy selected environment files during setup. Upstream: https://github.com/satococoa/wtp</summary>
+    <summary>[Git, Worktrees &amp; Code Forge Workflows · Go · non-interactive, single-binary] Spin up isolated Git worktrees with branch tracking and auto-copied .env files so parallel tasks start ready to run. Upstream: https://github.com/satococoa/wtp</summary>
   </entry>
   <entry>
     <title>Worktrunk</title>
@@ -269,7 +293,7 @@
     <link href="https://github.com/max-sixty/worktrunk" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-worktrunk</id>
     <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Git, Worktrees &amp; Code Forge Workflows · Rust · json, non-interactive, single-binary] Create, switch and list Git worktrees for tasks that need separate working directories. Upstream: https://github.com/max-sixty/worktrunk</summary>
+    <summary>[Git, Worktrees &amp; Code Forge Workflows · Rust · json, non-interactive, single-binary] Run multiple coding agents in parallel on the same repo by giving each task its own isolated Git worktree directory. Upstream: https://github.com/max-sixty/worktrunk</summary>
   </entry>
   <entry>
     <title>Vercel CLI</title>
@@ -277,7 +301,7 @@
     <link href="https://github.com/vercel/vercel" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-vercel-cli</id>
     <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[CI/CD, Cloud &amp; DevOps Operations · TypeScript · json, non-interactive, headless] Build and deploy preview environments and capture their URLs for end-to-end tests. Upstream: https://github.com/vercel/vercel</summary>
+    <summary>[CI/CD, Cloud &amp; DevOps Operations · TypeScript · json, non-interactive, headless] Spin up preview deployments for a branch and capture the preview URL so automated E2E checks test real builds. Upstream: https://github.com/vercel/vercel</summary>
   </entry>
   <entry>
     <title>Typst</title>
@@ -293,7 +317,7 @@
     <link href="https://github.com/aquasecurity/trivy" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-trivy</id>
     <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Go · json, non-interactive, single-binary] Scan containers, filesystems and infrastructure configuration for vulnerabilities and misconfigurations. Upstream: https://github.com/aquasecurity/trivy</summary>
+    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Go · json, non-interactive, single-binary] Catch dependency CVEs, secrets and container misconfigurations in one scan with structured JSON or SARIF output. Upstream: https://github.com/aquasecurity/trivy</summary>
   </entry>
   <entry>
     <title>Trafilatura</title>
@@ -302,29 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-trafilatura</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Headless Browsers, Web Extraction &amp; Desktop Control · Python · json, token-lean, non-interactive] Strip navigation bars, ads and boilerplate from raw HTML so agents read clean article text and metadata as JSON or Markdown. Upstream: https://github.com/adbar/trafilatura</summary>
-  </entry>
-  <entry>
-    <title>TokenJuice</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-tokenjuice" rel="alternate" type="text/html"/>
-    <link href="https://github.com/vincentkoc/tokenjuice" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-tokenjuice</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Output Compression, MCP Bridges &amp; Skill Tooling · TypeScript · token-lean, non-interactive] Wrap a command to compact repeated log lines and stack traces in its output. Upstream: https://github.com/vincentkoc/tokenjuice</summary>
-  </entry>
-  <entry>
-    <title>Supabase CLI</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-supabase-cli" rel="alternate" type="text/html"/>
-    <link href="https://github.com/supabase/cli" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-supabase-cli</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Go · json, non-interactive, dry-run, single-binary] Run a local Postgres stack, compare database schemas and generate TypeScript types. Upstream: https://github.com/supabase/cli</summary>
-  </entry>
-  <entry>
-    <title>Stern</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-stern" rel="alternate" type="text/html"/>
-    <link href="https://github.com/stern/stern" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-stern</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, non-interactive, token-lean, single-binary] Tail Kubernetes logs across pods and containers using labels, regular expressions or time windows. Upstream: https://github.com/stern/stern</summary>
   </entry>
 </feed>
