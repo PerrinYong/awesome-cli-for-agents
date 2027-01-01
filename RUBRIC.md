@@ -1,6 +1,6 @@
 # Tool Evaluation & Quality Rubric
 
-> **Evaluation Engineering Docs (`evaluation/`):** This file is the quick-reference summary of our 100-point rubric. For the full natural-language scoring calibration rules, 3-probe sandbox trial protocol, empirical 8-class CLI pitfall taxonomy, and reusable evaluation/analytics scripts (`audit_github_metadata.py`, `trial_runner.py`, `score_catalog.py`, `catalog_stats.py`), see **[`evaluation/README.md`](evaluation/README.md)**.
+> **Evaluation Engineering Docs (`evaluation/`, Rubric v1.3):** This file is the quick-reference summary of our 100-point rubric. For the full natural-language scoring calibration rules, 3-probe sandbox trial protocol, empirical 8-class CLI pitfall taxonomy, machine-readable unified scorecard ([`data/scorecard.json`](data/scorecard.json)), and reusable evaluation/recommendation scripts (`audit_github_metadata.py`, `trial_runner.py`, `score_catalog.py`, `catalog_stats.py`, `recommend_cli.py`), see **[`evaluation/README.md`](evaluation/README.md)**.
 
 `awesome-cli-for-agents` optimizes for **signal over volume**. A shorter catalog of reliable, well-engineered tools is more useful to developers and coding agents than a bloated directory of unmaintained wrappers.
 

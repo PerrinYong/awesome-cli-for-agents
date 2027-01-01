@@ -118,6 +118,17 @@ def hyperfine_variants() -> tuple[bytes, bytes, bytes, bytes]:
     return basic_text, raw_json, minified_json, projected_json
 
 
+def typos_variants() -> tuple[bytes, bytes, bytes, bytes]:
+    """Return (full_text, ndjson, unified_diff, brief_lines) from checked-in typos fixture."""
+    fixture = ROOT / "benchmarks" / "fixtures" / "typos-diagnostics"
+    return (
+        (fixture / "full.txt").read_bytes(),
+        (fixture / "json.txt").read_bytes(),
+        (fixture / "diff.txt").read_bytes(),
+        (fixture / "brief.txt").read_bytes(),
+    )
+
+
 def build_synthetic_cases() -> list[dict]:
     """Illustrative synthetic payload comparisons (NOT live session measurements)."""
     # Case 1: 20-item GitHub PR listing (synthetic table vs `gh pr list --json number,title,state`)
@@ -223,6 +234,9 @@ def main() -> None:
     hf_full, hf_json, hf_min_j, hf_proj = hyperfine_variants()
     hf_b, hf_j_b, hf_mj_b, hf_p_b = len(hf_full), len(hf_json), len(hf_min_j), len(hf_proj)
 
+    ty_full, ty_ndjson, ty_diff, ty_brief = typos_variants()
+    ty_b, ty_j_b, ty_d_b, ty_br_b = len(ty_full), len(ty_ndjson), len(ty_diff), len(ty_brief)
+
     lines = [
         "# Stdout Compaction & Payload Projection Reference",
         "",
@@ -263,6 +277,17 @@ def main() -> None:
         f"| Raw JSON (`--export-json`, `schema_version: 2`, `json.txt`) | `{hf_j_b:,} B` | **+{(hf_j_b / hf_b - 1) * 100:.1f}%** | ~{approx_tokens(hf_j_b):,} | `3,102` (**+2,115.7%**) |",
         f"| Minified full-field JSON | `{hf_mj_b:,} B` | **+{(hf_mj_b / hf_b - 1) * 100:.1f}%** | ~{approx_tokens(hf_mj_b):,} | `1,895` (**+1,253.6%**) |",
         f"| Summary projected JSON (`command, runs, mean_ms, stddev_ms, min_ms, max_ms`) | `{hf_p_b:,} B` | **-{(1 - hf_p_b / hf_b) * 100:.1f}%** (**-{(1 - hf_p_b / hf_j_b) * 100:.1f}%** vs. raw JSON) | ~{approx_tokens(hf_p_b):,} | `102` (**-27.1%**, **-96.7%** vs. raw JSON) |",
+        "",
+        "### typos `1.54.0` — 9 diagnostics (`benchmarks/fixtures/typos-diagnostics/`)",
+        "",
+        "**Positive design exemplar:** Unlike nested AST JSON dumps, `typos --format json` emits flat one-object-per-line NDJSON (`type, path, line_num, byte_offset, typo, corrections`) that is **-20.8% smaller in `o200k_base` tokens** than default human text out of the box:",
+        "",
+        "| Output Representation | Bytes | vs. Default Text (`full.txt`) | Est. Tokens (`~3.8 B/tok`) | Verified `o200k_base` (`tiktoken 0.12.0`) |",
+        "| :--- | ---: | ---: | ---: | ---: |",
+        f"| Default human diagnostics (`full.txt`) | `{ty_b:,} B` | `baseline` | ~{approx_tokens(ty_b):,} | `385` (baseline) |",
+        f"| Flat NDJSON (`--format json`, `json.txt`) | `{ty_j_b:,} B` | **-{(1 - ty_j_b / ty_b) * 100:.1f}%** | ~{approx_tokens(ty_j_b):,} | `305` (**-20.8%**) |",
+        f"| Brief colon lines (`--format brief`, `brief.txt`) | `{ty_br_b:,} B` | **-{(1 - ty_br_b / ty_b) * 100:.1f}%** | ~{approx_tokens(ty_br_b):,} | `170` (**-55.8%**) |",
+        f"| Unified patch preview (`--diff`, `diff.txt`) | `{ty_d_b:,} B` | **-{(1 - ty_d_b / ty_b) * 100:.1f}%** | ~{approx_tokens(ty_d_b):,} | `164` (**-57.4%**) |",
         "",
         "### pytest `8.3.4` — 13 tests: 11 pass, 2 fail (`benchmarks/fixtures/pytest-suite/`)",
         "",
@@ -318,7 +343,7 @@ def main() -> None:
         ]
     )
     RESULTS_PATH.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    print(f"Wrote {RESULTS_PATH} (5 captured fixtures + {len(build_synthetic_cases())} synthetic examples).")
+    print(f"Wrote {RESULTS_PATH} (6 captured fixtures + {len(build_synthetic_cases())} synthetic examples).")
 
 
 if __name__ == "__main__":

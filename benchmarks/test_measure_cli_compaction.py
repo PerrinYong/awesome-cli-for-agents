@@ -7,6 +7,7 @@ from measure_cli_compaction import (
     pytest_suite_variants,
     ruff_diagnostics_fixture,
     shellcheck_variants,
+    typos_variants,
 )
 
 
@@ -89,6 +90,23 @@ class HyperfineTimingsTest(unittest.TestCase):
         self.assertGreater(len(raw_json), len(minified_json))
         self.assertGreater(len(minified_json), len(basic_text))
         self.assertLess(len(projected_json), len(basic_text))
+
+
+class TyposDiagnosticsTest(unittest.TestCase):
+    def test_flat_ndjson_is_smaller_than_default_human_output_and_preserves_all_9_typos(self):
+        full_text, ndjson, unified_diff, brief_lines = typos_variants()
+        rows = [json.loads(line) for line in ndjson.decode("utf-8").splitlines() if line]
+        brief_rows = [line for line in brief_lines.decode("utf-8").splitlines() if line]
+        self.assertEqual(len(rows), 9)
+        self.assertEqual(len(brief_rows), 9)
+        for row in rows:
+            self.assertEqual(row["path"], "billing.py")
+            self.assertGreater(row["line_num"], 0)
+            self.assertTrue(row["typo"])
+            self.assertTrue(row["corrections"])
+        self.assertLess(len(ndjson), len(full_text))
+        self.assertLess(len(unified_diff), len(ndjson))
+        self.assertLess(len(brief_lines), len(unified_diff))
 
 
 if __name__ == "__main__":

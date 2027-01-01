@@ -56,6 +56,14 @@
     <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, non-interactive, token-lean] Pinpoint failing distributed traces in Grafana Tempo with TraceQL, bounding the time window and result limit to return compact JSON trace IDs and root services. Upstream: https://github.com/grafana/tempo</summary>
   </entry>
   <entry>
+    <title>taplo</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-taplo" rel="alternate" type="text/html"/>
+    <link href="https://github.com/tamasfe/taplo" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-taplo</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Rust · json, non-interactive, dry-run, single-binary] Validate Cargo.toml, pyproject.toml and agent TOML configs against schemas, preview formatting diffs, or extract nested keys directly as JSON. Upstream: https://github.com/tamasfe/taplo</summary>
+  </entry>
+  <entry>
     <title>syft</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-syft" rel="alternate" type="text/html"/>
     <link href="https://github.com/anchore/syft" rel="related"/>
@@ -152,6 +160,14 @@
     <summary>[CI/CD, Cloud &amp; DevOps Operations · C++ · json, non-interactive, token-lean, headless] When huge local log files would flood context, group repeated errors with SQL in headless -n mode and export top error counts as compact JSON. Upstream: https://github.com/tstack/lnav</summary>
   </entry>
   <entry>
+    <title>kustomize</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-kustomize" rel="alternate" type="text/html"/>
+    <link href="https://github.com/kubernetes-sigs/kustomize" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-kustomize</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · non-interactive, dry-run, single-binary] Render environment-specific Kubernetes overlays offline into final YAML manifests so agents validate diffs with dyff or kubeconform before deploying. Upstream: https://github.com/kubernetes-sigs/kustomize</summary>
+  </entry>
+  <entry>
     <title>kubeconform</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-kubeconform" rel="alternate" type="text/html"/>
     <link href="https://github.com/yannh/kubeconform" rel="related"/>
@@ -205,7 +221,7 @@
     <link href="https://github.com/dolthub/dolt" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-dolt</id>
     <updated>2027-01-01T00:00:00Z</updated>
-    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Go · json, non-interactive, token-lean] Test risky schema changes on local Git-style branches in a standalone MySQL-compatible database without touching shared servers, querying branch state as JSON. Upstream: https://github.com/dolthub/dolt</summary>
+    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Go · json, non-interactive, token-lean, single-binary] Test risky schema changes on local Git-style branches in a standalone MySQL-compatible database without touching shared servers, querying branch state as JSON. Upstream: https://github.com/dolthub/dolt</summary>
   </entry>
   <entry>
     <title>cargo-nextest</title>
@@ -285,7 +301,7 @@
     <link href="https://github.com/XAMPPRocky/tokei" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-tokei</id>
     <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · Rust · json, token-lean, single-binary] Size up an unfamiliar repository before editing by counting code, comment and blank lines per language as JSON. Upstream: https://github.com/XAMPPRocky/tokei</summary>
+    <summary>[Codebase Packing, Knowledge Graphs &amp; Structural Search · Rust · json, token-lean, single-binary] Size up an unfamiliar repository before editing by counting code, comment and blank lines per language as a compact summary table or JSON. Upstream: https://github.com/XAMPPRocky/tokei</summary>
   </entry>
   <entry>
     <title>shot-scraper</title>
@@ -310,21 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-leviathan</id>
     <updated>2026-12-27T00:00:00Z</updated>
     <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Rust · token-lean, non-interactive, single-binary] Search large JSONL, CSV or SQLite exports locally and return only ranked matching snippets with source citations. Upstream: https://github.com/elstongun/leviathan</summary>
-  </entry>
-  <entry>
-    <title>KITE</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-kite" rel="alternate" type="text/html"/>
-    <link href="https://github.com/memoket/memoket-kite" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-kite</id>
-    <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Output Compression, MCP Bridges &amp; Skill Tooling · Python · json, non-interactive, token-lean] When debugging why an agent recalled stale facts, store project decisions locally and inspect retrieval receipts as JSONL (PyPI: memoket-kite). Upstream: https://github.com/memoket/memoket-kite</summary>
-  </entry>
-  <entry>
-    <title>hyperfine</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-hyperfine" rel="alternate" type="text/html"/>
-    <link href="https://github.com/sharkdp/hyperfine" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-hyperfine</id>
-    <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Rust · json, non-interactive, single-binary] Prove whether a refactor actually got faster across warmed-up runs, and export structured timing stats to JSON. Upstream: https://github.com/sharkdp/hyperfine</summary>
   </entry>
 </feed>

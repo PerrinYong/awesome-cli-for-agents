@@ -1,0 +1,15 @@
+--- billing.py	original
++++ billing.py	fixed
+@@ -1,6 +1,6 @@
+-def calculate_reciept_total(items: list[int]) -> int:
+-    # Return teh sum of items for the customer's accomodation
+-    seperate_discount = 0
+-    occurence_count = len(items)
+-    # Ensure enviroment configuration is initialized before recieve step
+-    return sum(items) - seperate_discount + occurence_count
++def calculate_receipt_total(items: list[int]) -> int:
++    # Return the sum of items for the customer's accommodation
++    separate_discount = 0
++    occurrence_count = len(items)
++    # Ensure environment configuration is initialized before receive step
++    return sum(items) - separate_discount + occurrence_count

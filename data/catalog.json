@@ -489,12 +489,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Size up an unfamiliar repository before editing by counting code, comment and blank lines per language as JSON.",
+          "description": "Size up an unfamiliar repository before editing by counting code, comment and blank lines per language as a compact summary table or JSON.",
           "added": "2026-12-27",
           "evidence": "source-checked",
-          "example": "tokei ./foo --output json",
-          "checked": "2026-12-29",
-          "description_zh": "动手修改陌生仓库前，按语言统计代码、注释和空行并导出 JSON，快速判断项目体量。"
+          "example": "tokei src/",
+          "checked": "2027-01-01",
+          "description_zh": "动手修改陌生仓库前，按语言高速统计代码、注释和空行（默认汇总表极省 Token，亦支持 --output json）。"
         }
       ],
       "title_zh": "代码库打包、知识图谱与结构化检索",
@@ -1067,6 +1067,23 @@
           "example": "kubeconform -output json -summary deploy.yaml"
         },
         {
+          "name": "kustomize",
+          "url": "https://github.com/kubernetes-sigs/kustomize",
+          "command": "kustomize",
+          "language": "Go",
+          "traits": [
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Render environment-specific Kubernetes overlays offline into final YAML manifests so agents validate diffs with dyff or kubeconform before deploying.",
+          "description_zh": "无需连接集群即可离线渲染各环境 Kubernetes Overlay 清单，便于衔接 dyff 或 kubeconform 预检。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "kustomize build overlays/prod"
+        },
+        {
           "name": "lnav",
           "url": "https://github.com/tstack/lnav",
           "command": "lnav",
@@ -1296,8 +1313,8 @@
       "summary_zh": "提供构建队列关联、百 MB 日志有界切片、本地容器化流水线复现与 JSON 部署状态输出。",
       "task": "Diagnose CI and deployments",
       "task_zh": "排查 CI 与部署故障",
-      "guide": "**Choose by task:** reproduce pipelines locally (`act`, `Dagger`, `just`, `uv`), preflight K8s/IaC/alert configs offline (`kubeconform`, `OpenTofu`, `promtool`), slice logs and failing traces (`lnav`, `LogCLI`, `Stern`, `Tempo CLI`, `otel-cli`), or diagnose builds and cloud deploys (`JOps`, `Zipline CLI`, `Helm`, `flyctl`, `Vercel CLI`, `Railway CLI`).",
-      "guide_zh": "**按场景选型：** 本地复现流水线与隔离执行（`act`、`Dagger`、`just`、`uv`）、离线预检 K8s/IaC/告警规则（`kubeconform`、`OpenTofu`、`promtool`）、日志聚合与失败链路检索（`lnav`、`LogCLI`、`Stern`、`Tempo CLI`、`otel-cli`）、构建与云部署排障（`JOps`、`Zipline CLI`、`Helm`、`flyctl`、`Vercel CLI`、`Railway CLI`）。"
+      "guide": "**Choose by task:** reproduce pipelines locally (`act`, `Dagger`, `just`, `uv`), preflight K8s/IaC/alert configs offline (`kustomize`, `kubeconform`, `OpenTofu`, `promtool`), slice logs and failing traces (`lnav`, `LogCLI`, `Stern`, `Tempo CLI`, `otel-cli`), or diagnose builds and cloud deploys (`JOps`, `Zipline CLI`, `Helm`, `flyctl`, `Vercel CLI`, `Railway CLI`).",
+      "guide_zh": "**按场景选型：** 本地复现流水线与隔离执行（`act`、`Dagger`、`just`、`uv`）、离线渲染与预检 K8s/IaC/告警规则（`kustomize`、`kubeconform`、`OpenTofu`、`promtool`）、日志聚合与失败链路检索（`lnav`、`LogCLI`、`Stern`、`Tempo CLI`、`otel-cli`）、构建与云部署排障（`JOps`、`Zipline CLI`、`Helm`、`flyctl`、`Vercel CLI`、`Railway CLI`）。"
     },
     {
       "id": "databases-docs-workspace-and-data",
@@ -1315,12 +1332,12 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Preview database schema diffs and lint risky SQL migrations before an agent applies changes to a real database.",
+          "description": "Inspect live or local SQLite/Postgres schemas as JSON and generate exact DDL migration diffs before applying database changes.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
-          "example": "atlas schema inspect -u \"postgres://localhost:5432/mydb\"",
-          "description_zh": "在真实数据库执行迁移前，检查表结构差异并预览风险变更以防误删或锁表。"
+          "checked": "2027-01-01",
+          "example": "atlas schema inspect -u \"sqlite://app.db\" --format \"{{ json . }}\"",
+          "description_zh": "以 JSON 探查本地 SQLite/Postgres 等表结构并生成精确 DDL 差异脚本，在执行迁移前预检风险。"
         },
         {
           "name": "Dolt",
@@ -1330,7 +1347,8 @@
           "traits": [
             "json",
             "non-interactive",
-            "token-lean"
+            "token-lean",
+            "single-binary"
           ],
           "description": "Test risky schema changes on local Git-style branches in a standalone MySQL-compatible database without touching shared servers, querying branch state as JSON.",
           "added": "2027-01-01",
@@ -2124,6 +2142,24 @@
           "example": "syft dir:. -o cyclonedx-json -q"
         },
         {
+          "name": "taplo",
+          "url": "https://github.com/tamasfe/taplo",
+          "command": "taplo",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Validate Cargo.toml, pyproject.toml and agent TOML configs against schemas, preview formatting diffs, or extract nested keys directly as JSON.",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "taplo get -f pyproject.toml -o json project",
+          "description_zh": "校验 Cargo.toml、pyproject.toml 等配置语法与 Schema、预览格式差异，或将指定 TOML 节点直接提取为 JSON。"
+        },
+        {
           "name": "tflint",
           "url": "https://github.com/terraform-linters/tflint",
           "command": "tflint",
@@ -2170,7 +2206,7 @@
           ],
           "description": "Catch misspelled identifiers, comments and docs across source trees with low false positives, emitting compact NDJSON diagnostics or unified --diff previews.",
           "added": "2027-01-01",
-          "evidence": "source-checked",
+          "evidence": "benchmarked",
           "checked": "2027-01-01",
           "example": "typos --format json .",
           "description_zh": "低误报扫描源码标识符、注释与文档中的拼写错误，输出比纯文本更紧凑的 NDJSON 诊断或用 --diff 预览修复。"
@@ -2197,8 +2233,8 @@
       "summary_zh": "输出 --json 与 --sarif 的静态规则扫描、统计级性能基准测试以及 SKILL.md 安全审计门禁。",
       "task": "Lint, test and benchmark",
       "task_zh": "静态检查、测试与性能对比",
-      "guide": "**Choose by task:** language lint, types, spelling and dead-code cleanup (`Ruff`, `Pyright`, `Biome`, `Fallow`, `jscpd`, `ShellCheck`, `shfmt`, `SQLFluff`, `typos`, `lychee`), CI/Dockerfile/IaC checks (`actionlint`, `zizmor`, `hadolint`, `tflint`), security, SBOM and skill audits (`Semgrep`, `Gitleaks`, `Trivy`, `syft`, `SkillSpector`), or test runners, speed, API and prompt regressions (`cargo-nextest`, `hyperfine`, `fast-anything`, `Hurl`, `Promptfoo`, `Maestro`).",
-      "guide_zh": "**按场景选型：** 语言级静态检查、类型、拼写/链接与死代码清理（`Ruff`、`Pyright`、`Biome`、`Fallow`、`jscpd`、`ShellCheck`、`shfmt`、`SQLFluff`、`typos`、`lychee`）、工作流与容器/IaC 校验（`actionlint`、`zizmor`、`hadolint`、`tflint`）、安全漏洞/物料清单与技能审计（`Semgrep`、`Gitleaks`、`Trivy`、`syft`、`SkillSpector`）、测试执行、性能基准与接口/提示词回归（`cargo-nextest`、`hyperfine`、`fast-anything`、`Hurl`、`Promptfoo`、`Maestro`）。"
+      "guide": "**Choose by task:** language lint, types, TOML/spelling and dead-code cleanup (`Ruff`, `Pyright`, `Biome`, `Fallow`, `jscpd`, `ShellCheck`, `shfmt`, `SQLFluff`, `taplo`, `typos`, `lychee`), CI/Dockerfile/IaC checks (`actionlint`, `zizmor`, `hadolint`, `tflint`), security, SBOM and skill audits (`Semgrep`, `Gitleaks`, `Trivy`, `syft`, `SkillSpector`), or test runners, speed, API and prompt regressions (`cargo-nextest`, `hyperfine`, `fast-anything`, `Hurl`, `Promptfoo`, `Maestro`).",
+      "guide_zh": "**按场景选型：** 语言级静态检查、类型、TOML/拼写/链接与死代码清理（`Ruff`、`Pyright`、`Biome`、`Fallow`、`jscpd`、`ShellCheck`、`shfmt`、`SQLFluff`、`taplo`、`typos`、`lychee`）、工作流与容器/IaC 校验（`actionlint`、`zizmor`、`hadolint`、`tflint`）、安全漏洞/物料清单与技能审计（`Semgrep`、`Gitleaks`、`Trivy`、`syft`、`SkillSpector`）、测试执行、性能基准与接口/提示词回归（`cargo-nextest`、`hyperfine`、`fast-anything`、`Hurl`、`Promptfoo`、`Maestro`）。"
     },
     {
       "id": "specifications-and-design-guides",

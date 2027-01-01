@@ -5,6 +5,14 @@
     "command": "gh pr list --limit 6 --json number,title --jq '.[] | \"#\\(.number) \\(.title)\"'",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0/0/0. Default TSV: 605 B/244 tok; 6-field JSON: 1,453 B/487 tok (2x bloat); --jq projected lines: 238 B/82 tok (-66.4% vs TSV, -83.2% vs JSON)."
   },
   "Ruff": {
@@ -13,6 +21,12 @@
     "command": "ruff check --isolated --no-cache --select F401,F821 --output-format json bad.py",
     "exit_code": 1,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 1/1 on 3 findings. Text: 655 B/249 tok; raw JSON: 1,900 B/604 tok; 3-field projected JSON: 180 B/57 tok (-77.1% vs text, -90.6% vs raw JSON)."
   },
   "ast-grep": {
@@ -21,6 +35,14 @@
     "command": "ast-grep run --pattern 'var $X = $Y' --lang ts --json a.ts",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "package-name-mismatch"
+    ],
     "summary": "Exit 0, 2/2 exact AST matches. Raw --json: 2,267 B/713 tok; projected {line,text}: 67 B/28 tok (-96.1% tok). Note: npx needs --package."
   },
   "sqlite-utils": {
@@ -29,6 +51,12 @@
     "command": "sqlite-utils tables test.db --counts && sqlite-utils test.db 'select name, lang from tools order by name'",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [],
     "summary": "Exit 0/0/0 across JSONL ingest, schema count, and SQL query. Clean minimal JSON output (102 B/40 tok for 3 rows)."
   },
   "Biome": {
@@ -37,6 +65,12 @@
     "command": "npx --yes @biomejs/biome lint --reporter=json sample.js",
     "exit_code": 1,
     "score_c": 27,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [],
     "summary": "Exit 1 on lint error with valid structured JSON stdout (524 B/156 tok) and separate stderr diagnostics."
   },
   "agnix": {
@@ -45,6 +79,12 @@
     "command": "agnix .",
     "exit_code": 1,
     "score_c": 27,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [],
     "summary": "Exit 1; dogfooding caught real SKILL.md parent-dir name mismatch in this repo (2,753 B/777 tok readable diagnostics)."
   },
   "Fallow": {
@@ -53,6 +93,14 @@
     "command": "npx --yes fallow --format json",
     "exit_code": 0,
     "score_c": 26,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0 in 290 ms with versioned JSON schema and gate_outcomes. Caveat: verbose (7,283 B/1,967 tok even on 2 tiny files); filter before context."
   },
   "Repomix": {
@@ -61,6 +109,14 @@
     "command": "npx --yes repomix --include scripts/check_catalog_health.py --output pack.xml",
     "exit_code": 0,
     "score_c": 26,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [
+      "stderr-or-ansi-noise"
+    ],
     "summary": "Exit 0; clean XML pack (7,238 B/1,644 tok) with built-in secret scan. Minor caveat: ANSI colors & web promo footer on stdout."
   },
   "jc (JSON Convert)": {
@@ -69,6 +125,12 @@
     "command": "jc --df",
     "exit_code": 0,
     "score_c": 26,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [],
     "summary": "Exit 0; accurate typed numeric JSON (2/2 rows). Adds +25% tokens on tiny 2-row table (246 B/79 tok vs 166 B/63 tok raw), worth it for parsing safety."
   },
   "jscpd": {
@@ -77,6 +139,14 @@
     "command": "npx --yes jscpd scripts --reporters json --silent",
     "exit_code": 0,
     "score_c": 25,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 8,
+      "compactness": 7
+    },
+    "pitfalls": [
+      "cwd-side-effects"
+    ],
     "summary": "Exit 0; compact stdout summary (146 B/40 tok) finding 1 real clone. Caveat: writes report/ dir into cwd unless --output specifies tmp."
   },
   "Trafilatura": {
@@ -85,6 +155,12 @@
     "command": "trafilatura --output-format json",
     "exit_code": 0,
     "score_c": 25,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 8,
+      "compactness": 7
+    },
+    "pitfalls": [],
     "summary": "Exit 0; valid JSON (137 B/32 tok, -50% vs raw HTML 236 B/64 tok). Caveat: tiny <nav> snippet kept nav text inside extracted body."
   },
   "ShellCheck": {
@@ -93,6 +169,14 @@
     "command": "shellcheck -f json deploy.sh",
     "exit_code": 1,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 1 on 8 findings. Raw -f json: 2,388 B/760 tok (~1.9x gcc 1,142 B/399 tok); projected {l,c,m}: 634 B/203 tok (-73.3% vs json, -49.1% vs gcc)."
   },
   "GitIngest": {
@@ -101,6 +185,14 @@
     "command": "gitingest mini_repo -o digest.txt",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "stderr-or-ansi-noise"
+    ],
     "summary": "Exit 0; clean 2-file digest (395 B/68 tok), matching its own 'Estimated tokens: 68' count. Minor caveat: INFO/JSON logs emitted on stderr."
   },
   "llm": {
@@ -109,6 +201,12 @@
     "command": "llm models list",
     "exit_code": 0,
     "score_c": 25,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 8,
+      "compactness": 8
+    },
+    "pitfalls": [],
     "summary": "Exit 0; clean plain-text list (1,056 B/441 tok). Read-only subcommand only (no API completion tested); heavy 30-pkg cold install via uvx."
   },
   "skills (Vercel Labs)": {
@@ -117,6 +215,14 @@
     "command": "npx --yes skills --help",
     "exit_code": 0,
     "score_c": 23,
+    "subscores": {
+      "execution": 8,
+      "fidelity": 8,
+      "compactness": 7
+    },
+    "pitfalls": [
+      "help-bloat-or-nonzero"
+    ],
     "summary": "Exit 0 on --help only (no install tested). Caveat: verbose top-level help (8,564 B/1,849 tok) dumps full usage into context."
   },
   "jq": {
@@ -125,6 +231,12 @@
     "command": "jq -c '[.categories[].items[] | {name,language}] | .[:5]' data/catalog.json",
     "exit_code": 0,
     "score_c": 30,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 10
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 82 ms. Projected 71,827 B/17,619 tok catalog.json down to 216 B/53 tok (-99.7% tok) with exact field preservation."
   },
   "ripgrep": {
@@ -133,6 +245,14 @@
     "command": "rg --no-heading --line-number --max-count 3 ALLOWED_TRAITS scripts/",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0 in 127 ms. Bounded text: 966 B/279 tok vs --json: 3,233 B/950 tok (3.4x bloat). Prefer plain bounded text unless parsing events."
   },
   "yq": {
@@ -141,6 +261,12 @@
     "command": "yq -o=json '.jobs.build.steps' sample.yml",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 119 ms. Clean JSON slice (123 B/46 tok) and exact scalar extraction ('echo $FOO', 5 tok) with zero extra noise."
   },
   "actionlint": {
@@ -149,6 +275,12 @@
     "command": "actionlint -format '{{json .}}' sample.yml",
     "exit_code": 1,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 1 in 226 ms catching real invalid checkout input. Text: 530 B/158 tok vs JSON: 646 B/175 tok (+10.8% tok, unusually compact JSON)."
   },
   "Typst": {
@@ -157,6 +289,12 @@
     "command": "typst compile doc.typ doc.pdf",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 1,387 ms; produced valid 9,180 B PDF with 0 B stdout and 0 B stderr (clean silent-success ergonomics)."
   },
   "fd": {
@@ -165,6 +303,12 @@
     "command": "fd --extension py . scripts/",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 155 ms. Exact path listing (4 .py files, 674 B/205 tok; 7 root .md files) with zero banner or color noise."
   },
   "hyperfine": {
@@ -173,6 +317,14 @@
     "command": "hyperfine --warmup 1 --runs 3 --export-json hf.json \"python -c pass\"",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0 in 224 ms. Stdout summary: 175 B/59 tok; --export-json: 2,696 B/791 tok (13.4x bloat due to raw run arrays; summarize before context)."
   },
   "Difftastic": {
@@ -181,6 +333,15 @@
     "command": "DFT_UNSTABLE=yes difft --display=json a.py b.py",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "flag-or-schema-change",
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0 in 350 ms. Inline text: 180 B/67 tok vs JSON: 706 B/215 tok (3.2x bloat). Caveat: JSON output requires DFT_UNSTABLE=yes."
   },
   "Gitleaks": {
@@ -189,6 +350,14 @@
     "command": "gitleaks dir secret_repo --no-banner --report-format json --report-path gl.json",
     "exit_code": 0,
     "score_c": 25,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 8,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "stderr-or-ansi-noise"
+    ],
     "summary": "Exit 0 in 389 ms (10.6 ms scan). Note: AWS doc example key was allowlisted (0 findings); ANSI colors still emitted on stderr."
   },
   "DuckDB CLI": {
@@ -197,6 +366,12 @@
     "command": "duckdb -json -c \"SELECT lang, count(*) AS n, sum(stars) AS s FROM read_csv_auto('tools.csv') GROUP BY 1 ORDER BY 3 DESC\"",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 159 ms. -json: 136 B/59 tok vs ASCII table 477 B/124 tok (-52.4% tok). Caveat: SUM(stars) HUGEINT serializes as a JSON string."
   },
   "qsv": {
@@ -205,6 +380,12 @@
     "command": "qsv stats --everything tools.csv && qsv schema --stdout tools.csv",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [],
     "summary": "Exit 0/0 in 167 ms. Clean CSV stats (1,156 B/484 tok) and JSON Schema inference (1,349 B/403 tok) with zero extra noise."
   },
   "rtk (Rust Token Killer)": {
@@ -213,6 +394,14 @@
     "command": "rtk git status",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "stderr-or-ansi-noise"
+    ],
     "summary": "Exit 0 in 508 ms. Compact output: 49 B/12 tok vs git status 100 B/23 tok (-47.8% tok). Caveat: prints 'No hook installed' nag on stderr."
   },
   "Hurl": {
@@ -221,6 +410,12 @@
     "command": "hurl --test --json check.hurl",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [],
     "summary": "Exit 0/0 in 155 ms against local HTTP server (4/4 assertions pass). --json dumps full headers (1,065 B/360 tok); plain --test is a 1-line summary."
   },
   "gron": {
@@ -229,6 +424,12 @@
     "command": "gron data.json | grep tested | gron --ungron",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 248 ms. Flattened nested JSON into 219 B/62 tok grep-able lines and cleanly reconstructed minimal valid JSON via --ungron."
   },
   "Miller (mlr)": {
@@ -237,6 +438,12 @@
     "command": "mlr --icsv --ojson filter '$stars > 40000' tools.csv",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 81 ms. Filtered CSV to typed JSON (115 B/51 tok; numeric fields stay integers, not strings) with zero noise."
   },
   "just": {
@@ -245,6 +452,14 @@
     "command": "just --list --unsorted && just --dump --dump-format json",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0/0 in 213 ms. --list: 61 B/16 tok vs --dump-format json: 1,199 B/313 tok (19.6x smaller for discovery)."
   },
   "kubeconform": {
@@ -253,6 +468,12 @@
     "command": "kubeconform -output json deploy.yaml",
     "exit_code": 1,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 1 in 756 ms catching invalid replicas string offline (no cluster needed). Compact JSON diagnostics: 665 B/175 tok."
   },
   "hadolint": {
@@ -261,6 +482,12 @@
     "command": "hadolint -f json Dockerfile",
     "exit_code": 1,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 1 in 303 ms catching 4 Dockerfile bugs. -f json: 918 B/278 tok vs text 697 B/245 tok (+13.5% tok, unusually compact JSON)."
   },
   "sd": {
@@ -269,6 +496,12 @@
     "command": "sd --preview foo_old foo_new note.txt",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 91 ms. Clean non-mutating replacement preview (24 B/12 tok) with standard regex syntax."
   },
   "uv": {
@@ -277,6 +510,12 @@
     "command": "uv run --no-project python -c \"print('uv-ok')\"",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0/0 in 355 ms. Fast isolated Python execution with clean stdout and predictable non-interactive behavior."
   },
   "Jujutsu (jj)": {
@@ -285,6 +524,12 @@
     "command": "jj status --no-pager && jj op log --no-pager --limit 3",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [],
     "summary": "Exit 0/0 in 148 ms. Compact status (48 tok) and undo-ready op log (85 tok) with zero pager hangs."
   },
   "Trivy": {
@@ -293,6 +538,14 @@
     "command": "trivy config --format json --quiet Dockerfile",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "exit-0-on-findings"
+    ],
     "summary": "Exit 0 in 8.4 s catching 4 misconfigs (5,586 B/1,439 tok JSON). Caveat: pass --exit-code 1 if CI should fail on findings."
   },
   "act": {
@@ -301,6 +554,14 @@
     "command": "act -l -W .github/workflows",
     "exit_code": 0,
     "score_c": 26,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 8,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "stderr-or-ansi-noise"
+    ],
     "summary": "Exit 0 in 922 ms listing this repo's workflows (980 B/161 tok). Dry listing only (no Docker job run); Docker socket log on stderr."
   },
   "tflint": {
@@ -309,6 +570,14 @@
     "command": "tflint --format json --chdir=<dir>",
     "exit_code": 1,
     "score_c": 24,
+    "subscores": {
+      "execution": 7,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [
+      "platform-or-crlf-quirk"
+    ],
     "summary": "Exit 1 in 89 ms emitting valid JSON error (283 B/82 tok). Real Windows caveat: cross-drive --chdir fails (use cwd instead)."
   },
   "code2prompt": {
@@ -317,6 +586,15 @@
     "command": "code2prompt mini -O c2p.md --no-clipboard --token-map --encoding o200k",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 8,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "flag-or-schema-change",
+      "stderr-or-ansi-noise"
+    ],
     "summary": "Exit 0 in 547 ms (200 B/69 tok pack + stderr token-share bar chart). Caveat: v5 removed --tokens in favor of --token-map."
   },
   "Pandoc": {
@@ -325,6 +603,14 @@
     "command": "pandoc page.html -t gfm",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0/0 in 328 ms. HTML->GFM Markdown: 45 B/15 tok vs JSON AST: 370 B/138 tok (9.2x larger; prefer -t gfm for reading)."
   },
   "OpenTofu": {
@@ -333,6 +619,12 @@
     "command": "tofu validate -json",
     "exit_code": 1,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 1 in 177 ms catching HCL syntax error offline (no cloud creds needed). Clean structured diagnostics: 733 B/207 tok."
   },
   "SQLFluff": {
@@ -341,6 +633,14 @@
     "command": "sqlfluff lint --dialect postgres --format json bad.sql",
     "exit_code": 1,
     "score_c": 26,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 1 in 14.4 s (cold install) catching SQL lint bugs. Caveat: verbose JSON (4,973 B/2,095 tok for 1 line); project fields first."
   },
   "zizmor": {
@@ -349,6 +649,14 @@
     "command": "zizmor --offline --format json ci.yml",
     "exit_code": 14,
     "score_c": 27,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 14 in 557 ms catching 4 real Actions security issues (pull_request_target, write-all, injection). Caveat: verbose JSON (10,961 B/2,554 tok)."
   },
   "Pyright": {
@@ -357,6 +665,12 @@
     "command": "pyright --outputjson bad.py",
     "exit_code": 1,
     "score_c": 28,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 1 catching real Python type error (int + str) with compact JSON diagnostics (806 B/209 tok). Cold uvx install ~17.8 s."
   },
   "syft": {
@@ -365,6 +679,12 @@
     "command": "syft dir:mini -o cyclonedx-json -q",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 2.4 s emitting valid CycloneDX JSON SBOM (474 B/170 tok) with 0 B stderr noise."
   },
   "Worktrunk": {
@@ -373,6 +693,14 @@
     "command": "wt list --format=json",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0/0 in 550 ms. Schema-v2 JSON: 1,116 B/350 tok vs plain wt list: 183 B/46 tok (7.6x smaller for quick checks)."
   },
   "code-review-graph": {
@@ -381,6 +709,12 @@
     "command": "code-review-graph build && code-review-graph status",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0/0 in 1.3 s building schema v15 graph + FTS index (4 nodes, 4 edges). Crisp status output: 133 B/55 tok."
   },
   "xh": {
@@ -389,6 +723,14 @@
     "command": "xh --ignore-stdin --check-status --print=b http://127.0.0.1:<port>/ok",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "open-stdin-hang"
+    ],
     "summary": "Exit 0 (200) / Exit 4 (404) in 178 ms, 24 B/11 tok. Gotcha: pass --ignore-stdin to avoid hanging on unclosed subprocess stdin."
   },
   "Ratchet": {
@@ -397,6 +739,12 @@
     "command": "ratchet lint",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 297 ms on this repo with terse stdout (65 B/18 tok: '0 rules, 0 examples run, 0 stale references.')."
   },
   "AOCI Code": {
@@ -405,6 +753,12 @@
     "command": "aoci --repo . verify --json",
     "exit_code": 3,
     "score_c": 27,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [],
     "summary": "Exit 3 in 122 ms on uninitialized repo with clean versioned JSON error contract (250 B/68 tok, error_code='config')."
   },
   "roam-code": {
@@ -413,6 +767,14 @@
     "command": "roam-code init && roam-code --json health",
     "exit_code": 0,
     "score_c": 26,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0/0 in 516 ms with fresh index metadata. Caveat: verbose JSON (4,966 B/1,537 tok even on 2 tiny Python files)."
   },
   "promtool": {
@@ -421,6 +783,12 @@
     "command": "promtool check rules alerts.yml",
     "exit_code": 1,
     "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 8,
+      "compactness": 10
+    },
+    "pitfalls": [],
     "summary": "Exit 0 (valid) / Exit 1 (bad PromQL) in 137 ms with concise 97-tok line/col error. Note: no --json flag on check rules."
   },
   "Leviathan": {
@@ -429,6 +797,14 @@
     "command": "leviathan index tickets.jsonl && leviathan search \"sso login loop\"",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 10
+    },
+    "pitfalls": [
+      "flag-or-schema-change"
+    ],
     "summary": "Exit 0/0 in 38 ms. Ranked citation output (180 B/61 tok) with built-in 'next:' follow-up hint. Note: v0.3.0 rejects -g flag."
   },
   "OfficeCLI": {
@@ -437,6 +813,12 @@
     "command": "officecli create demo.xlsx && officecli set demo.xlsx /Sheet1/A1 --prop value=Hello && officecli get demo.xlsx /Sheet1/A1 --json",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0/0/0 in 2.1 s creating, editing, and querying a real .xlsx cell as clean JSON (306 B/92 tok, 0 B stderr)."
   },
   "D2": {
@@ -445,6 +827,14 @@
     "command": "d2 validate flow.d2 && d2 flow.d2 flow.svg",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 10
+    },
+    "pitfalls": [
+      "platform-or-crlf-quirk"
+    ],
     "summary": "Exit 0/0 in 129 ms validating syntax and rendering a 6,560 B SVG cleanly. Note: Windows release ships .msi (msiexec /a extracts cleanly)."
   },
   "ProjectAtlas": {
@@ -453,6 +843,15 @@
     "command": "projectatlas init && projectatlas map",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "platform-or-crlf-quirk",
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0/0 in 449 ms with 0 B stderr. Caveat: verbose repo map (2,018 B/939 tok even on 2 files); Windows exe is projectatlas.exe."
   },
   "Semgrep": {
@@ -461,6 +860,14 @@
     "command": "semgrep -e '$X == $X' --lang=py --json --quiet buggy.py",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "exit-0-on-findings"
+    ],
     "summary": "Exit 0 in 2.7 s catching 1 real bug (1,822 B/584 tok JSON). Caveat: pass --error so CI/agents get non-zero exit on findings."
   },
   "TokenJuice": {
@@ -469,6 +876,12 @@
     "command": "npx --yes tokenjuice wrap -- git status",
     "exit_code": 0,
     "score_c": 26,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 6.5 s compacting git status (204 B/52 tok -> 169 B/41 tok, -21.2%). Minor caveat: keeps git hint line + compaction footer."
   },
   "Dolt": {
@@ -477,6 +890,12 @@
     "command": "dolt sql -r json -q \"SELECT name, hash FROM dolt_branches ORDER BY name LIMIT 10\"",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 109 ms (bad SQL exits 1 in 76 ms). -r json: 130 B/63 tok vs ASCII table 277 B/80 tok (-21.3% tok). Verified table isolation across review vs main branches."
   },
   "psqldef": {
@@ -485,6 +904,12 @@
     "command": "psqldef --check --file desired.sql current.sql",
     "exit_code": 2,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Offline Postgres DDL diff in 17 ms: exit 0 identical (26 B/5 tok), exit 2 planned ADD (74 B/21 tok) or safe Skipped DROP (70 B/18 tok), exit 1 syntax error."
   },
   "lnav": {
@@ -493,6 +918,14 @@
     "command": "lnav -n -c \";SELECT substr(log_body,1,80) AS msg, count(*) AS n FROM all_logs WHERE log_level='error' GROUP BY log_body ORDER BY n DESC LIMIT 10\" -c \":write-json-to -\" noisy.log",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "platform-or-crlf-quirk"
+    ],
     "summary": "Exit 0 in 615 ms grouping 60-line noisy log (3,892 B/1,368 tok) down to 2 JSON error rows (193 B/54 tok, -96.1% tok). Windows caveat: CRLF logs keep trailing \\r in log_body."
   },
   "Tempo CLI": {
@@ -501,6 +934,12 @@
     "command": "tempo-cli query api search 127.0.0.1:13202 \"{ status = error }\" now-15m now --limit=10",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 226 ms against local Tempo server, matching only the injected error trace (694 B/203 tok JSON, 0 B stderr) and omitting control OK trace; bad TraceQL exits 1."
   },
   "CLI Printing Press": {
@@ -509,6 +948,12 @@
     "command": "cli-printing-press generate --spec openapi.yaml --dry-run --json --name taskscli",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 66 ms (--dry-run JSON: 206 B/71 tok); full generate emitted a 191-file Go CLI + SKILL.md in 2.7 s (59 tok JSON stdout) and warned on cursorless pagination."
   },
   "ripwire": {
@@ -517,6 +962,14 @@
     "command": "ripwire sample --callers=compute_tax --json",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 10
+    },
+    "pitfalls": [
+      "help-bloat-or-nonzero"
+    ],
     "summary": "Exit 0 in 32 ms. --json callers: 338 B/120 tok vs XML 1,017 B/306 tok (-60.8% tok). Caveat: bare --help dumps 24,015 B/5,794 tok; query --help=--FLAG instead."
   },
   "KITE": {
@@ -525,6 +978,14 @@
     "command": "uvx --from memoket-kite kite receipts --json",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "package-name-mismatch"
+    ],
     "summary": "Exit 0/0/0 across remember (11 tok), recall (41 tok), and receipts (table 184 B/71 tok vs --json 472 B/165 tok JSONL with policy rules, 0 B stderr). PyPI pkg is memoket-kite."
   },
   "Graphify": {
@@ -533,6 +994,14 @@
     "command": "uvx --from graphifyy graphify explain verify_token",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "package-name-mismatch"
+    ],
     "summary": "Exit 0/0 offline (no LLM key): update built 5-node/6-edge code+Markdown graph; explain returned 309 B/101 tok neighbors in 592 ms (0 B stderr). Note: PyPI pkg is graphifyy."
   },
   "MCPorter": {
@@ -541,6 +1010,15 @@
     "command": "npx mcporter list https://mcp.context7.com/mcp --brief",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "stderr-or-ansi-noise",
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0; --brief (762 B/190 tok) is 13.9x smaller than --json (11,794 B/2,641 tok, -92.8% tok). Minor caveat: Node 24 emits ExperimentalWarning: SQLite on stderr (170 B)."
   },
   "Promptfoo": {
@@ -549,6 +1027,15 @@
     "command": "npx promptfoo eval -c promptfooconfig.yaml --no-cache -o out.json",
     "exit_code": 100,
     "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "stderr-or-ansi-noise",
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 100 in 4.2 s on 1/2 failing echo-provider assertion. Caveats: stdout table (2,657 B/491 tok) keeps ANSI codes under NO_COLOR=1; out.json is 10,869 B/2,880 tok (5.9x)."
   },
   "SkillSpector": {
@@ -557,6 +1044,15 @@
     "command": "uvx skillspector scan ./bad-skill --no-llm --fail-on-findings --format json",
     "exit_code": 1,
     "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "exit-0-on-findings",
+      "json-or-xml-bloat"
+    ],
     "summary": "Caught SSH key & curl exfiltration offline in 2.6 s. Caveats: exits 0 on HIGH findings unless --fail-on-findings; --format json is 15,543 B/4,172 tok vs 806-tok text (5.2x)."
   },
   "fast-anything": {
@@ -565,6 +1061,15 @@
     "command": "npx @el4cteo/fast-anything --json doctor",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 7
+    },
+    "pitfalls": [
+      "package-name-mismatch",
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 0 in 1.6 s checking 20 runtimes/compilers with 0 B stderr. Text doctor: 1,510 B/464 tok vs --json: 3,348 B/1,055 tok (2.3x). Note: npm pkg is @el4cteo/fast-anything."
   },
   "typos": {
@@ -573,6 +1078,12 @@
     "command": "typos --format json handler.py",
     "exit_code": 2,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 2 in 24 ms catching 3 typos (clean file exits 0 with 0 B stdout). --format json NDJSON: 330 B/102 tok (-23.3% smaller than default text 480 B/133 tok); --diff: 290 B/78 tok."
   },
   "lychee": {
@@ -581,6 +1092,14 @@
     "command": "lychee --offline --include-fragments --no-progress README.md guide.md",
     "exit_code": 2,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
     "summary": "Exit 2 in 18 ms catching missing file + broken #anchor offline (clean file exits 0 in 17 ms, 0 B stderr). Compact text: 421 B/139 tok vs --format json: 1,310 B/402 tok (2.9x)."
   },
   "dyff": {
@@ -589,6 +1108,12 @@
     "command": "dyff between --omit-header --color off --set-exit-code live.yaml candidate.yaml",
     "exit_code": 1,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 9,
+      "compactness": 10
+    },
+    "pitfalls": [],
     "summary": "Exit 1 in 140-240 ms reporting 2 real YAML value edits (141 B/54 tok; -o brief: 59 B/10 tok) while ignoring key reordering; identical files exit 0 (1 tok, 0 B stderr). No -o json."
   },
   "grpcurl": {
@@ -597,6 +1122,14 @@
     "command": "grpcurl -plaintext -d '{\"service\":\"orders.v1\"}' 127.0.0.1:<port> grpc.health.v1.Health/Check",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 10
+    },
+    "pitfalls": [
+      "stderr-or-ansi-noise"
+    ],
     "summary": "Verified live local gRPC reflection (list: 23 tok; Check: 26 ms, 26 B/10 tok JSON; NotFound exits 69, 14 tok stderr) plus offline -proto -msg-template describe (27 ms, 179 B/50 tok)."
   },
   "cargo-nextest": {
@@ -605,6 +1138,15 @@
     "command": "cargo nextest run --color never --status-level fail --final-status-level fail",
     "exit_code": 100,
     "score_c": 28,
+    "subscores": {
+      "execution": 8,
+      "fidelity": 10,
+      "compactness": 10
+    },
+    "pitfalls": [
+      "flag-or-schema-change",
+      "stderr-or-ansi-noise"
+    ],
     "summary": "Exit 100 in 245 ms on 1/3 failing Rust test (--status-level fail: 1,032 B/311 tok stderr). Caveat: --message-format libtest-json (992 B/300 tok NDJSON) needs NEXTEST_EXPERIMENTAL_LIBTEST_JSON=1."
   },
   "shfmt": {
@@ -613,6 +1155,15 @@
     "command": "shfmt -d messy.sh && shfmt -f .",
     "exit_code": 1,
     "score_c": 28,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "flag-or-schema-change",
+      "platform-or-crlf-quirk"
+    ],
     "summary": "Exit 1 on unformatted script (15 ms, 205 B/82 tok diff), exit 0 on clean LF script (0 B); -f finds shebang files (7 tok). Caveats: -tojson reads stdin only (875 tok for 18 B) and -d flags CRLF."
   },
   "Helm": {
@@ -621,6 +1172,12 @@
     "command": "helm lint demo && helm template demo",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Offline chart verification without cluster: lint exits 0 on valid chart (94 B/31 tok) and 1 on broken Chart.yaml in 102 ms (368 B/100 tok); template renders manifest YAML (2,519 B/684 tok)."
   },
   "otel-cli": {
@@ -629,6 +1186,15 @@
     "command": "otel-cli span --endpoint http://127.0.0.1:<port> --protocol http/protobuf --service ci-pipeline --name unit-tests",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "env-dump-risk",
+      "stderr-or-ansi-noise"
+    ],
     "summary": "Exit 0 in 82 ms delivering 329 B OTLP http/protobuf span to local collector (0 B stdout/stderr). Caveats: no version subcommand, and otel-cli status dumps full process env (10,147 B/3,247 tok)."
   },
   "Sculta": {
@@ -637,6 +1203,12 @@
     "command": "sculta eval --json --out bracket.glb bracket.sculta",
     "exit_code": 0,
     "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
     "summary": "Exit 0 in 137 ms (1.45 ms kernel) compiling parametric bracket + 2 bores to watertight 10.9 KB GLB (879 B/358 tok JSON invariants, 0 B stderr); bad primitive exits 1 in 12 ms with JSON error."
   },
   "Bonedry": {
@@ -645,6 +1217,14 @@
     "command": "bonedry eval --json --out arm.glb arm.bd",
     "exit_code": 0,
     "score_c": 28,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "help-bloat-or-nonzero"
+    ],
     "summary": "Exit 0 in 65 ms compiling 2-link hinge rig + 31-frame animation to 7.8 KB GLB with crisp JSON summary (195 B/84 tok, 0 B stderr); invalid op exits 1 in 12 ms (13 tok). Minor: --help exits 1."
   },
   "TabRetake": {
@@ -653,6 +1233,15 @@
     "command": "npx --yes --package @gnawbit/tabretake tabretake validate --config story.json --json",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "package-name-mismatch",
+      "help-bloat-or-nonzero"
+    ],
     "summary": "Offline JSON validation exits 0 on valid walkthrough (75 B/25 tok) and 1 on bad schema (401 B/96 tok with JSON Pointer paths, 0 B stderr). Caveats: scoped npm pkg @gnawbit/tabretake; validate --help exits 1."
   },
   "wtp (Worktree Plus)": {
@@ -661,6 +1250,76 @@
     "command": "wtp init && wtp add -b feat/agent-a && wtp list",
     "exit_code": 0,
     "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 8,
+      "compactness": 10
+    },
+    "pitfalls": [
+      "platform-or-crlf-quirk"
+    ],
     "summary": "Exit 0/0/0 in 40-187 ms creating .wtp.yml, spinning up isolated worktree, and listing managed branches (164 B/41 tok; wtp cd: 27 tok). Caveats: no --json on list; default post-create hook expects wtp on PATH."
+  },
+  "taplo": {
+    "date": "2027-01-01",
+    "version": "taplo 0.10.0",
+    "command": "taplo get -f pyproject.toml -o json project && taplo check pyproject.toml",
+    "exit_code": 0,
+    "score_c": 27,
+    "subscores": {
+      "execution": 9,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "stderr-or-ansi-noise"
+    ],
+    "summary": "get -o json extracted nested TOML in 18 ms (108 B/43 tok, 0 B stderr); broken TOML exits 1 in 63 ms. Caveats: check/fmt emit INFO logs on stderr and fmt --diff keeps ANSI colors unless --colors never."
+  },
+  "kustomize": {
+    "date": "2027-01-01",
+    "version": "kustomize v5.8.3",
+    "command": "kustomize build overlays/prod",
+    "exit_code": 0,
+    "score_c": 29,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 9
+    },
+    "pitfalls": [],
+    "summary": "Exit 0 in 68 ms rendering production overlay replicas/image tags cleanly to YAML (162 B/52 tok, 0 B stderr); missing base resource exits 1 in 55 ms (177 tok stderr)."
+  },
+  "Atlas": {
+    "date": "2027-01-01",
+    "version": "atlas v1.4.10",
+    "command": "atlas schema inspect -u \"sqlite://v1.db\" --format \"{{ json . }}\" && atlas schema diff --from \"sqlite://v1.db\" --to \"sqlite://v2.db\"",
+    "exit_code": 0,
+    "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 9,
+      "compactness": 9
+    },
+    "pitfalls": [
+      "stderr-or-ansi-noise"
+    ],
+    "summary": "Offline SQLite inspect --format '{{ json . }}' (185 B/53 tok, 0 B stderr) saves 20.9% tok and avoids default HCL's 'Upgrade to Pro' stderr notice (41 tok); schema diff emitted exact DDL (56 tok) and bad URL exited 1."
+  },
+  "Tokei": {
+    "date": "2027-01-01",
+    "version": "tokei 13.0.0-alpha.0",
+    "command": "tokei scripts/",
+    "exit_code": 0,
+    "score_c": 28,
+    "subscores": {
+      "execution": 10,
+      "fidelity": 10,
+      "compactness": 8
+    },
+    "pitfalls": [
+      "json-or-xml-bloat"
+    ],
+    "summary": "Exit 0 in 27 ms (0 B stderr). Default summary table is 103 tok (1,189 B), whereas --output json is 1,107 tok (10.7x bloat because per-file reports are duplicated under both <Lang>.reports and Total.children)."
   }
 }

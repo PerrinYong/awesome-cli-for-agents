@@ -50,7 +50,8 @@ All evaluation scripts run on Python 3.10+ using the standard library (automatic
 | **[`scripts/audit_github_metadata.py`](../scripts/audit_github_metadata.py)** | Batch-audits GitHub stars, SPDX licenses, archive status, push recency, root governance docs, and recursive monorepo test suites (`--deep-tests`) for the full catalog or pre-admission candidates. | `python3 scripts/audit_github_metadata.py --repo crate-ci/typos homeport/dyff --deep-tests` |
 | **[`scripts/trial_runner.py`](../scripts/trial_runner.py)** | Executes CLI commands in a disposable `%TEMP%` sandbox (`stdin` closed, `CI=1`, `NO_COLOR=1`), measuring exit codes, median latency, `o200k_base` token deltas across output formats, ANSI leaks, stray working-tree writes, and suspected env dumps. | `python3 scripts/trial_runner.py --name "ShellCheck" --fixture-dir benchmarks/fixtures/shellcheck-diagnostics --cmd "tty=shellcheck -f tty --color=never deploy.sh" --cmd "gcc=shellcheck -f gcc deploy.sh" --cmd "json=shellcheck -f json deploy.sh" --expect-nonzero` |
 | **[`scripts/score_catalog.py`](../scripts/score_catalog.py)** | Combines live GitHub metadata audit JSON with [`data/evaluations.json`](../data/evaluations.json) to score Dimensions A, B, and C without inventing untested metrics, writing [`EVALUATIONS.md`](../EVALUATIONS.md). | `python3 scripts/score_catalog.py --raw /tmp/audit.json --evals data/evaluations.json --report EVALUATIONS.md` |
-| **[`scripts/catalog_stats.py`](../scripts/catalog_stats.py)** | Computes catalog coverage, category/language/trait matrices, `score_c` distributions, empirical pitfall frequencies, and sync/coverage CI quality gates. | `python3 scripts/catalog_stats.py --verify-evals-sync --min-tested-pct 65` |
+| **[`scripts/catalog_stats.py`](../scripts/catalog_stats.py)** | Computes catalog coverage, category/language/trait matrices, `score_c` distributions, empirical pitfall frequencies, and sync/coverage CI quality gates. | `python3 scripts/catalog_stats.py --verify-evals-sync --min-tested-pct 70` |
+| **[`scripts/recommend_cli.py`](../scripts/recommend_cli.py)** | Routes English/Chinese natural-language tasks, inspects local repo tech stacks (`--for-repo`), or compares adjacent tools (`--compare`) against [`data/scorecard.json`](../data/scorecard.json). | `python3 scripts/recommend_cli.py --for-repo . --limit 10` |
 | **[`scripts/check_catalog_health.py`](../scripts/check_catalog_health.py)** | Audits live HTTP status codes, permanent redirects (`301`/`308`), archived repositories, and prolonged inactivity across all catalog URLs. | `python3 scripts/check_catalog_health.py --report /tmp/health.md` |
 | **[`benchmarks/measure_cli_compaction.py`](../benchmarks/measure_cli_compaction.py)** | Recomputes byte and `o200k_base` compaction tables across checked-in real-tool fixtures (`benchmarks/fixtures/`) and writes [`benchmarks/RESULTS.md`](../benchmarks/RESULTS.md). | `python3 benchmarks/measure_cli_compaction.py` |
 
@@ -69,12 +70,13 @@ python3 scripts/trial_runner.py --name "tool" --version-cmd "tool --version" \
   --cmd "json=tool --json sample.txt" \
   --fail-cmd "bad=tool nonexistent.txt"
 
-# 3. Refresh full-catalog GitHub audit & regenerate EVALUATIONS.md
+# 3. Refresh full-catalog GitHub audit & regenerate EVALUATIONS.md + data/scorecard.json
 python3 scripts/audit_github_metadata.py --catalog data/catalog.json --out /tmp/audit.json
-python3 scripts/score_catalog.py --raw /tmp/audit.json --evals data/evaluations.json --report EVALUATIONS.md
+python3 scripts/score_catalog.py --raw /tmp/audit.json --evals data/evaluations.json --report EVALUATIONS.md --scorecard data/scorecard.json
 
-# 4. Inspect statistical coverage, pitfall telemetry & evaluation sync
-python3 scripts/catalog_stats.py --verify-evals-sync --min-tested-pct 65
+# 4. Inspect statistical coverage, pitfall telemetry & query task recommendations
+python3 scripts/catalog_stats.py --verify-evals-sync --min-tested-pct 70
+python3 scripts/recommend_cli.py --for-repo . --format compact
 
 # 5. Rebuild all generated artifacts, regenerate benchmarks, and run all validation suites
 python3 scripts/build.py --sort

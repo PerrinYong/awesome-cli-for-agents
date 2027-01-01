@@ -1,0 +1,9 @@
+billing.py:1:15: error: `reciept` should be `receipt`
+billing.py:2:14: error: `teh` should be `the`
+billing.py:2:50: error: `accomodation` should be `accommodation`
+billing.py:3:5: error: `seperate` should be `separate`
+billing.py:4:5: error: `occurence` should be `occurrence`
+billing.py:5:14: error: `enviroment` should be `environment`
+billing.py:5:61: error: `recieve` should be `receive`
+billing.py:6:25: error: `seperate` should be `separate`
+billing.py:6:45: error: `occurence` should be `occurrence`

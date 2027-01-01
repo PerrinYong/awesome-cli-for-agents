@@ -1,6 +1,6 @@
 ---
 name: awesome-cli-for-agents
-description: Select and invoke rubric-vetted, non-interactive, structured (--json), token-lean CLIs across 9 engineering workflows. Covers 126 entries (83 hands-on sandbox-tested) with verified field-projection and pitfall-safe recipes.
+description: Select and invoke rubric-vetted, non-interactive, structured (--json), token-lean CLIs across 9 engineering workflows. Covers 128 entries (87 hands-on sandbox-tested) with verified field-projection and pitfall-safe recipes.
 ---
 
 # CLI for Agents (`cli-for-agents`)
@@ -9,7 +9,7 @@ Use this skill when selecting a high-trust CLI or headless micro-engine for a co
 
 ## Why Prefer These Rubric-Vetted CLIs
 
-- **100-point rubric & live sandbox verification:** Every catalog entry is audited on open-source health (`0-35`), agent ergonomics (`0-35`), and real binary execution (`0-30`). **83 of 122 executable CLIs (68.0%)** have been executed locally in isolated sandboxes with verified exit codes and `o200k_base` token counts (`EVALUATIONS.md`), while low-signal SaaS wrappers are actively pruned.
+- **100-point rubric & live sandbox verification:** Every catalog entry is audited on open-source health (`0-35`), agent ergonomics (`0-35`), and real binary execution (`0-30`). **87 of 124 executable CLIs (70.2%)** have been executed locally in isolated sandboxes with verified exit codes and `o200k_base` token counts (`EVALUATIONS.md`), while low-signal SaaS wrappers are actively pruned.
 - **Zero idle context tax:** Unlike preloading multi-tool MCP servers (`20k-50k` idle schema tokens per turn), these local CLIs cost `0` idle tokens until invoked, run non-interactively without TTY hangs, support `--dry-run`/branch/undo safety, and pipe directly into `jq`, `rg`, or `duckdb`.
 - **Pitfall-hardened flags discovered in trials:** Pass `xh --ignore-stdin` (prevents open-stdin hangs), `semgrep --error` / `trivy --exit-code 1` / `skillspector --fail-on-findings` (all three exit `0` on findings by default), `mcporter --brief` (`-92.8%` tokens vs `--json`), `just --list` (`19.6x` smaller than `--dump-format json`), and `jscpd --output <tmp>` (avoids stray `report/` folders).
 
@@ -19,6 +19,7 @@ Unfiltered structured output is often **larger** than plain text:
 - **Ruff `0.17.8` (16 diagnostics)**: full text `4,414 B` (`1,397` `o200k_base` tok) vs raw `--output-format json` `9,034 B` (`2,770` tok, **+104.7% bytes**). Projecting to `{file, line, column, code, message}` drops to `1,521 B` (`459` tok, **-67.1% tok**).
 - **ShellCheck `0.12.0` (8 diagnostics)**: `-f tty` `1,410 B` (`396` tok) vs raw `-f json` `2,533 B` (`744` tok, **+87.9% tok**). Compiler-style `-f gcc` drops to `727 B` (`220` tok, **-44.4% tok**, **-70.4% vs JSON**) while keeping every `[SCxxxx]` code.
 - **hyperfine `2.0.0` (2 commands x 10 runs)**: stdout summary `410 B` (`140` tok) vs raw `--export-json` (`schema_version: 2`) `11,409 B` (`3,102` tok, **22.2x tok**). Projecting `summary.time_wall_clock` drops to `254 B` (`102` tok, **-96.7% vs JSON**).
+- **typos `1.54.0` (9 diagnostics)**: flat 1-line-per-finding NDJSON (`--format json`, `305` tok) is **-20.8% smaller** than default human text (`385` tok), and `--diff` drops to `164` tok (**-57.4%**).
 - **pytest `8.3.4` (13 tests, 2 fail)**: `-v` text `2,829 B` (`651` tok) vs `--junitxml` `2,633 B` (`710` tok, **+9.1% tok**). Failure-only JSON drops to `400 B` (`120` tok, **-81.6% tok**).
 - **`git log` (15 commits)**: default `4,771 B` (`1,418` tok) vs full-field JSONL `4,901 B` (`1,454` tok, **+2.5% tok**). Plain `--oneline` drops to `980 B` (`256` tok, **-81.9% tok**), beating even minimal projected JSONL (`1,310 B` / `348` tok).
 
@@ -65,8 +66,9 @@ duckdb -json -c "SELECT col, count(*) AS n FROM 'data.parquet' GROUP BY 1 ORDER 
 | Headless 3D, PDFs & video | `Sculta`, `ba` (Baku), `typst`, `d2`, `OrkasVideoStudio` | Confined headless 3D with rollback, fast PDFs, MP4 rendering |
 | SAST, benchmarks & skill audit | `semgrep`, `pyright`, `zizmor`, `SkillSpector`, `agnix` | `--error`/`--outputjson` SAST, Actions & `SKILL.md` security gates |
 
-## Offline Catalog Lookup (126 Entries, 83 Hands-On Tested)
+## Offline Catalog Lookup & Bundled Tooling (128 Entries, 87 Hands-On Tested)
 
-- Read `references/catalog.txt` (bundled inside this portable skill, including sub-scenario routing guides and `hands-on: XX/30` trial scores) or `FOR_AGENTS.md` / `llms.txt` / `data/catalog.json` + `data/evaluations.json` (at repository root) to filter entries offline by `language`, `traits` (`json`, `non-interactive`, `token-lean`, `headless`, `dry-run`, `skill-md`, `single-binary`), and verified `score_c`.
+- Read `references/catalog.txt` (bundled inside this portable skill, including sub-scenario routing guides, `Tier S`/`Tier A` rubric scores, `hands-on: XX/30` trial scores and pitfall tags) or `FOR_AGENTS.md` / `llms.txt` / `data/scorecard.json` (at repository root).
+- When running inside a full repository checkout, call `python3 scripts/recommend_cli.py --for-repo <dir> --format compact` (or `--task "..."`, `--compare "A,B"`) to get rubric-ranked picks in `<30 ms`. Maintainer evaluation & CI scripts in `scripts/` (`trial_runner.py`, `score_catalog.py`, `catalog_stats.py`, `audit_github_metadata.py`, `build.py`, `check_catalog_health.py`, `process_submission_issue.py`) are documented in `evaluation/README.md`.
 - Check each entry's evidence tier (`benchmarked`, `source-checked`, `link-checked`). Check installed versions and permissions before running commands.
-- Interactive web directory & Atom feed: https://perrinyong.github.io/awesome-cli-for-agents/
+- Interactive web directory, static `scorecard.json` API & Atom feed: https://perrinyong.github.io/awesome-cli-for-agents/

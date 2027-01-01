@@ -25,6 +25,19 @@ DEFAULT_CATALOG = ROOT / "data" / "catalog.json"
 DEFAULT_EVALS = ROOT / "data" / "evaluations.json"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
+ALLOWED_PITFALLS = {
+    "open-stdin-hang",
+    "exit-0-on-findings",
+    "json-or-xml-bloat",
+    "env-dump-risk",
+    "cwd-side-effects",
+    "package-name-mismatch",
+    "flag-or-schema-change",
+    "stderr-or-ansi-noise",
+    "platform-or-crlf-quirk",
+    "help-bloat-or-nonzero",
+}
+
 PITFALL_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("json_or_xml_bloat", re.compile(r"\bbloat\b|\bverbose\b|\d+(?:\.\d+)?x\b", re.IGNORECASE)),
     ("exit_code_caveat", re.compile(r"exits?\s+0\s+on|--error\b|--exit-code\b|--fail-on-findings\b|exits?\s+1\b.*--help", re.IGNORECASE)),
@@ -69,6 +82,21 @@ def validate_evaluations_sync(catalog: dict, evals: dict) -> list[str]:
         score_c = rec.get("score_c")
         if isinstance(score_c, bool) or not isinstance(score_c, int) or not (0 <= score_c <= 30):
             errors.append(f"[{tool_name}] 'score_c' must be an integer in 0..30, got {score_c!r}.")
+        subs = rec.get("subscores")
+        if not isinstance(subs, dict):
+            errors.append(f"[{tool_name}] Missing 'subscores' object ({{execution, fidelity, compactness}}).")
+        else:
+            sub_keys = ("execution", "fidelity", "compactness")
+            if set(subs.keys()) != set(sub_keys):
+                errors.append(f"[{tool_name}] 'subscores' must define exact keys {sub_keys}.")
+            elif all(not isinstance(subs[k], bool) and isinstance(subs[k], int) and 0 <= subs[k] <= 10 for k in sub_keys):
+                if isinstance(score_c, int) and sum(subs[k] for k in sub_keys) != score_c:
+                    errors.append(f"[{tool_name}] 'subscores' sum {sum(subs.values())} != score_c {score_c}.")
+            else:
+                errors.append(f"[{tool_name}] Each subscore must be an integer in 0..10.")
+        pitfalls = rec.get("pitfalls")
+        if not isinstance(pitfalls, list) or any(not isinstance(p, str) or p not in ALLOWED_PITFALLS for p in pitfalls):
+            errors.append(f"[{tool_name}] 'pitfalls' must be a list of canonical tags from ALLOWED_PITFALLS.")
     return errors
 
 

@@ -38,6 +38,17 @@ In `hyperfine 2.0.0` (`schema_version: 2`), `--export-json` expands per-run wall
 | Minified full-field JSON | `5,746 B` | **+1301.5%** | ~1,512 | `1,895` (**+1,253.6%**) |
 | Summary projected JSON (`command, runs, mean_ms, stddev_ms, min_ms, max_ms`) | `254 B` | **-38.0%** (**-97.8%** vs. raw JSON) | ~67 | `102` (**-27.1%**, **-96.7%** vs. raw JSON) |
 
+### typos `1.54.0` — 9 diagnostics (`benchmarks/fixtures/typos-diagnostics/`)
+
+**Positive design exemplar:** Unlike nested AST JSON dumps, `typos --format json` emits flat one-object-per-line NDJSON (`type, path, line_num, byte_offset, typo, corrections`) that is **-20.8% smaller in `o200k_base` tokens** than default human text out of the box:
+
+| Output Representation | Bytes | vs. Default Text (`full.txt`) | Est. Tokens (`~3.8 B/tok`) | Verified `o200k_base` (`tiktoken 0.12.0`) |
+| :--- | ---: | ---: | ---: | ---: |
+| Default human diagnostics (`full.txt`) | `1,462 B` | `baseline` | ~385 | `385` (baseline) |
+| Flat NDJSON (`--format json`, `json.txt`) | `1,003 B` | **-31.4%** | ~264 | `305` (**-20.8%**) |
+| Brief colon lines (`--format brief`, `brief.txt`) | `508 B` | **-65.3%** | ~134 | `170` (**-55.8%**) |
+| Unified patch preview (`--diff`, `diff.txt`) | `693 B` | **-52.6%** | ~182 | `164` (**-57.4%**) |
+
 ### pytest `8.3.4` — 13 tests: 11 pass, 2 fail (`benchmarks/fixtures/pytest-suite/`)
 
 Raw `junit.xml` is slightly smaller in bytes than `pytest -v`, yet uses **+9.1% more `o200k_base` tokens** due to XML tag overhead. Dropping passing tests and projecting only `{test, message}` delivers the real savings:
@@ -68,7 +79,7 @@ These rows use generated placeholder strings or local repo files to illustrate f
 
 | Illustrative Scenario | Synthetic Baseline | Compact Representation | Byte Delta |
 | :--- | :--- | :--- | :--- |
-| Mock 45-tool MCP `tools/list` (45 copies of 1 template schema) vs root `SKILL.md` | `102,422 B` (~26,953 tok · Synthetic schema x45) | `6,706 B` (~1,765 tok · Current repo `SKILL.md`) | **-93.5%** |
+| Mock 45-tool MCP `tools/list` (45 copies of 1 template schema) vs root `SKILL.md` | `102,422 B` (~26,953 tok · Synthetic schema x45) | `7,263 B` (~1,911 tok · Current repo `SKILL.md`) | **-92.9%** |
 | Synthetic 120-test passing stdout vs summary line | `9,356 B` (~2,462 tok · Synthetic verbose log) | `33 B` (~9 tok · Summary line) | **-99.6%** |
 | Synthetic 30-row HTML DOM vs AXTree `@eN` sketch | `9,701 B` (~2,553 tok · Synthetic HTML nodes) | `1,661 B` (~437 tok · AXTree sketch) | **-82.9%** |
 | Synthetic 20-item PR table vs field-masked JSON | `2,834 B` (~746 tok · Synthetic ASCII table) | `2,201 B` (~579 tok · Field-masked JSON) | **-22.3%** |

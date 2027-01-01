@@ -62,18 +62,18 @@ This specification defines the detailed natural-language rules behind [`RUBRIC.m
 
 Specification entries (`spec` trait) receive a fixed baseline of `30/35`. Executable CLIs are scored across four structural traits verified against `--help`, source code, or trial output:
 
-| Sub-Criterion | Points | Scoring Rule & Honesty Contract |
+| Sub-Criterion | Points | Scoring Rule & Honesty Contract (`Rubric v1.3`) |
 | :--- | ---: | :--- |
-| **B1. Structured Output** | `0–10` | `10` if `json` trait is verified (emits valid JSON, NDJSON, JSONL, or SARIF on stdout); `5` if no JSON mode exists but stdout follows a deterministic `token-lean` grammar (e.g., `dyff -o brief`, `psqldef --check`, `rtk`); `2` otherwise. **Never add the `json` trait to a tool that lacks machine-parsable JSON/NDJSON/SARIF output.** |
-| **B2. Non-Interactive Safety** | `0–10` | `10` if `non-interactive` (executes cleanly with `stdin` closed, no mandatory TTY prompts, no blocking pagers); `6` if `headless` engine requiring specific flags/files; `3` otherwise. |
-| **B3. Output Bounding & Compaction** | `0–10` | `10` if `token-lean` (supports field selection `--json f1,f2`/`--select`/`--jq`, compact diff/summary modes, or proven token reduction); `6` if `benchmarked` or `source-checked` with bounded flags; `3` if `link-checked` only. |
+| **B1. Structured Output** | `0–10` | `10` if `json` trait is verified (emits valid JSON, NDJSON, JSONL, or SARIF on stdout); `6` if no JSON mode exists but stdout follows a deterministic `token-lean` grammar (e.g., `dyff -o brief`, `psqldef --check`, `rtk`); `3` otherwise. **Never add the `json` trait to a tool that lacks machine-parsable JSON/NDJSON/SARIF output.** |
+| **B2. Non-Interactive Safety** | `0–10` | `10` if `non-interactive` with an upstream-verified or benchmarked command; `8` if `non-interactive` is claimed on a `link-checked` entry not yet verified with an example; `7` if `headless` engine; `3` otherwise. |
+| **B3. Output Discipline, Rehearsal Safety & Evidence** | `0–10` | Capped at `10`, summing: `+5` if `token-lean` or `benchmarked` (checked-in compaction fixture); `+3` if `source-checked`/`benchmarked` with a verified starter `example` (`+0` if `link-checked`); `+3` if `dry-run` (safe mutation preview/rollback); `+2` if `single-binary` or `skill-md` (zero-friction packaging). |
 | **B4. Inner-Loop Scope Fit** | `0–5` | `5` for local/self-hostable engineering CLIs invoked directly by coding agents; `2` if dependent on a hosted account or paid-credit SaaS API (`hosted-service` flag); `0` (reject) if off-scope. |
 
 ---
 
 ## 4. Dimension C — Hands-On Trial Calibration & Deduction Schedule (`0–30` pts)
 
-Dimension C is scored across three `0–10` sub-axes after executing a real task in an isolated sandbox (see [`02-admission-lifecycle-and-sandbox-protocol.md`](02-admission-lifecycle-and-sandbox-protocol.md)):
+Dimension C is scored across three explicit `0–10` sub-axes stored in [`data/evaluations.json`](../data/evaluations.json) under `subscores: {execution, fidelity, compactness}` (CI enforces `execution + fidelity + compactness == score_c`) alongside canonical `pitfalls` tags, and joined into [`data/scorecard.json`](../data/scorecard.json) with objective **Recommendation Trust Tiers** (`Tier S` `>= 92` & `C >= 28`; `Tier A` `>= 82` & `C >= 26`; `Tier B` tested; `Untested`; `Spec`):
 
 ### C1. Clean Execution & Deterministic Exit Codes (`0–10` pts)
 - **`10` pts**: Installs/runs cleanly as documented; returns `0` on clean/valid input and distinct non-zero codes on findings or invalid input (e.g., `psqldef --check` `0`/`2`/`1`, `typos` `0`/`2`, `ShellCheck` `0`/`1`, `grpcurl` `0`/`69`), with `0 B` extraneous stderr noise on happy path.

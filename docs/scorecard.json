@@ -1,0 +1,6294 @@
+{
+  "rubric_version": "1.3",
+  "generated_on": "2027-01-01",
+  "repository": "https://github.com/PerrinYong/awesome-cli-for-agents",
+  "summary": {
+    "total_entries": 128,
+    "executable_clis": 124,
+    "specifications": 4,
+    "hands_on_tested": 87,
+    "tested_pct_of_executable_clis": 70.2,
+    "trust_tiers": {
+      "Tier S": 31,
+      "Tier A": 46,
+      "Tier B": 10,
+      "Untested": 37,
+      "Spec": 4
+    },
+    "watchlist_count": 2
+  },
+  "entries": [
+    {
+      "name": "CLI Printing Press",
+      "slug": "cli-printing-press",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "cli-printing-press",
+      "url": "https://github.com/mvanhorn/cli-printing-press",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-cli-printing-press",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "dry-run"
+      ],
+      "evidence": "source-checked",
+      "stars": 5176,
+      "license": "MIT",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 99,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "cli-printing-press generate --spec openapi.yaml --dry-run --json",
+      "trial_version": "cli-printing-press 4.36.2",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 66 ms (--dry-run JSON: 206 B/71 tok); full generate emitted a 191-file Go CLI + SKILL.md in 2.7 s (59 tok JSON stdout) and warned on cursorless pagination."
+    },
+    {
+      "name": "ripwire",
+      "slug": "ripwire",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "ripwire",
+      "url": "https://github.com/redhat-et/ripwire",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-ripwire",
+      "language": "C++",
+      "traits": [
+        "json",
+        "token-lean",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 2666,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 10
+      },
+      "total_score": 99,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "help-bloat-or-nonzero"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "ripwire . --test-gate",
+      "trial_version": "ripwire 0.7.3",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 32 ms. --json callers: 338 B/120 tok vs XML 1,017 B/306 tok (-60.8% tok). Caveat: bare --help dumps 24,015 B/5,794 tok; query --help=--FLAG instead."
+    },
+    {
+      "name": "jq",
+      "slug": "jq",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "jq",
+      "url": "https://github.com/jqlang/jq",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-jq",
+      "language": "C",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 36608,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 30,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 10
+      },
+      "total_score": 98,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "jq -c '[.categories[].items[] | {name,language}] | .[:5]' data/catalog.json",
+      "trial_version": "jq-1.8.2",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 82 ms. Projected 71,827 B/17,619 tok catalog.json down to 216 B/53 tok (-99.7% tok) with exact field preservation."
+    },
+    {
+      "name": "qsv",
+      "slug": "qsv",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "qsv",
+      "url": "https://github.com/dathere/qsv",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-qsv",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 3941,
+      "license": "MIT",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 98,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "qsv schema data.csv --stdout",
+      "trial_version": "qsv 30.0.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 167 ms. Clean CSV stats (1,156 B/484 tok) and JSON Schema inference (1,349 B/403 tok) with zero extra noise."
+    },
+    {
+      "name": "code-review-graph",
+      "slug": "code-review-graph",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "code-review-graph",
+      "url": "https://github.com/tirth8205/code-review-graph",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-code-review-graph",
+      "language": "Python",
+      "traits": [
+        "json",
+        "token-lean",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 33353,
+      "license": "MIT",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 97,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "code-review-graph build",
+      "trial_version": "uvx code-review-graph",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 1.3 s building schema v15 graph + FTS index (4 nodes, 4 edges). Crisp status output: 133 B/55 tok."
+    },
+    {
+      "name": "DuckDB CLI",
+      "slug": "duckdb-cli",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "duckdb",
+      "url": "https://github.com/duckdb/duckdb",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-duckdb-cli",
+      "language": "C++",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 44751,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 97,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "duckdb -json -c \"SELECT * FROM 'data.parquet' LIMIT 10\"",
+      "trial_version": "duckdb v2.0.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 159 ms. -json: 136 B/59 tok vs ASCII table 477 B/124 tok (-52.4% tok). Caveat: SUM(stars) HUGEINT serializes as a JSON string."
+    },
+    {
+      "name": "Miller (mlr)",
+      "slug": "miller-mlr",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "mlr",
+      "url": "https://github.com/johnkerl/miller",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-miller-mlr",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 10083,
+      "license": "BSD-2-Clause",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 97,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "mlr --icsv --ojson filter '$stars > 40000' tools.csv",
+      "trial_version": "mlr v6.25.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 81 ms. Filtered CSV to typed JSON (115 B/51 tok; numeric fields stay integers, not strings) with zero noise."
+    },
+    {
+      "name": "OpenTofu",
+      "slug": "opentofu",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "tofu",
+      "url": "https://github.com/opentofu/opentofu",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-opentofu",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 31393,
+      "license": "MPL-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 97,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "tofu show -json plan.out",
+      "trial_version": "tofu v1.13.14",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 in 177 ms catching HCL syntax error offline (no cloud creds needed). Clean structured diagnostics: 733 B/207 tok."
+    },
+    {
+      "name": "ripgrep",
+      "slug": "ripgrep",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "rg",
+      "url": "https://github.com/BurntSushi/ripgrep",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-ripgrep",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 71498,
+      "license": "Unlicense",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 97,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "rg --json pattern .",
+      "trial_version": "ripgrep 16.0.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 127 ms. Bounded text: 966 B/279 tok vs --json: 3,233 B/950 tok (3.4x bloat). Prefer plain bounded text unless parsing events."
+    },
+    {
+      "name": "Ruff",
+      "slug": "ruff",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "ruff",
+      "url": "https://github.com/astral-sh/ruff",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-ruff",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "benchmarked",
+      "stars": 52406,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 97,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "ruff check --output-format json .",
+      "trial_version": "ruff 0.15.9",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1/1 on 3 findings. Text: 655 B/249 tok; raw JSON: 1,900 B/604 tok; 3-field projected JSON: 180 B/57 tok (-77.1% vs text, -90.6% vs raw JSON)."
+    },
+    {
+      "name": "typos",
+      "slug": "typos",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "typos",
+      "url": "https://github.com/crate-ci/typos",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-typos",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "dry-run"
+      ],
+      "evidence": "benchmarked",
+      "stars": 4267,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 97,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "typos --format json .",
+      "trial_version": "typos-cli 1.54.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 2,
+      "trial_summary": "Exit 2 in 24 ms catching 3 typos (clean file exits 0 with 0 B stdout). --format json NDJSON: 330 B/102 tok (-23.3% smaller than default text 480 B/133 tok); --diff: 290 B/78 tok."
+    },
+    {
+      "name": "yq",
+      "slug": "yq",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "yq",
+      "url": "https://github.com/mikefarah/yq",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-yq",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 16524,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 97,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "yq '.a.b[0].c' file.yaml",
+      "trial_version": "yq v4.55.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 119 ms. Clean JSON slice (123 B/46 tok) and exact scalar extraction ('echo $FOO', 5 tok) with zero extra noise."
+    },
+    {
+      "name": "KITE",
+      "slug": "kite",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "kite",
+      "url": "https://github.com/memoket/memoket-kite",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-kite",
+      "language": "Python",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean"
+      ],
+      "evidence": "source-checked",
+      "stars": 372,
+      "license": "Apache-2.0",
+      "score_a": 34,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 4
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 96,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "package-name-mismatch"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "kite receipts --json",
+      "trial_version": "memoket-kite 2.0.2",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0/0 across remember (11 tok), recall (41 tok), and receipts (table 184 B/71 tok vs --json 472 B/165 tok JSONL with policy rules, 0 B stderr). PyPI pkg is memoket-kite."
+    },
+    {
+      "name": "cargo-nextest",
+      "slug": "cargo-nextest",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "cargo-nextest",
+      "url": "https://github.com/nextest-rs/nextest",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-cargo-nextest",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 3494,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 8,
+        "fidelity": 10,
+        "compactness": 10
+      },
+      "total_score": 96,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "flag-or-schema-change",
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "cargo nextest run --color never --status-level fail --final-status-level fail",
+      "trial_version": "cargo-nextest 0.9.155",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 100,
+      "trial_summary": "Exit 100 in 245 ms on 1/3 failing Rust test (--status-level fail: 1,032 B/311 tok stderr). Caveat: --message-format libtest-json (992 B/300 tok NDJSON) needs NEXTEST_EXPERIMENTAL_LIBTEST_JSON=1."
+    },
+    {
+      "name": "Graphify",
+      "slug": "graphify",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-graphify",
+      "language": "Python",
+      "traits": [
+        "json",
+        "token-lean",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 167817,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 96,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "package-name-mismatch"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "graphify explain verify_token",
+      "trial_version": "graphifyy 0.9.139",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 offline (no LLM key): update built 5-node/6-edge code+Markdown graph; explain returned 309 B/101 tok neighbors in 592 ms (0 B stderr). Note: PyPI pkg is graphifyy."
+    },
+    {
+      "name": "Dolt",
+      "slug": "dolt",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "dolt",
+      "url": "https://github.com/dolthub/dolt",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-dolt",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 25256,
+      "license": "Apache-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 95,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "dolt sql -r json -q \"SELECT name, hash FROM dolt_branches ORDER BY name LIMIT 10\"",
+      "trial_version": "dolt 2.9.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 109 ms (bad SQL exits 1 in 76 ms). -r json: 130 B/63 tok vs ASCII table 277 B/80 tok (-21.3% tok). Verified table isolation across review vs main branches."
+    },
+    {
+      "name": "Helm",
+      "slug": "helm",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "helm",
+      "url": "https://github.com/helm/helm",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-helm",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 30833,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 95,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "helm list --output json",
+      "trial_version": "helm v4.3.3",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Offline chart verification without cluster: lint exits 0 on valid chart (94 B/31 tok) and 1 on broken Chart.yaml in 102 ms (368 B/100 tok); template renders manifest YAML (2,519 B/684 tok)."
+    },
+    {
+      "name": "ShellCheck",
+      "slug": "shellcheck",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "shellcheck",
+      "url": "https://github.com/koalaman/shellcheck",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-shellcheck",
+      "language": "Haskell",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "benchmarked",
+      "stars": 40692,
+      "license": "GPL-3.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 95,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "shellcheck -f gcc myscripts/*.sh",
+      "trial_version": "uvx shellcheck-py",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 on 8 findings. Raw -f json: 2,388 B/760 tok (~1.9x gcc 1,142 B/399 tok); projected {l,c,m}: 634 B/203 tok (-73.3% vs json, -49.1% vs gcc)."
+    },
+    {
+      "name": "Tempo CLI",
+      "slug": "tempo-cli",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "tempo-cli",
+      "url": "https://github.com/grafana/tempo",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-tempo-cli",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean"
+      ],
+      "evidence": "source-checked",
+      "stars": 5644,
+      "license": "AGPL-3.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 95,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "tempo-cli query api search 127.0.0.1:3200 '{ status = error }' now-15m now --limit=10",
+      "trial_version": "tempo-cli 3.1.2",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 226 ms against local Tempo server, matching only the injected error trace (694 B/203 tok JSON, 0 B stderr) and omitting control OK trace; bad TraceQL exits 1."
+    },
+    {
+      "name": "uv",
+      "slug": "uv",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "uv",
+      "url": "https://github.com/astral-sh/uv",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-uv",
+      "language": "Rust",
+      "traits": [
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 94165,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 95,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "uv run --no-project python -c \"print('ok')\"",
+      "trial_version": "uv 0.14.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 355 ms. Fast isolated Python execution with clean stdout and predictable non-interactive behavior."
+    },
+    {
+      "name": "Biome",
+      "slug": "biome",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "biome",
+      "url": "https://github.com/biomejs/biome",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-biome",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 26642,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 95,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "npx @biomejs/biome ci",
+      "trial_version": "npx @biomejs/biome",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 on lint error with valid structured JSON stdout (524 B/156 tok) and separate stderr diagnostics."
+    },
+    {
+      "name": "Leviathan",
+      "slug": "leviathan",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "leviathan",
+      "url": "https://github.com/elstongun/leviathan",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-leviathan",
+      "language": "Rust",
+      "traits": [
+        "token-lean",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 891,
+      "license": "Apache-2.0",
+      "score_a": 34,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 4
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 10
+      },
+      "total_score": 94,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "flag-or-schema-change"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "leviathan index tickets.jsonl && leviathan search \"sso login loop\"",
+      "trial_version": "leviathan v0.3.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 38 ms. Ranked citation output (180 B/61 tok) with built-in 'next:' follow-up hint. Note: v0.3.0 rejects -g flag."
+    },
+    {
+      "name": "ast-grep",
+      "slug": "ast-grep",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "ast-grep",
+      "url": "https://github.com/ast-grep/ast-grep",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-ast-grep",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 17336,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 94,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "package-name-mismatch"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "ast-grep --pattern 'var code = $PATTERN' --lang ts",
+      "trial_version": "uvx ast-grep-cli",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0, 2/2 exact AST matches. Raw --json: 2,267 B/713 tok; projected {line,text}: 67 B/28 tok (-96.1% tok). Note: npx needs --package."
+    },
+    {
+      "name": "fd",
+      "slug": "fd",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "fd",
+      "url": "https://github.com/sharkdp/fd",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-fd",
+      "language": "Rust",
+      "traits": [
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 45711,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 94,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "fd -e md",
+      "trial_version": "fd v10.5.2",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 155 ms. Exact path listing (4 .py files, 674 B/205 tok; 7 root .md files) with zero banner or color noise."
+    },
+    {
+      "name": "hyperfine",
+      "slug": "hyperfine",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "hyperfine",
+      "url": "https://github.com/sharkdp/hyperfine",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-hyperfine",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "benchmarked",
+      "stars": 29589,
+      "license": "Apache-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 94,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "hyperfine --runs 5 'sleep 0.3'",
+      "trial_version": "hyperfine v2.0.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 224 ms. Stdout summary: 175 B/59 tok; --export-json: 2,696 B/791 tok (13.4x bloat due to raw run arrays; summarize before context)."
+    },
+    {
+      "name": "rtk (Rust Token Killer)",
+      "slug": "rtk-rust-token-killer",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "rtk",
+      "url": "https://github.com/rtk-ai/rtk",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-rtk-rust-token-killer",
+      "language": "Rust",
+      "traits": [
+        "token-lean",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 92058,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 94,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "rtk git status",
+      "trial_version": "rtk v1.4.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 508 ms. Compact output: 49 B/12 tok vs git status 100 B/23 tok (-47.8% tok). Caveat: prints 'No hook installed' nag on stderr."
+    },
+    {
+      "name": "GitHub CLI",
+      "slug": "github-cli",
+      "category": "Git, Worktrees & Code Forge Workflows",
+      "command": "gh",
+      "url": "https://github.com/cli/cli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-github-cli",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 47969,
+      "license": "MIT",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 93,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "gh pr list --limit 20 --json number,title,state --jq '.[]'",
+      "trial_version": "gh 2.96.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0/0. Default TSV: 605 B/244 tok; 6-field JSON: 1,453 B/487 tok (2x bloat); --jq projected lines: 238 B/82 tok (-66.4% vs TSV, -83.2% vs JSON)."
+    },
+    {
+      "name": "Difftastic",
+      "slug": "difftastic",
+      "category": "Git, Worktrees & Code Forge Workflows",
+      "command": "difft",
+      "url": "https://github.com/Wilfred/difftastic",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-difftastic",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 26441,
+      "license": "MIT",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 93,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "flag-or-schema-change",
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "difft --check-only --exit-code before.js after.js",
+      "trial_version": "difft 0.72.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 350 ms. Inline text: 180 B/67 tok vs JSON: 706 B/215 tok (3.2x bloat). Caveat: JSON output requires DFT_UNSTABLE=yes."
+    },
+    {
+      "name": "Semgrep",
+      "slug": "semgrep",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "semgrep",
+      "url": "https://github.com/semgrep/semgrep",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-semgrep",
+      "language": "Python",
+      "traits": [
+        "json",
+        "dry-run",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 18631,
+      "license": "LGPL-2.1",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 6,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 93,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "exit-0-on-findings"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "semgrep --error -e '$X == $X' --lang=py path/to/src",
+      "trial_version": "semgrep 1.190.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 2.7 s catching 1 real bug (1,822 B/584 tok JSON). Caveat: pass --error so CI/agents get non-zero exit on findings."
+    },
+    {
+      "name": "just",
+      "slug": "just",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "just",
+      "url": "https://github.com/casey/just",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-just",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 37268,
+      "license": "CC0-1.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 92,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "just --list",
+      "trial_version": "just 1.60.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 213 ms. --list: 61 B/16 tok vs --dump-format json: 1,199 B/313 tok (19.6x smaller for discovery)."
+    },
+    {
+      "name": "Pandoc",
+      "slug": "pandoc",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "pandoc",
+      "url": "https://github.com/jgm/pandoc",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-pandoc",
+      "language": "Haskell",
+      "traits": [
+        "json",
+        "non-interactive",
+        "headless"
+      ],
+      "evidence": "source-checked",
+      "stars": 47467,
+      "license": "GPL-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 3,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 92,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "pandoc report.docx -t gfm",
+      "trial_version": "pandoc 3.15",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 328 ms. HTML->GFM Markdown: 45 B/15 tok vs JSON AST: 370 B/138 tok (9.2x larger; prefer -t gfm for reading)."
+    },
+    {
+      "name": "Sculta",
+      "slug": "sculta",
+      "category": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
+      "command": "sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-sculta",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "headless",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 43419,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 7,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 92,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "sculta eval --json --out part.glb part.sculta",
+      "trial_version": "sculta 0.6.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 137 ms (1.45 ms kernel) compiling parametric bracket + 2 bores to watertight 10.9 KB GLB (879 B/358 tok JSON invariants, 0 B stderr); bad primitive exits 1 in 12 ms with JSON error."
+    },
+    {
+      "name": "MCPorter",
+      "slug": "mcporter",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "mcporter",
+      "url": "https://github.com/openclaw/mcporter",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-mcporter",
+      "language": "TypeScript",
+      "traits": [
+        "json",
+        "token-lean",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 5199,
+      "license": "MIT",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 92,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "stderr-or-ansi-noise",
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "npx mcporter list https://mcp.context7.com/mcp --brief",
+      "trial_version": "mcporter 0.20.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0; --brief (762 B/190 tok) is 13.9x smaller than --json (11,794 B/2,641 tok, -92.8% tok). Minor caveat: Node 24 emits ExperimentalWarning: SQLite on stderr (170 B)."
+    },
+    {
+      "name": "shfmt",
+      "slug": "shfmt",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "shfmt",
+      "url": "https://github.com/mvdan/sh",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-shfmt",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 9311,
+      "license": "BSD-3-Clause",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 92,
+      "max_possible": 100,
+      "trust_tier": "Tier S",
+      "pitfalls": [
+        "flag-or-schema-change",
+        "platform-or-crlf-quirk"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "shfmt -d scripts/",
+      "trial_version": "shfmt v3.15.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 on unformatted script (15 ms, 205 B/82 tok diff), exit 0 on clean LF script (0 B); -f finds shebang files (7 tok). Caveats: -tojson reads stdin only (875 tok for 18 B) and -d flags CRLF."
+    },
+    {
+      "name": "AOCI Code",
+      "slug": "aoci-code",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "aoci",
+      "url": "https://github.com/aoci-spec/aoci-code",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-aoci-code",
+      "language": "Go",
+      "traits": [
+        "json",
+        "token-lean",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 3444,
+      "license": "FSL-1.1-MIT",
+      "score_a": 30,
+      "a_subscores": {
+        "license": 3,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 92,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [
+        "source-available-FSL-1.1"
+      ],
+      "is_maintainer_project": false,
+      "example": "aoci --repo . verify --json",
+      "trial_version": "aoci v0.2.7",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 3,
+      "trial_summary": "Exit 3 in 122 ms on uninitialized repo with clean versioned JSON error contract (250 B/68 tok, error_code='config')."
+    },
+    {
+      "name": "SkillSpector",
+      "slug": "skillspector",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "skillspector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-skillspector",
+      "language": "Python",
+      "traits": [
+        "json",
+        "non-interactive",
+        "skill-md"
+      ],
+      "evidence": "source-checked",
+      "stars": 31448,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 92,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "exit-0-on-findings",
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "skillspector scan ./my-skill --no-llm --fail-on-findings",
+      "trial_version": "skillspector 2.14.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Caught SSH key & curl exfiltration offline in 2.6 s. Caveats: exits 0 on HIGH findings unless --fail-on-findings; --format json is 15,543 B/4,172 tok vs 806-tok text (5.2x)."
+    },
+    {
+      "name": "Trivy",
+      "slug": "trivy",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-trivy",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 41540,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 92,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "exit-0-on-findings"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "trivy fs --exit-code 1 --scanners vuln,secret,misconfig myproject/",
+      "trial_version": "trivy v0.77.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 8.4 s catching 4 misconfigs (5,586 B/1,439 tok JSON). Caveat: pass --exit-code 1 if CI should fail on findings."
+    },
+    {
+      "name": "jc (JSON Convert)",
+      "slug": "jc-json-convert",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "jc",
+      "url": "https://github.com/kellyjonbrazil/jc",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-jc-json-convert",
+      "language": "Python",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean"
+      ],
+      "evidence": "source-checked",
+      "stars": 8729,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 26,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 92,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "jc dig example.com | jq -r '.[].answer[].data'",
+      "trial_version": "jc 1.27.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0; accurate typed numeric JSON (2/2 rows). Adds +25% tokens on tiny 2-row table (246 B/79 tok vs 166 B/63 tok raw), worth it for parsing safety."
+    },
+    {
+      "name": "psqldef",
+      "slug": "psqldef",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "psqldef",
+      "url": "https://github.com/sqldef/sqldef",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-psqldef",
+      "language": "Go",
+      "traits": [
+        "non-interactive",
+        "token-lean",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 3208,
+      "license": "MIT AND Apache-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 91,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "psqldef --check --file desired.sql current.sql",
+      "trial_version": "psqldef 3.12.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 2,
+      "trial_summary": "Offline Postgres DDL diff in 17 ms: exit 0 identical (26 B/5 tok), exit 2 planned ADD (74 B/21 tok) or safe Skipped DROP (70 B/18 tok), exit 1 syntax error."
+    },
+    {
+      "name": "Hurl",
+      "slug": "hurl",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "hurl",
+      "url": "https://github.com/Orange-OpenSource/hurl",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-hurl",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 19497,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 91,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "hurl --test integration/*.hurl",
+      "trial_version": "hurl 8.1.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 155 ms against local HTTP server (4/4 assertions pass). --json dumps full headers (1,065 B/360 tok); plain --test is a 1-line summary."
+    },
+    {
+      "name": "syft",
+      "slug": "syft",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "syft",
+      "url": "https://github.com/anchore/syft",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-syft",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 10160,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 91,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "syft dir:. -o cyclonedx-json -q",
+      "trial_version": "syft v1.58.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 2.4 s emitting valid CycloneDX JSON SBOM (474 B/170 tok) with 0 B stderr noise."
+    },
+    {
+      "name": "xh",
+      "slug": "xh",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "xh",
+      "url": "https://github.com/ducaale/xh",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-xh",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 8344,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 91,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "open-stdin-hang"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "xh --ignore-stdin --check-status https://example.com",
+      "trial_version": "xh v0.26.4",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 (200) / Exit 4 (404) in 178 ms, 24 B/11 tok. Gotcha: pass --ignore-stdin to avoid hanging on unclosed subprocess stdin."
+    },
+    {
+      "name": "agnix",
+      "slug": "agnix",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "agnix",
+      "url": "https://github.com/agent-sh/agnix",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-agnix",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "skill-md",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 541,
+      "license": "Apache-2.0",
+      "score_a": 34,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 4
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 91,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "agnix .",
+      "trial_version": "uvx agnix",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1; dogfooding caught real SKILL.md parent-dir name mismatch in this repo (2,753 B/777 tok readable diagnostics)."
+    },
+    {
+      "name": "GitIngest",
+      "slug": "gitingest",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "gitingest",
+      "url": "https://github.com/coderamp-labs/gitingest",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-gitingest",
+      "language": "Python",
+      "traits": [
+        "token-lean",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 16470,
+      "license": "MIT",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 29,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 91,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "gitingest /path/to/directory",
+      "trial_version": "uvx gitingest",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0; clean 2-file digest (395 B/68 tok), matching its own 'Estimated tokens: 68' count. Minor caveat: INFO/JSON logs emitted on stderr."
+    },
+    {
+      "name": "Fallow",
+      "slug": "fallow",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "fallow",
+      "url": "https://github.com/fallow-rs/fallow",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-fallow",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 5621,
+      "license": "MIT",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 26,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 91,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "npx fallow fix --dry-run",
+      "trial_version": "npx fallow 4.2.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 290 ms with versioned JSON schema and gate_outcomes. Caveat: verbose (7,283 B/1,967 tok even on 2 tiny files); filter before context."
+    },
+    {
+      "name": "roam-code",
+      "slug": "roam-code",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "roam",
+      "url": "https://github.com/Cranot/roam-code",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-roam-code",
+      "language": "Python",
+      "traits": [
+        "json",
+        "token-lean",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 519,
+      "license": "Apache-2.0",
+      "score_a": 32,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 4
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 26,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 91,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "roam --json impact calculate_total",
+      "trial_version": "uvx roam-code",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 516 ms with fresh index metadata. Caveat: verbose JSON (4,966 B/1,537 tok even on 2 tiny Python files)."
+    },
+    {
+      "name": "Trafilatura",
+      "slug": "trafilatura",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "trafilatura",
+      "url": "https://github.com/adbar/trafilatura",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-trafilatura",
+      "language": "Python",
+      "traits": [
+        "json",
+        "token-lean",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 7421,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 25,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 8,
+        "compactness": 7
+      },
+      "total_score": 91,
+      "max_possible": 100,
+      "trust_tier": "Tier B",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "trafilatura --output-format json -i page.html",
+      "trial_version": "uvx trafilatura",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0; valid JSON (137 B/32 tok, -50% vs raw HTML 236 B/64 tok). Caveat: tiny <nav> snippet kept nav text inside extracted body."
+    },
+    {
+      "name": "actionlint",
+      "slug": "actionlint",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "actionlint",
+      "url": "https://github.com/rhysd/actionlint",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-actionlint",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 4523,
+      "license": "MIT",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 6,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 90,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "actionlint -format '{{json .}}'",
+      "trial_version": "actionlint v1.7.12",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 in 226 ms catching real invalid checkout input. Text: 530 B/158 tok vs JSON: 646 B/175 tok (+10.8% tok, unusually compact JSON)."
+    },
+    {
+      "name": "lychee",
+      "slug": "lychee",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "lychee",
+      "url": "https://github.com/lycheeverse/lychee",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-lychee",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 4259,
+      "license": "Apache-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 90,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "lychee --offline --include-fragments --no-progress README.md docs/",
+      "trial_version": "lychee 0.25.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 2,
+      "trial_summary": "Exit 2 in 18 ms catching missing file + broken #anchor offline (clean file exits 0 in 17 ms, 0 B stderr). Compact text: 421 B/139 tok vs --format json: 1,310 B/402 tok (2.9x)."
+    },
+    {
+      "name": "Worktrunk",
+      "slug": "worktrunk",
+      "category": "Git, Worktrees & Code Forge Workflows",
+      "command": "wt",
+      "url": "https://github.com/max-sixty/worktrunk",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-worktrunk",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 13231,
+      "license": "Apache-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 90,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "wt list",
+      "trial_version": "wt v0.86.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 550 ms. Schema-v2 JSON: 1,116 B/350 tok vs plain wt list: 183 B/46 tok (7.6x smaller for quick checks)."
+    },
+    {
+      "name": "Atlas",
+      "slug": "atlas",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "atlas",
+      "url": "https://github.com/ariga/atlas",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-atlas",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 8890,
+      "license": "Apache-2.0",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 9,
+        "compactness": 9
+      },
+      "total_score": 90,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "atlas schema inspect -u \"sqlite://app.db\" --format \"{{ json . }}\"",
+      "trial_version": "atlas v1.4.10",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Offline SQLite inspect --format '{{ json . }}' (185 B/53 tok, 0 B stderr) saves 20.9% tok and avoids default HCL's 'Upgrade to Pro' stderr notice (41 tok); schema diff emitted exact DDL (56 tok) and bad URL exited 1."
+    },
+    {
+      "name": "lnav",
+      "slug": "lnav",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "lnav",
+      "url": "https://github.com/tstack/lnav",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-lnav",
+      "language": "C++",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "headless"
+      ],
+      "evidence": "source-checked",
+      "stars": 10875,
+      "license": "BSD-2-Clause",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 90,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "platform-or-crlf-quirk"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "lnav -n -c \";SELECT substr(log_body,1,80) AS msg, count(*) AS n FROM all_logs WHERE log_level='error' GROUP BY log_body ORDER BY n DESC LIMIT 10\" -c \":write-json-to -\" app.log",
+      "trial_version": "lnav 0.14.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 615 ms grouping 60-line noisy log (3,892 B/1,368 tok) down to 2 JSON error rows (193 B/54 tok, -96.1% tok). Windows caveat: CRLF logs keep trailing \\r in log_body."
+    },
+    {
+      "name": "sqlite-utils",
+      "slug": "sqlite-utils",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "sqlite-utils",
+      "url": "https://github.com/simonw/sqlite-utils",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-sqlite-utils",
+      "language": "Python",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean"
+      ],
+      "evidence": "source-checked",
+      "stars": 2296,
+      "license": "Apache-2.0",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 90,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "sqlite-utils tables dogs.db --counts",
+      "trial_version": "uvx sqlite-utils",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0/0 across JSONL ingest, schema count, and SQL query. Clean minimal JSON output (102 B/40 tok for 3 rows)."
+    },
+    {
+      "name": "Promptfoo",
+      "slug": "promptfoo",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-promptfoo",
+      "language": "TypeScript",
+      "traits": [
+        "json",
+        "non-interactive",
+        "headless"
+      ],
+      "evidence": "source-checked",
+      "stars": 29117,
+      "license": "MIT",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 3,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 90,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "stderr-or-ansi-noise",
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "promptfoo eval",
+      "trial_version": "promptfoo 0.126.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 100,
+      "trial_summary": "Exit 100 in 4.2 s on 1/2 failing echo-provider assertion. Caveats: stdout table (2,657 B/491 tok) keeps ANSI codes under NO_COLOR=1; out.json is 10,869 B/2,880 tok (5.9x)."
+    },
+    {
+      "name": "TabRetake",
+      "slug": "tabretake",
+      "category": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
+      "command": "tabretake",
+      "url": "https://github.com/gnawbit/tabretake",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-tabretake",
+      "language": "JavaScript",
+      "traits": [
+        "json",
+        "non-interactive",
+        "headless",
+        "skill-md"
+      ],
+      "evidence": "source-checked",
+      "stars": 195,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 3
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 90,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "package-name-mismatch",
+        "help-bloat-or-nonzero"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "npx --yes --package @gnawbit/tabretake tabretake validate --config story.json --json",
+      "trial_version": "@gnawbit/tabretake 0.8.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Offline JSON validation exits 0 on valid walkthrough (75 B/25 tok) and 1 on bad schema (401 B/96 tok with JSON Pointer paths, 0 B stderr). Caveats: scoped npm pkg @gnawbit/tabretake; validate --help exits 1."
+    },
+    {
+      "name": "Repomix",
+      "slug": "repomix",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "repomix",
+      "url": "https://github.com/yamadashy/repomix",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-repomix",
+      "language": "TypeScript",
+      "traits": [
+        "token-lean",
+        "non-interactive",
+        "dry-run"
+      ],
+      "evidence": "source-checked",
+      "stars": 30262,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 26,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 90,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "repomix --include \"src/**/*.ts,**/*.md\"",
+      "trial_version": "npx repomix",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0; clean XML pack (7,238 B/1,644 tok) with built-in secret scan. Minor caveat: ANSI colors & web promo footer on stdout."
+    },
+    {
+      "name": "SQLFluff",
+      "slug": "sqlfluff",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "sqlfluff",
+      "url": "https://github.com/sqlfluff/sqlfluff",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-sqlfluff",
+      "language": "Python",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run"
+      ],
+      "evidence": "source-checked",
+      "stars": 10088,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 6,
+        "scope": 5
+      },
+      "score_c": 26,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 90,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "sqlfluff lint --dialect postgres --format json query.sql",
+      "trial_version": "uvx sqlfluff",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 in 14.4 s (cold install) catching SQL lint bugs. Caveat: verbose JSON (4,973 B/2,095 tok for 1 line); project fields first."
+    },
+    {
+      "name": "dyff",
+      "slug": "dyff",
+      "category": "Git, Worktrees & Code Forge Workflows",
+      "command": "dyff",
+      "url": "https://github.com/homeport/dyff",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-dyff",
+      "language": "Go",
+      "traits": [
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 1929,
+      "license": "MIT",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 9,
+        "compactness": 10
+      },
+      "total_score": 89,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "dyff between --omit-header --color off --set-exit-code live.yaml candidate.yaml",
+      "trial_version": "dyff 1.13.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 in 140-240 ms reporting 2 real YAML value edits (141 B/54 tok; -o brief: 59 B/10 tok) while ignoring key reordering; identical files exit 0 (1 tok, 0 B stderr). No -o json."
+    },
+    {
+      "name": "promtool",
+      "slug": "promtool",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "promtool",
+      "url": "https://github.com/prometheus/prometheus",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-promtool",
+      "language": "Go",
+      "traits": [
+        "non-interactive",
+        "single-binary",
+        "dry-run"
+      ],
+      "evidence": "source-checked",
+      "stars": 68627,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 26,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 8,
+        "compactness": 10
+      },
+      "total_score": 89,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "promtool check rules alerts.yml",
+      "trial_version": "promtool v3.17.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 0 (valid) / Exit 1 (bad PromQL) in 137 ms with concise 97-tok line/col error. Note: no --json flag on check rules."
+    },
+    {
+      "name": "code2prompt",
+      "slug": "code2prompt",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "code2prompt",
+      "url": "https://github.com/mufeedvh/code2prompt",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-code2prompt",
+      "language": "Rust",
+      "traits": [
+        "token-lean",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 7805,
+      "license": "MIT",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 8,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 89,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "flag-or-schema-change",
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "code2prompt path/to/project --output-file prompt.txt --token-map",
+      "trial_version": "code2prompt v5.0.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 547 ms (200 B/69 tok pack + stderr token-share bar chart). Caveat: v5 removed --tokens in favor of --token-map."
+    },
+    {
+      "name": "fast-anything",
+      "slug": "fast-anything",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "fast-anything",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-fast-anything",
+      "language": "Rust/TS",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run"
+      ],
+      "evidence": "source-checked",
+      "stars": 8791,
+      "license": "Apache-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 6,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 89,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "package-name-mismatch",
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "npx @el4cteo/fast-anything --json doctor",
+      "trial_version": "@el4cteo/fast-anything 1.8.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 1.6 s checking 20 runtimes/compilers with 0 B stderr. Text doctor: 1,510 B/464 tok vs --json: 3,348 B/1,055 tok (2.3x). Note: npm pkg is @el4cteo/fast-anything."
+    },
+    {
+      "name": "taplo",
+      "slug": "taplo",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "taplo",
+      "url": "https://github.com/tamasfe/taplo",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-taplo",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 2458,
+      "license": "MIT",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 6,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 89,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "taplo get -f pyproject.toml -o json project",
+      "trial_version": "taplo 0.10.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "get -o json extracted nested TOML in 18 ms (108 B/43 tok, 0 B stderr); broken TOML exits 1 in 63 ms. Caveats: check/fmt emit INFO logs on stderr and fmt --diff keeps ANSI colors unless --colors never."
+    },
+    {
+      "name": "TokenJuice",
+      "slug": "tokenjuice",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "tokenjuice",
+      "url": "https://github.com/vincentkoc/tokenjuice",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-tokenjuice",
+      "language": "TypeScript",
+      "traits": [
+        "token-lean",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 561,
+      "license": "MIT",
+      "score_a": 34,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 4
+      },
+      "score_b": 29,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 26,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 89,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "tokenjuice wrap -- git status",
+      "trial_version": "npx tokenjuice",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 6.5 s compacting git status (204 B/52 tok -> 169 B/41 tok, -21.2%). Minor caveat: keeps git hint line + compaction footer."
+    },
+    {
+      "name": "grpcurl",
+      "slug": "grpcurl",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "grpcurl",
+      "url": "https://github.com/fullstorydev/grpcurl",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-grpcurl",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 12914,
+      "license": "MIT",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 10
+      },
+      "total_score": 88,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "grpcurl -plaintext 127.0.0.1:50051 list",
+      "trial_version": "grpcurl v1.9.4",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Verified live local gRPC reflection (list: 23 tok; Check: 26 ms, 26 B/10 tok JSON; NotFound exits 69, 14 tok stderr) plus offline -proto -msg-template describe (27 ms, 179 B/50 tok)."
+    },
+    {
+      "name": "hadolint",
+      "slug": "hadolint",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "hadolint",
+      "url": "https://github.com/hadolint/hadolint",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-hadolint",
+      "language": "Haskell",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 12634,
+      "license": "GPL-3.0",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 88,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "hadolint -f json Dockerfile",
+      "trial_version": "hadolint v2.20.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 in 303 ms catching 4 Dockerfile bugs. -f json: 918 B/278 tok vs text 697 B/245 tok (+13.5% tok, unusually compact JSON)."
+    },
+    {
+      "name": "kustomize",
+      "slug": "kustomize",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "kustomize",
+      "url": "https://github.com/kubernetes-sigs/kustomize",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-kustomize",
+      "language": "Go",
+      "traits": [
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 12246,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 26,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 88,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "kustomize build overlays/prod",
+      "trial_version": "kustomize v5.8.3",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 68 ms rendering production overlay replicas/image tags cleanly to YAML (162 B/52 tok, 0 B stderr); missing base resource exits 1 in 55 ms (177 tok stderr)."
+    },
+    {
+      "name": "OfficeCLI",
+      "slug": "officecli",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "officecli",
+      "url": "https://github.com/iOfficeAI/OfficeCLI",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-officecli",
+      "language": "C#",
+      "traits": [
+        "json",
+        "non-interactive",
+        "headless",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 34429,
+      "license": "Apache-2.0",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 4,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 88,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [
+        "no-top-level-tests-dir"
+      ],
+      "is_maintainer_project": false,
+      "example": "officecli get deck.pptx '/slide[1]/shape[1]' --json",
+      "trial_version": "officecli v1.0.169",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0/0 in 2.1 s creating, editing, and querying a real .xlsx cell as clean JSON (306 B/92 tok, 0 B stderr)."
+    },
+    {
+      "name": "Gitleaks",
+      "slug": "gitleaks",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-gitleaks",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 32303,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 25,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 8,
+        "compactness": 8
+      },
+      "total_score": 88,
+      "max_possible": 100,
+      "trust_tier": "Tier B",
+      "pitfalls": [
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "gitleaks dir ~/leaky-repo/ --report-path report.json --report-format json",
+      "trial_version": "gitleaks v8.30.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 389 ms (10.6 ms scan). Note: AWS doc example key was allowlisted (0 findings); ANSI colors still emitted on stderr."
+    },
+    {
+      "name": "Jujutsu (jj)",
+      "slug": "jujutsu-jj",
+      "category": "Git, Worktrees & Code Forge Workflows",
+      "command": "jj",
+      "url": "https://github.com/jj-vcs/jj",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-jujutsu-jj",
+      "language": "Rust",
+      "traits": [
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 33079,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 26,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 87,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "jj status --no-pager",
+      "trial_version": "jj v0.48.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 148 ms. Compact status (48 tok) and undo-ready op log (85 tok) with zero pager hangs."
+    },
+    {
+      "name": "Tokei",
+      "slug": "tokei",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "tokei",
+      "url": "https://github.com/XAMPPRocky/tokei",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-tokei",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 15287,
+      "license": "Apache-2.0 OR MIT",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 6,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 3,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 87,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "tokei src/",
+      "trial_version": "tokei 13.0.0-alpha.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 27 ms (0 B stderr). Default summary table is 103 tok (1,189 B), whereas --output json is 1,107 tok (10.7x bloat because per-file reports are duplicated under both <Lang>.reports and Total.children)."
+    },
+    {
+      "name": "ProjectAtlas",
+      "slug": "projectatlas",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "atlas",
+      "url": "https://github.com/styler-ai/ProjectAtlas",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-projectatlas",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 518,
+      "license": "MIT",
+      "score_a": 32,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 4
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 3,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 87,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "platform-or-crlf-quirk",
+        "json-or-xml-bloat"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "atlas next \"where is watch refresh implemented?\"",
+      "trial_version": "projectatlas v0.5.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 449 ms with 0 B stderr. Caveat: verbose repo map (2,018 B/939 tok even on 2 files); Windows exe is projectatlas.exe."
+    },
+    {
+      "name": "Ratchet",
+      "slug": "ratchet",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "ratchet",
+      "url": "https://github.com/itsthecsguy/ratchet",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-ratchet",
+      "language": "Rust",
+      "traits": [
+        "non-interactive",
+        "dry-run",
+        "skill-md",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 620,
+      "license": "MIT",
+      "score_a": 34,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 4
+      },
+      "score_b": 26,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 87,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "ratchet lint",
+      "trial_version": "ratchet v0.8.3",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 297 ms on this repo with terse stdout (65 B/18 tok: '0 rules, 0 examples run, 0 stale references.')."
+    },
+    {
+      "name": "llm",
+      "slug": "llm",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "llm",
+      "url": "https://github.com/simonw/llm",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-llm",
+      "language": "Python",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean"
+      ],
+      "evidence": "source-checked",
+      "stars": 13011,
+      "license": "Apache-2.0",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 25,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 8,
+        "compactness": 8
+      },
+      "total_score": 87,
+      "max_possible": 100,
+      "trust_tier": "Tier B",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "llm \"extract text\" -a scanned-document.jpg",
+      "trial_version": "uvx llm",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0; clean plain-text list (1,056 B/441 tok). Read-only subcommand only (no API completion tested); heavy 30-pkg cold install via uvx."
+    },
+    {
+      "name": "Bonedry",
+      "slug": "bonedry",
+      "category": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
+      "command": "bonedry",
+      "url": "https://github.com/wrong-nebula/bonedry",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-bonedry",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "headless",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 285,
+      "license": "MIT",
+      "score_a": 28,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 4
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 86,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "help-bloat-or-nonzero"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "bonedry eval --json --out rig.glb rig.bd",
+      "trial_version": "bonedry 0.2.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 65 ms compiling 2-link hinge rig + 31-frame animation to 7.8 KB GLB with crisp JSON summary (195 B/84 tok, 0 B stderr); invalid op exits 1 in 12 ms (13 tok). Minor: --help exits 1."
+    },
+    {
+      "name": "jscpd",
+      "slug": "jscpd",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "jscpd",
+      "url": "https://github.com/kucherenko/jscpd",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-jscpd",
+      "language": "Rust/TS",
+      "traits": [
+        "json",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 6771,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 3,
+        "scope": 5
+      },
+      "score_c": 25,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 8,
+        "compactness": 7
+      },
+      "total_score": 86,
+      "max_possible": 100,
+      "trust_tier": "Tier B",
+      "pitfalls": [
+        "cwd-side-effects"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "jscpd --reporters json --silent --output /tmp/jscpd /path/to/source",
+      "trial_version": "npx jscpd",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0; compact stdout summary (146 B/40 tok) finding 1 real clone. Caveat: writes report/ dir into cwd unless --output specifies tmp."
+    },
+    {
+      "name": "Pyright",
+      "slug": "pyright",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "pyright",
+      "url": "https://github.com/microsoft/pyright",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-pyright",
+      "language": "TypeScript",
+      "traits": [
+        "json",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 15797,
+      "license": "MIT",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 4,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 3,
+        "scope": 5
+      },
+      "score_c": 28,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 85,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [
+        "no-top-level-tests-dir"
+      ],
+      "is_maintainer_project": false,
+      "example": "pyright --outputjson src/",
+      "trial_version": "pyright 1.1.414",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 catching real Python type error (int + str) with compact JSON diagnostics (806 B/209 tok). Cold uvx install ~17.8 s."
+    },
+    {
+      "name": "act",
+      "slug": "act",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "act",
+      "url": "https://github.com/nektos/act",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-act",
+      "language": "Go",
+      "traits": [
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 73084,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 26,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 26,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 8,
+        "compactness": 9
+      },
+      "total_score": 85,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "act --list",
+      "trial_version": "act v0.2.99",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 922 ms listing this repo's workflows (980 B/161 tok). Dry listing only (no Docker job run); Docker socket log on stderr."
+    },
+    {
+      "name": "tflint",
+      "slug": "tflint",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "tflint",
+      "url": "https://github.com/terraform-linters/tflint",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-tflint",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 5878,
+      "license": "MPL-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 4,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 24,
+      "c_subscores": {
+        "execution": 7,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 85,
+      "max_possible": 100,
+      "trust_tier": "Tier B",
+      "pitfalls": [
+        "platform-or-crlf-quirk"
+      ],
+      "flags": [
+        "no-top-level-tests-dir"
+      ],
+      "is_maintainer_project": false,
+      "example": "tflint --format json",
+      "trial_version": "tflint v0.66.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 in 89 ms emitting valid JSON error (283 B/82 tok). Real Windows caveat: cross-drive --chdir fails (use cwd instead)."
+    },
+    {
+      "name": "gron",
+      "slug": "gron",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "gron",
+      "url": "https://github.com/tomnomnom/gron",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-gron",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 14552,
+      "license": "MIT",
+      "score_a": 20,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 1,
+        "tests_ci": 4,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 84,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [
+        "stale:580d",
+        "no-top-level-tests-dir"
+      ],
+      "is_maintainer_project": false,
+      "example": "gron data.json | grep tested",
+      "trial_version": "gron v0.7.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 248 ms. Flattened nested JSON into 219 B/62 tok grep-able lines and cleanly reconstructed minimal valid JSON via --ungron."
+    },
+    {
+      "name": "kubeconform",
+      "slug": "kubeconform",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "kubeconform",
+      "url": "https://github.com/yannh/kubeconform",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-kubeconform",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 3302,
+      "license": "Apache-2.0",
+      "score_a": 25,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 4,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 84,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [
+        "no-top-level-tests-dir"
+      ],
+      "is_maintainer_project": false,
+      "example": "kubeconform -output json -summary deploy.yaml",
+      "trial_version": "kubeconform v0.8.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 1,
+      "trial_summary": "Exit 1 in 756 ms catching invalid replicas string offline (no cluster needed). Compact JSON diagnostics: 665 B/175 tok."
+    },
+    {
+      "name": "zizmor",
+      "slug": "zizmor",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "zizmor",
+      "url": "https://github.com/zizmorcore/zizmor",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-zizmor",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 7412,
+      "license": "MIT",
+      "score_a": 27,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 4,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 7
+      },
+      "total_score": 84,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [
+        "json-or-xml-bloat"
+      ],
+      "flags": [
+        "no-top-level-tests-dir"
+      ],
+      "is_maintainer_project": false,
+      "example": "zizmor --offline --format json .github/workflows/",
+      "trial_version": "zizmor v1.34.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 14,
+      "trial_summary": "Exit 14 in 557 ms catching 4 real Actions security issues (pull_request_target, write-all, injection). Caveat: verbose JSON (10,961 B/2,554 tok)."
+    },
+    {
+      "name": "Typst",
+      "slug": "typst",
+      "category": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
+      "command": "typst",
+      "url": "https://github.com/typst/typst",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-typst",
+      "language": "Rust",
+      "traits": [
+        "headless",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 58210,
+      "license": "Apache-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 23,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 83,
+      "max_possible": 100,
+      "trust_tier": "Tier A",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "typst compile path/to/source.typ path/to/output.pdf",
+      "trial_version": "typst v0.15.1",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 1,387 ms; produced valid 9,180 B PDF with 0 B stdout and 0 B stderr (clean silent-success ergonomics)."
+    },
+    {
+      "name": "skills (Vercel Labs)",
+      "slug": "skills-vercel-labs",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "npx skills",
+      "url": "https://github.com/vercel-labs/skills",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-skills-vercel-labs",
+      "language": "TypeScript",
+      "traits": [
+        "non-interactive",
+        "skill-md",
+        "token-lean"
+      ],
+      "evidence": "source-checked",
+      "stars": 46023,
+      "license": "MIT",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 31,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": 23,
+      "c_subscores": {
+        "execution": 8,
+        "fidelity": 8,
+        "compactness": 7
+      },
+      "total_score": 83,
+      "max_possible": 100,
+      "trust_tier": "Tier B",
+      "pitfalls": [
+        "help-bloat-or-nonzero"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "npx skills list",
+      "trial_version": "npx skills",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 on --help only (no install tested). Caveat: verbose top-level help (8,564 B/1,849 tok) dumps full usage into context."
+    },
+    {
+      "name": "D2",
+      "slug": "d2",
+      "category": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
+      "command": "d2",
+      "url": "https://github.com/d2lang/d2",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-d2",
+      "language": "Go",
+      "traits": [
+        "headless",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 26335,
+      "license": "MPL-2.0",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 23,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 10
+      },
+      "total_score": 81,
+      "max_possible": 100,
+      "trust_tier": "Tier B",
+      "pitfalls": [
+        "platform-or-crlf-quirk"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "d2 validate hello.d2 --json",
+      "trial_version": "d2 v0.12.2",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0 in 129 ms validating syntax and rendering a 6,560 B SVG cleanly. Note: Windows release ships .msi (msiexec /a extracts cleanly)."
+    },
+    {
+      "name": "wtp (Worktree Plus)",
+      "slug": "wtp-worktree-plus",
+      "category": "Git, Worktrees & Code Forge Workflows",
+      "command": "wtp",
+      "url": "https://github.com/satococoa/wtp",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-wtp-worktree-plus",
+      "language": "Go",
+      "traits": [
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 641,
+      "license": "MIT",
+      "score_a": 30,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 4
+      },
+      "score_b": 23,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 8,
+        "compactness": 10
+      },
+      "total_score": 80,
+      "max_possible": 100,
+      "trust_tier": "Tier B",
+      "pitfalls": [
+        "platform-or-crlf-quirk"
+      ],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "wtp list",
+      "trial_version": "wtp v2.11.2",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0/0/0 in 40-187 ms creating .wtp.yml, spinning up isolated worktree, and listing managed branches (164 B/41 tok; wtp cd: 27 tok). Caveats: no --json on list; default post-create hook expects wtp on PATH."
+    },
+    {
+      "name": "sd",
+      "slug": "sd",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "sd",
+      "url": "https://github.com/chmln/sd",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-sd",
+      "language": "Rust",
+      "traits": [
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 7565,
+      "license": "MIT",
+      "score_a": 23,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 4,
+        "tests_ci": 4,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 26,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": 29,
+      "c_subscores": {
+        "execution": 10,
+        "fidelity": 10,
+        "compactness": 9
+      },
+      "total_score": 78,
+      "max_possible": 100,
+      "trust_tier": "Tier B",
+      "pitfalls": [],
+      "flags": [
+        "no-top-level-tests-dir"
+      ],
+      "is_maintainer_project": false,
+      "example": "sd --preview 'old_name' 'new_name' file.txt",
+      "trial_version": "sd v1.1.0",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 91 ms. Clean non-mutating replacement preview (24 B/12 tok) with standard regex syntax."
+    },
+    {
+      "name": "otel-cli",
+      "slug": "otel-cli",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "otel-cli",
+      "url": "https://github.com/equinix-labs/otel-cli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-otel-cli",
+      "language": "Go",
+      "traits": [
+        "non-interactive",
+        "headless",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 727,
+      "license": "Apache-2.0",
+      "score_a": 26,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 4,
+        "governance_docs": 2,
+        "adoption": 4
+      },
+      "score_b": 23,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": 27,
+      "c_subscores": {
+        "execution": 9,
+        "fidelity": 10,
+        "compactness": 8
+      },
+      "total_score": 76,
+      "max_possible": 100,
+      "trust_tier": "Tier B",
+      "pitfalls": [
+        "env-dump-risk",
+        "stderr-or-ansi-noise"
+      ],
+      "flags": [
+        "no-top-level-tests-dir"
+      ],
+      "is_maintainer_project": false,
+      "example": "otel-cli span --service ci --name build --start 1 --end 2",
+      "trial_version": "otel-cli v0.4.5",
+      "trial_date": "2027-01-01",
+      "trial_exit_code": 0,
+      "trial_summary": "Exit 0 in 82 ms delivering 329 B OTLP http/protobuf span to local collector (0 B stdout/stderr). Caveats: no version subcommand, and otel-cli status dumps full process env (10,147 B/3,247 tok)."
+    },
+    {
+      "name": "LogCLI (Loki)",
+      "slug": "logcli-loki",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "logcli",
+      "url": "https://github.com/grafana/loki",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-logcli-loki",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 29694,
+      "license": "AGPL-3.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 68,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "logcli query --output=jsonl --quiet '{service_name=\"website\"}'",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Agent-Reach",
+      "slug": "agent-reach",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "agent-reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-agent-reach",
+      "language": "Python",
+      "traits": [
+        "json",
+        "token-lean",
+        "headless",
+        "skill-md"
+      ],
+      "evidence": "source-checked",
+      "stars": 131998,
+      "license": "MIT",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 32,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 7,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 67,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "agent-reach channels",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Keenable CLI",
+      "slug": "keenable-cli",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "keenable",
+      "url": "https://github.com/keenableai/keenable-cli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-keenable-cli",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 15,
+      "license": "MIT",
+      "score_a": 32,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 2
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 67,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "keenable search \"AI news\" --json",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "CocoIndex Code",
+      "slug": "cocoindex-code",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "ccc",
+      "url": "https://github.com/cocoindex-io/cocoindex-code",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-cocoindex-code",
+      "language": "Python",
+      "traits": [
+        "json",
+        "token-lean",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 3031,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 66,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "ccc search \"authentication logic\"",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Supabase CLI",
+      "slug": "supabase-cli",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "supabase",
+      "url": "https://github.com/supabase/cli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-supabase-cli",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 2490,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 66,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "supabase db diff",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "agent-desktop",
+      "slug": "agent-desktop",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "agent-desktop",
+      "url": "https://github.com/vercel-labs/agent-desktop",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-agent-desktop",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 29815,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 65,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "agent-desktop snapshot --app Finder -i",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "OpenCLI",
+      "slug": "opencli",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "opencli",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-opencli",
+      "language": "JavaScript",
+      "traits": [
+        "json",
+        "non-interactive",
+        "skill-md"
+      ],
+      "evidence": "source-checked",
+      "stars": 34011,
+      "license": "Apache-2.0",
+      "score_a": 35,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 6,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 65,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "opencli list --site github",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "agent-browser",
+      "slug": "agent-browser",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "agent-browser",
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-agent-browser",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "token-lean",
+        "headless",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 57193,
+      "license": "Apache-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 32,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 7,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 63,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "npx agent-browser open example.com",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Firecrawl CLI",
+      "slug": "firecrawl-cli",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "firecrawl",
+      "url": "https://github.com/firecrawl/cli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-firecrawl-cli",
+      "language": "TypeScript",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "skill-md"
+      ],
+      "evidence": "source-checked",
+      "stars": 731,
+      "license": "ISC",
+      "score_a": 28,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 4
+      },
+      "score_b": 35,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 63,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [
+        "pkg-json-only-no-LICENSE-file"
+      ],
+      "is_maintainer_project": false,
+      "example": "firecrawl search \"...\" --jsonl --select title,url",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Stern",
+      "slug": "stern",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "stern",
+      "url": "https://github.com/stern/stern",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-stern",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "link-checked",
+      "stars": 4950,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 8,
+        "discipline_safety": 7,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 63,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Google Workspace CLI",
+      "slug": "google-workspace-cli",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "gws",
+      "url": "https://github.com/googleworkspace/cli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-google-workspace-cli",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "skill-md"
+      ],
+      "evidence": "source-checked",
+      "stars": 32990,
+      "license": "Apache-2.0",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 4,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 62,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [
+        "no-top-level-tests-dir"
+      ],
+      "is_maintainer_project": false,
+      "example": "gws drive files list --params '{\"pageSize\": 5}'",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Obscura",
+      "slug": "obscura",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "obscura",
+      "url": "https://github.com/h4ckf0r0day/obscura",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-obscura",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "headless",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "link-checked",
+      "stars": 47503,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 29,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 7,
+        "discipline_safety": 7,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 62,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "BrowserSkill",
+      "slug": "browserskill",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "bsk",
+      "url": "https://github.com/Tencent/BrowserSkill",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-browserskill",
+      "language": "TypeScript",
+      "traits": [
+        "json",
+        "non-interactive",
+        "skill-md"
+      ],
+      "evidence": "source-checked",
+      "stars": 11325,
+      "license": "MIT",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 61,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "bsk doctor",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "flyctl",
+      "slug": "flyctl",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "fly",
+      "url": "https://github.com/superfly/flyctl",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-flyctl",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 1736,
+      "license": "Apache-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 61,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "fly status",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Lightpanda",
+      "slug": "lightpanda",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "lightpanda",
+      "url": "https://github.com/lightpanda-io/browser",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-lightpanda",
+      "language": "Zig",
+      "traits": [
+        "headless",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 44156,
+      "license": "AGPL-3.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 7,
+        "discipline_safety": 10,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 61,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "./lightpanda run session.js",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "llms.txt Specification",
+      "slug": "llms-txt-specification",
+      "category": "Specifications & Agent-First CLI Design Guides",
+      "command": null,
+      "url": "https://github.com/AnswerDotAI/llms-txt",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-llms-txt-specification",
+      "language": "Spec",
+      "traits": [
+        "spec",
+        "token-lean"
+      ],
+      "evidence": "link-checked",
+      "stars": 2762,
+      "license": "Apache-2.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 61,
+      "max_possible": 70,
+      "trust_tier": "Spec",
+      "pitfalls": [],
+      "flags": [
+        "spec-guide"
+      ],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "JOps for Jenkins",
+      "slug": "jops-for-jenkins",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "jops",
+      "url": "https://github.com/PerrinYong/jops-for-jenkins",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-jops-for-jenkins",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run",
+        "skill-md"
+      ],
+      "evidence": "source-checked",
+      "stars": 6,
+      "license": "Apache-2.0",
+      "score_a": 27,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 1
+      },
+      "score_b": 33,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 8,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 60,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": true,
+      "example": "jops run find --param BRANCH=main --param VERSION=1.2.0 team/app",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Railway CLI",
+      "slug": "railway-cli",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "railway",
+      "url": "https://github.com/railwayapp/cli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-railway-cli",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 642,
+      "license": "MIT",
+      "score_a": 30,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 4
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 60,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "railway status --json",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Cloudflare Wrangler",
+      "slug": "cloudflare-wrangler",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "wrangler",
+      "url": "https://github.com/cloudflare/workers-sdk",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-cloudflare-wrangler",
+      "language": "TypeScript",
+      "traits": [
+        "json",
+        "non-interactive",
+        "dry-run"
+      ],
+      "evidence": "link-checked",
+      "stars": 4878,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 26,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 8,
+        "discipline_safety": 3,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 59,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Dagger",
+      "slug": "dagger",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "dagger",
+      "url": "https://github.com/dagger/dagger",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-dagger",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "headless",
+        "single-binary"
+      ],
+      "evidence": "link-checked",
+      "stars": 16893,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 25,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 8,
+        "discipline_safety": 2,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 58,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "OrkasVideoStudio",
+      "slug": "orkasvideostudio",
+      "category": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
+      "command": "ovs",
+      "url": "https://github.com/Orkas-AI/Orkas-VideoStudio",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-orkasvideostudio",
+      "language": "TypeScript",
+      "traits": [
+        "json",
+        "non-interactive",
+        "headless"
+      ],
+      "evidence": "source-checked",
+      "stars": 923,
+      "license": "MIT",
+      "score_a": 30,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 4
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 3,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 58,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "ovs doctor",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "OpenWiki",
+      "slug": "openwiki",
+      "category": "Codebase Packing, Knowledge Graphs & Structural Search",
+      "command": "openwiki",
+      "url": "https://github.com/langchain-ai/openwiki",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-openwiki",
+      "language": "TypeScript",
+      "traits": [
+        "non-interactive",
+        "token-lean",
+        "headless"
+      ],
+      "evidence": "link-checked",
+      "stars": 18517,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 24,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 8,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 57,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Vercel CLI",
+      "slug": "vercel-cli",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "vercel",
+      "url": "https://github.com/vercel/vercel",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-vercel-cli",
+      "language": "TypeScript",
+      "traits": [
+        "json",
+        "non-interactive",
+        "headless"
+      ],
+      "evidence": "source-checked",
+      "stars": 16838,
+      "license": "Apache-2.0",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 3,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 57,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "vercel upgrade --dry-run --json",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "browser-control",
+      "slug": "browser-control",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "browser-control",
+      "url": "https://github.com/keon/browser-control",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-browser-control",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "headless",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 3169,
+      "license": "MIT",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 27,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 7,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 56,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "browser-control snapshot",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "OpenSERP",
+      "slug": "openserp",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "openserp",
+      "url": "https://github.com/karust/openserp",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-openserp",
+      "language": "Go",
+      "traits": [
+        "json",
+        "headless",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 1722,
+      "license": "MIT",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 27,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 7,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 56,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "openserp serve",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "XcodeGen",
+      "slug": "xcodegen",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "xcodegen",
+      "url": "https://github.com/yonaskolb/XcodeGen",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-xcodegen",
+      "language": "Swift",
+      "traits": [
+        "non-interactive",
+        "headless",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 9075,
+      "license": "MIT",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 23,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 56,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "xcodegen generate --spec project.yml",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Multiplane",
+      "slug": "multiplane",
+      "category": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
+      "command": "multiplane",
+      "url": "https://github.com/LBEILC/Multiplane",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-multiplane",
+      "language": "JavaScript",
+      "traits": [
+        "json",
+        "headless",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 177,
+      "license": "Apache-2.0",
+      "score_a": 27,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 3
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 3,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 55,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "npx multiplane render examples/alpha.html --format webm --alpha",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Neon CLI",
+      "slug": "neon-cli",
+      "category": "Databases, Office Docs, Workspace & Structured Data",
+      "command": "neonctl",
+      "url": "https://github.com/neondatabase/neonctl",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-neon-cli",
+      "language": "TypeScript",
+      "traits": [
+        "json",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 123,
+      "license": "Apache-2.0",
+      "score_a": 27,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 3
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 3,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 55,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "neonctl projects list --api-key <neon_api_key>",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Revyl CLI",
+      "slug": "revyl-cli",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "revyl",
+      "url": "https://github.com/RevylAI/revyl-cli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-revyl-cli",
+      "language": "Go",
+      "traits": [
+        "json",
+        "headless",
+        "skill-md",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": 527,
+      "license": "MIT",
+      "score_a": 28,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 4
+      },
+      "score_b": 27,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 7,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 55,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "revyl auth status --json",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "x-cmd",
+      "slug": "x-cmd",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "x",
+      "url": "https://github.com/x-cmd/x-cmd",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-x-cmd",
+      "language": "POSIX/Awk",
+      "traits": [
+        "json",
+        "non-interactive",
+        "token-lean"
+      ],
+      "evidence": "link-checked",
+      "stars": 4787,
+      "license": "Apache-2.0",
+      "score_a": 27,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 4,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 28,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 8,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 55,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [
+        "no-top-level-tests-dir"
+      ],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Moli",
+      "slug": "moli",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "moli",
+      "url": "https://github.com/lexmount/moli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-moli",
+      "language": "Rust",
+      "traits": [
+        "headless",
+        "token-lean",
+        "single-binary"
+      ],
+      "evidence": "link-checked",
+      "stars": 25775,
+      "license": "Apache-2.0",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 25,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 7,
+        "discipline_safety": 7,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 54,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "mermaid-cli",
+      "slug": "mermaid-cli",
+      "category": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
+      "command": "mmdc",
+      "url": "https://github.com/mermaid-js/mermaid-cli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-mermaid-cli",
+      "language": "JavaScript",
+      "traits": [
+        "headless",
+        "non-interactive"
+      ],
+      "evidence": "source-checked",
+      "stars": 5240,
+      "license": "MIT",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 21,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 10,
+        "discipline_safety": 3,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 52,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": "mmdc -i input.mmd -o output.svg",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "shot-scraper",
+      "slug": "shot-scraper",
+      "category": "Headless Browsers, Web Extraction & Desktop Control",
+      "command": "shot-scraper",
+      "url": "https://github.com/simonw/shot-scraper",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-shot-scraper",
+      "language": "Python",
+      "traits": [
+        "json",
+        "headless",
+        "non-interactive"
+      ],
+      "evidence": "link-checked",
+      "stars": 2651,
+      "license": "Apache-2.0",
+      "score_a": 29,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 23,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 8,
+        "discipline_safety": 0,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 52,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Baku",
+      "slug": "baku",
+      "category": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
+      "command": "ba",
+      "url": "https://github.com/anomalyco/baku",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-baku",
+      "language": "Rust",
+      "traits": [
+        "headless",
+        "dry-run",
+        "skill-md"
+      ],
+      "evidence": "link-checked",
+      "stars": 1859,
+      "license": "GPL-3.0",
+      "score_a": 31,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 20,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 7,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 51,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Context Mode",
+      "slug": "context-mode",
+      "category": "Output Compression, MCP Bridges & Skill Tooling",
+      "command": "context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-context-mode",
+      "language": "JavaScript",
+      "traits": [
+        "token-lean",
+        "non-interactive",
+        "headless"
+      ],
+      "evidence": "link-checked",
+      "stars": 45521,
+      "license": "ELv2",
+      "score_a": 26,
+      "a_subscores": {
+        "license": 3,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 2,
+        "adoption": 5
+      },
+      "score_b": 24,
+      "b_subscores": {
+        "structured": 6,
+        "noninteractive": 8,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 50,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [
+        "source-available-ELv2"
+      ],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "AGENTS.md Specification",
+      "slug": "agents-md-specification",
+      "category": "Specifications & Agent-First CLI Design Guides",
+      "command": null,
+      "url": "https://github.com/agentsmd/agents.md",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-agents-md-specification",
+      "language": "Spec",
+      "traits": [
+        "spec",
+        "token-lean"
+      ],
+      "evidence": "link-checked",
+      "stars": 26327,
+      "license": "MIT",
+      "score_a": 19,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 6,
+        "tests_ci": 0,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 49,
+      "max_possible": 70,
+      "trust_tier": "Spec",
+      "pitfalls": [],
+      "flags": [
+        "no-top-level-tests-dir",
+        "no-.github",
+        "spec-guide"
+      ],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Maestro",
+      "slug": "maestro",
+      "category": "Verification, Benchmarks, Security & Static Analysis",
+      "command": "maestro",
+      "url": "https://github.com/mobile-dev-inc/Maestro",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-maestro",
+      "language": "Kotlin",
+      "traits": [
+        "non-interactive",
+        "headless"
+      ],
+      "evidence": "link-checked",
+      "stars": 16920,
+      "license": "Apache-2.0",
+      "score_a": 33,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 8,
+        "tests_ci": 8,
+        "governance_docs": 4,
+        "adoption": 5
+      },
+      "score_b": 16,
+      "b_subscores": {
+        "structured": 3,
+        "noninteractive": 8,
+        "discipline_safety": 0,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 49,
+      "max_possible": 70,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Command Line Interface Guidelines (clig.dev)",
+      "slug": "command-line-interface-guidelines-clig-dev",
+      "category": "Specifications & Agent-First CLI Design Guides",
+      "command": null,
+      "url": "https://github.com/cli-guidelines/cli-guidelines",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-command-line-interface-guidelines-clig-dev",
+      "language": "Spec",
+      "traits": [
+        "spec",
+        "non-interactive",
+        "json"
+      ],
+      "evidence": "link-checked",
+      "stars": 3958,
+      "license": "CC-BY-SA-4.0",
+      "score_a": 17,
+      "a_subscores": {
+        "license": 8,
+        "maintenance": 4,
+        "tests_ci": 0,
+        "governance_docs": 0,
+        "adoption": 5
+      },
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 47,
+      "max_possible": 70,
+      "trust_tier": "Spec",
+      "pitfalls": [],
+      "flags": [
+        "no-top-level-tests-dir",
+        "no-.github",
+        "spec-guide"
+      ],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Agent Skills Specification (SKILL.md)",
+      "slug": "agent-skills-specification-skill-md",
+      "category": "Specifications & Agent-First CLI Design Guides",
+      "command": null,
+      "url": "https://agentskills.io/home",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-agent-skills-specification-skill-md",
+      "language": "Spec",
+      "traits": [
+        "spec",
+        "skill-md",
+        "token-lean"
+      ],
+      "evidence": "link-checked",
+      "stars": null,
+      "license": "-",
+      "score_a": null,
+      "a_subscores": null,
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 30,
+      "max_possible": 35,
+      "trust_tier": "Spec",
+      "pitfalls": [],
+      "flags": [
+        "no-github-repo",
+        "spec-guide"
+      ],
+      "is_maintainer_project": false,
+      "example": null,
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "GitLab CLI",
+      "slug": "gitlab-cli",
+      "category": "Git, Worktrees & Code Forge Workflows",
+      "command": "glab",
+      "url": "https://gitlab.com/gitlab-org/cli",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-gitlab-cli",
+      "language": "Go",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": null,
+      "license": "-",
+      "score_a": null,
+      "a_subscores": null,
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 30,
+      "max_possible": 35,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [
+        "no-github-repo"
+      ],
+      "is_maintainer_project": false,
+      "example": "glab mr list --assignee=@me",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    },
+    {
+      "name": "Zipline CLI",
+      "slug": "zipline-cli",
+      "category": "CI/CD, Cloud & DevOps Operations",
+      "command": "zipline",
+      "url": "https://zipline.fast/docs/for-agents",
+      "deep_link": "https://perrinyong.github.io/awesome-cli-for-agents/#tool-zipline-cli",
+      "language": "Rust",
+      "traits": [
+        "json",
+        "non-interactive",
+        "single-binary"
+      ],
+      "evidence": "source-checked",
+      "stars": null,
+      "license": "-",
+      "score_a": null,
+      "a_subscores": null,
+      "score_b": 30,
+      "b_subscores": {
+        "structured": 10,
+        "noninteractive": 10,
+        "discipline_safety": 5,
+        "scope": 5
+      },
+      "score_c": null,
+      "c_subscores": null,
+      "total_score": 30,
+      "max_possible": 35,
+      "trust_tier": "Untested",
+      "pitfalls": [],
+      "flags": [
+        "no-github-repo"
+      ],
+      "is_maintainer_project": false,
+      "example": "zipline runs --failed",
+      "trial_version": null,
+      "trial_date": null,
+      "trial_exit_code": null,
+      "trial_summary": null
+    }
+  ]
+}

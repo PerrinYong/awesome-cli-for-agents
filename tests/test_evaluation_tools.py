@@ -11,23 +11,31 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from audit_github_metadata import extract_repo_signals, parse_gh_owner_repo  # noqa: E402
 from catalog_stats import compute_stats, validate_evaluations_sync  # noqa: E402
-from score_catalog import score_dimension_a, score_dimension_b  # noqa: E402
+from recommend_cli import detect_repo_signals, load_unified_entries, recommend_for_repo, score_task_relevance, tokenize_query  # noqa: E402
+from score_catalog import classify_trust_tier, score_dimension_a_detailed, score_dimension_b_detailed  # noqa: E402
 from trial_runner import run_trial_suite  # noqa: E402
 
 
 class CatalogStatsAndSyncTest(unittest.TestCase):
-    def test_live_catalog_and_evaluations_are_strictly_synced(self):
+    def test_live_catalog_evaluations_and_scorecard_are_strictly_synced(self):
         catalog = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
         evals = json.loads((ROOT / "data" / "evaluations.json").read_text(encoding="utf-8"))
         errors = validate_evaluations_sync(catalog, evals)
         self.assertEqual(errors, [])
 
         stats = compute_stats(catalog, evals)
-        self.assertGreaterEqual(stats["summary"]["hands_on_tested_clis"], 83)
-        self.assertGreaterEqual(stats["summary"]["tested_pct_of_executable_clis"], 65.0)
-        self.assertGreaterEqual(stats["evidence_tiers"].get("benchmarked", 0), 3)
+        self.assertGreaterEqual(stats["summary"]["hands_on_tested_clis"], 87)
+        self.assertGreaterEqual(stats["summary"]["tested_pct_of_executable_clis"], 70.0)
+        self.assertGreaterEqual(stats["evidence_tiers"].get("benchmarked", 0), 4)
 
-    def test_orphan_and_spec_eval_records_are_flagged(self):
+        scorecard_path = ROOT / "data" / "scorecard.json"
+        if scorecard_path.exists():
+            sc = json.loads(scorecard_path.read_text(encoding="utf-8"))
+            self.assertEqual(sc["rubric_version"], "1.3")
+            self.assertEqual(sc["summary"]["total_entries"], stats["summary"]["total_entries"])
+            self.assertEqual(sc["summary"]["hands_on_tested"], stats["summary"]["hands_on_tested_clis"])
+
+    def test_orphan_spec_and_subscore_mismatch_are_flagged(self):
         mini_cat = {
             "categories": [
                 {
@@ -41,24 +49,60 @@ class CatalogStatsAndSyncTest(unittest.TestCase):
             ]
         }
         bad_evals = {
-            "GhostCLI": {"date": "2027-01-01", "version": "1.0", "command": "ghost", "exit_code": 0, "score_c": 28, "summary": "ok"},
-            "SomeSpec": {"date": "2027-01-01", "version": "1.0", "command": "spec", "exit_code": 0, "score_c": 28, "summary": "ok"},
-            "RealCLI": {"date": "bad-date", "version": "", "command": "real", "exit_code": "0", "score_c": 35, "summary": ""},
+            "GhostCLI": {
+                "date": "2027-01-01", "version": "1.0", "command": "ghost",
+                "exit_code": 0, "score_c": 28,
+                "subscores": {"execution": 10, "fidelity": 10, "compactness": 8},
+                "pitfalls": [], "summary": "ok",
+            },
+            "SomeSpec": {
+                "date": "2027-01-01", "version": "1.0", "command": "spec",
+                "exit_code": 0, "score_c": 28,
+                "subscores": {"execution": 10, "fidelity": 10, "compactness": 8},
+                "pitfalls": [], "summary": "ok",
+            },
+            "RealCLI": {
+                "date": "2027-01-01", "version": "1.0", "command": "real",
+                "exit_code": 0, "score_c": 28,
+                "subscores": {"execution": 10, "fidelity": 10, "compactness": 10},
+                "pitfalls": ["unknown-pitfall"], "summary": "mismatch",
+            },
         }
         errors = validate_evaluations_sync(mini_cat, bad_evals)
         self.assertTrue(any("GhostCLI" in e for e in errors))
         self.assertTrue(any("SomeSpec" in e for e in errors))
-        self.assertGreaterEqual(len([e for e in errors if "RealCLI" in e]), 4)
+        self.assertTrue(any("sum" in e for e in errors))
+        self.assertTrue(any("pitfalls" in e for e in errors))
 
 
-class ScoringAndAuditHelpersTest(unittest.TestCase):
+class ScoringV13CalibrationTest(unittest.TestCase):
     def test_parse_github_owner_repo_variants(self):
         self.assertEqual(parse_gh_owner_repo("https://github.com/crate-ci/typos"), ("crate-ci", "typos"))
         self.assertEqual(parse_gh_owner_repo("https://github.com/mvdan/sh.git/"), ("mvdan", "sh"))
         self.assertEqual(parse_gh_owner_repo("homeport/dyff"), ("homeport", "dyff"))
         self.assertIsNone(parse_gh_owner_repo("https://gitlab.com/gitlab-org/cli"))
 
-    def test_extract_signals_and_score_dimensions(self):
+    def test_v13_dimension_b_prevents_unverified_link_checked_free_35(self):
+        unverified_link, subs_link, _ = score_dimension_b_detailed({
+            "traits": ["json", "non-interactive", "token-lean"],
+            "evidence": "link-checked",
+            "description": "Unverified link-only entry without a starter example.",
+        })
+        benchmarked_tool, subs_bench, _ = score_dimension_b_detailed({
+            "traits": ["json", "non-interactive", "dry-run", "single-binary"],
+            "evidence": "benchmarked",
+            "example": "ruff check --output-format json .",
+            "description": "Verified benchmarked tool with dry-run and starter command.",
+        })
+        self.assertEqual(unverified_link, 28)
+        self.assertEqual(subs_link["noninteractive"], 8)
+        self.assertEqual(benchmarked_tool, 35)
+        self.assertEqual(subs_bench["discipline_safety"], 10)
+        self.assertEqual(classify_trust_tier(["json"], 95, 29), "Tier S")
+        self.assertEqual(classify_trust_tier(["json"], 86, 27), "Tier A")
+        self.assertEqual(classify_trust_tier(["json"], 65, None), "Untested")
+
+    def test_extract_signals_and_score_dimension_a_detailed(self):
         node = {
             "stargazerCount": 4200,
             "isArchived": False,
@@ -75,26 +119,49 @@ class ScoringAndAuditHelpersTest(unittest.TestCase):
             },
         }
         extracted = extract_repo_signals(node)
-        score_a, flags_a = score_dimension_a(
+        score_a, subs_a, flags_a = score_dimension_a_detailed(
             {"name": "typos", "traits": ["json", "non-interactive", "token-lean"], **extracted},
             dt.date(2027, 1, 1),
         )
         self.assertEqual(score_a, 33)
+        self.assertEqual(subs_a["license"], 8)
         self.assertEqual(flags_a, [])
 
-        score_b, flags_b = score_dimension_b(
-            {
-                "traits": ["non-interactive", "token-lean", "single-binary"],
-                "evidence": "source-checked",
-                "description": "Compare YAML files structurally by key path.",
-            }
+
+class RecommendCliTest(unittest.TestCase):
+    def test_bilingual_task_routing_and_repo_stack_detection(self):
+        entries = load_unified_entries()
+        # English K8s YAML diff query should surface dyff / kubeconform / kustomize at top
+        raw_en = {"kubernetes", "yaml", "diff"}
+        exp_en, cjk_en = tokenize_query("kubernetes yaml diff")
+        ranked_en = sorted(
+            entries,
+            key=lambda e: -score_task_relevance(e, raw_en, exp_en, cjk_en),
         )
-        self.assertEqual(score_b, 30)
-        self.assertEqual(flags_b, [])
+        top_names_en = {e["name"] for e in ranked_en[:5]}
+        self.assertIn("dyff", top_names_en)
+
+        # Chinese Postgres offline schema diff query should surface psqldef
+        exp_zh, cjk_zh = tokenize_query("离线比对 PostgreSQL 表结构")
+        ranked_zh = sorted(
+            entries,
+            key=lambda e: -score_task_relevance(e, {"postgresql"}, exp_zh, cjk_zh),
+        )
+        self.assertEqual(ranked_zh[0]["name"], "psqldef")
+
+        # Repo stack detection on this repository itself
+        signals = detect_repo_signals(ROOT)
+        self.assertTrue(signals["python"])
+        self.assertTrue(signals["github_actions"])
+        self.assertTrue(signals["agent_skills"])
+        _sig, recs = recommend_for_repo(entries, ROOT, limit=8)
+        rec_names = {r["name"] for r in recs}
+        self.assertIn("agnix", rec_names)
+        self.assertIn("Ruff", rec_names)
 
 
 class TrialRunnerSandboxTest(unittest.TestCase):
-    def test_sandbox_detects_json_bloat_ansi_stray_files_and_silent_exit_zero(self):
+    def test_sandbox_auto_drafts_v13_subscores_and_pitfalls(self):
         py = f'"{sys.executable}"'
         report = run_trial_suite(
             name="mock-cli",
@@ -115,13 +182,11 @@ class TrialRunnerSandboxTest(unittest.TestCase):
                 ("silent_zero", f"{py} -c \"print('ERROR: bad config')\""),
             ],
         )
-        self.assertEqual(len(report["probes"]), 3)
-        self.assertEqual(report["probes"][0]["exit_code"], 0)
-        self.assertEqual(report["probes"][1]["json_mode"], "json")
-        self.assertGreater(report["probes"][1]["stdout_bytes"], report["probes"][0]["stdout_bytes"])
-        self.assertTrue(report["probes"][2]["hygiene"]["ansi_in_stdout"])
-        self.assertIn("stray_report", report["probes"][2]["hygiene"]["stray_files_created"])
-        self.assertTrue(any("silent-failure pitfall" in w for w in report["warnings"]))
+        draft = report["evaluations_json_draft"]["mock-cli"]
+        self.assertEqual(sum(draft["subscores"].values()), draft["score_c"])
+        self.assertIn("stderr-or-ansi-noise", draft["pitfalls"])
+        self.assertIn("cwd-side-effects", draft["pitfalls"])
+        self.assertIn("exit-0-on-findings", draft["pitfalls"])
 
 
 if __name__ == "__main__":

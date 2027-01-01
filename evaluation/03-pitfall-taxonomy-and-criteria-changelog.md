@@ -38,6 +38,13 @@ Our evaluation standards and scripts are **living engineering assets**. Follow t
 
 ## 3. Evaluation Mechanism Changelog
 
+### `v1.3` (`2027-01-01`) — Calibrated Dimension B, Explicit C1/C2/C3 Sub-Scores, Unified `scorecard.json` & `recommend_cli.py`
+- **Calibrated Dimension B (`0-35`)**: Eliminated the unverified `link-checked` 35/35 loophole by factoring evidence rigor (`source-checked` example / `benchmarked` fixture), safe mutation rehearsal (`dry-run`), and zero-install portability (`single-binary` / `skill-md`) directly into `B2` and `B3`.
+- **Decomposed Dimension C (`0-30`) & Pitfall Tags**: Upgraded all `87` trial records in [`data/evaluations.json`](../data/evaluations.json) to record explicit `subscores` (`execution`, `fidelity`, `compactness`, CI-checked to sum to `score_c`) and canonical `pitfalls` tags from the 8-class taxonomy; [`scripts/trial_runner.py`](../scripts/trial_runner.py) now auto-drafts preliminary `subscores` and `pitfalls` from sandbox telemetry.
+- **Unified JSON Scorecard & Trust Tiers**: [`scripts/score_catalog.py`](../scripts/score_catalog.py) now emits [`data/scorecard.json`](../data/scorecard.json) (also published at `/scorecard.json` on GitHub Pages) with objective Recommendation Trust Tiers (`Tier S`, `Tier A`, `Tier B`, `Untested`, `Spec`).
+- **Agent Task Router & Stack Advisor**: Added zero-dependency [`scripts/recommend_cli.py`](../scripts/recommend_cli.py) supporting English/Chinese `--task` queries, automatic repository stack detection (`--for-repo`), and head-to-head tool disambiguation (`--compare`).
+- **Crossed 70% Hands-On Coverage & 6 Checked-In Fixtures**: Admitted `taplo 0.10.0` and `kustomize v5.8.3`, evaluated `Atlas v1.4.10` and `Tokei 13.0.0-alpha.0` (`87 / 124 = 70.2%` executable CLIs tested), and checked in `typos 1.54.0` as the 6th `benchmarks/fixtures/` workload proving flat NDJSON beats human text by `-20.8%` tokens.
+
 ### `v1.2` (`2027-01-01`) — Dedicated `evaluation/` Engineering Suite, Reusable CLI Toolkit & 5 Checked-In Fixtures
 - Established the dedicated [`evaluation/`](README.md) specification directory codifying calibration anchors, the 3-Probe Sandbox Protocol, and the 8-Class Agent-CLI Pitfall Taxonomy.
 - Promoted and built reusable evaluation engineering CLIs in `scripts/`:

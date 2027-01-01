@@ -15,13 +15,14 @@ Edit source files only; never hand-edit generated outputs:
   - `scripts/build.py` — generator & CI validator (including `catalog.json` <-> `evaluations.json` sync gate)
   - `scripts/audit_github_metadata.py` — batched GraphQL catalog & pre-admission candidate auditor (`--deep-tests` recursive test discovery)
   - `scripts/trial_runner.py` — disposable `%TEMP%` sandbox CLI trial runner & `o200k_base` token/pitfall analyzer
-  - `scripts/score_catalog.py` — rubric scorer & `EVALUATIONS.md` generator
+  - `scripts/score_catalog.py` — Rubric v1.3 scorer generating `EVALUATIONS.md` and `data/scorecard.json`
   - `scripts/catalog_stats.py` — coverage, `score_c` distribution, pitfall telemetry & CI coverage ratchet
+  - `scripts/recommend_cli.py` — English/Chinese task router, `--for-repo` stack advisor & `--compare` disambiguator
   - `scripts/check_catalog_health.py` — link, HTTP redirect (`301`/`308`), and archived-repo checker
   - `benchmarks/` & `tests/` — reproducible `o200k_base` fixtures and automated unit tests
   - `CONTRIBUTING.md`, `RUBRIC.md`, `TESTING_PLAN.md`
 - **Generated files (rebuilt by scripts; CI enforces exact sync)**:
-  - `README.md`, `README.zh-CN.md`, `FOR_AGENTS.md` (first-class guide for external visiting & plugin-discovery agents), `SKILL.md`, `skills/cli-for-agents/SKILL.md`, `skills/cli-for-agents/references/catalog.txt`, `llms.txt`, `docs/index.html`, `docs/llms.txt`, `docs/feed.xml`, `docs/sitemap.xml`, `docs/robots.txt`, `EVALUATIONS.md`
+  - `data/scorecard.json`, `EVALUATIONS.md`, `README.md`, `README.zh-CN.md`, `FOR_AGENTS.md` (first-class guide for external visiting & plugin-discovery agents), `SKILL.md`, `skills/cli-for-agents/SKILL.md`, `skills/cli-for-agents/references/catalog.txt`, `llms.txt`, `docs/index.html`, `docs/llms.txt`, `docs/for-agents.md`, `docs/catalog.json`, `docs/scorecard.json`, `docs/feed.xml`, `docs/sitemap.xml`, `docs/robots.txt`
 
 Note on `SKILL.md` naming: `scripts/build.py` intentionally sets `name: awesome-cli-for-agents` in root `SKILL.md` and `name: cli-for-agents` in `skills/cli-for-agents/SKILL.md` so each matches its parent directory under `agnix` validation.
 
@@ -74,17 +75,18 @@ Enforced by `scripts/build.py --check` and editorial review:
 Run these before every commit/PR (replace `python3` with `python` on Windows):
 
 ```bash
-# 1. Audit live GitHub metadata & regenerate EVALUATIONS.md
-python3 scripts/audit_github_metadata.py --catalog data/catalog.json --out <temp_dir>/audit.json
-python3 scripts/score_catalog.py --raw <temp_dir>/audit.json --evals data/evaluations.json --report EVALUATIONS.md
-
-# 2. Sort catalog.json and regenerate READMEs, FOR_AGENTS.md, SKILL.md, llms.txt, and docs/
+# 1. Normalize catalog sorting first, then audit GitHub metadata & regenerate EVALUATIONS.md + data/scorecard.json
 python3 scripts/build.py --sort
+python3 scripts/audit_github_metadata.py --catalog data/catalog.json --out <temp_dir>/audit.json
+python3 scripts/score_catalog.py --raw <temp_dir>/audit.json --evals data/evaluations.json --report EVALUATIONS.md --scorecard data/scorecard.json
+
+# 2. Rebuild READMEs, FOR_AGENTS.md, SKILL.md, llms.txt, and docs/ (including docs/scorecard.json)
+python3 scripts/build.py
 
 # 3. Refresh benchmark tables and validate schema, sorting, prose rules, eval sync & generated file sync
 python3 benchmarks/measure_cli_compaction.py
 python3 scripts/build.py --check
-python3 scripts/catalog_stats.py --verify-evals-sync --min-tested-pct 65
+python3 scripts/catalog_stats.py --verify-evals-sync --min-tested-pct 70
 
 # 4. Run benchmark fixture & evaluation toolkit unit tests
 python3 -m unittest discover -s benchmarks

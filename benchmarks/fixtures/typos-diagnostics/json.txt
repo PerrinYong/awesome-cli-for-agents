@@ -1,0 +1,9 @@
+{"type":"typo","path":"billing.py","line_num":1,"byte_offset":14,"typo":"reciept","corrections":["receipt"]}
+{"type":"typo","path":"billing.py","line_num":2,"byte_offset":13,"typo":"teh","corrections":["the"]}
+{"type":"typo","path":"billing.py","line_num":2,"byte_offset":49,"typo":"accomodation","corrections":["accommodation"]}
+{"type":"typo","path":"billing.py","line_num":3,"byte_offset":4,"typo":"seperate","corrections":["separate"]}
+{"type":"typo","path":"billing.py","line_num":4,"byte_offset":4,"typo":"occurence","corrections":["occurrence"]}
+{"type":"typo","path":"billing.py","line_num":5,"byte_offset":13,"typo":"enviroment","corrections":["environment"]}
+{"type":"typo","path":"billing.py","line_num":5,"byte_offset":60,"typo":"recieve","corrections":["receive"]}
+{"type":"typo","path":"billing.py","line_num":6,"byte_offset":24,"typo":"seperate","corrections":["separate"]}
+{"type":"typo","path":"billing.py","line_num":6,"byte_offset":44,"typo":"occurence","corrections":["occurrence"]}

@@ -1,18 +1,18 @@
 # Hands-On Testing & Candidate Admission Plan
 
-Updated: `2027-01-01` · Catalog: **126 entries** (`122` CLIs + `4` guides) · Hands-on evaluated (`data/evaluations.json`): **83 (65.9% of catalog, 68.0% of executable CLIs)** · Remaining untested: **43**
+Updated: `2027-01-01` · Catalog: **128 entries** (`124` CLIs + `4` guides) · Hands-on evaluated (`data/evaluations.json`): **87 (68.0% of catalog, 70.2% of executable CLIs)** · Remaining untested: **41**
 
 This document tracks two repeatable pipelines so `awesome-cli-for-agents` stays **signal over volume**:
-1. **Existing-Catalog Evaluation Sweep** (closing the gap from `83` to full coverage across testability lanes A–E);
+1. **Existing-Catalog Evaluation Sweep** (closing the gap from `87` to full coverage across testability lanes A–E);
 2. **New-Tool Discovery, Pre-Admission Trial & Pruning Gate** (testing candidates *before* they enter `data/catalog.json`).
 
-> **Full Evaluation Engineering Playbook & Reusable CLIs:** See **[`evaluation/README.md`](evaluation/README.md)** for our living natural-language specifications ([scoring calibration](evaluation/01-scoring-standards-and-rubric-deep-dive.md), [3-probe sandbox protocol](evaluation/02-admission-lifecycle-and-sandbox-protocol.md), [8-class pitfall taxonomy](evaluation/03-pitfall-taxonomy-and-criteria-changelog.md)) and reusable scripts (`scripts/audit_github_metadata.py`, `scripts/trial_runner.py`, `scripts/catalog_stats.py`).
+> **Full Evaluation Engineering Playbook & Reusable CLIs:** See **[`evaluation/README.md`](evaluation/README.md)** for our living natural-language specifications ([scoring calibration](evaluation/01-scoring-standards-and-rubric-deep-dive.md), [3-probe sandbox protocol](evaluation/02-admission-lifecycle-and-sandbox-protocol.md), [8-class pitfall taxonomy](evaluation/03-pitfall-taxonomy-and-criteria-changelog.md)), unified JSON scorecard ([`data/scorecard.json`](data/scorecard.json)), and reusable scripts (`scripts/audit_github_metadata.py`, `scripts/trial_runner.py`, `scripts/catalog_stats.py`, `scripts/recommend_cli.py`).
 
-## 1. Testability Lanes for Remaining Untested Entries (43)
+## 1. Testability Lanes for Remaining Untested Entries (41)
 
 Every untested tool stays marked `untested` in [`EVALUATIONS.md`](EVALUATIONS.md) until a real, recorded command is executed. We split them by the environment required so weekly sweeps stay fast and honest.
 
-### Lane A — Local Offline Sandbox (`5` tools · Priority 1)
+### Lane A — Local Offline Sandbox (`4` tools · Priority 1)
 
 Runnable via official release binary, `uvx`, or `npx` in an isolated temp directory with **no cloud credentials, no cluster, and no Docker**:
 
@@ -21,7 +21,6 @@ Runnable via official release binary, `uvx`, or `npx` in an isolated temp direct
 | CocoIndex Code | `ccc` | Python | Codebase Packing |
 | Context Mode | `context-mode` | JavaScript | Output Compression |
 | OpenWiki | `openwiki` | TypeScript | Codebase Packing |
-| Tokei | `tokei` | Rust | Codebase Packing |
 | x-cmd | `x` | POSIX/Awk | Output Compression |
 
 *Weekly cadence*: test **5–8 Lane A tools per sweep** on a tiny deterministic fixture; record exit code, latency, `o200k_base` byte/token counts (raw vs projected/text), and any gotchas (stderr noise, breaking flags, cross-platform issues).
@@ -30,7 +29,6 @@ Runnable via official release binary, `uvx`, or `npx` in an isolated temp direct
 - `CocoIndex Code`: requires `cocoindex-code[embeddings-local]` (local SentenceTransformers download) or a LiteLLM embedding provider.
 - `Context Mode v2.2.26`: requires Node `>=24.15.0` and builds as an MCP/agent plugin bundle rather than a standalone root `bin`.
 - `OpenWiki v0.11.0`: requires a live LLM provider credential (`OPENAI_API_KEY` / `ANTHROPIC_API_KEY`) for DeepAgents doc generation.
-- `Tokei`: no Windows `.exe` asset in last 8 releases (Linux/macOS or `cargo` build needed).
 - `x-cmd`: POSIX shell bootstrap (`sh`/`bash` sandbox needed on Windows).
 
 ### Lane B — Local Container / Headless Browser / Media Runtime (`13` tools · Priority 2)
@@ -55,14 +53,13 @@ Requires Docker, Chromium/Playwright, Node native addons, or FFmpeg in a dedicat
 
 *Cadence*: run monthly (or via contributor PR with CI/container fixture) verifying cold-start time, memory footprint, exit codes, and JSON/AXTree compactness.
 
-### Lane C — External Auth, Cloud Account, Cluster, or Live API (`18` tools)
+### Lane C — External Auth, Cloud Account, Cluster, or Live API (`17` tools)
 
 Requires live cloud credentials, a Kubernetes cluster, a running Loki/Jenkins server, or paid search/crawl quotas. **Never fabricate mock results as real trials.**
 
 | Tool | Binary | Runtime | Category |
 | :--- | :--- | :--- | :--- |
 | Agent-Reach | `agent-reach` | Python | Headless Browsers |
-| Atlas | `atlas` | Go | Databases |
 | Cloudflare Wrangler | `wrangler` | TypeScript | CI/CD |
 | Firecrawl CLI | `firecrawl` | TypeScript | Headless Browsers |
 | flyctl | `fly` | Go | CI/CD |
@@ -120,6 +117,8 @@ Every candidate goes through **6 sequential gates *before* admission** (no READM
 
 | Candidate | Decision | Real Evidence & Rationale |
 | :--- | :--- | :--- |
+| **kustomize** (`kubernetes-sigs/kustomize`) | **Admitted** | `★12.2k`, Apache-2.0, pushed `2026-12-27`. Trial `v5.8.3` (`C=29`): rendered production K8s overlay offline in `68 ms` (`162 B / 52 tok`, `0 B` stderr; missing base exits `1`, fills `#1`). |
+| **taplo** (`tamasfe/taplo`) | **Admitted** | `★2.5k`, MIT, pushed `2026-07-28`. Trial `0.10.0` (`C=27`): extracted TOML keys as JSON in `18 ms` (`43 tok`, `0 B` stderr) and caught broken TOML (`exit 1`). Caveat: pass `--colors never` on `fmt --diff`. |
 | **typos** (`crate-ci/typos`) | **Admitted** | `★4.3k`, Apache-2.0, pushed `2027-01-01`. Trial `1.54.0` (`C=29`): caught 3 source/comment typos in `24 ms` (`exit 2`); NDJSON (`330 B / 102 tok`) is `-23.3%` smaller than text (`133 tok`), `--diff` is `78 tok`, clean exits `0` (`0 B`). |
 | **lychee** (`lycheeverse/lychee`) | **Admitted** | `★4.3k`, Apache-2.0, pushed `2026-12-31`. Trial `0.25.0` (`C=29`): offline link + `#anchor` check caught missing file & broken fragment in `18 ms` (`exit 2`, `139 tok` text vs `402 tok` JSON). |
 | **dyff** (`homeport/dyff`) | **Admitted** | `★1.9k`, MIT, pushed `2026-12-31`. Trial `1.13.1` (`C=29`): ignored YAML key reordering in K8s Deployment diff (`141 B / 54 tok` human, `10 tok` `-o brief`, `--set-exit-code` `0`/`1`, fills `#1`). |
@@ -141,11 +140,11 @@ Every candidate goes through **6 sequential gates *before* admission** (no READM
 
 ### Priority Exploration Backlog (Next Discovery Cycle)
 
-- **Issue `#1` (Kubernetes drift & diagnostics)**: `kubescape`, `kustomize` (`kubectl kustomize` diff workflows)
+- **Issue `#1` (Kubernetes drift & diagnostics)**: `kubescape`, `kubectl-slice`
 - **Issue `#2` (Xcode & Android build diagnostics)**: `xcbeautify` (macOS), `adb logcat` structured wrappers, Gradle `--scan`/JSON error parsers
 - **Issue `#3` (Local DB branching & safe SQL previews)**: `pgslice`, `dblab` (Database Lab Engine)
 - **Issue `#6` (OpenTelemetry & structured trace queries)**: `jaeger` CLI query tools
-- **Developer workflow staples**: `bats-core` (`bats-core/bats-core`), `taplo` (`tamasfe/taplo` TOML linter/formatter)
+- **Developer workflow staples**: `bats-core` (`bats-core/bats-core`), `watchexec` (`watchexec/watchexec`)
 
 ---
 

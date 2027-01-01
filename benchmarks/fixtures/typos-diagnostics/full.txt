@@ -1,0 +1,45 @@
+error: `reciept` should be `receipt`
+ --> billing.py:1:15
+  |
+1 | def calculate_reciept_total(items: list[int]) -> int:
+  |               ^^^^^^^
+error: `teh` should be `the`
+ --> billing.py:2:14
+  |
+2 |     # Return teh sum of items for the customer's accomodation
+  |              ^^^
+error: `accomodation` should be `accommodation`
+ --> billing.py:2:50
+  |
+2 |     # Return teh sum of items for the customer's accomodation
+  |                                                  ^^^^^^^^^^^^
+error: `seperate` should be `separate`
+ --> billing.py:3:5
+  |
+3 |     seperate_discount = 0
+  |     ^^^^^^^^
+error: `occurence` should be `occurrence`
+ --> billing.py:4:5
+  |
+4 |     occurence_count = len(items)
+  |     ^^^^^^^^^
+error: `enviroment` should be `environment`
+ --> billing.py:5:14
+  |
+5 |     # Ensure enviroment configuration is initialized before recieve step
+  |              ^^^^^^^^^^
+error: `recieve` should be `receive`
+ --> billing.py:5:61
+  |
+5 |     # Ensure enviroment configuration is initialized before recieve step
+  |                                                             ^^^^^^^
+error: `seperate` should be `separate`
+ --> billing.py:6:25
+  |
+6 |     return sum(items) - seperate_discount + occurence_count
+  |                         ^^^^^^^^
+error: `occurence` should be `occurrence`
+ --> billing.py:6:45
+  |
+6 |     return sum(items) - seperate_discount + occurence_count
+  |                                             ^^^^^^^^^

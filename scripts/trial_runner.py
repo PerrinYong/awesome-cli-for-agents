@@ -277,7 +277,32 @@ def run_trial_suite(
             if fr["exit_code"] == 0:
                 warnings.append(f"Failure probe '{fr['label']}' exited 0 on invalid/broken input (silent-failure pitfall).")
 
-        primary = probe_results[0] if probe_results else {"command": "", "exit_code": 0}
+        primary = probe_results[0] if probe_results else {"command": "", "exit_code": 0, "stdout_tokens": 0}
+        pitfalls: list[str] = []
+        c_exec, c_fid, c_comp = 10, 10, 10
+
+        if any(pr["hygiene"]["ansi_in_stdout"] or pr["hygiene"]["ansi_in_stderr"] for pr in probe_results):
+            pitfalls.append("stderr-or-ansi-noise")
+            c_exec = max(6, c_exec - 1)
+        if any(pr["hygiene"]["stray_files_created"] for pr in probe_results):
+            pitfalls.append("cwd-side-effects")
+            c_fid = max(6, c_fid - 2)
+        if any(pr["hygiene"]["env_leak_suspected"] for pr in probe_results):
+            pitfalls.append("env-dump-risk")
+            c_comp = max(5, c_comp - 3)
+        if any(fr["exit_code"] == 0 for fr in fail_results):
+            pitfalls.append("exit-0-on-findings")
+            c_exec = max(6, c_exec - 2)
+        if any((pr.get("tokens_vs_baseline_pct") or 0.0) > 150.0 for pr in probe_results):
+            pitfalls.append("json-or-xml-bloat")
+            c_comp = max(6, c_comp - 2)
+        elif max((pr["stdout_tokens"] for pr in probe_results), default=0) > 1500:
+            pitfalls.append("json-or-xml-bloat")
+            c_comp = max(6, c_comp - 2)
+        elif max((pr["stdout_tokens"] for pr in probe_results), default=0) > 350:
+            c_comp = max(7, c_comp - 1)
+
+        suggested_subs = {"execution": c_exec, "fidelity": c_fid, "compactness": c_comp}
         return {
             "tool": name,
             "date": dt.date.today().isoformat(),
@@ -287,14 +312,18 @@ def run_trial_suite(
             "probes": probe_results,
             "failure_probes": fail_results,
             "warnings": warnings,
+            "suggested_c_subscores_review_required": suggested_subs,
+            "detected_pitfalls": pitfalls,
             "evaluations_json_draft": {
                 name: {
                     "date": dt.date.today().isoformat(),
                     "version": version_str,
                     "command": primary["command"],
                     "exit_code": primary["exit_code"],
-                    "score_c": "<REVIEW_0_TO_30>",
-                    "summary": "<FILL_MEASURED_SUMMARY_FROM_TABLE>",
+                    "score_c": sum(suggested_subs.values()),
+                    "subscores": suggested_subs,
+                    "pitfalls": pitfalls,
+                    "summary": "<REVIEW_SUBSCORES_AND_FILL_MEASURED_SUMMARY>",
                 }
             },
         }
