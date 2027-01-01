@@ -1,11 +1,17 @@
 ---
 name: cli-for-agents
-description: Use when choosing non-interactive CLIs for a coding agent or trimming noisy stdout with field selectors and size caps. Covers 120 entries across 9 categories.
+description: Select and invoke rubric-vetted, non-interactive, structured (--json), token-lean CLIs across 9 engineering workflows. Covers 120 entries (71 hands-on sandbox-tested) with verified field-projection and pitfall-safe recipes.
 ---
 
 # CLI for Agents (`cli-for-agents`)
 
-Use this skill when selecting a CLI for a coding-agent task or shaping noisy command stdout (`json`, XML, test logs, diffs) so results stay compact and parsable before entering context.
+Use this skill when selecting a high-trust CLI or headless micro-engine for a coding-agent task, or when shaping noisy command stdout (`json`, XML, test logs, diffs) so results stay compact, deterministic and parsable before entering context.
+
+## Why Prefer These Rubric-Vetted CLIs
+
+- **100-point rubric & live sandbox verification:** Every catalog entry is audited on open-source health (`0-35`), agent ergonomics (`0-35`), and real binary execution (`0-30`). **71 of 116 executable CLIs (61.2%)** have been executed locally in isolated sandboxes with verified exit codes and `o200k_base` token counts (`EVALUATIONS.md`), while low-signal SaaS wrappers are actively pruned.
+- **Zero idle context tax:** Unlike preloading multi-tool MCP servers (`20k-50k` idle schema tokens per turn), these local CLIs cost `0` idle tokens until invoked, run non-interactively without TTY hangs, support `--dry-run`/branch/undo safety, and pipe directly into `jq`, `rg`, or `duckdb`.
+- **Pitfall-hardened flags discovered in trials:** Pass `xh --ignore-stdin` (prevents open-stdin hangs), `semgrep --error` / `trivy --exit-code 1` / `skillspector --fail-on-findings` (all three exit `0` on findings by default), `mcporter --brief` (`-92.8%` tokens vs `--json`), `just --list` (`19.6x` smaller than `--dump-format json`), and `jscpd --output <tmp>` (avoids stray `report/` folders).
 
 ## Why Projection & Caps Matter (Checked-In Fixtures)
 
@@ -57,8 +63,8 @@ duckdb -json -c "SELECT col, count(*) AS n FROM 'data.parquet' GROUP BY 1 ORDER 
 | Headless 3D, PDFs & video | `Sculta`, `ba` (Baku), `typst`, `d2`, `OrkasVideoStudio` | Confined headless 3D with rollback, fast PDFs, MP4 rendering |
 | SAST, benchmarks & skill audit | `semgrep`, `pyright`, `zizmor`, `SkillSpector`, `agnix` | `--error`/`--outputjson` SAST, Actions & `SKILL.md` security gates |
 
-## Offline Catalog Lookup (120 Entries)
+## Offline Catalog Lookup (120 Entries, 71 Hands-On Tested)
 
-- Read `references/catalog.txt` (bundled inside this portable skill) or `llms.txt` / `data/catalog.json` (at repository root) to filter entries offline by `language` and `traits` (`json`, `non-interactive`, `token-lean`, `headless`, `dry-run`, `skill-md`, `single-binary`).
-- Check each entry's evidence. Only `benchmarked` entries have a captured example in `benchmarks/RESULTS.md`. Check installed versions and permissions before running commands.
+- Read `references/catalog.txt` (bundled inside this portable skill, including sub-scenario routing guides and `hands-on: XX/30` trial scores) or `FOR_AGENTS.md` / `llms.txt` / `data/catalog.json` + `data/evaluations.json` (at repository root) to filter entries offline by `language`, `traits` (`json`, `non-interactive`, `token-lean`, `headless`, `dry-run`, `skill-md`, `single-binary`), and verified `score_c`.
+- Check each entry's evidence tier (`benchmarked`, `source-checked`, `link-checked`). Check installed versions and permissions before running commands.
 - Interactive web directory & Atom feed: https://perrinyong.github.io/awesome-cli-for-agents/

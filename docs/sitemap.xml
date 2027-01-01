@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://perrinyong.github.io/awesome-cli-for-agents/llms.txt</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://perrinyong.github.io/awesome-cli-for-agents/feed.xml</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

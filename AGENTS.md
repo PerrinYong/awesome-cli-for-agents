@@ -17,7 +17,7 @@ Edit source files only; never hand-edit generated outputs:
   - `benchmarks/` — reproducible `o200k_base` fixtures and unit tests
   - `CONTRIBUTING.md`, `RUBRIC.md`, `TESTING_PLAN.md`
 - **Generated files (rebuilt by scripts; CI enforces exact sync)**:
-  - `README.md`, `README.zh-CN.md`, `SKILL.md`, `skills/cli-for-agents/SKILL.md`, `skills/cli-for-agents/references/catalog.txt`, `llms.txt`, `docs/index.html`, `docs/llms.txt`, `docs/feed.xml`, `docs/sitemap.xml`, `docs/robots.txt`, `EVALUATIONS.md`
+  - `README.md`, `README.zh-CN.md`, `FOR_AGENTS.md` (first-class guide for external visiting & plugin-discovery agents), `SKILL.md`, `skills/cli-for-agents/SKILL.md`, `skills/cli-for-agents/references/catalog.txt`, `llms.txt`, `docs/index.html`, `docs/llms.txt`, `docs/feed.xml`, `docs/sitemap.xml`, `docs/robots.txt`, `EVALUATIONS.md`
 
 Note on `SKILL.md` naming: `scripts/build.py` intentionally sets `name: awesome-cli-for-agents` in root `SKILL.md` and `name: cli-for-agents` in `skills/cli-for-agents/SKILL.md` so each matches its parent directory under `agnix` validation.
 

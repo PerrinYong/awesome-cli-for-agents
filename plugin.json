@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cli-for-agents",
   "version": "1.4.1",
-  "description": "Select and invoke structured (--json), non-interactive, token-lean CLI tools and headless micro-engines across 9 software engineering workflows.",
+  "description": "Rubric-vetted, hands-on sandbox-tested catalog and routing skill for selecting structured (--json), non-interactive, token-lean CLI tools and headless micro-engines across 9 software engineering workflows without MCP schema bloat.",
   "author": {
     "name": "Perrin Yong",
     "url": "https://perrinyong.com/en/"
