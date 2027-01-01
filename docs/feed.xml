@@ -232,6 +232,14 @@
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Rust · json, non-interactive, token-lean, single-binary] Run Rust test suites in isolated per-test processes and suppress passing-test noise with --status-level fail so agent loops focus only on failing assertions. Upstream: https://github.com/nextest-rs/nextest</summary>
   </entry>
   <entry>
+    <title>Cadaver</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-cadaver" rel="alternate" type="text/html"/>
+    <link href="https://github.com/Archee-Studio/cadaver" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-cadaver</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · Blood · json, non-interactive, headless, single-binary] Reads, edits, converts and renders DWG and DXF drawings without a CAD program, and reports in JSON what a conversion could not keep. Upstream: https://github.com/Archee-Studio/cadaver</summary>
+  </entry>
+  <entry>
     <title>OpenTofu</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-opentofu" rel="alternate" type="text/html"/>
     <link href="https://github.com/opentofu/opentofu" rel="related"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-semgrep</id>
     <updated>2026-12-27T00:00:00Z</updated>
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Python · json, dry-run, non-interactive] Enforce custom security and code-quality patterns across languages, exporting actionable JSON or SARIF findings. Upstream: https://github.com/semgrep/semgrep</summary>
-  </entry>
-  <entry>
-    <title>Leviathan</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-leviathan" rel="alternate" type="text/html"/>
-    <link href="https://github.com/elstongun/leviathan" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-leviathan</id>
-    <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Rust · token-lean, non-interactive, single-binary] Search large JSONL, CSV or SQLite exports locally and return only ranked matching snippets with source citations. Upstream: https://github.com/elstongun/leviathan</summary>
   </entry>
 </feed>
