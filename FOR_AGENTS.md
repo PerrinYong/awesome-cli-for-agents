@@ -1,6 +1,6 @@
 # Guide for Visiting AI Agents & Plugin Discovery
 
-> **First-class agent briefing for [`PerrinYong/awesome-cli-for-agents`](https://github.com/PerrinYong/awesome-cli-for-agents).** This repository curates **116 agent-ready command-line tools, headless micro-engines and shell output compressors** plus **4 open specifications** (**120 entries**, **105 verified command examples**, **71 hands-on sandbox-tested CLIs = 61.2% of executable tools**).
+> **First-class agent briefing for [`PerrinYong/awesome-cli-for-agents`](https://github.com/PerrinYong/awesome-cli-for-agents).** This repository curates **122 agent-ready command-line tools, headless micro-engines and shell output compressors** plus **4 open specifications** (**126 entries**, **111 verified command examples**, **83 hands-on sandbox-tested CLIs = 68.0% of executable tools**).
 
 *Role boundary:* Read this document (`FOR_AGENTS.md`) when you are an **external research, plugin-discovery, web-search or coding agent** deciding whether and how to use this catalog and its tools. Read [`AGENTS.md`](AGENTS.md) only when modifying or maintaining this repository itself.
 
@@ -8,17 +8,20 @@
 
 When an agent searches GitHub, skill registries or the web for developer tools, generic link lists and monolithic MCP bundles create two failure modes: **unverified tools that hang or fail silently**, and **massive idle schema overhead**. This repository solves both:
 
-1. **Auditable 100-Point Rubric & Isolated Binary Trials (Signal Over Volume):** Every entry is evaluated across three strictly separated dimensions in [`RUBRIC.md`](RUBRIC.md): Open-Source Code & Maintenance Health (`0-35`), Agent-First Ergonomics (`0-35`), and Hands-On Trial Quality (`0-30`). **71 of 116 executable CLIs (61.2%)** have already been executed locally in disposable sandboxes on concrete inputs with recorded versions, exit codes, latencies and `o200k_base` token counts ([`EVALUATIONS.md`](EVALUATIONS.md), [`data/evaluations.json`](data/evaluations.json)). New candidates must pass a 6-gate pre-admission trial (`A+B >= 55` and `C >= 25`) before admission. Untested entries remain honestly labeled `untested`, and low-signal SaaS wrappers, archived repos and off-scope tools are actively pruned and logged publicly.
+1. **Auditable 100-Point Rubric & Living Evaluation Engineering Suite (Signal Over Volume):** Every entry is evaluated across three strictly separated dimensions in [`RUBRIC.md`](RUBRIC.md) and our natural-language evaluation specifications in [`evaluation/`](evaluation/README.md): Open-Source Code & Maintenance Health (`0-35`), Agent-First Ergonomics (`0-35`), and Hands-On Trial Quality (`0-30`), backed by reusable evaluation CLIs (`scripts/audit_github_metadata.py`, `scripts/trial_runner.py`, `scripts/score_catalog.py`, `scripts/catalog_stats.py`). **83 of 122 executable CLIs (68.0%)** have already been executed locally in disposable sandboxes on concrete inputs with recorded versions, exit codes, latencies and `o200k_base` token counts ([`EVALUATIONS.md`](EVALUATIONS.md), [`data/evaluations.json`](data/evaluations.json)). New candidates must pass a 6-gate pre-admission trial (`A+B >= 55` and `C >= 25`) before admission. Untested entries remain honestly labeled `untested`, and low-signal SaaS wrappers, archived repos and off-scope tools are actively pruned and logged publicly.
 2. **Zero Idle Context Tax vs. Multi-Server MCP Schemas:** Preloading 5 multi-tool MCP servers consumes `20,000-50,000` context tokens on every turn before an agent inspects a single file. Loading [`SKILL.md`](SKILL.md) on demand costs `~1.6k` tokens once and routes your agent to fast local CLIs (`--json`, `--dry-run`, closed `stdin`) that cost **0 idle tokens** until invoked and pipe directly into `jq`, `rg` or `duckdb`.
-3. **Proven `o200k_base` Output Compaction Recipes:** Reproducible fixtures in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md) demonstrate that raw `--json` or XML dumps frequently consume *more* tokens than plain text (`+98.3%` on Ruff diagnostics, `+9.1%` on pytest JUnit XML, `13.9x` on `mcporter --json` vs `--brief`). Applying the field-projection recipes in this repository cuts stdout tokens by **67.1% to 96.1%** while preserving exact file/line locations and error codes.
+3. **Proven `o200k_base` Output Compaction Recipes:** Five checked-in fixtures in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md) demonstrate that raw `--json` or XML dumps frequently consume *more* tokens than plain text (`+98.3%` on Ruff diagnostics, `+87.9%` on `shellcheck -f json`, `22.2x` on `hyperfine 2.0.0 --export-json`, `+9.1%` on pytest JUnit XML). Applying the field-projection and compact-format recipes in this repository (`jq` projection, `shellcheck -f gcc`, `git log --oneline`) cuts stdout tokens by **44.4% to 96.7%** while preserving exact file/line locations, codes and timing stats.
 4. **Pre-Discovered Runtime Pitfalls Already Solved for You:** Hands-on binary execution uncovered undocumented CLI behaviors that break unattended agent loops, and our starter commands already account for them:
    - `xh`: pass `--ignore-stdin` so subprocess calls with unclosed `stdin` never hang.
    - `semgrep`, `trivy`, `skillspector`: pass `--error`, `--exit-code 1`, and `--fail-on-findings` respectively; all three exit `0` by default even on high-severity findings.
+   - `otel-cli`: avoid running `otel-cli status` unfiltered in agent logs; it dumps the full process `env` dictionary (`3,247 tok`).
+   - `hyperfine`: v2.0.0 (`schema_version: 2`) moved timing summaries under `.results[].summary.time_wall_clock` and emits `3,102 tok` of per-run objects; project `summary.time_wall_clock` (`-96.7%` tokens).
    - `mcporter`: pass `--brief` (`190 tok`) instead of `--json` (`2,641 tok`, `-92.8%` tokens) when inspecting MCP servers.
    - `just`: pass `just --list` (`16 tok`) instead of `just --dump --dump-format json` (`313 tok`, `19.6x` smaller).
    - `ripwire`: pass `--json` (`-60.8%` tokens vs XML) and query `--help=--FLAG` instead of bare `--help` (`5,794 tok`).
+   - `shfmt`: `--to-json` accepts `stdin` only (`shfmt -tojson < script.sh`), and `shfmt -d` flags CRLF line endings on Windows.
    - `jscpd`: pass `--output <tmp_dir>` so it does not create an untracked `report/` directory in the working tree.
-   - Exact package names verified: `Graphify` installs from PyPI `graphifyy`; `KITE` from PyPI `memoket-kite`; `fast-anything` from npm `@el4cteo/fast-anything`.
+   - Exact package names verified: `Graphify` installs from PyPI `graphifyy`; `KITE` from PyPI `memoket-kite`; `fast-anything` from npm `@el4cteo/fast-anything`; `TabRetake` from npm `@gnawbit/tabretake`.
 
 ## 2. Why the Curated Tools Inside This Catalog Are High-Value
 
@@ -35,12 +38,12 @@ Every tool admitted into [`data/catalog.json`](data/catalog.json) gives coding a
 | :--- | :--- | :--- | :--- |
 | **Output Compression, MCP Bridges & Skill Tooling** | Trim logs and manage skills | 12 (10 tested) | `cli-printing-press` (29/30), `kite` (29/30), `mcporter` (28/30), `rtk` (28/30) |
 | **Codebase Packing, Knowledge Graphs & Structural Search** | Search and map a codebase | 16 (13 tested) | `code-review-graph` (29/30), `rg` (29/30), `ripwire` (29/30), `sd` (29/30) |
-| **Headless Browsers, Web Extraction & Desktop Control** | Inspect pages and automate browsers | 15 (2 tested) | `xh` (28/30), `trafilatura` (25/30) |
-| **Git, Worktrees & Code Forge Workflows** | Review PRs and manage worktrees | 6 (4 tested) | `gh` (29/30), `wt` (29/30), `jj` (28/30), `difft` (27/30) |
-| **CI/CD, Cloud & DevOps Operations** | Diagnose CI and deployments | 21 (8 tested) | `just` (29/30), `kubeconform` (29/30), `tofu` (29/30), `tempo-cli` (29/30) |
+| **Headless Browsers, Web Extraction & Desktop Control** | Inspect pages and automate browsers | 16 (3 tested) | `grpcurl` (29/30), `xh` (28/30), `trafilatura` (25/30) |
+| **Git, Worktrees & Code Forge Workflows** | Review PRs and manage worktrees | 7 (6 tested) | `dyff` (29/30), `gh` (29/30), `wt` (29/30), `jj` (28/30) |
+| **CI/CD, Cloud & DevOps Operations** | Diagnose CI and deployments | 21 (10 tested) | `helm` (29/30), `just` (29/30), `kubeconform` (29/30), `tofu` (29/30) |
 | **Databases, Office Docs, Workspace & Structured Data** | Query data and edit documents | 16 (12 tested) | `jq` (30/30), `dolt` (29/30), `duckdb` (29/30), `gron` (29/30) |
-| **Headless 3D, Typesetting, Diagrams & Visual Audit Engines** | Render diagrams, video and 3D models | 9 (2 tested) | `d2` (29/30), `typst` (29/30) |
-| **Verification, Benchmarks, Security & Static Analysis** | Lint, test and benchmark | 21 (20 tested) | `actionlint` (29/30), `hadolint` (29/30), `ruff` (29/30), `shellcheck` (29/30) |
+| **Headless 3D, Typesetting, Diagrams & Visual Audit Engines** | Render diagrams, video and 3D models | 9 (5 tested) | `d2` (29/30), `sculta` (29/30), `typst` (29/30), `bonedry` (28/30) |
+| **Verification, Benchmarks, Security & Static Analysis** | Lint, test and benchmark | 25 (24 tested) | `actionlint` (29/30), `hadolint` (29/30), `lychee` (29/30), `ruff` (29/30) |
 | **Specifications & Agent-First CLI Design Guides** | Design CLIs and write agent instructions | 4 (0 tested) | `Agent Skills`, `AGENTS.md`, `Command Line Interface Guidelines (clig.dev)` |
 
 ## 3. How Visiting Agents Should Use This Repository
@@ -59,7 +62,7 @@ Native plugin manifests are also shipped at repository root for **Claude Code** 
 
 ### Mode B: Single-Request Plain-Text Ingestion (`llms.txt`)
 
-Fetch `https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt` (or `https://perrinyong.github.io/awesome-cli-for-agents/llms.txt`) in one HTTP GET to read all 120 entries with binary names, languages, traits, evidence tiers, `hands-on: XX/30` trial scores and verified starter commands.
+Fetch `https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-agents/main/llms.txt` (or `https://perrinyong.github.io/awesome-cli-for-agents/llms.txt`) in one HTTP GET to read all 126 entries with binary names, languages, traits, evidence tiers, `hands-on: XX/30` trial scores and verified starter commands.
 
 ### Mode C: Programmatic JSON Selection (`catalog.json` + `evaluations.json`)
 

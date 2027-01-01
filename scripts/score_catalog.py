@@ -66,6 +66,9 @@ VERIFIED_NESTED_TESTS = {
     "Baku": 445,
     "Bonedry": 24,
     "D2": 1658,
+    "dyff": 10,
+    "grpcurl": 9,
+    "lychee": 7,
     "mermaid-cli": 2,
     "OrkasVideoStudio": 60,
     "actionlint": 128,
@@ -76,7 +79,9 @@ VERIFIED_NESTED_TESTS = {
     "Ruff": 1181,
     "promtool": 322,
     "psqldef": 40,
+    "shfmt": 36,
     "Tempo CLI": 522,
+    "typos": 141,
 }
 
 REMOVED_ENTRIES = [

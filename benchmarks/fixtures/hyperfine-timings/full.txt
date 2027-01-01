@@ -1,0 +1,8 @@
+Benchmark 1: python -c "sum(range(50000))" (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time     27.7 ms  ±     3.0 ms      21.7 ms  …    30.2 ms
+ 
+Benchmark 2: python -c "sum(i * i for i in range(50000))" (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time     30.9 ms  ±     1.8 ms      27.0 ms  …    33.4 ms           +11.6%
+ 

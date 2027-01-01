@@ -11,10 +11,14 @@ Edit source files only; never hand-edit generated outputs:
 - **Source files**:
   - `data/catalog.json` — canonical catalog entries (sorted alphabetically by `name` within each category)
   - `data/evaluations.json` — real local hands-on trial records (`C` score, command, version, exit code, measured summary)
-  - `scripts/build.py` — generator & CI validator
+  - `evaluation/` — continuously iterated natural-language CLI evaluation engineering rules, calibration anchors, 3-probe sandbox protocol, and 8-class pitfall taxonomy (`README.md`, `01-scoring-standards-and-rubric-deep-dive.md`, `02-admission-lifecycle-and-sandbox-protocol.md`, `03-pitfall-taxonomy-and-criteria-changelog.md`)
+  - `scripts/build.py` — generator & CI validator (including `catalog.json` <-> `evaluations.json` sync gate)
+  - `scripts/audit_github_metadata.py` — batched GraphQL catalog & pre-admission candidate auditor (`--deep-tests` recursive test discovery)
+  - `scripts/trial_runner.py` — disposable `%TEMP%` sandbox CLI trial runner & `o200k_base` token/pitfall analyzer
   - `scripts/score_catalog.py` — rubric scorer & `EVALUATIONS.md` generator
+  - `scripts/catalog_stats.py` — coverage, `score_c` distribution, pitfall telemetry & CI coverage ratchet
   - `scripts/check_catalog_health.py` — link, HTTP redirect (`301`/`308`), and archived-repo checker
-  - `benchmarks/` — reproducible `o200k_base` fixtures and unit tests
+  - `benchmarks/` & `tests/` — reproducible `o200k_base` fixtures and automated unit tests
   - `CONTRIBUTING.md`, `RUBRIC.md`, `TESTING_PLAN.md`
 - **Generated files (rebuilt by scripts; CI enforces exact sync)**:
   - `README.md`, `README.zh-CN.md`, `FOR_AGENTS.md` (first-class guide for external visiting & plugin-discovery agents), `SKILL.md`, `skills/cli-for-agents/SKILL.md`, `skills/cli-for-agents/references/catalog.txt`, `llms.txt`, `docs/index.html`, `docs/llms.txt`, `docs/feed.xml`, `docs/sitemap.xml`, `docs/robots.txt`, `EVALUATIONS.md`
@@ -70,17 +74,21 @@ Enforced by `scripts/build.py --check` and editorial review:
 Run these before every commit/PR (replace `python3` with `python` on Windows):
 
 ```bash
-# 1. Regenerate EVALUATIONS.md (when raw GitHub metadata audit JSON is available)
-python3 scripts/score_catalog.py --raw <audit.json> --evals data/evaluations.json --report EVALUATIONS.md
+# 1. Audit live GitHub metadata & regenerate EVALUATIONS.md
+python3 scripts/audit_github_metadata.py --catalog data/catalog.json --out <temp_dir>/audit.json
+python3 scripts/score_catalog.py --raw <temp_dir>/audit.json --evals data/evaluations.json --report EVALUATIONS.md
 
-# 2. Sort catalog.json and regenerate READMEs, SKILL.md, llms.txt, and docs/
+# 2. Sort catalog.json and regenerate READMEs, FOR_AGENTS.md, SKILL.md, llms.txt, and docs/
 python3 scripts/build.py --sort
 
-# 3. Validate schema, sorting, prose rules, and generated file sync
+# 3. Refresh benchmark tables and validate schema, sorting, prose rules, eval sync & generated file sync
+python3 benchmarks/measure_cli_compaction.py
 python3 scripts/build.py --check
+python3 scripts/catalog_stats.py --verify-evals-sync --min-tested-pct 65
 
-# 4. Run benchmark fixture unit tests
+# 4. Run benchmark fixture & evaluation toolkit unit tests
 python3 -m unittest discover -s benchmarks
+python3 -m unittest discover -s tests
 
 # 5. Validate skill/plugin metadata (must report 0 errors, 0 warnings)
 uvx agnix .

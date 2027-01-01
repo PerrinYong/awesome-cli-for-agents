@@ -75,6 +75,49 @@ def git_log_variants() -> tuple[bytes, bytes, bytes, bytes]:
     )
 
 
+def shellcheck_variants() -> tuple[bytes, bytes, bytes, bytes]:
+    """Return (full_tty, raw_json, projected_5_field_json, gcc_lines) from checked-in ShellCheck fixture."""
+    fixture = ROOT / "benchmarks" / "fixtures" / "shellcheck-diagnostics"
+    full_tty = (fixture / "full.txt").read_bytes()
+    raw_json = (fixture / "json.txt").read_bytes()
+    gcc_lines = (fixture / "gcc.txt").read_bytes()
+    diagnostics = json.loads(raw_json.decode("utf-8"))
+    projected = [
+        {
+            "file": item["file"],
+            "line": item["line"],
+            "column": item["column"],
+            "code": item["code"],
+            "message": item["message"],
+        }
+        for item in diagnostics
+    ]
+    projected_json = json.dumps(projected, separators=(",", ":")).encode("utf-8")
+    return full_tty, raw_json, projected_json, gcc_lines
+
+
+def hyperfine_variants() -> tuple[bytes, bytes, bytes, bytes]:
+    """Return (basic_text, raw_json_v2, minified_json_v2, projected_summary_json) from checked-in hyperfine fixture."""
+    fixture = ROOT / "benchmarks" / "fixtures" / "hyperfine-timings"
+    basic_text = (fixture / "full.txt").read_bytes()
+    raw_json = (fixture / "json.txt").read_bytes()
+    payload = json.loads(raw_json.decode("utf-8"))
+    minified_json = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    projected = [
+        {
+            "command": item["command"],
+            "runs": item["summary"]["time_wall_clock"]["count"],
+            "mean_ms": round(item["summary"]["time_wall_clock"]["mean"] * 1000, 2),
+            "stddev_ms": round(item["summary"]["time_wall_clock"]["stddev"] * 1000, 2),
+            "min_ms": round(item["summary"]["time_wall_clock"]["min"] * 1000, 2),
+            "max_ms": round(item["summary"]["time_wall_clock"]["max"] * 1000, 2),
+        }
+        for item in payload["results"]
+    ]
+    projected_json = json.dumps(projected, separators=(",", ":")).encode("utf-8")
+    return basic_text, raw_json, minified_json, projected_json
+
+
 def build_synthetic_cases() -> list[dict]:
     """Illustrative synthetic payload comparisons (NOT live session measurements)."""
     # Case 1: 20-item GitHub PR listing (synthetic table vs `gh pr list --json number,title,state`)
@@ -174,6 +217,12 @@ def main() -> None:
     gl_full, gl_full_j, gl_proj_j, gl_one = git_log_variants()
     gl_b, gl_fj_b, gl_pj_b, gl_o_b = len(gl_full), len(gl_full_j), len(gl_proj_j), len(gl_one)
 
+    sc_full, sc_json, sc_proj, sc_gcc = shellcheck_variants()
+    sc_b, sc_j_b, sc_p_b, sc_g_b = len(sc_full), len(sc_json), len(sc_proj), len(sc_gcc)
+
+    hf_full, hf_json, hf_min_j, hf_proj = hyperfine_variants()
+    hf_b, hf_j_b, hf_mj_b, hf_p_b = len(hf_full), len(hf_json), len(hf_min_j), len(hf_proj)
+
     lines = [
         "# Stdout Compaction & Payload Projection Reference",
         "",
@@ -192,6 +241,28 @@ def main() -> None:
         f"| Raw JSON (`--output-format json`, `json.txt`) | `{raw_json_b:,} B` | **+{(raw_json_b / base_b - 1) * 100:.1f}%** | ~{approx_tokens(raw_json_b):,} | `2,770` (+98.3%) |",
         f"| Minified full-field JSON | `{compact_json_b:,} B` | **+{(compact_json_b / base_b - 1) * 100:.1f}%** | ~{approx_tokens(compact_json_b):,} | `1,659` (+18.8%) |",
         f"| 5-field projected JSON (`file, line, column, code, message`) | `{proj_b:,} B` | **-{(1 - proj_b / base_b) * 100:.1f}%** (**-{(1 - proj_b / raw_json_b) * 100:.1f}%** vs. raw JSON) | ~{approx_tokens(proj_b):,} | `459` (**-67.1%**) |",
+        "",
+        "### ShellCheck `0.12.0` — 8 diagnostics (`benchmarks/fixtures/shellcheck-diagnostics/`)",
+        "",
+        "Even single-line `shellcheck -f json` uses **+87.9% more `o200k_base` tokens** than `-f tty` because every warning embeds nested `fix.replacements` arrays. Compiler-style `-f gcc` beats even minimal projected JSON while preserving file, line, column, severity and `[SCxxxx]` codes:",
+        "",
+        "| Output Representation | Bytes | vs. Default `-f tty` (`full.txt`) | Est. Tokens (`~3.8 B/tok`) | Verified `o200k_base` (`tiktoken 0.12.0`) |",
+        "| :--- | ---: | ---: | ---: | ---: |",
+        f"| Default `-f tty --color=never` (`full.txt`) | `{sc_b:,} B` | `baseline` | ~{approx_tokens(sc_b):,} | `396` (baseline) |",
+        f"| Raw JSON (`-f json`, `json.txt`) | `{sc_j_b:,} B` | **+{(sc_j_b / sc_b - 1) * 100:.1f}%** | ~{approx_tokens(sc_j_b):,} | `744` (**+87.9%**) |",
+        f"| 5-field projected JSON (`file, line, column, code, message`) | `{sc_p_b:,} B` | **-{(1 - sc_p_b / sc_b) * 100:.1f}%** (**-{(1 - sc_p_b / sc_j_b) * 100:.1f}%** vs. raw JSON) | ~{approx_tokens(sc_p_b):,} | `279` (**-29.5%**) |",
+        f"| Compiler lines (`-f gcc`, `gcc.txt`) | `{sc_g_b:,} B` | **-{(1 - sc_g_b / sc_b) * 100:.1f}%** (**-{(1 - sc_g_b / sc_j_b) * 100:.1f}%** vs. raw JSON) | ~{approx_tokens(sc_g_b):,} | `220` (**-44.4%**) |",
+        "",
+        "### hyperfine `2.0.0` — 2 commands × 10 runs (`benchmarks/fixtures/hyperfine-timings/`)",
+        "",
+        "In `hyperfine 2.0.0` (`schema_version: 2`), `--export-json` expands per-run wall, CPU, user and system objects to **22.2× more `o200k_base` tokens** than stdout summary. Projecting `summary.time_wall_clock` cuts JSON tokens by **-96.7%** while retaining exact mean, stddev, min and max:",
+        "",
+        "| Output Representation | Bytes | vs. Stdout Summary (`full.txt`) | Est. Tokens (`~3.8 B/tok`) | Verified `o200k_base` (`tiktoken 0.12.0`) |",
+        "| :--- | ---: | ---: | ---: | ---: |",
+        f"| Human summary (`--style basic`, `full.txt`) | `{hf_b:,} B` | `baseline` | ~{approx_tokens(hf_b):,} | `140` (baseline) |",
+        f"| Raw JSON (`--export-json`, `schema_version: 2`, `json.txt`) | `{hf_j_b:,} B` | **+{(hf_j_b / hf_b - 1) * 100:.1f}%** | ~{approx_tokens(hf_j_b):,} | `3,102` (**+2,115.7%**) |",
+        f"| Minified full-field JSON | `{hf_mj_b:,} B` | **+{(hf_mj_b / hf_b - 1) * 100:.1f}%** | ~{approx_tokens(hf_mj_b):,} | `1,895` (**+1,253.6%**) |",
+        f"| Summary projected JSON (`command, runs, mean_ms, stddev_ms, min_ms, max_ms`) | `{hf_p_b:,} B` | **-{(1 - hf_p_b / hf_b) * 100:.1f}%** (**-{(1 - hf_p_b / hf_j_b) * 100:.1f}%** vs. raw JSON) | ~{approx_tokens(hf_p_b):,} | `102` (**-27.1%**, **-96.7%** vs. raw JSON) |",
         "",
         "### pytest `8.3.4` — 13 tests: 11 pass, 2 fail (`benchmarks/fixtures/pytest-suite/`)",
         "",
@@ -247,7 +318,7 @@ def main() -> None:
         ]
     )
     RESULTS_PATH.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    print(f"Wrote {RESULTS_PATH} (3 captured fixtures + {len(build_synthetic_cases())} synthetic examples).")
+    print(f"Wrote {RESULTS_PATH} (5 captured fixtures + {len(build_synthetic_cases())} synthetic examples).")
 
 
 if __name__ == "__main__":

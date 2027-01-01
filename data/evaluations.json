@@ -566,5 +566,101 @@
     "exit_code": 0,
     "score_c": 27,
     "summary": "Exit 0 in 1.6 s checking 20 runtimes/compilers with 0 B stderr. Text doctor: 1,510 B/464 tok vs --json: 3,348 B/1,055 tok (2.3x). Note: npm pkg is @el4cteo/fast-anything."
+  },
+  "typos": {
+    "date": "2027-01-01",
+    "version": "typos-cli 1.54.0",
+    "command": "typos --format json handler.py",
+    "exit_code": 2,
+    "score_c": 29,
+    "summary": "Exit 2 in 24 ms catching 3 typos (clean file exits 0 with 0 B stdout). --format json NDJSON: 330 B/102 tok (-23.3% smaller than default text 480 B/133 tok); --diff: 290 B/78 tok."
+  },
+  "lychee": {
+    "date": "2027-01-01",
+    "version": "lychee 0.25.0",
+    "command": "lychee --offline --include-fragments --no-progress README.md guide.md",
+    "exit_code": 2,
+    "score_c": 29,
+    "summary": "Exit 2 in 18 ms catching missing file + broken #anchor offline (clean file exits 0 in 17 ms, 0 B stderr). Compact text: 421 B/139 tok vs --format json: 1,310 B/402 tok (2.9x)."
+  },
+  "dyff": {
+    "date": "2027-01-01",
+    "version": "dyff 1.13.1",
+    "command": "dyff between --omit-header --color off --set-exit-code live.yaml candidate.yaml",
+    "exit_code": 1,
+    "score_c": 29,
+    "summary": "Exit 1 in 140-240 ms reporting 2 real YAML value edits (141 B/54 tok; -o brief: 59 B/10 tok) while ignoring key reordering; identical files exit 0 (1 tok, 0 B stderr). No -o json."
+  },
+  "grpcurl": {
+    "date": "2027-01-01",
+    "version": "grpcurl v1.9.4",
+    "command": "grpcurl -plaintext -d '{\"service\":\"orders.v1\"}' 127.0.0.1:<port> grpc.health.v1.Health/Check",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Verified live local gRPC reflection (list: 23 tok; Check: 26 ms, 26 B/10 tok JSON; NotFound exits 69, 14 tok stderr) plus offline -proto -msg-template describe (27 ms, 179 B/50 tok)."
+  },
+  "cargo-nextest": {
+    "date": "2027-01-01",
+    "version": "cargo-nextest 0.9.155",
+    "command": "cargo nextest run --color never --status-level fail --final-status-level fail",
+    "exit_code": 100,
+    "score_c": 28,
+    "summary": "Exit 100 in 245 ms on 1/3 failing Rust test (--status-level fail: 1,032 B/311 tok stderr). Caveat: --message-format libtest-json (992 B/300 tok NDJSON) needs NEXTEST_EXPERIMENTAL_LIBTEST_JSON=1."
+  },
+  "shfmt": {
+    "date": "2027-01-01",
+    "version": "shfmt v3.15.0",
+    "command": "shfmt -d messy.sh && shfmt -f .",
+    "exit_code": 1,
+    "score_c": 28,
+    "summary": "Exit 1 on unformatted script (15 ms, 205 B/82 tok diff), exit 0 on clean LF script (0 B); -f finds shebang files (7 tok). Caveats: -tojson reads stdin only (875 tok for 18 B) and -d flags CRLF."
+  },
+  "Helm": {
+    "date": "2027-01-01",
+    "version": "helm v4.3.3",
+    "command": "helm lint demo && helm template demo",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Offline chart verification without cluster: lint exits 0 on valid chart (94 B/31 tok) and 1 on broken Chart.yaml in 102 ms (368 B/100 tok); template renders manifest YAML (2,519 B/684 tok)."
+  },
+  "otel-cli": {
+    "date": "2027-01-01",
+    "version": "otel-cli v0.4.5",
+    "command": "otel-cli span --endpoint http://127.0.0.1:<port> --protocol http/protobuf --service ci-pipeline --name unit-tests",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Exit 0 in 82 ms delivering 329 B OTLP http/protobuf span to local collector (0 B stdout/stderr). Caveats: no version subcommand, and otel-cli status dumps full process env (10,147 B/3,247 tok)."
+  },
+  "Sculta": {
+    "date": "2027-01-01",
+    "version": "sculta 0.6.0",
+    "command": "sculta eval --json --out bracket.glb bracket.sculta",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 137 ms (1.45 ms kernel) compiling parametric bracket + 2 bores to watertight 10.9 KB GLB (879 B/358 tok JSON invariants, 0 B stderr); bad primitive exits 1 in 12 ms with JSON error."
+  },
+  "Bonedry": {
+    "date": "2027-01-01",
+    "version": "bonedry 0.2.0",
+    "command": "bonedry eval --json --out arm.glb arm.bd",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0 in 65 ms compiling 2-link hinge rig + 31-frame animation to 7.8 KB GLB with crisp JSON summary (195 B/84 tok, 0 B stderr); invalid op exits 1 in 12 ms (13 tok). Minor: --help exits 1."
+  },
+  "TabRetake": {
+    "date": "2027-01-01",
+    "version": "@gnawbit/tabretake 0.8.1",
+    "command": "npx --yes --package @gnawbit/tabretake tabretake validate --config story.json --json",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Offline JSON validation exits 0 on valid walkthrough (75 B/25 tok) and 1 on bad schema (401 B/96 tok with JSON Pointer paths, 0 B stderr). Caveats: scoped npm pkg @gnawbit/tabretake; validate --help exits 1."
+  },
+  "wtp (Worktree Plus)": {
+    "date": "2027-01-01",
+    "version": "wtp v2.11.2",
+    "command": "wtp init && wtp add -b feat/agent-a && wtp list",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Exit 0/0/0 in 40-187 ms creating .wtp.yml, spinning up isolated worktree, and listing managed branches (164 B/41 tok; wtp cd: 27 tok). Caveats: no --json on list; default post-create hook expects wtp on PATH."
   }
 }

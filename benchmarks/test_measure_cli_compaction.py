@@ -1,7 +1,13 @@
 import json
 import unittest
 
-from measure_cli_compaction import git_log_variants, pytest_suite_variants, ruff_diagnostics_fixture
+from measure_cli_compaction import (
+    git_log_variants,
+    hyperfine_variants,
+    pytest_suite_variants,
+    ruff_diagnostics_fixture,
+    shellcheck_variants,
+)
 
 
 class RuffDiagnosticsTest(unittest.TestCase):
@@ -48,6 +54,41 @@ class GitLogTest(unittest.TestCase):
         self.assertGreater(len(full_jsonl), len(full_text))
         self.assertLess(len(projected_jsonl), len(full_text))
         self.assertLess(len(oneline), len(projected_jsonl))
+
+
+class ShellCheckDiagnosticsTest(unittest.TestCase):
+    def test_gcc_and_projected_json_preserve_all_8_shellcheck_findings(self):
+        full_tty, raw_json, projected_json, gcc_lines = shellcheck_variants()
+        diagnostics = json.loads(projected_json)
+        gcc_rows = [line for line in gcc_lines.decode("utf-8").splitlines() if line]
+        self.assertEqual(len(diagnostics), 8)
+        self.assertEqual(len(gcc_rows), 8)
+        self.assertEqual({d["code"] for d in diagnostics}, {2006, 2035, 2086, 2155, 2164, 2181})
+        for diagnostic in diagnostics:
+            self.assertEqual(diagnostic["file"], "deploy.sh")
+            self.assertGreater(diagnostic["line"], 0)
+            self.assertGreater(diagnostic["column"], 0)
+            self.assertTrue(diagnostic["message"].strip())
+            self.assertIn(f"[SC{diagnostic['code']}]".encode("utf-8"), gcc_lines)
+        self.assertGreater(len(raw_json), len(full_tty))
+        self.assertLess(len(projected_json), len(full_tty))
+        self.assertLess(len(gcc_lines), len(projected_json))
+
+
+class HyperfineTimingsTest(unittest.TestCase):
+    def test_projected_summary_preserves_wall_clock_stats_across_commands(self):
+        basic_text, raw_json, minified_json, projected_json = hyperfine_variants()
+        rows = json.loads(projected_json)
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertEqual(row["runs"], 10)
+            self.assertGreater(row["min_ms"], 0.0)
+            self.assertLessEqual(row["min_ms"], row["mean_ms"])
+            self.assertLessEqual(row["mean_ms"], row["max_ms"])
+            self.assertIn(row["command"].encode("utf-8"), basic_text)
+        self.assertGreater(len(raw_json), len(minified_json))
+        self.assertGreater(len(minified_json), len(basic_text))
+        self.assertLess(len(projected_json), len(basic_text))
 
 
 if __name__ == "__main__":

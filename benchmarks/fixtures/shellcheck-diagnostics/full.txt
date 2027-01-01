@@ -1,0 +1,48 @@
+
+In deploy.sh line 3:
+cd $APP_DIR
+^---------^ SC2164 (warning): Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+   ^------^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+cd "$APP_DIR" || exit
+
+
+In deploy.sh line 4:
+export BUILD_SHA=$(git rev-parse HEAD)
+       ^-------^ SC2155 (warning): Declare and assign separately to avoid masking return values.
+
+
+In deploy.sh line 5:
+FILES=`ls *.py`
+      ^-------^ SC2006 (style): Use $(...) notation instead of legacy backticks `...`.
+          ^-- SC2035 (info): Use ./*glob* or -- *glob* so names with dashes won't become options.
+
+Did you mean:
+FILES=$(ls *.py)
+
+
+In deploy.sh line 7:
+  grep -q TODO $f
+               ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+  grep -q TODO "$f"
+
+
+In deploy.sh line 8:
+  if [ $? -eq 0 ]; then
+       ^-- SC2181 (style): Check exit code directly with e.g. 'if mycmd;', not indirectly with $?.
+
+
+In deploy.sh line 9:
+    echo "Found in "$f
+                    ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+    echo "Found in ""$f"
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2155 -- Declare and assign separately to ...
+  https://www.shellcheck.net/wiki/SC2164 -- Use 'cd ... || exit' or 'cd ... |...
+  https://www.shellcheck.net/wiki/SC2035 -- Use ./*glob* or -- *glob* so name...

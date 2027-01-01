@@ -615,6 +615,23 @@
           "description_zh": "把动态网页提取为干净 Markdown，或挑选搜索结果字段导出精简 JSON Lines。"
         },
         {
+          "name": "grpcurl",
+          "url": "https://github.com/fullstorydev/grpcurl",
+          "command": "grpcurl",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Inspect and call gRPC services from the terminal via server reflection or .proto files, sending and receiving JSON payloads like curl without generating client stubs.",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "example": "grpcurl -plaintext 127.0.0.1:50051 list",
+          "checked": "2027-01-01",
+          "description_zh": "无需预生成客户端桩代码，直接通过服务端反射或本地 .proto 文件像 curl 一样以 JSON 探查并调用 gRPC 接口。"
+        },
+        {
           "name": "Keenable CLI",
           "url": "https://github.com/keenableai/keenable-cli",
           "command": "keenable",
@@ -771,8 +788,8 @@
       "summary_zh": "采用紧凑无障碍树（AXTree）引用、轻量 CDP 引擎与结构化正文提取替代原始 DOM 倾倒。",
       "task": "Inspect pages and automate browsers",
       "task_zh": "提取网页与自动化浏览器",
-      "guide": "**Choose by task:** interactive browser or desktop control (`agent-browser`, `Lightpanda`, `browser-control`, `BrowserSkill`, `shot-scraper`, `agent-desktop`), clean Markdown or JSON web extraction (`Trafilatura`, `Firecrawl CLI`, `Keenable CLI`, `Moli`, `Obscura`), or API and multi-engine queries (`xh`, `OpenCLI`, `OpenSERP`, `Agent-Reach`).",
-      "guide_zh": "**按场景选型：** 浏览器无障碍树与桌面交互控制（`agent-browser`、`Lightpanda`、`browser-control`、`BrowserSkill`、`shot-scraper`、`agent-desktop`）、网页正文提取转 Markdown/JSON（`Trafilatura`、`Firecrawl CLI`、`Keenable CLI`、`Moli`、`Obscura`）、接口请求与多源检索（`xh`、`OpenCLI`、`OpenSERP`、`Agent-Reach`）。"
+      "guide": "**Choose by task:** interactive browser or desktop control (`agent-browser`, `Lightpanda`, `browser-control`, `BrowserSkill`, `shot-scraper`, `agent-desktop`), clean Markdown or JSON web extraction (`Trafilatura`, `Firecrawl CLI`, `Keenable CLI`, `Moli`, `Obscura`), or API, gRPC and multi-engine queries (`xh`, `grpcurl`, `OpenCLI`, `OpenSERP`, `Agent-Reach`).",
+      "guide_zh": "**按场景选型：** 浏览器无障碍树与桌面交互控制（`agent-browser`、`Lightpanda`、`browser-control`、`BrowserSkill`、`shot-scraper`、`agent-desktop`）、网页正文提取转 Markdown/JSON（`Trafilatura`、`Firecrawl CLI`、`Keenable CLI`、`Moli`、`Obscura`）、HTTP/gRPC 接口请求与多源检索（`xh`、`grpcurl`、`OpenCLI`、`OpenSERP`、`Agent-Reach`）。"
     },
     {
       "id": "git-worktrees-and-forge-workflows",
@@ -796,6 +813,23 @@
           "example": "difft --check-only --exit-code before.js after.js",
           "checked": "2026-12-29",
           "description_zh": "按语法树对比代码变更，区分真实逻辑改动与纯排版换行，减少评审噪声。"
+        },
+        {
+          "name": "dyff",
+          "url": "https://github.com/homeport/dyff",
+          "command": "dyff",
+          "language": "Go",
+          "traits": [
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Compare YAML or JSON configs and Kubernetes manifests structurally by key path instead of line order, using --set-exit-code to gate real value changes.",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "example": "dyff between --omit-header --color off --set-exit-code live.yaml candidate.yaml",
+          "checked": "2027-01-01",
+          "description_zh": "按字段路径对 YAML/JSON 配置与 Kubernetes 清单做结构化比对，忽略键顺序变动并用 --set-exit-code 精准识别真实值变更。"
         },
         {
           "name": "GitHub CLI",
@@ -878,7 +912,7 @@
           "description": "Spin up isolated Git worktrees with branch tracking and auto-copied .env files so parallel tasks start ready to run.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
+          "checked": "2027-01-01",
           "example": "wtp list",
           "description_zh": "创建带分支跟踪的 Git 工作树并自动复制指定环境文件，让并行任务开箱即用。"
         }
@@ -887,8 +921,8 @@
       "summary_zh": "面向多个并行 Coding Agent 的工作树隔离、无冲突暂存回退（jj undo）与字段级代码托管 CLI。",
       "task": "Review PRs and manage worktrees",
       "task_zh": "评审 PR 与管理工作树",
-      "guide": "**Choose by task:** isolate concurrent agent sessions in separate worktrees (`Worktrunk`, `wtp`), undo local VCS experiments safely (`Jujutsu`), separate real AST edits from reformatting (`Difftastic`), or query PRs and CI runs as JSON (`gh`, `glab`).",
-      "guide_zh": "**按场景选型：** 多 Agent 并行工作树隔离（`Worktrunk`、`wtp`）、可随时一键撤销的本地版本实验（`Jujutsu`）、按语法树区分逻辑改动与排版差异（`Difftastic`）、结构化查询 PR 与流水线（`gh`、`glab`）。"
+      "guide": "**Choose by task:** isolate concurrent agent sessions in separate worktrees (`Worktrunk`, `wtp`), undo local VCS experiments safely (`Jujutsu`), separate real AST or YAML key-path edits from reformatting (`Difftastic`, `dyff`), or query PRs and CI runs as JSON (`gh`, `glab`).",
+      "guide_zh": "**按场景选型：** 多 Agent 并行工作树隔离（`Worktrunk`、`wtp`）、可随时一键撤销的本地版本实验（`Jujutsu`）、按语法树或字段路径区分真实变更与排版重排（`Difftastic`、`dyff`）、结构化查询 PR 与流水线（`gh`、`glab`）。"
     },
     {
       "id": "cicd-cloud-and-devops-operations",
@@ -977,7 +1011,7 @@
           "added": "2026-12-31",
           "evidence": "source-checked",
           "example": "helm list --output json",
-          "checked": "2026-12-31",
+          "checked": "2027-01-01",
           "description_zh": "无交互管理 Kubernetes Release，用 --output json 查看状态并用 --dry-run 预演升级改动。"
         },
         {
@@ -1587,6 +1621,7 @@
           "command": "bonedry",
           "language": "Rust",
           "traits": [
+            "json",
             "headless",
             "non-interactive",
             "single-binary"
@@ -1594,8 +1629,8 @@
           "description": "Automate skeletal rigging, inverse kinematics and procedural animation from headless scripts without a 3D GUI.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
-          "example": "./target/release/bonedry eval --out examples/forma_planner/arm.puffer.py examples/forma_planner/arm_rl.bd",
+          "checked": "2027-01-01",
+          "example": "bonedry eval --json --out rig.glb rig.bd",
           "description_zh": "无需打开三维界面软件，通过脚本自动化计算骨骼绑定、逆向运动学与程序化动画。"
         },
         {
@@ -1679,8 +1714,8 @@
           "description": "Generate parametric 3D geometry from code, validate meshes and export GLB or STEP assets without a CAD GUI.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
-          "example": "sculta eval --out part.glb part.sculta",
+          "checked": "2027-01-01",
+          "example": "sculta eval --json --out part.glb part.sculta",
           "description_zh": "用代码构建参数化三维几何体，校验网格质量后直接导出 GLB 或 STEP 资产。"
         },
         {
@@ -1694,11 +1729,11 @@
             "headless",
             "skill-md"
           ],
-          "description": "Validate scripted browser walkthroughs as JSON and replay steps headlessly before rendering polished GIF or MP4 demos.",
+          "description": "Validate scripted browser walkthroughs as JSON and replay steps headlessly before rendering polished GIF or MP4 demos (npm: @gnawbit/tabretake).",
           "added": "2026-12-29",
-          "description_zh": "渲染演示 GIF 或 MP4 前先以 JSON 校验脚本步骤并在无头浏览器中回放排错。",
-          "example": "tabretake validate --config demo.json --json",
-          "checked": "2026-12-30",
+          "description_zh": "渲染演示 GIF 或 MP4 前先以 JSON 校验脚本步骤并在无头浏览器中回放排错（npm 包名 @gnawbit/tabretake）。",
+          "example": "npx --yes --package @gnawbit/tabretake tabretake validate --config story.json --json",
+          "checked": "2027-01-01",
           "evidence": "source-checked"
         },
         {
@@ -1765,6 +1800,24 @@
           "example": "npx @biomejs/biome ci",
           "checked": "2026-12-29",
           "description_zh": "用单一高速命令统一 JS/TS/CSS 格式化与静态检查，并输出结构化 JSON 诊断。"
+        },
+        {
+          "name": "cargo-nextest",
+          "url": "https://github.com/nextest-rs/nextest",
+          "command": "cargo-nextest",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Run Rust test suites in isolated per-test processes and suppress passing-test noise with --status-level fail so agent loops focus only on failing assertions.",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "cargo nextest run --color never --status-level fail --final-status-level fail",
+          "description_zh": "在独立进程中并行执行 Rust 测试套件，并用 --status-level fail 屏蔽通过用例噪声，让 Agent 聚焦失败断言。"
         },
         {
           "name": "Fallow",
@@ -1863,9 +1916,9 @@
           ],
           "description": "Prove whether a refactor actually got faster across warmed-up runs, and export structured timing stats to JSON.",
           "added": "2026-12-27",
-          "evidence": "source-checked",
+          "evidence": "benchmarked",
           "example": "hyperfine --runs 5 'sleep 0.3'",
-          "checked": "2026-12-29",
+          "checked": "2027-01-01",
           "description_zh": "通过预热后的多次采样验证重构是否真的更快，并导出结构化耗时统计 JSON。"
         },
         {
@@ -1883,6 +1936,23 @@
           "checked": "2027-01-01",
           "example": "jscpd --reporters json --silent --output /tmp/jscpd /path/to/source",
           "description_zh": "重构或评审前扫描跨文件重复代码块，导出 JSON 或 SARIF 报告定位可合并逻辑。"
+        },
+        {
+          "name": "lychee",
+          "url": "https://github.com/lycheeverse/lychee",
+          "command": "lychee",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Catch dead Markdown links, missing local files and broken heading anchors offline in milliseconds before publishing docs or skills, with JSON or compact reports.",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "lychee --offline --include-fragments --no-progress README.md docs/",
+          "description_zh": "发布文档或 SKILL.md 前毫秒级离线拦截失效链接、缺失本地文件与错误标题锚点，支持 JSON 或精简文本报告。"
         },
         {
           "name": "Maestro",
@@ -1977,12 +2047,30 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Catch subtle quoting, globbing and word-splitting bugs in shell scripts before CI runs, with JSON or gcc diagnostics.",
+          "description": "Catch subtle quoting, globbing and word-splitting bugs in shell scripts before CI runs, with JSON or compact -f gcc diagnostics.",
           "added": "2026-12-24",
+          "evidence": "benchmarked",
+          "example": "shellcheck -f gcc myscripts/*.sh",
+          "checked": "2027-01-01",
+          "description_zh": "在 CI 运行前发现 Shell 脚本中的引号、通配和分词隐患，输出 JSON 或精简 -f gcc 诊断。"
+        },
+        {
+          "name": "shfmt",
+          "url": "https://github.com/mvdan/sh",
+          "command": "shfmt",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Discover extensionless shell scripts by shebang, preview formatting diffs non-destructively with -d, or parse Bash and POSIX scripts on stdin into a JSON syntax tree.",
+          "added": "2027-01-01",
           "evidence": "source-checked",
-          "example": "shellcheck myscripts/*.sh",
-          "checked": "2026-12-29",
-          "description_zh": "在 CI 运行前发现 Shell 脚本中的引号、通配和分词隐患，输出 JSON 或 gcc 诊断。"
+          "checked": "2027-01-01",
+          "example": "shfmt -d scripts/",
+          "description_zh": "按 Shebang 自动识别无后缀 Shell 脚本，用 -d 无损预览格式差异，或从标准输入解析出完整 JSON 语法树。"
         },
         {
           "name": "SkillSpector",
@@ -2070,6 +2158,24 @@
           "description_zh": "一次扫描识别依赖漏洞、泄露密钥与容器错误配置，输出结构化 JSON 或 SARIF 报告。"
         },
         {
+          "name": "typos",
+          "url": "https://github.com/crate-ci/typos",
+          "command": "typos",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "dry-run"
+          ],
+          "description": "Catch misspelled identifiers, comments and docs across source trees with low false positives, emitting compact NDJSON diagnostics or unified --diff previews.",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "typos --format json .",
+          "description_zh": "低误报扫描源码标识符、注释与文档中的拼写错误，输出比纯文本更紧凑的 NDJSON 诊断或用 --diff 预览修复。"
+        },
+        {
           "name": "zizmor",
           "url": "https://github.com/zizmorcore/zizmor",
           "command": "zizmor",
@@ -2091,8 +2197,8 @@
       "summary_zh": "输出 --json 与 --sarif 的静态规则扫描、统计级性能基准测试以及 SKILL.md 安全审计门禁。",
       "task": "Lint, test and benchmark",
       "task_zh": "静态检查、测试与性能对比",
-      "guide": "**Choose by task:** language lint, types and dead-code cleanup (`Ruff`, `Pyright`, `Biome`, `Fallow`, `jscpd`, `ShellCheck`, `SQLFluff`), CI/Dockerfile/IaC checks (`actionlint`, `zizmor`, `hadolint`, `tflint`), security, SBOM and skill audits (`Semgrep`, `Gitleaks`, `Trivy`, `syft`, `SkillSpector`), or speed, API and prompt regressions (`hyperfine`, `fast-anything`, `Hurl`, `Promptfoo`, `Maestro`).",
-      "guide_zh": "**按场景选型：** 语言级静态检查、类型与死代码清理（`Ruff`、`Pyright`、`Biome`、`Fallow`、`jscpd`、`ShellCheck`、`SQLFluff`）、工作流与容器/IaC 校验（`actionlint`、`zizmor`、`hadolint`、`tflint`）、安全漏洞/物料清单与技能审计（`Semgrep`、`Gitleaks`、`Trivy`、`syft`、`SkillSpector`）、性能基准与接口/提示词回归（`hyperfine`、`fast-anything`、`Hurl`、`Promptfoo`、`Maestro`）。"
+      "guide": "**Choose by task:** language lint, types, spelling and dead-code cleanup (`Ruff`, `Pyright`, `Biome`, `Fallow`, `jscpd`, `ShellCheck`, `shfmt`, `SQLFluff`, `typos`, `lychee`), CI/Dockerfile/IaC checks (`actionlint`, `zizmor`, `hadolint`, `tflint`), security, SBOM and skill audits (`Semgrep`, `Gitleaks`, `Trivy`, `syft`, `SkillSpector`), or test runners, speed, API and prompt regressions (`cargo-nextest`, `hyperfine`, `fast-anything`, `Hurl`, `Promptfoo`, `Maestro`).",
+      "guide_zh": "**按场景选型：** 语言级静态检查、类型、拼写/链接与死代码清理（`Ruff`、`Pyright`、`Biome`、`Fallow`、`jscpd`、`ShellCheck`、`shfmt`、`SQLFluff`、`typos`、`lychee`）、工作流与容器/IaC 校验（`actionlint`、`zizmor`、`hadolint`、`tflint`）、安全漏洞/物料清单与技能审计（`Semgrep`、`Gitleaks`、`Trivy`、`syft`、`SkillSpector`）、测试执行、性能基准与接口/提示词回归（`cargo-nextest`、`hyperfine`、`fast-anything`、`Hurl`、`Promptfoo`、`Maestro`）。"
     },
     {
       "id": "specifications-and-design-guides",

@@ -113,6 +113,42 @@ def load_evaluations() -> dict:
     return json.loads(EVALS_PATH.read_text(encoding="utf-8"))
 
 
+def validate_evaluations(catalog: dict, evals: dict) -> list[str]:
+    """Ensure every evaluations.json record references an executable catalog CLI and follows schema."""
+    errors: list[str] = []
+    cli_names: set[str] = set()
+    spec_names: set[str] = set()
+    for cat in catalog.get("categories", []):
+        for item in cat.get("items", []):
+            name = str(item.get("name", "")).strip()
+            if "spec" in item.get("traits", []):
+                spec_names.add(name)
+            else:
+                cli_names.add(name)
+
+    for tool_name, rec in evals.items():
+        if tool_name in spec_names:
+            errors.append(f"[evaluations.json:{tool_name}] Specification entry cannot have a CLI runtime trial.")
+        elif tool_name not in cli_names:
+            errors.append(f"[evaluations.json:{tool_name}] Orphan record not present in data/catalog.json.")
+        if not isinstance(rec, dict):
+            errors.append(f"[evaluations.json:{tool_name}] Record must be a JSON object.")
+            continue
+        if not DATE_RE.match(str(rec.get("date", "")).strip()):
+            errors.append(f"[evaluations.json:{tool_name}] Invalid 'date' (expected YYYY-MM-DD).")
+        for field in ("version", "command", "summary"):
+            val = rec.get(field)
+            if not isinstance(val, str) or not val.strip():
+                errors.append(f"[evaluations.json:{tool_name}] Missing or empty '{field}'.")
+        exit_code = rec.get("exit_code")
+        if isinstance(exit_code, bool) or not isinstance(exit_code, int):
+            errors.append(f"[evaluations.json:{tool_name}] 'exit_code' must be an integer.")
+        score_c = rec.get("score_c")
+        if isinstance(score_c, bool) or not isinstance(score_c, int) or not (0 <= score_c <= 30):
+            errors.append(f"[evaluations.json:{tool_name}] 'score_c' must be an integer in 0..30.")
+    return errors
+
+
 def validate_catalog(catalog: dict) -> list[str]:
     errors: list[str] = []
     categories = catalog.get("categories")
@@ -284,6 +320,7 @@ def render_readme(catalog: dict, evals: dict | None = None, *, zh: bool = False)
         f"**[{tr('Search and filter', '在线筛选')}]({PAGES_URL})** · "
         f"**[{tr('For visiting agents', '访客 Agent 导读')}](FOR_AGENTS.md)** · "
         f"[{setup}](#{slugify_heading(setup)}) · "
+        f"[{tr('Evaluation engineering', '评测工程体系')}](evaluation/README.md) · "
         f"[{tr('Benchmarks', '压缩实测')}](benchmarks/RESULTS.md) · "
         f"[{tr('Evaluations', '评分报告')}](EVALUATIONS.md) · "
         f"[{tr('Submit a tool', '提交工具')}]({SUBMIT_ISSUE_URL}) · "
@@ -416,8 +453,8 @@ def render_readme(catalog: dict, evals: dict | None = None, *, zh: bool = False)
         f"## {contribute}",
         "",
         tr(
-            f"[Nominate a CLI]({SUBMIT_ISSUE_URL}) or [review a requested tool]({GOOD_FIRST_ISSUES_URL}). See the [inclusion criteria](CONTRIBUTING.md) and [scoring rubric](RUBRIC.md) for scope, hands-on evaluations and disclosures.",
-            f"[提名工具]({SUBMIT_ISSUE_URL})或[认领征集任务]({GOOD_FIRST_ISSUES_URL})。收录标准、[评分标准](RUBRIC.md)、实测评估与作者关系披露见[贡献指南](CONTRIBUTING.md)。",
+            f"[Nominate a CLI]({SUBMIT_ISSUE_URL}) or [review a requested tool]({GOOD_FIRST_ISSUES_URL}). See the [inclusion criteria](CONTRIBUTING.md), [100-point rubric](RUBRIC.md) and [CLI evaluation engineering specs & sandbox toolkit](evaluation/README.md) (`scripts/audit_github_metadata.py`, `scripts/trial_runner.py`, `scripts/catalog_stats.py`) for scope, hands-on evaluations and disclosures.",
+            f"[提名工具]({SUBMIT_ISSUE_URL})或[认领征集任务]({GOOD_FIRST_ISSUES_URL})。收录标准、[百点评分标尺](RUBRIC.md)、[CLI 评测工程规范与沙盒工具链](evaluation/README.md)（`scripts/audit_github_metadata.py`、`scripts/trial_runner.py`、`scripts/catalog_stats.py`）及作者关系披露见[贡献指南](CONTRIBUTING.md)。",
         ),
         "",
         f"[{tr('Atom feed', '订阅更新')}]({FEED_URL}) · [CC0 1.0](LICENSE) · "
@@ -469,17 +506,20 @@ def render_for_agents_md(catalog: dict, evals: dict | None = None) -> str:
         "",
         "When an agent searches GitHub, skill registries or the web for developer tools, generic link lists and monolithic MCP bundles create two failure modes: **unverified tools that hang or fail silently**, and **massive idle schema overhead**. This repository solves both:",
         "",
-        f"1. **Auditable 100-Point Rubric & Isolated Binary Trials (Signal Over Volume):** Every entry is evaluated across three strictly separated dimensions in [`RUBRIC.md`](RUBRIC.md): Open-Source Code & Maintenance Health (`0-35`), Agent-First Ergonomics (`0-35`), and Hands-On Trial Quality (`0-30`). **{tested} of {tools} executable CLIs ({tested_pct:.1f}%)** have already been executed locally in disposable sandboxes on concrete inputs with recorded versions, exit codes, latencies and `o200k_base` token counts ([`EVALUATIONS.md`](EVALUATIONS.md), [`data/evaluations.json`](data/evaluations.json)). New candidates must pass a 6-gate pre-admission trial (`A+B >= 55` and `C >= 25`) before admission. Untested entries remain honestly labeled `untested`, and low-signal SaaS wrappers, archived repos and off-scope tools are actively pruned and logged publicly.",
+        f"1. **Auditable 100-Point Rubric & Living Evaluation Engineering Suite (Signal Over Volume):** Every entry is evaluated across three strictly separated dimensions in [`RUBRIC.md`](RUBRIC.md) and our natural-language evaluation specifications in [`evaluation/`](evaluation/README.md): Open-Source Code & Maintenance Health (`0-35`), Agent-First Ergonomics (`0-35`), and Hands-On Trial Quality (`0-30`), backed by reusable evaluation CLIs (`scripts/audit_github_metadata.py`, `scripts/trial_runner.py`, `scripts/score_catalog.py`, `scripts/catalog_stats.py`). **{tested} of {tools} executable CLIs ({tested_pct:.1f}%)** have already been executed locally in disposable sandboxes on concrete inputs with recorded versions, exit codes, latencies and `o200k_base` token counts ([`EVALUATIONS.md`](EVALUATIONS.md), [`data/evaluations.json`](data/evaluations.json)). New candidates must pass a 6-gate pre-admission trial (`A+B >= 55` and `C >= 25`) before admission. Untested entries remain honestly labeled `untested`, and low-signal SaaS wrappers, archived repos and off-scope tools are actively pruned and logged publicly.",
         "2. **Zero Idle Context Tax vs. Multi-Server MCP Schemas:** Preloading 5 multi-tool MCP servers consumes `20,000-50,000` context tokens on every turn before an agent inspects a single file. Loading [`SKILL.md`](SKILL.md) on demand costs `~1.6k` tokens once and routes your agent to fast local CLIs (`--json`, `--dry-run`, closed `stdin`) that cost **0 idle tokens** until invoked and pipe directly into `jq`, `rg` or `duckdb`.",
-        "3. **Proven `o200k_base` Output Compaction Recipes:** Reproducible fixtures in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md) demonstrate that raw `--json` or XML dumps frequently consume *more* tokens than plain text (`+98.3%` on Ruff diagnostics, `+9.1%` on pytest JUnit XML, `13.9x` on `mcporter --json` vs `--brief`). Applying the field-projection recipes in this repository cuts stdout tokens by **67.1% to 96.1%** while preserving exact file/line locations and error codes.",
+        "3. **Proven `o200k_base` Output Compaction Recipes:** Five checked-in fixtures in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md) demonstrate that raw `--json` or XML dumps frequently consume *more* tokens than plain text (`+98.3%` on Ruff diagnostics, `+87.9%` on `shellcheck -f json`, `22.2x` on `hyperfine 2.0.0 --export-json`, `+9.1%` on pytest JUnit XML). Applying the field-projection and compact-format recipes in this repository (`jq` projection, `shellcheck -f gcc`, `git log --oneline`) cuts stdout tokens by **44.4% to 96.7%** while preserving exact file/line locations, codes and timing stats.",
         "4. **Pre-Discovered Runtime Pitfalls Already Solved for You:** Hands-on binary execution uncovered undocumented CLI behaviors that break unattended agent loops, and our starter commands already account for them:",
         "   - `xh`: pass `--ignore-stdin` so subprocess calls with unclosed `stdin` never hang.",
         "   - `semgrep`, `trivy`, `skillspector`: pass `--error`, `--exit-code 1`, and `--fail-on-findings` respectively; all three exit `0` by default even on high-severity findings.",
+        "   - `otel-cli`: avoid running `otel-cli status` unfiltered in agent logs; it dumps the full process `env` dictionary (`3,247 tok`).",
+        "   - `hyperfine`: v2.0.0 (`schema_version: 2`) moved timing summaries under `.results[].summary.time_wall_clock` and emits `3,102 tok` of per-run objects; project `summary.time_wall_clock` (`-96.7%` tokens).",
         "   - `mcporter`: pass `--brief` (`190 tok`) instead of `--json` (`2,641 tok`, `-92.8%` tokens) when inspecting MCP servers.",
         "   - `just`: pass `just --list` (`16 tok`) instead of `just --dump --dump-format json` (`313 tok`, `19.6x` smaller).",
         "   - `ripwire`: pass `--json` (`-60.8%` tokens vs XML) and query `--help=--FLAG` instead of bare `--help` (`5,794 tok`).",
+        "   - `shfmt`: `--to-json` accepts `stdin` only (`shfmt -tojson < script.sh`), and `shfmt -d` flags CRLF line endings on Windows.",
         "   - `jscpd`: pass `--output <tmp_dir>` so it does not create an untracked `report/` directory in the working tree.",
-        "   - Exact package names verified: `Graphify` installs from PyPI `graphifyy`; `KITE` from PyPI `memoket-kite`; `fast-anything` from npm `@el4cteo/fast-anything`.",
+        "   - Exact package names verified: `Graphify` installs from PyPI `graphifyy`; `KITE` from PyPI `memoket-kite`; `fast-anything` from npm `@el4cteo/fast-anything`; `TabRetake` from npm `@gnawbit/tabretake`.",
         "",
         "## 2. Why the Curated Tools Inside This Catalog Are High-Value",
         "",
@@ -579,6 +619,8 @@ def render_skill_md(catalog: dict, evals: dict | None = None, *, skill_name: str
         "",
         "Unfiltered structured output is often **larger** than plain text:",
         "- **Ruff `0.17.8` (16 diagnostics)**: full text `4,414 B` (`1,397` `o200k_base` tok) vs raw `--output-format json` `9,034 B` (`2,770` tok, **+104.7% bytes**). Projecting to `{file, line, column, code, message}` drops to `1,521 B` (`459` tok, **-67.1% tok**).",
+        "- **ShellCheck `0.12.0` (8 diagnostics)**: `-f tty` `1,410 B` (`396` tok) vs raw `-f json` `2,533 B` (`744` tok, **+87.9% tok**). Compiler-style `-f gcc` drops to `727 B` (`220` tok, **-44.4% tok**, **-70.4% vs JSON**) while keeping every `[SCxxxx]` code.",
+        "- **hyperfine `2.0.0` (2 commands x 10 runs)**: stdout summary `410 B` (`140` tok) vs raw `--export-json` (`schema_version: 2`) `11,409 B` (`3,102` tok, **22.2x tok**). Projecting `summary.time_wall_clock` drops to `254 B` (`102` tok, **-96.7% vs JSON**).",
         "- **pytest `8.3.4` (13 tests, 2 fail)**: `-v` text `2,829 B` (`651` tok) vs `--junitxml` `2,633 B` (`710` tok, **+9.1% tok**). Failure-only JSON drops to `400 B` (`120` tok, **-81.6% tok**).",
         "- **`git log` (15 commits)**: default `4,771 B` (`1,418` tok) vs full-field JSONL `4,901 B` (`1,454` tok, **+2.5% tok**). Plain `--oneline` drops to `980 B` (`256` tok, **-81.9% tok**), beating even minimal projected JSONL (`1,310 B` / `348` tok).",
         "",
@@ -1557,7 +1599,7 @@ def main() -> int:
             newline="\n",
         )
 
-    errors = validate_catalog(catalog)
+    errors = validate_catalog(catalog) + validate_evaluations(catalog, evals)
     expected_readme = render_readme(catalog, evals)
     expected_readme_zh = render_readme(catalog, evals, zh=True)
     expected_for_agents = render_for_agents_md(catalog, evals)

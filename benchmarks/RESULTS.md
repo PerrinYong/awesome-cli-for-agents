@@ -16,6 +16,28 @@ Raw unfiltered JSON is **2.05× larger** than human text output. Field projectio
 | Minified full-field JSON | `5,865 B` | **+32.9%** | ~1,543 | `1,659` (+18.8%) |
 | 5-field projected JSON (`file, line, column, code, message`) | `1,521 B` | **-65.5%** (**-83.2%** vs. raw JSON) | ~400 | `459` (**-67.1%**) |
 
+### ShellCheck `0.12.0` — 8 diagnostics (`benchmarks/fixtures/shellcheck-diagnostics/`)
+
+Even single-line `shellcheck -f json` uses **+87.9% more `o200k_base` tokens** than `-f tty` because every warning embeds nested `fix.replacements` arrays. Compiler-style `-f gcc` beats even minimal projected JSON while preserving file, line, column, severity and `[SCxxxx]` codes:
+
+| Output Representation | Bytes | vs. Default `-f tty` (`full.txt`) | Est. Tokens (`~3.8 B/tok`) | Verified `o200k_base` (`tiktoken 0.12.0`) |
+| :--- | ---: | ---: | ---: | ---: |
+| Default `-f tty --color=never` (`full.txt`) | `1,410 B` | `baseline` | ~371 | `396` (baseline) |
+| Raw JSON (`-f json`, `json.txt`) | `2,533 B` | **+79.6%** | ~667 | `744` (**+87.9%**) |
+| 5-field projected JSON (`file, line, column, code, message`) | `1,002 B` | **-28.9%** (**-60.4%** vs. raw JSON) | ~264 | `279` (**-29.5%**) |
+| Compiler lines (`-f gcc`, `gcc.txt`) | `727 B` | **-48.4%** (**-71.3%** vs. raw JSON) | ~191 | `220` (**-44.4%**) |
+
+### hyperfine `2.0.0` — 2 commands × 10 runs (`benchmarks/fixtures/hyperfine-timings/`)
+
+In `hyperfine 2.0.0` (`schema_version: 2`), `--export-json` expands per-run wall, CPU, user and system objects to **22.2× more `o200k_base` tokens** than stdout summary. Projecting `summary.time_wall_clock` cuts JSON tokens by **-96.7%** while retaining exact mean, stddev, min and max:
+
+| Output Representation | Bytes | vs. Stdout Summary (`full.txt`) | Est. Tokens (`~3.8 B/tok`) | Verified `o200k_base` (`tiktoken 0.12.0`) |
+| :--- | ---: | ---: | ---: | ---: |
+| Human summary (`--style basic`, `full.txt`) | `410 B` | `baseline` | ~108 | `140` (baseline) |
+| Raw JSON (`--export-json`, `schema_version: 2`, `json.txt`) | `11,409 B` | **+2682.7%** | ~3,002 | `3,102` (**+2,115.7%**) |
+| Minified full-field JSON | `5,746 B` | **+1301.5%** | ~1,512 | `1,895` (**+1,253.6%**) |
+| Summary projected JSON (`command, runs, mean_ms, stddev_ms, min_ms, max_ms`) | `254 B` | **-38.0%** (**-97.8%** vs. raw JSON) | ~67 | `102` (**-27.1%**, **-96.7%** vs. raw JSON) |
+
 ### pytest `8.3.4` — 13 tests: 11 pass, 2 fail (`benchmarks/fixtures/pytest-suite/`)
 
 Raw `junit.xml` is slightly smaller in bytes than `pytest -v`, yet uses **+9.1% more `o200k_base` tokens** due to XML tag overhead. Dropping passing tests and projecting only `{test, message}` delivers the real savings:
@@ -46,7 +68,7 @@ These rows use generated placeholder strings or local repo files to illustrate f
 
 | Illustrative Scenario | Synthetic Baseline | Compact Representation | Byte Delta |
 | :--- | :--- | :--- | :--- |
-| Mock 45-tool MCP `tools/list` (45 copies of 1 template schema) vs root `SKILL.md` | `102,422 B` (~26,953 tok · Synthetic schema x45) | `6,194 B` (~1,630 tok · Current repo `SKILL.md`) | **-94.0%** |
+| Mock 45-tool MCP `tools/list` (45 copies of 1 template schema) vs root `SKILL.md` | `102,422 B` (~26,953 tok · Synthetic schema x45) | `6,706 B` (~1,765 tok · Current repo `SKILL.md`) | **-93.5%** |
 | Synthetic 120-test passing stdout vs summary line | `9,356 B` (~2,462 tok · Synthetic verbose log) | `33 B` (~9 tok · Summary line) | **-99.6%** |
 | Synthetic 30-row HTML DOM vs AXTree `@eN` sketch | `9,701 B` (~2,553 tok · Synthetic HTML nodes) | `1,661 B` (~437 tok · AXTree sketch) | **-82.9%** |
 | Synthetic 20-item PR table vs field-masked JSON | `2,834 B` (~746 tok · Synthetic ASCII table) | `2,201 B` (~579 tok · Field-masked JSON) | **-22.3%** |
