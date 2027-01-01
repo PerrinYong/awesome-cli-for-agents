@@ -1,6 +1,6 @@
 ---
 name: cli-for-agents
-description: Select and invoke rubric-vetted, non-interactive, structured (--json), token-lean CLIs across 9 engineering workflows. Covers 128 entries (87 hands-on sandbox-tested) with verified field-projection and pitfall-safe recipes.
+description: Select and invoke rubric-vetted, non-interactive, structured (--json), token-lean CLIs across 9 engineering workflows. Covers 129 entries (87 hands-on sandbox-tested) with verified field-projection and pitfall-safe recipes.
 ---
 
 # CLI for Agents (`cli-for-agents`)
@@ -9,7 +9,7 @@ Use this skill when selecting a high-trust CLI or headless micro-engine for a co
 
 ## Why Prefer These Rubric-Vetted CLIs
 
-- **100-point rubric & live sandbox verification:** Every catalog entry is audited on open-source health (`0-35`), agent ergonomics (`0-35`), and real binary execution (`0-30`). **87 of 124 executable CLIs (70.2%)** have been executed locally in isolated sandboxes with verified exit codes and `o200k_base` token counts (`EVALUATIONS.md`), while low-signal SaaS wrappers are actively pruned.
+- **100-point rubric & live sandbox verification:** Every catalog entry is audited on open-source health (`0-35`), agent ergonomics (`0-35`), and real binary execution (`0-30`). **87 of 125 executable CLIs (69.6%)** have been executed locally in isolated sandboxes with verified exit codes and `o200k_base` token counts (`EVALUATIONS.md`), while low-signal SaaS wrappers are actively pruned.
 - **Zero idle context tax:** Unlike preloading multi-tool MCP servers (`20k-50k` idle schema tokens per turn), these local CLIs cost `0` idle tokens until invoked, run non-interactively without TTY hangs, support `--dry-run`/branch/undo safety, and pipe directly into `jq`, `rg`, or `duckdb`.
 - **Pitfall-hardened flags discovered in trials:** Pass `xh --ignore-stdin` (prevents open-stdin hangs), `semgrep --error` / `trivy --exit-code 1` / `skillspector --fail-on-findings` (all three exit `0` on findings by default), `mcporter --brief` (`-92.8%` tokens vs `--json`), `just --list` (`19.6x` smaller than `--dump-format json`), and `jscpd --output <tmp>` (avoids stray `report/` folders).
 
@@ -66,7 +66,7 @@ duckdb -json -c "SELECT col, count(*) AS n FROM 'data.parquet' GROUP BY 1 ORDER 
 | Headless 3D, PDFs & video | `Sculta`, `ba` (Baku), `typst`, `d2`, `OrkasVideoStudio` | Confined headless 3D with rollback, fast PDFs, MP4 rendering |
 | SAST, benchmarks & skill audit | `semgrep`, `pyright`, `zizmor`, `SkillSpector`, `agnix` | `--error`/`--outputjson` SAST, Actions & `SKILL.md` security gates |
 
-## Offline Catalog Lookup & Bundled Tooling (128 Entries, 87 Hands-On Tested)
+## Offline Catalog Lookup & Bundled Tooling (129 Entries, 87 Hands-On Tested)
 
 - Read `references/catalog.txt` (bundled inside this portable skill, including sub-scenario routing guides, `Tier S`/`Tier A` rubric scores, `hands-on: XX/30` trial scores and pitfall tags) or `FOR_AGENTS.md` / `llms.txt` / `data/scorecard.json` (at repository root).
 - When running inside a full repository checkout, call `python3 scripts/recommend_cli.py --for-repo <dir> --format compact` (or `--task "..."`, `--compare "A,B"`) to get rubric-ranked picks in `<30 ms`. Maintainer evaluation & CI scripts in `scripts/` (`trial_runner.py`, `score_catalog.py`, `catalog_stats.py`, `audit_github_metadata.py`, `build.py`, `check_catalog_health.py`, `process_submission_issue.py`) are documented in `evaluation/README.md`.

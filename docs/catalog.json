@@ -1652,6 +1652,20 @@
           "description_zh": "无需打开三维界面软件，通过脚本自动化计算骨骼绑定、逆向运动学与程序化动画。"
         },
         {
+          "name": "Cadaver",
+          "url": "https://github.com/Archee-Studio/cadaver",
+          "command": "cadaver",
+          "language": "Blood",
+          "traits": [
+            "json",
+            "non-interactive",
+            "headless",
+            "single-binary"
+          ],
+          "description": "Reads, edits, converts and renders DWG and DXF drawings without a CAD program, and reports in JSON what a conversion could not keep.",
+          "added": "2027-01-01"
+        },
+        {
           "name": "D2",
           "url": "https://github.com/d2lang/d2",
           "command": "d2",
