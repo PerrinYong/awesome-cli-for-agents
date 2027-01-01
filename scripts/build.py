@@ -242,12 +242,14 @@ def table_cell(value: str) -> str:
     return value.replace("|", r"\|").replace("\n", " ")
 
 
-def render_readme(catalog: dict, *, zh: bool = False) -> str:
+def render_readme(catalog: dict, evals: dict | None = None, *, zh: bool = False) -> str:
+    evals = evals or {}
     categories = catalog["categories"]
     entries = [item for cat in categories for item in cat["items"]]
     guides = sum("spec" in item["traits"] for item in entries)
     tools = len(entries) - guides
     examples = sum(bool(item.get("example")) for item in entries)
+    tested = sum(1 for item in entries if item["name"] in evals)
 
     def tr(en: str, cn: str) -> str:
         return cn if zh else en
@@ -271,8 +273,8 @@ def render_readme(catalog: dict, *, zh: bool = False) -> str:
         + tr("**English** · [简体中文](README.zh-CN.md)", "[English](README.md) · **简体中文**"),
         "",
         tr(
-            f"**{tools} tools, {guides} guides, {examples} command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.",
-            f"**{tools} 个工具、{guides} 份规范与指南、{examples} 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。",
+            f"**{tools} tools, {guides} guides, {examples} command examples, {tested} hands-on tested.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.",
+            f"**{tools} 个工具、{guides} 份规范与指南、{examples} 条命令示例、{tested} 项本地实测。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。",
         ),
         "",
         f"**[{tr('Search and filter', '在线筛选')}]({PAGES_URL})** · "
@@ -288,6 +290,7 @@ def render_readme(catalog: dict, *, zh: bool = False) -> str:
         + " · ".join(
             f"[{label}]({PAGES_URL}?trait={trait})"
             for trait, label in [
+                ("evaluated", tr("Hands-on tested", "本地实测")),
                 ("json", tr("Structured output", "结构化输出")),
                 ("non-interactive", tr("Non-interactive", "非交互")),
                 ("token-lean", tr("Compact output", "精简输出")),
@@ -329,6 +332,11 @@ def render_readme(catalog: dict, *, zh: bool = False) -> str:
         lines.extend([
             f"## {title(cat)}",
             "",
+        ])
+        guide_line = tr(cat.get("guide", ""), cat.get("guide_zh") or cat.get("guide", ""))
+        if guide_line:
+            lines.extend([guide_line, ""])
+        lines.extend([
             tr("| Project | What it does | Evidence |", "| 项目 | 适用场景 | 核验 |"),
             "| :--- | :--- | :--- |",
         ])
@@ -458,10 +466,10 @@ def render_skill_md(catalog: dict, *, skill_name: str = "cli-for-agents") -> str
         "| Codebase sizing, AST & graphs | `tokei`, `ripgrep`, `ast-grep`, `graphify`, `repomix` | `tokei --output json`, `rg --json`, Tree-sitter AST rewrites |",
         "| Headless browser & web data | `agent-browser`, `Lightpanda`, `shot-scraper`, `trafilatura` | Compact AXTree `@eN` refs, fast CDP, JS DOM JSON extraction |",
         "| Parallel Git worktrees & VCS | `worktrunk` (`wt`), `jj`, `gh`, `glab`, `difft` | Isolated worktrees for parallel agents, `jj undo`, `gh --json` |",
-        "| CI/CD builds & cloud deploys | `dagger`, `act`, `wrangler`, `flyctl`, `jops` *(maintainer's tool)* | Local CI runs, JSON deploy logs, Jenkins queue/log slicing |",
-        "| Databases, docs & datasets | `duckdb`, `qsv`, `leviathan`, `OfficeCLI`, `gws`, `jq` | `duckdb -json`, ranked dataset cards, headless `.docx`/`.xlsx` edits |",
+        "| CI/CD builds & cloud deploys | `dagger`, `act`, `lnav`, `tempo-cli`, `jops` *(maintainer's tool)* | Local CI runs, SQL log grouping, TraceQL, Jenkins slicing |",
+        "| Databases, docs & datasets | `duckdb`, `qsv`, `dolt`, `psqldef`, `OfficeCLI`, `jq` | `duckdb -json`, local DB branches, offline DDL diff, `.xlsx` edits |",
         "| Headless 3D, PDFs & video | `Sculta`, `ba` (Baku), `typst`, `d2`, `OrkasVideoStudio` | Confined headless 3D with rollback, fast PDFs, MP4 rendering |",
-        "| SAST, benchmarks & skill audit | `semgrep`, `hyperfine`, `SkillSpector`, `agnix`, `hurl` | `--sarif`/`--json` SAST, `--export-json` timings, `SKILL.md` audits |",
+        "| SAST, benchmarks & skill audit | `semgrep`, `pyright`, `zizmor`, `SkillSpector`, `agnix` | `--error`/`--outputjson` SAST, Actions & `SKILL.md` security gates |",
         "",
         f"## Offline Catalog Lookup ({total_tools} Entries)",
         "",
@@ -1363,8 +1371,8 @@ def main() -> int:
         )
 
     errors = validate_catalog(catalog)
-    expected_readme = render_readme(catalog)
-    expected_readme_zh = render_readme(catalog, zh=True)
+    expected_readme = render_readme(catalog, evals)
+    expected_readme_zh = render_readme(catalog, evals, zh=True)
     expected_root_skill = render_skill_md(catalog, skill_name="awesome-cli-for-agents")
     expected_portable_skill = render_skill_md(catalog, skill_name="cli-for-agents")
     expected_llms = render_llms_txt(catalog)

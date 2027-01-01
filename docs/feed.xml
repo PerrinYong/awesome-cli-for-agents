@@ -40,6 +40,14 @@
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Go · json, non-interactive, single-binary] Catch invalid Terraform instance types, unused variables and deprecated syntax early with structured JSON diagnostics. Upstream: https://github.com/terraform-linters/tflint</summary>
   </entry>
   <entry>
+    <title>Tempo CLI</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-tempo-cli" rel="alternate" type="text/html"/>
+    <link href="https://github.com/grafana/tempo" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-tempo-cli</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · json, non-interactive, token-lean] Pinpoint failing distributed traces in Grafana Tempo with TraceQL, bounding the time window and result limit to return compact JSON trace IDs and root services. Upstream: https://github.com/grafana/tempo</summary>
+  </entry>
+  <entry>
     <title>syft</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-syft" rel="alternate" type="text/html"/>
     <link href="https://github.com/anchore/syft" rel="related"/>
@@ -70,6 +78,14 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-pyright</id>
     <updated>2027-01-01T00:00:00Z</updated>
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · TypeScript · json, non-interactive] Catch Python type mismatches that linters like Ruff miss, emitting compact --outputjson diagnostics with exact line spans. Upstream: https://github.com/microsoft/pyright</summary>
+  </entry>
+  <entry>
+    <title>psqldef</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-psqldef" rel="alternate" type="text/html"/>
+    <link href="https://github.com/sqldef/sqldef" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-psqldef</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Go · non-interactive, token-lean, dry-run, single-binary] Compare two PostgreSQL schema files offline without a live server via --check, using exit codes to separate no diff (0), planned DDL (2) and errors (1). Upstream: https://github.com/sqldef/sqldef</summary>
   </entry>
   <entry>
     <title>promtool</title>
@@ -104,6 +120,14 @@
     <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Go · json, non-interactive, token-lean, single-binary] Filter, join, reshape and convert streaming CSV, TSV, JSON and JSONL records in one pass without loading tables into context. Upstream: https://github.com/johnkerl/miller</summary>
   </entry>
   <entry>
+    <title>lnav</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-lnav" rel="alternate" type="text/html"/>
+    <link href="https://github.com/tstack/lnav" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-lnav</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[CI/CD, Cloud &amp; DevOps Operations · C++ · json, non-interactive, token-lean, headless] When huge local log files would flood context, group repeated errors with SQL in headless -n mode and export top error counts as compact JSON. Upstream: https://github.com/tstack/lnav</summary>
+  </entry>
+  <entry>
     <title>kubeconform</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-kubeconform" rel="alternate" type="text/html"/>
     <link href="https://github.com/yannh/kubeconform" rel="related"/>
@@ -134,6 +158,14 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-gron</id>
     <updated>2027-01-01T00:00:00Z</updated>
     <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Go · json, non-interactive, token-lean, single-binary] Flatten deeply nested JSON into grep-friendly path assignments when jq filters get messy, then rebuild JSON with --ungron. Upstream: https://github.com/tomnomnom/gron</summary>
+  </entry>
+  <entry>
+    <title>Dolt</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-dolt" rel="alternate" type="text/html"/>
+    <link href="https://github.com/dolthub/dolt" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-dolt</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[Databases, Office Docs, Workspace &amp; Structured Data · Go · json, non-interactive, token-lean] Test risky schema changes on local Git-style branches in a standalone MySQL-compatible database without touching shared servers, querying branch state as JSON. Upstream: https://github.com/dolthub/dolt</summary>
   </entry>
   <entry>
     <title>OpenTofu</title>
@@ -237,7 +269,7 @@
     <link href="https://github.com/memoket/memoket-kite" rel="related"/>
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-kite</id>
     <updated>2026-12-27T00:00:00Z</updated>
-    <summary>[Output Compression, MCP Bridges &amp; Skill Tooling · Python · json, non-interactive, token-lean] When debugging why an agent recalled stale facts, store project decisions locally and inspect retrieval receipts as JSON. Upstream: https://github.com/memoket/memoket-kite</summary>
+    <summary>[Output Compression, MCP Bridges &amp; Skill Tooling · Python · json, non-interactive, token-lean] When debugging why an agent recalled stale facts, store project decisions locally and inspect retrieval receipts as JSONL (PyPI: memoket-kite). Upstream: https://github.com/memoket/memoket-kite</summary>
   </entry>
   <entry>
     <title>hyperfine</title>
@@ -294,37 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-wtp-worktree-plus</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Git, Worktrees &amp; Code Forge Workflows · Go · non-interactive, single-binary] Spin up isolated Git worktrees with branch tracking and auto-copied .env files so parallel tasks start ready to run. Upstream: https://github.com/satococoa/wtp</summary>
-  </entry>
-  <entry>
-    <title>Worktrunk</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-worktrunk" rel="alternate" type="text/html"/>
-    <link href="https://github.com/max-sixty/worktrunk" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-worktrunk</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Git, Worktrees &amp; Code Forge Workflows · Rust · json, non-interactive, single-binary] Run multiple coding agents in parallel on the same repo by giving each task its own isolated Git worktree directory. Upstream: https://github.com/max-sixty/worktrunk</summary>
-  </entry>
-  <entry>
-    <title>Vercel CLI</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-vercel-cli" rel="alternate" type="text/html"/>
-    <link href="https://github.com/vercel/vercel" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-vercel-cli</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[CI/CD, Cloud &amp; DevOps Operations · TypeScript · json, non-interactive, headless] Spin up preview deployments for a branch and capture the preview URL so automated E2E checks test real builds. Upstream: https://github.com/vercel/vercel</summary>
-  </entry>
-  <entry>
-    <title>Typst</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-typst" rel="alternate" type="text/html"/>
-    <link href="https://github.com/typst/typst" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-typst</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Headless 3D, Typesetting, Diagrams &amp; Visual Audit Engines · Rust · headless, non-interactive, single-binary] Generate crisp PDFs from clean markup fast, returning exact source-line compiler errors when formatting breaks. Upstream: https://github.com/typst/typst</summary>
-  </entry>
-  <entry>
-    <title>Trivy</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-trivy" rel="alternate" type="text/html"/>
-    <link href="https://github.com/aquasecurity/trivy" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-trivy</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Go · json, non-interactive, single-binary] Catch dependency CVEs, secrets and container misconfigurations in one scan with structured JSON or SARIF output. Upstream: https://github.com/aquasecurity/trivy</summary>
   </entry>
 </feed>

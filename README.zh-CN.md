@@ -2,13 +2,13 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · [English](README.md) · **简体中文**
 
-**112 个工具、4 份规范与指南、97 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
+**116 个工具、4 份规范与指南、105 条命令示例、71 项本地实测。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
 
 **[在线筛选](https://perrinyong.github.io/awesome-cli-for-agents/)** · [接入编程助手](#接入编程助手) · [压缩实测](benchmarks/RESULTS.md) · [评分报告](EVALUATIONS.md) · [提交工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
 ## 按任务选工具
 
-按特性筛选  [结构化输出](https://perrinyong.github.io/awesome-cli-for-agents/?trait=json) · [非交互](https://perrinyong.github.io/awesome-cli-for-agents/?trait=non-interactive) · [精简输出](https://perrinyong.github.io/awesome-cli-for-agents/?trait=token-lean) · [试运行或预览](https://perrinyong.github.io/awesome-cli-for-agents/?trait=dry-run) · [无头运行](https://perrinyong.github.io/awesome-cli-for-agents/?trait=headless)
+按特性筛选  [本地实测](https://perrinyong.github.io/awesome-cli-for-agents/?trait=evaluated) · [结构化输出](https://perrinyong.github.io/awesome-cli-for-agents/?trait=json) · [非交互](https://perrinyong.github.io/awesome-cli-for-agents/?trait=non-interactive) · [精简输出](https://perrinyong.github.io/awesome-cli-for-agents/?trait=token-lean) · [试运行或预览](https://perrinyong.github.io/awesome-cli-for-agents/?trait=dry-run) · [无头运行](https://perrinyong.github.io/awesome-cli-for-agents/?trait=headless)
 
 | 任务 | 代表工具或规范 | 条目 |
 | :--- | :--- | ---: |
@@ -16,8 +16,8 @@
 | [检索代码与梳理依赖](#代码库打包知识图谱与结构化检索) | `ast-grep` · `repomix` · `rg` | 16 |
 | [提取网页与自动化浏览器](#无头浏览器网页提取与桌面控制) | `agent-browser` · `bsk` · `xh` | 15 |
 | [评审 PR 与管理工作树](#git并行-worktree-与代码托管流) | `gh` · `glab` · `wt` | 6 |
-| [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 19 |
-| [查询数据与编辑文档](#数据库office-文档工作区与结构化数据) | `duckdb` · `jq` · `officecli` | 14 |
+| [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 21 |
+| [查询数据与编辑文档](#数据库office-文档工作区与结构化数据) | `duckdb` · `jq` · `officecli` | 16 |
 | [渲染图表、视频与三维模型](#无头-3d排版架构图与视觉审计引擎) | `d2` · `ovs` · `typst` | 9 |
 | [静态检查、测试与性能对比](#静态验证基准测试安全与审计) | `hyperfine` · `ruff` · `shellcheck` | 21 |
 | [设计 CLI 与编写 Agent 指令](#规范与-agent-first-cli-设计指南) | `Agent Skills` · `AGENTS.md` | 4 |
@@ -28,13 +28,15 @@
 
 ## 输出压缩、MCP 桥接与 Skill 工具链
 
+**按场景选型：** 压缩构建与 Git 日志（`rtk`、`TokenJuice`、`Context Mode`）、把传统命令输出转为 JSON（`jc`）、按需调用 MCP 或生成接口 CLI（`MCPorter`、`CLI Printing Press`）、校验技能规范与追踪记忆回执（`agnix`、`Ratchet`、`skills`、`KITE`）。
+
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
 | [agnix](https://github.com/agent-sh/agnix) | 提交前检查 AGENTS.md、钩子与 SKILL.md 配置错误，确保 Agent 技能按预期加载。 | 上游 |
-| [CLI Printing Press](https://github.com/mvanhorn/cli-printing-press) | 当 Web API 缺少适合 Agent 的命令行客户端时，一键生成带 JSON、字段筛选与试运行的 CLI。 | 链接 |
+| [CLI Printing Press](https://github.com/mvanhorn/cli-printing-press) | 当 Web API 缺少适合 Agent 的命令行客户端时，一键生成带 JSON、字段筛选与试运行的 CLI。 | 上游 |
 | [Context Mode](https://github.com/mksglu/context-mode) | 避免长命令日志撑爆上下文，先在沙箱内执行命令，再按需检索所需片段。 | 链接 |
 | [jc (JSON Convert)](https://github.com/kellyjonbrazil/jc) | 将 dig、df、ps 等传统命令输出转为带类型 JSON，让 Agent 直接取值而少写脆弱正则。 | 上游 |
-| [KITE](https://github.com/memoket/memoket-kite) | 在本地保存项目决策并用 JSON 回执追踪 Agent 检索过哪些记忆，便于排查上下文来源。 | 上游 |
+| [KITE](https://github.com/memoket/memoket-kite) | 在本地保存项目决策并用 JSONL 回执追踪 Agent 检索过哪些记忆以排查上下文来源（PyPI 包名 memoket-kite）。 | 上游 |
 | [llm](https://github.com/simonw/llm) | 把终端数据通过管道送入本地或云端模型做单次提取，自动将提示与结果存入 SQLite。 | 上游 |
 | [MCPorter](https://github.com/openclaw/mcporter) | 避免常驻 MCP Schema 占用上下文，直接从终端调用 MCP 工具或导出独立 CLI。 | 上游 |
 | [Ratchet](https://github.com/itsthecsguy/ratchet) | 在合并前静态校验 CLAUDE.md、AGENTS.md 与 SKILL.md 中的规则，以退出码拦截违规配置。 | 上游 |
@@ -44,11 +46,12 @@
 | [x-cmd](https://github.com/x-cmd/x-cmd) | 借助自包含 Shell 模块快速调用便携开发工具，并在管道中筛选 JSON 或 YAML 数据。 | 链接 |
 
 <details>
-<summary>查看 9 条命令示例</summary>
+<summary>查看 10 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
 | agnix | `agnix .` |
+| CLI Printing Press | `cli-printing-press generate --spec openapi.yaml --dry-run --json` |
 | jc (JSON Convert) | `jc dig example.com \| jq -r '.[].answer[].data'` |
 | KITE | `kite receipts --json` |
 | llm | `llm "extract text" -a scanned-document.jpg` |
@@ -64,6 +67,8 @@
 
 ## 代码库打包、知识图谱与结构化检索
 
+**按场景选型：** 高速文件与正则检索（`fd`、`ripgrep`、`sd`、`Tokei`）、语法树改写与语义搜索（`ast-grep`、`CocoIndex Code`）、调用链与变更影响面分析（`code-review-graph`、`ripwire`、`roam-code`、`Graphify`、`AOCI Code`、`ProjectAtlas`）、仓库上下文打包（`Repomix`、`code2prompt`、`GitIngest`）。
+
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
 | [AOCI Code](https://github.com/aoci-spec/aoci-code) | 把模块结构与数据库 Schema 地图纳入 Git 管理，在 Agent 重构后检测是否与代码漂移。 | 上游 |
@@ -73,7 +78,7 @@
 | [code2prompt](https://github.com/mufeedvh/code2prompt) | 将选定源码与 Git 差异打包成带 Token 分布统计的 Markdown 提示词，方便控制输入预算。 | 上游 |
 | [fd](https://github.com/sharkdp/fd) | 按文件名、扩展名或类型快速定位文件，自动跳过构建产物与忽略目录。 | 上游 |
 | [GitIngest](https://github.com/coderamp-labs/gitingest) | 把本地目录或 GitHub 仓库一键整理为目录树与纯文本摘要，并给出 Token 估算。 | 上游 |
-| [Graphify](https://github.com/Graphify-Labs/graphify) | 把源码、SQL 表结构、配置与文档连成统一图谱，方便跨层追问依赖与影响范围。 | 链接 |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | 把源码、SQL 表结构、配置与文档连成统一本地图谱以跨层追问依赖关系（PyPI 包名为 graphifyy）。 | 上游 |
 | [OpenWiki](https://github.com/langchain-ai/openwiki) | 为陌生仓库自动生成架构说明文档，并随代码演进增量刷新，减少重复冷启动阅读。 | 链接 |
 | [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) | 无需通读全文即可查询本地代码的入口与符号关系；命令为 atlas（Windows 发行包为 projectatlas.exe）。 | 上游 |
 | [Repomix](https://github.com/yamadashy/repomix) | 将选定源码打包为 XML 或 Markdown，附带逐文件 Token 统计与敏感信息检查。 | 上游 |
@@ -84,7 +89,7 @@
 | [Tokei](https://github.com/XAMPPRocky/tokei) | 动手修改陌生仓库前，按语言统计代码、注释和空行并导出 JSON，快速判断项目体量。 | 上游 |
 
 <details>
-<summary>查看 14 条命令示例</summary>
+<summary>查看 15 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
@@ -95,6 +100,7 @@
 | code2prompt | `code2prompt path/to/project --output-file prompt.txt --token-map` |
 | fd | `fd -e md` |
 | GitIngest | `gitingest /path/to/directory` |
+| Graphify | `graphify explain verify_token` |
 | ProjectAtlas | `atlas next "where is watch refresh implemented?"` |
 | Repomix | `repomix --include "src/**/*.ts,**/*.md"` |
 | ripgrep | `rg --json pattern .` |
@@ -108,6 +114,8 @@
 [↑ 按任务选工具](#按任务选工具)
 
 ## 无头浏览器、网页提取与桌面控制
+
+**按场景选型：** 浏览器无障碍树与桌面交互控制（`agent-browser`、`Lightpanda`、`browser-control`、`BrowserSkill`、`shot-scraper`、`agent-desktop`）、网页正文提取转 Markdown/JSON（`Trafilatura`、`Firecrawl CLI`、`Keenable CLI`、`Moli`、`Obscura`）、接口请求与多源检索（`xh`、`OpenCLI`、`OpenSERP`、`Agent-Reach`）。
 
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
@@ -151,23 +159,26 @@
 
 ## Git、并行 Worktree 与代码托管流
 
+**按场景选型：** 多 Agent 并行工作树隔离（`Worktrunk`、`wtp`）、可随时一键撤销的本地版本实验（`Jujutsu`）、按语法树区分逻辑改动与排版差异（`Difftastic`）、结构化查询 PR 与流水线（`gh`、`glab`）。
+
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
 | [Difftastic](https://github.com/Wilfred/difftastic) | 按语法树对比代码变更，区分真实逻辑改动与纯排版换行，减少评审噪声。 | 上游 |
 | [GitHub CLI](https://github.com/cli/cli) | 用 --json 与内置 --jq 精准拉取 PR、Issue 和失败工作流记录，免去解析对齐文本表。 | 上游 |
 | [GitLab CLI](https://gitlab.com/gitlab-org/cli) | 无需切浏览器，直接在终端以 JSON 审阅 GitLab 合并请求并拉取失败 CI 日志。 | 上游 |
-| [Jujutsu (jj)](https://github.com/jj-vcs/jj) | 提供兼容 Git 的无痛回滚体验，靠操作日志随时一键撤销误操作或失败实验。 | 链接 |
+| [Jujutsu (jj)](https://github.com/jj-vcs/jj) | 提供兼容 Git 的无痛回滚体验，靠操作日志随时一键撤销误操作或失败实验。 | 上游 |
 | [Worktrunk](https://github.com/max-sixty/worktrunk) | 为同一仓库下的多个并行 Agent 任务分配独立 Git 工作树目录，避免互相覆盖改动。 | 上游 |
 | [wtp (Worktree Plus)](https://github.com/satococoa/wtp) | 创建带分支跟踪的 Git 工作树并自动复制指定环境文件，让并行任务开箱即用。 | 上游 |
 
 <details>
-<summary>查看 5 条命令示例</summary>
+<summary>查看 6 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
 | Difftastic | `difft --check-only --exit-code before.js after.js` |
 | GitHub CLI | `gh pr list --limit 20 --json number,title,state --jq '.[]'` |
 | GitLab CLI | `glab mr list --assignee=@me` |
+| Jujutsu (jj) | `jj status --no-pager` |
 | Worktrunk | `wt list` |
 | wtp (Worktree Plus) | `wtp list` |
 
@@ -177,9 +188,11 @@
 
 ## CI/CD、云平台与 DevOps 运维
 
+**按场景选型：** 本地复现流水线与隔离执行（`act`、`Dagger`、`just`、`uv`）、离线预检 K8s/IaC/告警规则（`kubeconform`、`OpenTofu`、`promtool`）、日志聚合与失败链路检索（`lnav`、`LogCLI`、`Stern`、`Tempo CLI`、`otel-cli`）、构建与云部署排障（`JOps`、`Zipline CLI`、`Helm`、`flyctl`、`Vercel CLI`、`Railway CLI`）。
+
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
-| [act](https://github.com/nektos/act) | 在盲目推送修复提交前，先用本地 Docker 复现失败的 GitHub Actions 工作流。 | 链接 |
+| [act](https://github.com/nektos/act) | 在盲目推送修复提交前，先用本地 Docker 复现失败的 GitHub Actions 工作流。 | 上游 |
 | [Cloudflare Wrangler](https://github.com/cloudflare/workers-sdk) | 先用试运行预演 Cloudflare Workers 部署，再在终端实时追踪线上运行日志。 | 链接 |
 | [Dagger](https://github.com/dagger/dagger) | 用同一套容器化流水线定义本地与 CI 构建测试，减少环境差异导致的反复失败。 | 链接 |
 | [flyctl](https://github.com/superfly/flyctl) | 通过非交互命令检查 Fly.io 应用健康状态、管理机器实例并核对部署结果。 | 上游 |
@@ -187,6 +200,7 @@
 | [JOps for Jenkins](https://github.com/PerrinYong/jops-for-jenkins)（维护者项目） | 无需反复点击网页，直接将 Jenkins 队列项关联到构建、切片失败阶段日志并对比任务 XML。 | 上游 |
 | [just](https://github.com/casey/just) | 把项目常用构建、检查和测试命令固化在 justfile 中，让 Agent 先发现再调用，避免乱猜参数。 | 上游 |
 | [kubeconform](https://github.com/yannh/kubeconform) | 在动用集群前离线校验 Kubernetes YAML 清单，以 JSON 诊断提前发现 Schema 和 CRD 错误。 | 上游 |
+| [lnav](https://github.com/tstack/lnav) | 本地大日志文件不宜整段送入上下文时，在 -n 无头模式下用 SQL 聚合重复报错，以精简 JSON 导出高频错误与次数。 | 上游 |
 | [LogCLI (Loki)](https://github.com/grafana/loki) | 排查 Grafana Loki 后端故障时输出精简 JSONL 日志，用 --quiet 抑制无关元数据干扰。 | 上游 |
 | [OpenTofu](https://github.com/opentofu/opentofu) | 应用基础设施变更前，用 tofu show -json 导出变更计划，让 Agent 先审查影响范围。 | 上游 |
 | [otel-cli](https://github.com/equinix-labs/otel-cli) | 从 CI 任务或 Shell 脚本直接发送 OpenTelemetry Span 与事件，无需改业务代码即可验证链路追踪。 | 上游 |
@@ -194,27 +208,31 @@
 | [Railway CLI](https://github.com/railwayapp/cli) | 排查 Railway 云端部署故障时，以 JSON 查看关联服务状态并拉取构建与运行日志。 | 上游 |
 | [Revyl CLI](https://github.com/RevylAI/revyl-cli) | 本地缺少模拟器时，直接从终端拉起云端 iOS 或 Android 设备执行移动应用测试。 | 上游 |
 | [Stern](https://github.com/stern/stern) | 排查 Kubernetes 微服务问题时，按标签、正则或时间窗聚合多 Pod 与多容器实时日志。 | 链接 |
+| [Tempo CLI](https://github.com/grafana/tempo) | 用 TraceQL 在 Grafana Tempo 中检索失败的分布式链路，限制时间窗与返回条数，以 JSON 获取 trace ID 与根服务名。 | 上游 |
 | [uv](https://github.com/astral-sh/uv) | 用 uv run 和 uvx 在隔离环境中快速运行 Python 脚本与临时 CLI 工具，避免污染全局环境。 | 上游 |
 | [Vercel CLI](https://github.com/vercel/vercel) | 为当前分支快速构建预览部署并捕获地址，供端到端测试验证真实构建产物。 | 上游 |
 | [XcodeGen](https://github.com/yonaskolb/XcodeGen) | 从可读的 YAML 规范重新生成 .xcodeproj，避免 Agent 手改 XML 工程文件导致损坏或冲突。 | 上游 |
 | [Zipline CLI](https://zipline.fast/docs/for-agents) | 在 Zipline 运行器出现 GitHub Actions 失败时，定位失败任务、筛选日志并等待重跑结果。 | 上游 |
 
 <details>
-<summary>查看 15 条命令示例</summary>
+<summary>查看 18 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
+| act | `act --list` |
 | flyctl | `fly status` |
 | Helm | `helm list --output json` |
 | JOps for Jenkins | `jops run find --param BRANCH=main --param VERSION=1.2.0 team/app` |
-| just | `just --dump --dump-format json` |
+| just | `just --list` |
 | kubeconform | `kubeconform -output json -summary deploy.yaml` |
+| lnav | `lnav -n -c ";SELECT substr(log_body,1,80) AS msg, count(*) AS n FROM all_logs WHERE log_level='error' GROUP BY log_body ORDER BY n DESC LIMIT 10" -c ":write-json-to -" app.log` |
 | LogCLI (Loki) | `logcli query --output=jsonl --quiet '{service_name="website"}'` |
 | OpenTofu | `tofu show -json plan.out` |
 | otel-cli | `otel-cli span --service ci --name build --start 1 --end 2` |
 | promtool | `promtool check rules alerts.yml` |
 | Railway CLI | `railway status --json` |
 | Revyl CLI | `revyl auth status --json` |
+| Tempo CLI | `tempo-cli query api search 127.0.0.1:3200 '{ status = error }' now-15m now --limit=10` |
 | uv | `uv run --no-project python -c "print('ok')"` |
 | Vercel CLI | `vercel upgrade --dry-run --json` |
 | XcodeGen | `xcodegen generate --spec project.yml` |
@@ -226,9 +244,12 @@
 
 ## 数据库、Office 文档、工作区与结构化数据
 
+**按场景选型：** 本地裁剪与查询 JSON/YAML/CSV/Parquet（`jq`、`yq`、`gron`、`Miller`、`qsv`、`DuckDB`、`sqlite-utils`、`Leviathan`）、数据库分支隔离与离线表结构比对（`Dolt`、`psqldef`、`Atlas`、`Supabase CLI`、`Neon CLI`）、无头读写转换 Office 与云端文档（`OfficeCLI`、`Pandoc`、`gws`）。
+
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
 | [Atlas](https://github.com/ariga/atlas) | 在真实数据库执行迁移前，检查表结构差异并预览风险变更以防误删或锁表。 | 上游 |
+| [Dolt](https://github.com/dolthub/dolt) | 在兼容 MySQL 的独立本地数据库中用 Git 式分支隔离表结构实验，不碰共享库即可按 JSON 查询分支与数据变更。 | 上游 |
 | [DuckDB CLI](https://github.com/duckdb/duckdb) | 在本地用 SQL 聚合筛选大体积 CSV、JSON 或 Parquet 文件，避免整张原始表进入上下文。 | 上游 |
 | [Google Workspace CLI](https://github.com/googleworkspace/cli) | 通过社区维护的 gws 在终端读取云端硬盘、Gmail 与表格，并安全预览支持的写入操作。 | 上游 |
 | [gron](https://github.com/tomnomnom/gron) | 在 jq 表达式过于复杂时把深层嵌套 JSON 拍平为可 grep 的赋值行，筛选后再用 --ungron 还原。 | 上游 |
@@ -238,17 +259,19 @@
 | [Neon CLI](https://github.com/neondatabase/neonctl) | 为高风险 Schema 验证或 Agent 实验创建隔离 Postgres 分支，并以 JSON 读取元数据。 | 上游 |
 | [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | 在自动化流程中免启动桌面 Office，直接读取和修改 Word、Excel 与 PowerPoint 文件。 | 上游 |
 | [Pandoc](https://github.com/jgm/pandoc) | 把 DOCX、HTML、LaTeX 与 EPUB 转成干净的 Markdown 或 JSON AST，方便 Agent 直接阅读文档。 | 上游 |
+| [psqldef](https://github.com/sqldef/sqldef) | 无需连接数据库，用 --check 离线比对两份 PostgreSQL 表结构文件，凭退出码区分无差异（0）、待变更（2）与语法错误（1）。 | 上游 |
 | [qsv](https://github.com/dathere/qsv) | 在读入行数据前先探查混乱 CSV/TSV 的空值、类型分布与异常值，并按需做 SQL 切片。 | 上游 |
 | [sqlite-utils](https://github.com/simonw/sqlite-utils) | 一条命令完成本地 SQLite 表结构查看、CSV/JSON 导入及精简 JSON 查询导出。 | 上游 |
 | [Supabase CLI](https://github.com/supabase/cli) | 基于本地 Postgres 安全测试迁移、比对结构差异并在改动后重新生成 TypeScript 类型。 | 上游 |
 | [yq](https://github.com/mikefarah/yq) | 用类似 jq 的表达式精准读写 YAML、TOML、XML 和 JSON 配置，减少整文件手改出错。 | 上游 |
 
 <details>
-<summary>查看 14 条命令示例</summary>
+<summary>查看 16 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
 | Atlas | `atlas schema inspect -u "postgres://localhost:5432/mydb"` |
+| Dolt | `dolt sql -r json -q "SELECT name, hash FROM dolt_branches ORDER BY name LIMIT 10"` |
 | DuckDB CLI | `duckdb -json -c "SELECT * FROM 'data.parquet' LIMIT 10"` |
 | Google Workspace CLI | `gws drive files list --params '{"pageSize": 5}'` |
 | gron | `gron data.json \| grep tested` |
@@ -258,7 +281,8 @@
 | Neon CLI | `neonctl projects list --api-key <neon_api_key>` |
 | OfficeCLI | `officecli get deck.pptx '/slide[1]/shape[1]' --json` |
 | Pandoc | `pandoc report.docx -t gfm` |
-| qsv | `qsv stats --help --format json` |
+| psqldef | `psqldef --check --file desired.sql current.sql` |
+| qsv | `qsv schema data.csv --stdout` |
 | sqlite-utils | `sqlite-utils tables dogs.db --counts` |
 | Supabase CLI | `supabase db diff` |
 | yq | `yq '.a.b[0].c' file.yaml` |
@@ -268,6 +292,8 @@
 [↑ 按任务选工具](#按任务选工具)
 
 ## 无头 3D、排版、架构图与视觉审计引擎
+
+**按场景选型：** 文本编译架构图与精确报错排版 PDF（`D2`、`mermaid-cli`、`Typst`）、脚本化三维建模与骨骼动画（`Sculta`、`Baku`、`Bonedry`）、无头校验并渲染演示视频（`OrkasVideoStudio`、`Multiplane`、`TabRetake`）。
 
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
@@ -301,6 +327,8 @@
 
 ## 静态验证、基准测试、安全与审计
 
+**按场景选型：** 语言级静态检查、类型与死代码清理（`Ruff`、`Pyright`、`Biome`、`Fallow`、`jscpd`、`ShellCheck`、`SQLFluff`）、工作流与容器/IaC 校验（`actionlint`、`zizmor`、`hadolint`、`tflint`）、安全漏洞/物料清单与技能审计（`Semgrep`、`Gitleaks`、`Trivy`、`syft`、`SkillSpector`）、性能基准与接口/提示词回归（`hyperfine`、`fast-anything`、`Hurl`、`Promptfoo`、`Maestro`）。
+
 | 项目 | 适用场景 | 核验 |
 | :--- | :--- | :--- |
 | [actionlint](https://github.com/rhysd/actionlint) | 推送前本地拦截错误的 GitHub Actions 表达式、运行器标签和非法参数，省去反复等待 CI。 | 上游 |
@@ -333,22 +361,22 @@
 | actionlint | `actionlint -format '{{json .}}'` |
 | Biome | `npx @biomejs/biome ci` |
 | Fallow | `npx fallow fix --dry-run` |
-| fast-anything | `fast-anything doctor` |
+| fast-anything | `npx @el4cteo/fast-anything --json doctor` |
 | Gitleaks | `gitleaks dir ~/leaky-repo/ --report-path report.json --report-format json` |
 | hadolint | `hadolint -f json Dockerfile` |
 | Hurl | `hurl --test integration/*.hurl` |
 | hyperfine | `hyperfine --runs 5 'sleep 0.3'` |
-| jscpd | `jscpd --reporters ai /path/to/source` |
+| jscpd | `jscpd --reporters json --silent --output /tmp/jscpd /path/to/source` |
 | Promptfoo | `promptfoo eval` |
 | Pyright | `pyright --outputjson src/` |
 | Ruff | `ruff check --output-format json .` |
-| Semgrep | `semgrep -e '$X == $X' --lang=py path/to/src` |
+| Semgrep | `semgrep --error -e '$X == $X' --lang=py path/to/src` |
 | ShellCheck | `shellcheck myscripts/*.sh` |
-| SkillSpector | `skillspector scan /scan --no-llm` |
+| SkillSpector | `skillspector scan ./my-skill --no-llm --fail-on-findings` |
 | SQLFluff | `sqlfluff lint --dialect postgres --format json query.sql` |
 | syft | `syft dir:. -o cyclonedx-json -q` |
 | tflint | `tflint --format json` |
-| Trivy | `trivy fs --scanners vuln,secret,misconfig myproject/` |
+| Trivy | `trivy fs --exit-code 1 --scanners vuln,secret,misconfig myproject/` |
 | zizmor | `zizmor --offline --format json .github/workflows/` |
 
 </details>

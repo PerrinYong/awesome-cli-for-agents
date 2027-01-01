@@ -470,5 +470,101 @@
     "exit_code": 0,
     "score_c": 26,
     "summary": "Exit 0 in 6.5 s compacting git status (204 B/52 tok -> 169 B/41 tok, -21.2%). Minor caveat: keeps git hint line + compaction footer."
+  },
+  "Dolt": {
+    "date": "2027-01-01",
+    "version": "dolt 2.9.1",
+    "command": "dolt sql -r json -q \"SELECT name, hash FROM dolt_branches ORDER BY name LIMIT 10\"",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 109 ms (bad SQL exits 1 in 76 ms). -r json: 130 B/63 tok vs ASCII table 277 B/80 tok (-21.3% tok). Verified table isolation across review vs main branches."
+  },
+  "psqldef": {
+    "date": "2027-01-01",
+    "version": "psqldef 3.12.0",
+    "command": "psqldef --check --file desired.sql current.sql",
+    "exit_code": 2,
+    "score_c": 29,
+    "summary": "Offline Postgres DDL diff in 17 ms: exit 0 identical (26 B/5 tok), exit 2 planned ADD (74 B/21 tok) or safe Skipped DROP (70 B/18 tok), exit 1 syntax error."
+  },
+  "lnav": {
+    "date": "2027-01-01",
+    "version": "lnav 0.14.1",
+    "command": "lnav -n -c \";SELECT substr(log_body,1,80) AS msg, count(*) AS n FROM all_logs WHERE log_level='error' GROUP BY log_body ORDER BY n DESC LIMIT 10\" -c \":write-json-to -\" noisy.log",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0 in 615 ms grouping 60-line noisy log (3,892 B/1,368 tok) down to 2 JSON error rows (193 B/54 tok, -96.1% tok). Windows caveat: CRLF logs keep trailing \\r in log_body."
+  },
+  "Tempo CLI": {
+    "date": "2027-01-01",
+    "version": "tempo-cli 3.1.2",
+    "command": "tempo-cli query api search 127.0.0.1:13202 \"{ status = error }\" now-15m now --limit=10",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 226 ms against local Tempo server, matching only the injected error trace (694 B/203 tok JSON, 0 B stderr) and omitting control OK trace; bad TraceQL exits 1."
+  },
+  "CLI Printing Press": {
+    "date": "2027-01-01",
+    "version": "cli-printing-press 4.36.2",
+    "command": "cli-printing-press generate --spec openapi.yaml --dry-run --json --name taskscli",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 66 ms (--dry-run JSON: 206 B/71 tok); full generate emitted a 191-file Go CLI + SKILL.md in 2.7 s (59 tok JSON stdout) and warned on cursorless pagination."
+  },
+  "ripwire": {
+    "date": "2027-01-01",
+    "version": "ripwire 0.7.3",
+    "command": "ripwire sample --callers=compute_tax --json",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 32 ms. --json callers: 338 B/120 tok vs XML 1,017 B/306 tok (-60.8% tok). Caveat: bare --help dumps 24,015 B/5,794 tok; query --help=--FLAG instead."
+  },
+  "KITE": {
+    "date": "2027-01-01",
+    "version": "memoket-kite 2.0.2",
+    "command": "uvx --from memoket-kite kite receipts --json",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0/0/0 across remember (11 tok), recall (41 tok), and receipts (table 184 B/71 tok vs --json 472 B/165 tok JSONL with policy rules, 0 B stderr). PyPI pkg is memoket-kite."
+  },
+  "Graphify": {
+    "date": "2027-01-01",
+    "version": "graphifyy 0.9.139",
+    "command": "uvx --from graphifyy graphify explain verify_token",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0/0 offline (no LLM key): update built 5-node/6-edge code+Markdown graph; explain returned 309 B/101 tok neighbors in 592 ms (0 B stderr). Note: PyPI pkg is graphifyy."
+  },
+  "MCPorter": {
+    "date": "2027-01-01",
+    "version": "mcporter 0.20.1",
+    "command": "npx mcporter list https://mcp.context7.com/mcp --brief",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0; --brief (762 B/190 tok) is 13.9x smaller than --json (11,794 B/2,641 tok, -92.8% tok). Minor caveat: Node 24 emits ExperimentalWarning: SQLite on stderr (170 B)."
+  },
+  "Promptfoo": {
+    "date": "2027-01-01",
+    "version": "promptfoo 0.126.0",
+    "command": "npx promptfoo eval -c promptfooconfig.yaml --no-cache -o out.json",
+    "exit_code": 100,
+    "score_c": 27,
+    "summary": "Exit 100 in 4.2 s on 1/2 failing echo-provider assertion. Caveats: stdout table (2,657 B/491 tok) keeps ANSI codes under NO_COLOR=1; out.json is 10,869 B/2,880 tok (5.9x)."
+  },
+  "SkillSpector": {
+    "date": "2027-01-01",
+    "version": "skillspector 2.14.0",
+    "command": "uvx skillspector scan ./bad-skill --no-llm --fail-on-findings --format json",
+    "exit_code": 1,
+    "score_c": 27,
+    "summary": "Caught SSH key & curl exfiltration offline in 2.6 s. Caveats: exits 0 on HIGH findings unless --fail-on-findings; --format json is 15,543 B/4,172 tok vs 806-tok text (5.2x)."
+  },
+  "fast-anything": {
+    "date": "2027-01-01",
+    "version": "@el4cteo/fast-anything 1.8.1",
+    "command": "npx @el4cteo/fast-anything --json doctor",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Exit 0 in 1.6 s checking 20 runtimes/compilers with 0 B stderr. Text doctor: 1,510 B/464 tok vs --json: 3,348 B/1,055 tok (2.3x). Note: npm pkg is @el4cteo/fast-anything."
   }
 }

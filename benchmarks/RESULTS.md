@@ -38,7 +38,7 @@ Full-field JSONL is slightly **larger** than default `git log`, and plain `--one
 | Projected JSONL (`sha, subject`) | `1,310 B` | **-72.5%** | ~345 | `348` (**-75.5%**) |
 | `git log -n 15 --oneline` (`oneline.txt`) | `980 B` | **-79.5%** | ~258 | `256` (**-81.9%**) |
 
-> Contributions of additional real-tool captured fixtures (`cargo test`, `tsc`, `eslint`, `kubectl`) are tracked in [Issue #7](https://github.com/PerrinYong/awesome-cli-for-agents/issues/7). Please include `source.txt` / command provenance and avoid synthetic baselines in Section 1.
+> [Issue #7](https://github.com/PerrinYong/awesome-cli-for-agents/issues/7#issuecomment-8234462686) summarizes the first three workloads. For each new workload, open a separate issue or PR with the tool version, capture command, sanitized output and a regression test.
 
 ## 2. Illustrative Synthetic Examples (Not Live Session Measurements)
 
@@ -46,7 +46,7 @@ These rows use generated placeholder strings or local repo files to illustrate f
 
 | Illustrative Scenario | Synthetic Baseline | Compact Representation | Byte Delta |
 | :--- | :--- | :--- | :--- |
-| Mock 45-tool MCP `tools/list` (45 copies of 1 template schema) vs root `SKILL.md` | `102,422 B` (~26,953 tok · Synthetic schema x45) | `4,784 B` (~1,259 tok · Current repo `SKILL.md`) | **-95.3%** |
+| Mock 45-tool MCP `tools/list` (45 copies of 1 template schema) vs root `SKILL.md` | `102,422 B` (~26,953 tok · Synthetic schema x45) | `4,819 B` (~1,268 tok · Current repo `SKILL.md`) | **-95.3%** |
 | Synthetic 120-test passing stdout vs summary line | `9,356 B` (~2,462 tok · Synthetic verbose log) | `33 B` (~9 tok · Summary line) | **-99.6%** |
 | Synthetic 30-row HTML DOM vs AXTree `@eN` sketch | `9,701 B` (~2,553 tok · Synthetic HTML nodes) | `1,661 B` (~437 tok · AXTree sketch) | **-82.9%** |
 | Synthetic 20-item PR table vs field-masked JSON | `2,834 B` (~746 tok · Synthetic ASCII table) | `2,201 B` (~579 tok · Field-masked JSON) | **-22.3%** |

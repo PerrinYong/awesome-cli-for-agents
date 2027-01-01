@@ -1,32 +1,24 @@
 # Hands-On Testing & Candidate Admission Plan
 
-Updated: `2027-01-01` · Catalog: **116 entries** · Hands-on evaluated (`data/evaluations.json`): **59 (50.9%)** · Remaining untested: **57**
+Updated: `2027-01-01` · Catalog: **120 entries** (`116` CLIs + `4` guides) · Hands-on evaluated (`data/evaluations.json`): **71 (59.2% of catalog, 61.2% of executable CLIs)** · Remaining untested: **49**
 
 This document tracks two repeatable pipelines so `awesome-cli-for-agents` stays **signal over volume**:
-1. **Existing-Catalog Evaluation Sweep** (closing the gap from `59` to full coverage across testability lanes A–E);
+1. **Existing-Catalog Evaluation Sweep** (closing the gap from `71` to full coverage across testability lanes A–E);
 2. **New-Tool Discovery, Pre-Admission Trial & Pruning Gate** (testing candidates *before* they enter `data/catalog.json`).
 
-## 1. Testability Lanes for Remaining Untested Entries (57)
+## 1. Testability Lanes for Remaining Untested Entries (49)
 
 Every untested tool stays marked `untested` in [`EVALUATIONS.md`](EVALUATIONS.md) until a real, recorded command is executed. We split them by the environment required so weekly sweeps stay fast and honest.
 
-### Lane A — Local Offline Sandbox (`14` tools · Priority 1)
+### Lane A — Local Offline Sandbox (`6` tools · Priority 1)
 
 Runnable via official release binary, `uvx`, or `npx` in an isolated temp directory with **no cloud credentials, no cluster, and no Docker**:
 
 | Tool | Binary | Runtime | Category |
 | :--- | :--- | :--- | :--- |
-| CLI Printing Press | `cli-printing-press` | Go | Output Compression |
 | CocoIndex Code | `ccc` | Python | Codebase Packing |
 | Context Mode | `context-mode` | JavaScript | Output Compression |
-| fast-anything | `fast-anything` | Rust/TS | Verification |
-| Graphify | `graphify` | Python | Codebase Packing |
-| KITE | `kite` | Python | Output Compression |
-| MCPorter | `mcporter` | TypeScript | Output Compression |
 | OpenWiki | `openwiki` | TypeScript | Codebase Packing |
-| Promptfoo | `promptfoo` | TypeScript | Verification |
-| ripwire | `ripwire` | C++ | Codebase Packing |
-| SkillSpector | `skillspector` | Python | Verification |
 | Tokei | `tokei` | Rust | Codebase Packing |
 | wtp (Worktree Plus) | `wtp` | Go | Git |
 | x-cmd | `x` | POSIX/Awk | Output Compression |
@@ -34,10 +26,12 @@ Runnable via official release binary, `uvx`, or `npx` in an isolated temp direct
 *Weekly cadence*: test **5–8 Lane A tools per sweep** on a tiny deterministic fixture; record exit code, latency, `o200k_base` byte/token counts (raw vs projected/text), and any gotchas (stderr noise, breaking flags, cross-platform issues).
 
 *Verified sweep notes*:
-- `CLI Printing Press v4.36.2`: `--help` verified (`655 tok`); awaiting sample OpenAPI spec fixture.
-- `MCPorter`: `npx mcporter --help` exited `0` with `0 B` stdout and Node SQLite warning on stderr.
+- `CocoIndex Code`: requires `cocoindex-code[embeddings-local]` (local SentenceTransformers download) or a LiteLLM embedding provider.
+- `Context Mode v2.2.26`: requires Node `>=24.15.0` and builds as an MCP/agent plugin bundle rather than a standalone root `bin`.
+- `OpenWiki v0.11.0`: requires a live LLM provider credential (`OPENAI_API_KEY` / `ANTHROPIC_API_KEY`) for DeepAgents doc generation.
 - `Tokei`: no Windows `.exe` asset in last 8 releases (Linux/macOS or `cargo` build needed).
 - `wtp v2.11.2`: no Windows release asset (macOS/Linux only).
+- `x-cmd`: POSIX shell bootstrap (`sh`/`bash` sandbox needed on Windows).
 
 ### Lane B — Local Container / Headless Browser / Media Runtime (`14` tools · Priority 2)
 
@@ -131,6 +125,10 @@ Every candidate goes through **6 sequential gates *before* admission** (no READM
 
 | Candidate | Decision | Real Evidence & Rationale |
 | :--- | :--- | :--- |
+| **Tempo CLI** (`grafana/tempo`) | **Admitted** | `★5.6k`, AGPL-3.0, pushed `2027-01-01`. Trial `v3.1.2` (`C=29`): matched injected OTLP error span via TraceQL in `226 ms` (`694 B / 203 tok` JSON) while omitting control OK span (fills `#6`). |
+| **Dolt** (`dolthub/dolt`) | **Admitted** | `★25.3k`, Apache-2.0, pushed `2026-12-31`. Trial `v2.9.1` (`C=29`): isolated `review` vs `main` schema branches locally in `109 ms` (`130 B / 63 tok` `-r json`, fills `#3`). |
+| **lnav** (`tstack/lnav`) | **Admitted** | `★10.9k`, BSD-2-Clause, pushed `2027-01-01`. Trial `v0.14.1` (`C=28`): headless `-n` SQL grouped 60-line log (`1,368 tok`) down to 2 JSON error rows (`54 tok`, `-96.1%`, fills `#6`). |
+| **psqldef** (`sqldef/sqldef`) | **Admitted** | `★3.2k`, MIT AND Apache-2.0, pushed `2026-12-30`. Trial `v3.12.0` (`C=29`): zero-server Postgres DDL `--check` in `17 ms` (`0` identical, `2` planned/skipped DDL, `1` syntax error, fills `#3`). |
 | **promtool** (`prometheus/prometheus`) | **Admitted** | `★68.6k`, Apache-2.0, pushed `2027-01-01`. Trial `v3.17.0` (`C=28`): offline `check rules` exits `0`/`1` in `137 ms` with crisp `97-tok` line/col error (fills `#6` observability). |
 | **Pyright** (`microsoft/pyright`) | **Admitted** | `★15.8k`, MIT, pushed `2026-12-31`. Trial `1.1.414` (`C=28`): caught real `int + str` error with compact `806 B / 209 tok` `--outputjson`. Distinct from Ruff (lint vs type check). |
 | **syft** (`anchore/syft`) | **Admitted** | `★10.2k`, Apache-2.0, pushed `2026-12-31`. Trial `v1.58.0` (`C=28`): clean CycloneDX JSON SBOM (`474 B / 170 tok`, `0 B` stderr). Distinct from Trivy (SBOM vs vuln scan). |

@@ -1,6 +1,6 @@
 ---
 name: cli-for-agents
-description: Use when choosing non-interactive CLIs for a coding agent or trimming noisy stdout with field selectors and size caps. Covers 116 entries across 9 categories.
+description: Use when choosing non-interactive CLIs for a coding agent or trimming noisy stdout with field selectors and size caps. Covers 120 entries across 9 categories.
 ---
 
 # CLI for Agents (`cli-for-agents`)
@@ -52,12 +52,12 @@ duckdb -json -c "SELECT col, count(*) AS n FROM 'data.parquet' GROUP BY 1 ORDER 
 | Codebase sizing, AST & graphs | `tokei`, `ripgrep`, `ast-grep`, `graphify`, `repomix` | `tokei --output json`, `rg --json`, Tree-sitter AST rewrites |
 | Headless browser & web data | `agent-browser`, `Lightpanda`, `shot-scraper`, `trafilatura` | Compact AXTree `@eN` refs, fast CDP, JS DOM JSON extraction |
 | Parallel Git worktrees & VCS | `worktrunk` (`wt`), `jj`, `gh`, `glab`, `difft` | Isolated worktrees for parallel agents, `jj undo`, `gh --json` |
-| CI/CD builds & cloud deploys | `dagger`, `act`, `wrangler`, `flyctl`, `jops` *(maintainer's tool)* | Local CI runs, JSON deploy logs, Jenkins queue/log slicing |
-| Databases, docs & datasets | `duckdb`, `qsv`, `leviathan`, `OfficeCLI`, `gws`, `jq` | `duckdb -json`, ranked dataset cards, headless `.docx`/`.xlsx` edits |
+| CI/CD builds & cloud deploys | `dagger`, `act`, `lnav`, `tempo-cli`, `jops` *(maintainer's tool)* | Local CI runs, SQL log grouping, TraceQL, Jenkins slicing |
+| Databases, docs & datasets | `duckdb`, `qsv`, `dolt`, `psqldef`, `OfficeCLI`, `jq` | `duckdb -json`, local DB branches, offline DDL diff, `.xlsx` edits |
 | Headless 3D, PDFs & video | `Sculta`, `ba` (Baku), `typst`, `d2`, `OrkasVideoStudio` | Confined headless 3D with rollback, fast PDFs, MP4 rendering |
-| SAST, benchmarks & skill audit | `semgrep`, `hyperfine`, `SkillSpector`, `agnix`, `hurl` | `--sarif`/`--json` SAST, `--export-json` timings, `SKILL.md` audits |
+| SAST, benchmarks & skill audit | `semgrep`, `pyright`, `zizmor`, `SkillSpector`, `agnix` | `--error`/`--outputjson` SAST, Actions & `SKILL.md` security gates |
 
-## Offline Catalog Lookup (116 Entries)
+## Offline Catalog Lookup (120 Entries)
 
 - Read `references/catalog.txt` (bundled inside this portable skill) or `llms.txt` / `data/catalog.json` (at repository root) to filter entries offline by `language` and `traits` (`json`, `non-interactive`, `token-lean`, `headless`, `dry-run`, `skill-md`, `single-binary`).
 - Check each entry's evidence. Only `benchmarked` entries have a captured example in `benchmarks/RESULTS.md`. Check installed versions and permissions before running commands.

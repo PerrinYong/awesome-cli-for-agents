@@ -215,7 +215,7 @@ def main() -> None:
         f"| Projected JSONL (`sha, subject`) | `{gl_pj_b:,} B` | **-{(1 - gl_pj_b / gl_b) * 100:.1f}%** | ~{approx_tokens(gl_pj_b):,} | `348` (**-75.5%**) |",
         f"| `git log -n 15 --oneline` (`oneline.txt`) | `{gl_o_b:,} B` | **-{(1 - gl_o_b / gl_b) * 100:.1f}%** | ~{approx_tokens(gl_o_b):,} | `256` (**-81.9%**) |",
         "",
-        "> Contributions of additional real-tool captured fixtures (`cargo test`, `tsc`, `eslint`, `kubectl`) are tracked in [Issue #7](https://github.com/PerrinYong/awesome-cli-for-agents/issues/7). Please include `source.txt` / command provenance and avoid synthetic baselines in Section 1.",
+        "> [Issue #7](https://github.com/PerrinYong/awesome-cli-for-agents/issues/7#issuecomment-8234462686) summarizes the first three workloads. For each new workload, open a separate issue or PR with the tool version, capture command, sanitized output and a regression test.",
         "",
         "## 2. Illustrative Synthetic Examples (Not Live Session Measurements)",
         "",

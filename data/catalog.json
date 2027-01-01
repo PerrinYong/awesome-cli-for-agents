@@ -32,13 +32,14 @@
             "json",
             "non-interactive",
             "token-lean",
-            "single-binary"
+            "dry-run"
           ],
           "description": "When a web API lacks an agent-friendly CLI, generate one with JSON output, field selectors and --dry-run support.",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "当 Web API 缺少适合 Agent 的命令行客户端时，一键生成带 JSON、字段筛选与试运行的 CLI。"
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "description_zh": "当 Web API 缺少适合 Agent 的命令行客户端时，一键生成带 JSON、字段筛选与试运行的 CLI。",
+          "example": "cli-printing-press generate --spec openapi.yaml --dry-run --json"
         },
         {
           "name": "Context Mode",
@@ -83,11 +84,11 @@
             "non-interactive",
             "token-lean"
           ],
-          "description": "When debugging why an agent recalled stale facts, store project decisions locally and inspect retrieval receipts as JSON.",
+          "description": "When debugging why an agent recalled stale facts, store project decisions locally and inspect retrieval receipts as JSONL (PyPI: memoket-kite).",
           "added": "2026-12-27",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
-          "description_zh": "在本地保存项目决策并用 JSON 回执追踪 Agent 检索过哪些记忆，便于排查上下文来源。",
+          "checked": "2027-01-01",
+          "description_zh": "在本地保存项目决策并用 JSONL 回执追踪 Agent 检索过哪些记忆以排查上下文来源（PyPI 包名 memoket-kite）。",
           "example": "kite receipts --json"
         },
         {
@@ -212,7 +213,9 @@
       "title_zh": "输出压缩、MCP 桥接与 Skill 工具链",
       "summary_zh": "消除空闲 Schema 开销、压缩冗长终端日志并将传统命令输出或 MCP 转换为按需结构化 CLI 的工具。",
       "task": "Trim logs and manage skills",
-      "task_zh": "精简日志与管理技能"
+      "task_zh": "精简日志与管理技能",
+      "guide": "**Choose by task:** trim build or Git logs (`rtk`, `TokenJuice`, `Context Mode`), parse Unix text into JSON (`jc`), call or generate CLIs for MCP/REST (`MCPorter`, `CLI Printing Press`), or lint and track agent skills and memory (`agnix`, `Ratchet`, `skills`, `KITE`).",
+      "guide_zh": "**按场景选型：** 压缩构建与 Git 日志（`rtk`、`TokenJuice`、`Context Mode`）、把传统命令输出转为 JSON（`jc`）、按需调用 MCP 或生成接口 CLI（`MCPorter`、`CLI Printing Press`）、校验技能规范与追踪记忆回执（`agnix`、`Ratchet`、`skills`、`KITE`）。"
     },
     {
       "id": "codebase-packing-graphs-and-structural-search",
@@ -349,11 +352,12 @@
             "token-lean",
             "non-interactive"
           ],
-          "description": "Answer cross-layer questions across code, SQL schemas, configs and docs by querying a single linked graph.",
+          "description": "Answer cross-layer questions across code, SQL schemas, configs and docs by querying one local linked graph (install via PyPI package graphifyy).",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "把源码、SQL 表结构、配置与文档连成统一图谱，方便跨层追问依赖与影响范围。"
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "description_zh": "把源码、SQL 表结构、配置与文档连成统一本地图谱以跨层追问依赖关系（PyPI 包名为 graphifyy）。",
+          "example": "graphify explain verify_token"
         },
         {
           "name": "OpenWiki",
@@ -496,7 +500,9 @@
       "title_zh": "代码库打包、知识图谱与结构化检索",
       "summary_zh": "基于 Tree-sitter AST、符号调用图谱与仓库统计快速定位代码结构，避免盲目全库读文件。",
       "task": "Search and map a codebase",
-      "task_zh": "检索代码与梳理依赖"
+      "task_zh": "检索代码与梳理依赖",
+      "guide": "**Choose by task:** fast file and regex lookup (`fd`, `ripgrep`, `sd`, `Tokei`), syntax-tree or semantic search (`ast-grep`, `CocoIndex Code`), call-graph and blast-radius slicing (`code-review-graph`, `ripwire`, `roam-code`, `Graphify`, `AOCI Code`, `ProjectAtlas`), or whole-repo prompt packing (`Repomix`, `code2prompt`, `GitIngest`).",
+      "guide_zh": "**按场景选型：** 高速文件与正则检索（`fd`、`ripgrep`、`sd`、`Tokei`）、语法树改写与语义搜索（`ast-grep`、`CocoIndex Code`）、调用链与变更影响面分析（`code-review-graph`、`ripwire`、`roam-code`、`Graphify`、`AOCI Code`、`ProjectAtlas`）、仓库上下文打包（`Repomix`、`code2prompt`、`GitIngest`）。"
     },
     {
       "id": "headless-browsers-web-and-desktop",
@@ -764,7 +770,9 @@
       "title_zh": "无头浏览器、网页提取与桌面控制",
       "summary_zh": "采用紧凑无障碍树（AXTree）引用、轻量 CDP 引擎与结构化正文提取替代原始 DOM 倾倒。",
       "task": "Inspect pages and automate browsers",
-      "task_zh": "提取网页与自动化浏览器"
+      "task_zh": "提取网页与自动化浏览器",
+      "guide": "**Choose by task:** interactive browser or desktop control (`agent-browser`, `Lightpanda`, `browser-control`, `BrowserSkill`, `shot-scraper`, `agent-desktop`), clean Markdown or JSON web extraction (`Trafilatura`, `Firecrawl CLI`, `Keenable CLI`, `Moli`, `Obscura`), or API and multi-engine queries (`xh`, `OpenCLI`, `OpenSERP`, `Agent-Reach`).",
+      "guide_zh": "**按场景选型：** 浏览器无障碍树与桌面交互控制（`agent-browser`、`Lightpanda`、`browser-control`、`BrowserSkill`、`shot-scraper`、`agent-desktop`）、网页正文提取转 Markdown/JSON（`Trafilatura`、`Firecrawl CLI`、`Keenable CLI`、`Moli`、`Obscura`）、接口请求与多源检索（`xh`、`OpenCLI`、`OpenSERP`、`Agent-Reach`）。"
     },
     {
       "id": "git-worktrees-and-forge-workflows",
@@ -836,9 +844,10 @@
           ],
           "description": "Give agents fearless Git-compatible editing with an operation log and instant local undo when an experiment goes wrong.",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "提供兼容 Git 的无痛回滚体验，靠操作日志随时一键撤销误操作或失败实验。"
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "description_zh": "提供兼容 Git 的无痛回滚体验，靠操作日志随时一键撤销误操作或失败实验。",
+          "example": "jj status --no-pager"
         },
         {
           "name": "Worktrunk",
@@ -877,7 +886,9 @@
       "title_zh": "Git、并行 Worktree 与代码托管流",
       "summary_zh": "面向多个并行 Coding Agent 的工作树隔离、无冲突暂存回退（jj undo）与字段级代码托管 CLI。",
       "task": "Review PRs and manage worktrees",
-      "task_zh": "评审 PR 与管理工作树"
+      "task_zh": "评审 PR 与管理工作树",
+      "guide": "**Choose by task:** isolate concurrent agent sessions in separate worktrees (`Worktrunk`, `wtp`), undo local VCS experiments safely (`Jujutsu`), separate real AST edits from reformatting (`Difftastic`), or query PRs and CI runs as JSON (`gh`, `glab`).",
+      "guide_zh": "**按场景选型：** 多 Agent 并行工作树隔离（`Worktrunk`、`wtp`）、可随时一键撤销的本地版本实验（`Jujutsu`）、按语法树区分逻辑改动与排版差异（`Difftastic`）、结构化查询 PR 与流水线（`gh`、`glab`）。"
     },
     {
       "id": "cicd-cloud-and-devops-operations",
@@ -896,9 +907,10 @@
           ],
           "description": "Reproduce failing GitHub Actions workflows locally in Docker before pushing another blind fix commit.",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "在盲目推送修复提交前，先用本地 Docker 复现失败的 GitHub Actions 工作流。"
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "description_zh": "在盲目推送修复提交前，先用本地 Docker 复现失败的 GitHub Actions 工作流。",
+          "example": "act --list"
         },
         {
           "name": "Cloudflare Wrangler",
@@ -1001,7 +1013,7 @@
           "added": "2027-01-01",
           "evidence": "source-checked",
           "checked": "2027-01-01",
-          "example": "just --dump --dump-format json"
+          "example": "just --list"
         },
         {
           "name": "kubeconform",
@@ -1019,6 +1031,24 @@
           "evidence": "source-checked",
           "checked": "2027-01-01",
           "example": "kubeconform -output json -summary deploy.yaml"
+        },
+        {
+          "name": "lnav",
+          "url": "https://github.com/tstack/lnav",
+          "command": "lnav",
+          "language": "C++",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "headless"
+          ],
+          "description": "When huge local log files would flood context, group repeated errors with SQL in headless -n mode and export top error counts as compact JSON.",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "lnav -n -c \";SELECT substr(log_body,1,80) AS msg, count(*) AS n FROM all_logs WHERE log_level='error' GROUP BY log_body ORDER BY n DESC LIMIT 10\" -c \":write-json-to -\" app.log",
+          "description_zh": "本地大日志文件不宜整段送入上下文时，在 -n 无头模式下用 SQL 聚合重复报错，以精简 JSON 导出高频错误与次数。"
         },
         {
           "name": "LogCLI (Loki)",
@@ -1143,6 +1173,23 @@
           "description_zh": "排查 Kubernetes 微服务问题时，按标签、正则或时间窗聚合多 Pod 与多容器实时日志。"
         },
         {
+          "name": "Tempo CLI",
+          "url": "https://github.com/grafana/tempo",
+          "command": "tempo-cli",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean"
+          ],
+          "description": "Pinpoint failing distributed traces in Grafana Tempo with TraceQL, bounding the time window and result limit to return compact JSON trace IDs and root services.",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "tempo-cli query api search 127.0.0.1:3200 '{ status = error }' now-15m now --limit=10",
+          "description_zh": "用 TraceQL 在 Grafana Tempo 中检索失败的分布式链路，限制时间窗与返回条数，以 JSON 获取 trace ID 与根服务名。"
+        },
+        {
           "name": "uv",
           "url": "https://github.com/astral-sh/uv",
           "command": "uv",
@@ -1214,7 +1261,9 @@
       "title_zh": "CI/CD、云平台与 DevOps 运维",
       "summary_zh": "提供构建队列关联、百 MB 日志有界切片、本地容器化流水线复现与 JSON 部署状态输出。",
       "task": "Diagnose CI and deployments",
-      "task_zh": "排查 CI 与部署故障"
+      "task_zh": "排查 CI 与部署故障",
+      "guide": "**Choose by task:** reproduce pipelines locally (`act`, `Dagger`, `just`, `uv`), preflight K8s/IaC/alert configs offline (`kubeconform`, `OpenTofu`, `promtool`), slice logs and failing traces (`lnav`, `LogCLI`, `Stern`, `Tempo CLI`, `otel-cli`), or diagnose builds and cloud deploys (`JOps`, `Zipline CLI`, `Helm`, `flyctl`, `Vercel CLI`, `Railway CLI`).",
+      "guide_zh": "**按场景选型：** 本地复现流水线与隔离执行（`act`、`Dagger`、`just`、`uv`）、离线预检 K8s/IaC/告警规则（`kubeconform`、`OpenTofu`、`promtool`）、日志聚合与失败链路检索（`lnav`、`LogCLI`、`Stern`、`Tempo CLI`、`otel-cli`）、构建与云部署排障（`JOps`、`Zipline CLI`、`Helm`、`flyctl`、`Vercel CLI`、`Railway CLI`）。"
     },
     {
       "id": "databases-docs-workspace-and-data",
@@ -1238,6 +1287,23 @@
           "checked": "2026-12-29",
           "example": "atlas schema inspect -u \"postgres://localhost:5432/mydb\"",
           "description_zh": "在真实数据库执行迁移前，检查表结构差异并预览风险变更以防误删或锁表。"
+        },
+        {
+          "name": "Dolt",
+          "url": "https://github.com/dolthub/dolt",
+          "command": "dolt",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean"
+          ],
+          "description": "Test risky schema changes on local Git-style branches in a standalone MySQL-compatible database without touching shared servers, querying branch state as JSON.",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "dolt sql -r json -q \"SELECT name, hash FROM dolt_branches ORDER BY name LIMIT 10\"",
+          "description_zh": "在兼容 MySQL 的独立本地数据库中用 Git 式分支隔离表结构实验，不碰共享库即可按 JSON 查询分支与数据变更。"
         },
         {
           "name": "DuckDB CLI",
@@ -1398,6 +1464,24 @@
           "example": "pandoc report.docx -t gfm"
         },
         {
+          "name": "psqldef",
+          "url": "https://github.com/sqldef/sqldef",
+          "command": "psqldef",
+          "language": "Go",
+          "traits": [
+            "non-interactive",
+            "token-lean",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Compare two PostgreSQL schema files offline without a live server via --check, using exit codes to separate no diff (0), planned DDL (2) and errors (1).",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "psqldef --check --file desired.sql current.sql",
+          "description_zh": "无需连接数据库，用 --check 离线比对两份 PostgreSQL 表结构文件，凭退出码区分无差异（0）、待变更（2）与语法错误（1）。"
+        },
+        {
           "name": "qsv",
           "url": "https://github.com/dathere/qsv",
           "command": "qsv",
@@ -1411,9 +1495,9 @@
           "description": "Profile messy CSV and TSV files for nulls, schemas, outliers and SQL slices before pulling rows into context.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "checked": "2026-12-31",
+          "checked": "2027-01-01",
           "description_zh": "在读入行数据前先探查混乱 CSV/TSV 的空值、类型分布与异常值，并按需做 SQL 切片。",
-          "example": "qsv stats --help --format json"
+          "example": "qsv schema data.csv --stdout"
         },
         {
           "name": "sqlite-utils",
@@ -1472,12 +1556,14 @@
       "title_zh": "数据库、Office 文档、工作区与结构化数据",
       "summary_zh": "免桌面 GUI 直接编辑 Office 文档、查询 CSV/Parquet/SQLite、全文检索大数据集与 Schema 演进。",
       "task": "Query data and edit documents",
-      "task_zh": "查询数据与编辑文档"
+      "task_zh": "查询数据与编辑文档",
+      "guide": "**Choose by task:** slice JSON, YAML, CSV or Parquet locally (`jq`, `yq`, `gron`, `Miller`, `qsv`, `DuckDB`, `sqlite-utils`, `Leviathan`), isolate DB branches or diff SQL schemas (`Dolt`, `psqldef`, `Atlas`, `Supabase CLI`, `Neon CLI`), or read and edit Office and Workspace docs headlessly (`OfficeCLI`, `Pandoc`, `gws`).",
+      "guide_zh": "**按场景选型：** 本地裁剪与查询 JSON/YAML/CSV/Parquet（`jq`、`yq`、`gron`、`Miller`、`qsv`、`DuckDB`、`sqlite-utils`、`Leviathan`）、数据库分支隔离与离线表结构比对（`Dolt`、`psqldef`、`Atlas`、`Supabase CLI`、`Neon CLI`）、无头读写转换 Office 与云端文档（`OfficeCLI`、`Pandoc`、`gws`）。"
     },
     {
       "id": "headless-3d-typesetting-diagrams-and-visual-engines",
       "title": "Headless 3D, Typesetting, Diagrams & Visual Audit Engines",
-      "summary": "Deterministic micro-engines and visual renderers that replace 1 GB desktop GUI suites for 3D modeling, PDF typesetting, architecture diagrams, and viewport checks.",
+      "summary": "Deterministic micro-engines and visual renderers that replace 1 GB desktop GUI suites for 3D modeling, PDF typesetting, architecture diagrams, and headless video walkthroughs.",
       "items": [
         {
           "name": "Baku",
@@ -1634,9 +1720,11 @@
         }
       ],
       "title_zh": "无头 3D、排版、架构图与视觉审计引擎",
-      "summary_zh": "带快照回滚的无头三维建模内核、毫秒级可编程排版、声明式架构图编译与多视口视觉审计。",
+      "summary_zh": "带快照回滚的无头三维建模内核、毫秒级可编程排版、声明式架构图编译与无头视频渲染引擎。",
       "task": "Render diagrams, video and 3D models",
-      "task_zh": "渲染图表、视频与三维模型"
+      "task_zh": "渲染图表、视频与三维模型",
+      "guide": "**Choose by task:** compile text diagrams or PDFs with line-level diagnostics (`D2`, `mermaid-cli`, `Typst`), script parametric 3D scenes and rigs (`Sculta`, `Baku`, `Bonedry`), or validate and render headless video walkthroughs (`OrkasVideoStudio`, `Multiplane`, `TabRetake`).",
+      "guide_zh": "**按场景选型：** 文本编译架构图与精确报错排版 PDF（`D2`、`mermaid-cli`、`Typst`）、脚本化三维建模与骨骼动画（`Sculta`、`Baku`、`Bonedry`）、无头校验并渲染演示视频（`OrkasVideoStudio`、`Multiplane`、`TabRetake`）。"
     },
     {
       "id": "verification-benchmarks-security-and-static-analysis",
@@ -1708,8 +1796,8 @@
           "description": "Verify a performance optimization idea by profiling baseline speed and testing candidate changes in an isolated copy.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
-          "example": "fast-anything doctor",
+          "checked": "2027-01-01",
+          "example": "npx @el4cteo/fast-anything --json doctor",
           "description_zh": "测量基线性能并在独立副本中验证候选优化方案，用数据确认改动是否真的变快。"
         },
         {
@@ -1792,8 +1880,8 @@
           "description": "Find copy-pasted code blocks before refactoring or PR review, exporting duplicate locations as JSON or SARIF.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
-          "example": "jscpd --reporters ai /path/to/source",
+          "checked": "2027-01-01",
+          "example": "jscpd --reporters json --silent --output /tmp/jscpd /path/to/source",
           "description_zh": "重构或评审前扫描跨文件重复代码块，导出 JSON 或 SARIF 报告定位可合并逻辑。"
         },
         {
@@ -1875,8 +1963,8 @@
           "description": "Enforce custom security and code-quality patterns across languages, exporting actionable JSON or SARIF findings.",
           "added": "2026-12-27",
           "evidence": "source-checked",
-          "example": "semgrep -e '$X == $X' --lang=py path/to/src",
-          "checked": "2026-12-29",
+          "example": "semgrep --error -e '$X == $X' --lang=py path/to/src",
+          "checked": "2027-01-01",
           "description_zh": "跨多语言强制执行自定义安全与规范规则，导出便于自动修复的 JSON 或 SARIF 报告。"
         },
         {
@@ -1909,8 +1997,8 @@
           "description": "Audit third-party SKILL.md packages for prompt injection or data leaks before trusting them in an agent workflow.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
-          "example": "skillspector scan /scan --no-llm",
+          "checked": "2027-01-01",
+          "example": "skillspector scan ./my-skill --no-llm --fail-on-findings",
           "description_zh": "引入第三方 SKILL.md 技能包前先扫描提示注入与数据外泄风险，导出 SARIF 审计报告。"
         },
         {
@@ -1977,8 +2065,8 @@
           "description": "Catch dependency CVEs, secrets and container misconfigurations in one scan with structured JSON or SARIF output.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "example": "trivy fs --scanners vuln,secret,misconfig myproject/",
-          "checked": "2026-12-29",
+          "example": "trivy fs --exit-code 1 --scanners vuln,secret,misconfig myproject/",
+          "checked": "2027-01-01",
           "description_zh": "一次扫描识别依赖漏洞、泄露密钥与容器错误配置，输出结构化 JSON 或 SARIF 报告。"
         },
         {
@@ -2002,7 +2090,9 @@
       "title_zh": "静态验证、基准测试、安全与审计",
       "summary_zh": "输出 --json 与 --sarif 的静态规则扫描、统计级性能基准测试以及 SKILL.md 安全审计门禁。",
       "task": "Lint, test and benchmark",
-      "task_zh": "静态检查、测试与性能对比"
+      "task_zh": "静态检查、测试与性能对比",
+      "guide": "**Choose by task:** language lint, types and dead-code cleanup (`Ruff`, `Pyright`, `Biome`, `Fallow`, `jscpd`, `ShellCheck`, `SQLFluff`), CI/Dockerfile/IaC checks (`actionlint`, `zizmor`, `hadolint`, `tflint`), security, SBOM and skill audits (`Semgrep`, `Gitleaks`, `Trivy`, `syft`, `SkillSpector`), or speed, API and prompt regressions (`hyperfine`, `fast-anything`, `Hurl`, `Promptfoo`, `Maestro`).",
+      "guide_zh": "**按场景选型：** 语言级静态检查、类型与死代码清理（`Ruff`、`Pyright`、`Biome`、`Fallow`、`jscpd`、`ShellCheck`、`SQLFluff`）、工作流与容器/IaC 校验（`actionlint`、`zizmor`、`hadolint`、`tflint`）、安全漏洞/物料清单与技能审计（`Semgrep`、`Gitleaks`、`Trivy`、`syft`、`SkillSpector`）、性能基准与接口/提示词回归（`hyperfine`、`fast-anything`、`Hurl`、`Promptfoo`、`Maestro`）。"
     },
     {
       "id": "specifications-and-design-guides",

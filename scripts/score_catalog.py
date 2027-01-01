@@ -41,6 +41,7 @@ VERIFIED_LICENSE_OVERRIDES = {
     "AOCI Code": ("FSL-1.1-MIT", "source-available-FSL-1.1"),
     "Miller (mlr)": ("BSD-2-Clause", "verified-license-file"),
     "Pyright": ("MIT", "verified-license-file"),
+    "psqldef": ("MIT AND Apache-2.0", "verified-license-file"),
 }
 
 # Verified non-root test suites via recursive GitHub tree audit (2027-01-01).
@@ -73,6 +74,9 @@ VERIFIED_NESTED_TESTS = {
     "Hurl": 48,
     "jscpd": 80,
     "Ruff": 1181,
+    "promtool": 322,
+    "psqldef": 40,
+    "Tempo CLI": 522,
 }
 
 REMOVED_ENTRIES = [
@@ -99,7 +103,7 @@ def score_dimension_a(rec: dict, today: dt.date) -> tuple[int | None, list[str]]
         lic, lic_note = VERIFIED_LICENSE_OVERRIDES[name]
         if lic_note not in ("verified-license-file", "verified-dual-license", "verified-copying"):
             notes.append(lic_note)
-    if lic in OSI_LICENSES or lic == "Apache-2.0 OR MIT":
+    if lic in OSI_LICENSES or lic in ("Apache-2.0 OR MIT", "MIT AND Apache-2.0"):
         s_lic = 8
     elif lic in DOC_LICENSES and "spec" in traits:
         s_lic = 8
