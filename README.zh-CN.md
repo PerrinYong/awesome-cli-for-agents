@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · [English](README.md) · **简体中文**
 
-**111 个工具、4 份规范与指南、96 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
+**112 个工具、4 份规范与指南、97 条命令示例。** 为编程助手选一个合适的命令行工具，检索代码、排查构建故障或处理数据。
 
 **[在线筛选](https://perrinyong.github.io/awesome-cli-for-agents/)** · [接入编程助手](#接入编程助手) · [压缩实测](benchmarks/RESULTS.md) · [评分报告](EVALUATIONS.md) · [提交工具](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -16,7 +16,7 @@
 | [检索代码与梳理依赖](#代码库打包知识图谱与结构化检索) | `ast-grep` · `repomix` · `rg` | 16 |
 | [提取网页与自动化浏览器](#无头浏览器网页提取与桌面控制) | `agent-browser` · `bsk` · `xh` | 15 |
 | [评审 PR 与管理工作树](#git并行-worktree-与代码托管流) | `gh` · `glab` · `wt` | 6 |
-| [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 18 |
+| [排查 CI 与部署故障](#cicd云平台与-devops-运维) | `act` · `fly` · `stern` | 19 |
 | [查询数据与编辑文档](#数据库office-文档工作区与结构化数据) | `duckdb` · `jq` · `officecli` | 14 |
 | [渲染图表、视频与三维模型](#无头-3d排版架构图与视觉审计引擎) | `d2` · `ovs` · `typst` | 9 |
 | [静态检查、测试与性能对比](#静态验证基准测试安全与审计) | `hyperfine` · `ruff` · `shellcheck` | 21 |
@@ -75,7 +75,7 @@
 | [GitIngest](https://github.com/coderamp-labs/gitingest) | 把本地目录或 GitHub 仓库一键整理为目录树与纯文本摘要，并给出 Token 估算。 | 上游 |
 | [Graphify](https://github.com/Graphify-Labs/graphify) | 把源码、SQL 表结构、配置与文档连成统一图谱，方便跨层追问依赖与影响范围。 | 链接 |
 | [OpenWiki](https://github.com/langchain-ai/openwiki) | 为陌生仓库自动生成架构说明文档，并随代码演进增量刷新，减少重复冷启动阅读。 | 链接 |
-| [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) | 无需通读全文即可查询本地代码的入口与符号关系；注意其命令 atlas 与数据库工具重名。 | 上游 |
+| [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) | 无需通读全文即可查询本地代码的入口与符号关系；命令为 atlas（Windows 发行包为 projectatlas.exe）。 | 上游 |
 | [Repomix](https://github.com/yamadashy/repomix) | 将选定源码打包为 XML 或 Markdown，附带逐文件 Token 统计与敏感信息检查。 | 上游 |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | 在大型仓库中高速定位匹配行，默认遵循 .gitignore 并限制命中数量，避免盲目读全文。 | 上游 |
 | [ripwire](https://github.com/redhat-et/ripwire) | 只提取目标路径上的符号定义和调用点，避免为了看一个逻辑而加载整个源文件。 | 上游 |
@@ -143,7 +143,7 @@
 | OpenCLI | `opencli list --site github` |
 | OpenSERP | `openserp serve` |
 | Trafilatura | `trafilatura --output-format json -i page.html` |
-| xh | `xh --check-status https://example.com` |
+| xh | `xh --ignore-stdin --check-status https://example.com` |
 
 </details>
 
@@ -190,6 +190,7 @@
 | [LogCLI (Loki)](https://github.com/grafana/loki) | 排查 Grafana Loki 后端故障时输出精简 JSONL 日志，用 --quiet 抑制无关元数据干扰。 | 上游 |
 | [OpenTofu](https://github.com/opentofu/opentofu) | 应用基础设施变更前，用 tofu show -json 导出变更计划，让 Agent 先审查影响范围。 | 上游 |
 | [otel-cli](https://github.com/equinix-labs/otel-cli) | 从 CI 任务或 Shell 脚本直接发送 OpenTelemetry Span 与事件，无需改业务代码即可验证链路追踪。 | 上游 |
+| [promtool](https://github.com/prometheus/prometheus) | 在发布监控配置前离线校验 Prometheus 告警规则与抓取配置，快速拦截 PromQL 语法错误。 | 上游 |
 | [Railway CLI](https://github.com/railwayapp/cli) | 排查 Railway 云端部署故障时，以 JSON 查看关联服务状态并拉取构建与运行日志。 | 上游 |
 | [Revyl CLI](https://github.com/RevylAI/revyl-cli) | 本地缺少模拟器时，直接从终端拉起云端 iOS 或 Android 设备执行移动应用测试。 | 上游 |
 | [Stern](https://github.com/stern/stern) | 排查 Kubernetes 微服务问题时，按标签、正则或时间窗聚合多 Pod 与多容器实时日志。 | 链接 |
@@ -199,7 +200,7 @@
 | [Zipline CLI](https://zipline.fast/docs/for-agents) | 在 Zipline 运行器出现 GitHub Actions 失败时，定位失败任务、筛选日志并等待重跑结果。 | 上游 |
 
 <details>
-<summary>查看 14 条命令示例</summary>
+<summary>查看 15 条命令示例</summary>
 
 | 工具 | 示例命令 |
 | :--- | :--- |
@@ -211,6 +212,7 @@
 | LogCLI (Loki) | `logcli query --output=jsonl --quiet '{service_name="website"}'` |
 | OpenTofu | `tofu show -json plan.out` |
 | otel-cli | `otel-cli span --service ci --name build --start 1 --end 2` |
+| promtool | `promtool check rules alerts.yml` |
 | Railway CLI | `railway status --json` |
 | Revyl CLI | `revyl auth status --json` |
 | uv | `uv run --no-project python -c "print('ok')"` |

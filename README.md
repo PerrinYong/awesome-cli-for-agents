@@ -2,7 +2,7 @@
 
 [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re) [![Validate Catalog](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml/badge.svg)](https://github.com/PerrinYong/awesome-cli-for-agents/actions/workflows/validate.yml) · **English** · [简体中文](README.zh-CN.md)
 
-**111 tools, 4 guides, 96 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
+**112 tools, 4 guides, 97 command examples.** Choose a CLI for a coding agent to search code, inspect builds or work with data from the shell.
 
 **[Search and filter](https://perrinyong.github.io/awesome-cli-for-agents/)** · [Use with an agent](#use-with-an-agent) · [Benchmarks](benchmarks/RESULTS.md) · [Evaluations](EVALUATIONS.md) · [Submit a tool](https://github.com/PerrinYong/awesome-cli-for-agents/issues/new?template=submit-cli.yml) · [llms.txt](llms.txt)
 
@@ -16,7 +16,7 @@ Filter by  [Structured output](https://perrinyong.github.io/awesome-cli-for-agen
 | [Search and map a codebase](#codebase-packing-knowledge-graphs--structural-search) | `ast-grep` · `repomix` · `rg` | 16 |
 | [Inspect pages and automate browsers](#headless-browsers-web-extraction--desktop-control) | `agent-browser` · `bsk` · `xh` | 15 |
 | [Review PRs and manage worktrees](#git-worktrees--code-forge-workflows) | `gh` · `glab` · `wt` | 6 |
-| [Diagnose CI and deployments](#cicd-cloud--devops-operations) | `act` · `fly` · `stern` | 18 |
+| [Diagnose CI and deployments](#cicd-cloud--devops-operations) | `act` · `fly` · `stern` | 19 |
 | [Query data and edit documents](#databases-office-docs-workspace--structured-data) | `duckdb` · `jq` · `officecli` | 14 |
 | [Render diagrams, video and 3D models](#headless-3d-typesetting-diagrams--visual-audit-engines) | `d2` · `ovs` · `typst` | 9 |
 | [Lint, test and benchmark](#verification-benchmarks-security--static-analysis) | `hyperfine` · `ruff` · `shellcheck` | 21 |
@@ -75,7 +75,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [GitIngest](https://github.com/coderamp-labs/gitingest) | Hand an agent a compact directory tree and plain-text digest of any local folder or GitHub repo with a token estimate. | Upstream |
 | [Graphify](https://github.com/Graphify-Labs/graphify) | Answer cross-layer questions across code, SQL schemas, configs and docs by querying a single linked graph. | Link |
 | [OpenWiki](https://github.com/langchain-ai/openwiki) | Onboard agents to an unfamiliar codebase with generated architecture notes that refresh incrementally as code changes. | Link |
-| [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) | Locate entry points and symbol relations locally without reading whole files. Binary shares name atlas with the DB tool. | Upstream |
+| [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) | Locate entry points and symbol relations locally without reading whole files. Uses atlas (projectatlas.exe on Windows). | Upstream |
 | [Repomix](https://github.com/yamadashy/repomix) | Pack a curated subset of files into XML or Markdown with per-file token counts and secret scanning before sharing context. | Upstream |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | Locate exact lines and patterns across large repos fast, respecting .gitignore and bounding matches before reading files. | Upstream |
 | [ripwire](https://github.com/redhat-et/ripwire) | Read only the symbol definitions and call sites on a specific code path instead of loading entire source files. | Upstream |
@@ -143,7 +143,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | OpenCLI | `opencli list --site github` |
 | OpenSERP | `openserp serve` |
 | Trafilatura | `trafilatura --output-format json -i page.html` |
-| xh | `xh --check-status https://example.com` |
+| xh | `xh --ignore-stdin --check-status https://example.com` |
 
 </details>
 
@@ -190,6 +190,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [LogCLI (Loki)](https://github.com/grafana/loki) | When triaging backend errors in Grafana Loki, stream structured JSONL logs while silencing metadata noise with --quiet. | Upstream |
 | [OpenTofu](https://github.com/opentofu/opentofu) | Before applying infrastructure changes, render OpenTofu plan artifacts with -json so agents verify exact diffs first. | Upstream |
 | [otel-cli](https://github.com/equinix-labs/otel-cli) | Emit OpenTelemetry spans and events from CI jobs or shell scripts to verify trace propagation without writing app code. | Upstream |
+| [promtool](https://github.com/prometheus/prometheus) | Validate Prometheus alert rules and scrape configs offline before deploying monitoring changes, catching syntax errors fast. | Upstream |
 | [Railway CLI](https://github.com/railwayapp/cli) | Inspect linked Railway services as JSON and pull build or runtime logs when diagnosing failing cloud deploys. | Upstream |
 | [Revyl CLI](https://github.com/RevylAI/revyl-cli) | When local machines lack simulators, boot cloud iOS or Android devices from the terminal to test mobile changes. | Upstream |
 | [Stern](https://github.com/stern/stern) | Debug microservices in Kubernetes by tailing logs across matching pods and containers using labels, regex or time windows. | Link |
@@ -199,7 +200,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | [Zipline CLI](https://zipline.fast/docs/for-agents) | When GitHub Actions jobs fail on Zipline runners, locate failing steps, filter logs and wait for reruns from the CLI. | Upstream |
 
 <details>
-<summary>Show 14 command examples</summary>
+<summary>Show 15 command examples</summary>
 
 | Tool | Example |
 | :--- | :--- |
@@ -211,6 +212,7 @@ Expand the examples under each workflow. Check prerequisites, replace sample pat
 | LogCLI (Loki) | `logcli query --output=jsonl --quiet '{service_name="website"}'` |
 | OpenTofu | `tofu show -json plan.out` |
 | otel-cli | `otel-cli span --service ci --name build --start 1 --end 2` |
+| promtool | `promtool check rules alerts.yml` |
 | Railway CLI | `railway status --json` |
 | Revyl CLI | `revyl auth status --json` |
 | uv | `uv run --no-project python -c "print('ok')"` |

@@ -381,11 +381,11 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Locate entry points and symbol relations locally without reading whole files. Binary shares name atlas with the DB tool.",
+          "description": "Locate entry points and symbol relations locally without reading whole files. Uses atlas (projectatlas.exe on Windows).",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "checked": "2026-12-29",
-          "description_zh": "无需通读全文即可查询本地代码的入口与符号关系；注意其命令 atlas 与数据库工具重名。",
+          "checked": "2027-01-01",
+          "description_zh": "无需通读全文即可查询本地代码的入口与符号关系；命令为 atlas（Windows 发行包为 projectatlas.exe）。",
           "example": "atlas next \"where is watch refresh implemented?\""
         },
         {
@@ -756,8 +756,8 @@
           "description": "Test REST APIs cleanly with JSON bodies and pass --check-status so HTTP 4xx/5xx failures break scripts loudly.",
           "added": "2026-12-24",
           "evidence": "source-checked",
-          "example": "xh --check-status https://example.com",
-          "checked": "2026-12-29",
+          "example": "xh --ignore-stdin --check-status https://example.com",
+          "checked": "2027-01-01",
           "description_zh": "简洁地发送带 JSON 请求体的 HTTP 请求，加 --check-status 让 4xx/5xx 错误准确返回非零退出码。"
         }
       ],
@@ -1072,6 +1072,23 @@
           "evidence": "source-checked",
           "checked": "2027-01-01",
           "example": "otel-cli span --service ci --name build --start 1 --end 2"
+        },
+        {
+          "name": "promtool",
+          "url": "https://github.com/prometheus/prometheus",
+          "command": "promtool",
+          "language": "Go",
+          "traits": [
+            "non-interactive",
+            "single-binary",
+            "dry-run"
+          ],
+          "description": "Validate Prometheus alert rules and scrape configs offline before deploying monitoring changes, catching syntax errors fast.",
+          "description_zh": "在发布监控配置前离线校验 Prometheus 告警规则与抓取配置，快速拦截 PromQL 语法错误。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "promtool check rules alerts.yml"
         },
         {
           "name": "Railway CLI",

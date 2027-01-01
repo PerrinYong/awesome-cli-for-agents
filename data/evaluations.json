@@ -366,5 +366,61 @@
     "exit_code": 0,
     "score_c": 28,
     "summary": "Exit 0 in 2.4 s emitting valid CycloneDX JSON SBOM (474 B/170 tok) with 0 B stderr noise."
+  },
+  "Worktrunk": {
+    "date": "2027-01-01",
+    "version": "wt v0.86.0",
+    "command": "wt list --format=json",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0/0 in 550 ms. Schema-v2 JSON: 1,116 B/350 tok vs plain wt list: 183 B/46 tok (7.6x smaller for quick checks)."
+  },
+  "code-review-graph": {
+    "date": "2027-01-01",
+    "version": "uvx code-review-graph",
+    "command": "code-review-graph build && code-review-graph status",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0/0 in 1.3 s building schema v15 graph + FTS index (4 nodes, 4 edges). Crisp status output: 133 B/55 tok."
+  },
+  "xh": {
+    "date": "2027-01-01",
+    "version": "xh v0.26.4",
+    "command": "xh --ignore-stdin --check-status --print=b http://127.0.0.1:<port>/ok",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0 (200) / Exit 4 (404) in 178 ms, 24 B/11 tok. Gotcha: pass --ignore-stdin to avoid hanging on unclosed subprocess stdin."
+  },
+  "Ratchet": {
+    "date": "2027-01-01",
+    "version": "ratchet v0.8.3",
+    "command": "ratchet lint",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Exit 0 in 297 ms on this repo with terse stdout (65 B/18 tok: '0 rules, 0 examples run, 0 stale references.')."
+  },
+  "AOCI Code": {
+    "date": "2027-01-01",
+    "version": "aoci v0.2.7",
+    "command": "aoci --repo . verify --json",
+    "exit_code": 3,
+    "score_c": 27,
+    "summary": "Exit 3 in 122 ms on uninitialized repo with clean versioned JSON error contract (250 B/68 tok, error_code='config')."
+  },
+  "roam-code": {
+    "date": "2027-01-01",
+    "version": "uvx roam-code",
+    "command": "roam-code init && roam-code --json health",
+    "exit_code": 0,
+    "score_c": 26,
+    "summary": "Exit 0/0 in 516 ms with fresh index metadata. Caveat: verbose JSON (4,966 B/1,537 tok even on 2 tiny Python files)."
+  },
+  "promtool": {
+    "date": "2027-01-01",
+    "version": "promtool v3.17.0",
+    "command": "promtool check rules alerts.yml",
+    "exit_code": 1,
+    "score_c": 28,
+    "summary": "Exit 0 (valid) / Exit 1 (bad PromQL) in 137 ms with concise 97-tok line/col error. Note: no --json flag on check rules."
   }
 }

@@ -1,25 +1,23 @@
 # Hands-On Testing & Candidate Admission Plan
 
-Updated: `2027-01-01` · Catalog: **115 entries** · Hands-on evaluated (`data/evaluations.json`): **46 (40.0%)** · Remaining untested: **69**
+Updated: `2027-01-01` · Catalog: **116 entries** · Hands-on evaluated (`data/evaluations.json`): **53 (45.7%)** · Remaining untested: **63**
 
 This document tracks two repeatable pipelines so `awesome-cli-for-agents` stays **signal over volume**:
-1. **Existing-Catalog Evaluation Sweep** (closing the gap from `46` to full coverage across testability lanes A–E);
+1. **Existing-Catalog Evaluation Sweep** (closing the gap from `53` to full coverage across testability lanes A–E);
 2. **New-Tool Discovery, Pre-Admission Trial & Pruning Gate** (testing candidates *before* they enter `data/catalog.json`).
 
-## 1. Testability Lanes for Remaining Untested Entries (69)
+## 1. Testability Lanes for Remaining Untested Entries (63)
 
 Every untested tool stays marked `untested` in [`EVALUATIONS.md`](EVALUATIONS.md) until a real, recorded command is executed. We split them by the environment required so weekly sweeps stay fast and honest.
 
-### Lane A — Local Offline Sandbox (`26` tools · Priority 1)
+### Lane A — Local Offline Sandbox (`20` tools · Priority 1)
 
 Runnable via official release binary, `uvx`, or `npx` in an isolated temp directory with **no cloud credentials, no cluster, and no Docker**:
 
 | Tool | Binary | Runtime | Category |
 | :--- | :--- | :--- | :--- |
-| AOCI Code | `aoci` | Go | Codebase Packing |
 | CLI Printing Press | `cli-printing-press` | Go | Output Compression |
 | CocoIndex Code | `ccc` | Python | Codebase Packing |
-| code-review-graph | `code-review-graph` | Python | Codebase Packing |
 | Context Mode | `context-mode` | JavaScript | Output Compression |
 | D2 | `d2` | Go | Headless 3D |
 | fast-anything | `fast-anything` | Rust/TS | Verification |
@@ -31,19 +29,21 @@ Runnable via official release binary, `uvx`, or `npx` in an isolated temp direct
 | OpenWiki | `openwiki` | TypeScript | Codebase Packing |
 | ProjectAtlas | `atlas` | Rust | Codebase Packing |
 | Promptfoo | `promptfoo` | TypeScript | Verification |
-| Ratchet | `ratchet` | Rust | Output Compression |
 | ripwire | `ripwire` | C++ | Codebase Packing |
-| roam-code | `roam` | Python | Codebase Packing |
 | Semgrep | `semgrep` | Python | Verification |
 | SkillSpector | `skillspector` | Python | Verification |
 | Tokei | `tokei` | Rust | Codebase Packing |
 | TokenJuice | `tokenjuice` | TypeScript | Output Compression |
-| Worktrunk | `wt` | Rust | Git |
 | wtp (Worktree Plus) | `wtp` | Go | Git |
 | x-cmd | `x` | POSIX/Awk | Output Compression |
-| xh | `xh` | Rust | Headless Browsers |
 
 *Weekly cadence*: test **5–8 Lane A tools per sweep** on a tiny deterministic fixture; record exit code, latency, `o200k_base` byte/token counts (raw vs projected/text), and any gotchas (stderr noise, breaking flags, cross-platform issues).
+
+*Verified sweep notes*:
+- `Leviathan v0.3.0`: `index` rejected `-g` flag (requires updated syntax fixture).
+- `ProjectAtlas v0.5.1`: Windows zip ships `projectatlas.exe` instead of `atlas.exe` (`--help` `633 tok`).
+- `OfficeCLI v1.0.169`: `--help` verified (`1,734 tok` verbose help); awaiting `.docx`/`.xlsx` fixture test.
+- `wtp v2.11.2`: no Windows release asset (macOS/Linux only).
 
 ### Lane B — Local Container / Headless Browser / Media Runtime (`14` tools · Priority 2)
 
@@ -137,9 +137,11 @@ Every candidate goes through **6 sequential gates *before* admission** (no READM
 
 | Candidate | Decision | Real Evidence & Rationale |
 | :--- | :--- | :--- |
+| **promtool** (`prometheus/prometheus`) | **Admitted** | `★68.6k`, Apache-2.0, pushed `2027-01-01`. Trial `v3.17.0` (`C=28`): offline `check rules` exits `0`/`1` in `137 ms` with crisp `97-tok` line/col error (fills `#6` observability). |
 | **Pyright** (`microsoft/pyright`) | **Admitted** | `★15.8k`, MIT, pushed `2026-12-31`. Trial `1.1.414` (`C=28`): caught real `int + str` error with compact `806 B / 209 tok` `--outputjson`. Distinct from Ruff (lint vs type check). |
 | **syft** (`anchore/syft`) | **Admitted** | `★10.2k`, Apache-2.0, pushed `2026-12-31`. Trial `v1.58.0` (`C=28`): clean CycloneDX JSON SBOM (`474 B / 170 tok`, `0 B` stderr). Distinct from Trivy (SBOM vs vuln scan). |
 | **zizmor** (`zizmorcore/zizmor`) | **Admitted** | `★7.4k`, MIT, pushed `2026-12-29`. Trial `v1.34.0` (`C=27`): exit `14` catching 4 real Actions security risks. Distinct from actionlint (security vs syntax). |
+| **grpcurl** (`fullstorydev/grpcurl`) | **Pending fixture** | `v1.9.4` binary verified (`90 ms`); awaiting local gRPC reflection test server before admission. |
 | **dasel** (`TomWright/dasel`) | **Deferred (overlap)** | `★8.2k`, MIT, `v3.12.1` works (`110 ms`), but overlaps heavily with `jq` (`98/100`) and `yq` (`97/100`). Keeping catalog lean. |
 | **checkov** (`bridgecrewio/checkov`) | **Deferred (overlap)** | Heavy Python install overlapping `Trivy` (`93/100`) + `tflint` (`86/100`) + `hadolint` (`89/100`). |
 | **popeye** (`derailed/popeye`) | **Deferred (stale)** | Last pushed `2025-12-08` (>12 months inactive); `kubeconform` + `Stern` + `Helm` cover current K8s needs. |
@@ -150,8 +152,8 @@ Every candidate goes through **6 sequential gates *before* admission** (no READM
 - **Issue `#1` (Kubernetes drift & diagnostics)**: `kubescape`, `kustomize` (`kubectl kustomize` diff workflows)
 - **Issue `#2` (Xcode & Android build diagnostics)**: `xcbeautify` (macOS), `adb logcat` structured wrappers, Gradle `--scan`/JSON error parsers
 - **Issue `#3` (Local DB branching & safe SQL previews)**: `pgslice`, `sqldef`, `dblab` (Database Lab Engine)
-- **Issue `#6` (OpenTelemetry & structured trace queries)**: `jaeger` CLI query tools, `promtool` (`prometheus/prometheus` — offline rule/query checks!)
-- **Developer workflow staples**: `cargo-nextest` (`nextest-rs/nextest`), `bats-core` (`bats-core/bats-core`), `grpcurl` (`fullstorydev/grpcurl`)
+- **Issue `#6` (OpenTelemetry & structured trace queries)**: `jaeger` CLI query tools
+- **Developer workflow staples**: `cargo-nextest` (`nextest-rs/nextest`), `bats-core` (`bats-core/bats-core`), `grpcurl` (with gRPC reflection fixture)
 
 ---
 

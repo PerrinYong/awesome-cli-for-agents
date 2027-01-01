@@ -72,6 +72,14 @@
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · TypeScript · json, non-interactive] Catch Python type mismatches that linters like Ruff miss, emitting compact --outputjson diagnostics with exact line spans. Upstream: https://github.com/microsoft/pyright</summary>
   </entry>
   <entry>
+    <title>promtool</title>
+    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-promtool" rel="alternate" type="text/html"/>
+    <link href="https://github.com/prometheus/prometheus" rel="related"/>
+    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-promtool</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>[CI/CD, Cloud &amp; DevOps Operations · Go · non-interactive, single-binary, dry-run] Validate Prometheus alert rules and scrape configs offline before deploying monitoring changes, catching syntax errors fast. Upstream: https://github.com/prometheus/prometheus</summary>
+  </entry>
+  <entry>
     <title>Pandoc</title>
     <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-pandoc" rel="alternate" type="text/html"/>
     <link href="https://github.com/jgm/pandoc" rel="related"/>
@@ -318,13 +326,5 @@
     <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-trivy</id>
     <updated>2026-12-24T00:00:00Z</updated>
     <summary>[Verification, Benchmarks, Security &amp; Static Analysis · Go · json, non-interactive, single-binary] Catch dependency CVEs, secrets and container misconfigurations in one scan with structured JSON or SARIF output. Upstream: https://github.com/aquasecurity/trivy</summary>
-  </entry>
-  <entry>
-    <title>Trafilatura</title>
-    <link href="https://perrinyong.github.io/awesome-cli-for-agents/#tool-trafilatura" rel="alternate" type="text/html"/>
-    <link href="https://github.com/adbar/trafilatura" rel="related"/>
-    <id>https://perrinyong.github.io/awesome-cli-for-agents/#tool-trafilatura</id>
-    <updated>2026-12-24T00:00:00Z</updated>
-    <summary>[Headless Browsers, Web Extraction &amp; Desktop Control · Python · json, token-lean, non-interactive] Strip navigation bars, ads and boilerplate from raw HTML so agents read clean article text and metadata as JSON or Markdown. Upstream: https://github.com/adbar/trafilatura</summary>
   </entry>
 </feed>

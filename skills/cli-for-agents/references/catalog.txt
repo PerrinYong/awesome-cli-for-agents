@@ -1,6 +1,6 @@
 # Awesome CLI for Agents
 
-> 115 entries covering CLI tools, headless engines and design guides for coding agents.
+> 116 entries covering CLI tools, headless engines and design guides for coding agents.
 
 Repository: https://github.com/PerrinYong/awesome-cli-for-agents
 Web Directory: https://perrinyong.github.io/awesome-cli-for-agents/
@@ -34,7 +34,7 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [GitIngest](https://github.com/coderamp-labs/gitingest) (`gitingest`) [Python; token-lean, non-interactive; source-checked]: Hand an agent a compact directory tree and plain-text digest of any local folder or GitHub repo with a token estimate. | cmd: `gitingest /path/to/directory`
 - [Graphify](https://github.com/Graphify-Labs/graphify) (`graphify`) [Python; json, token-lean, non-interactive; link-checked]: Answer cross-layer questions across code, SQL schemas, configs and docs by querying a single linked graph.
 - [OpenWiki](https://github.com/langchain-ai/openwiki) (`openwiki`) [TypeScript; non-interactive, token-lean, headless; link-checked]: Onboard agents to an unfamiliar codebase with generated architecture notes that refresh incrementally as code changes.
-- [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) (`atlas`) [Rust; json, token-lean, single-binary; source-checked]: Locate entry points and symbol relations locally without reading whole files. Binary shares name atlas with the DB tool. | cmd: `atlas next "where is watch refresh implemented?"`
+- [ProjectAtlas](https://github.com/styler-ai/ProjectAtlas) (`atlas`) [Rust; json, token-lean, single-binary; source-checked]: Locate entry points and symbol relations locally without reading whole files. Uses atlas (projectatlas.exe on Windows). | cmd: `atlas next "where is watch refresh implemented?"`
 - [Repomix](https://github.com/yamadashy/repomix) (`repomix`) [TypeScript; token-lean, non-interactive, dry-run; source-checked]: Pack a curated subset of files into XML or Markdown with per-file token counts and secret scanning before sharing context. | cmd: `repomix --include "src/**/*.ts,**/*.md"`
 - [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) [Rust; json, non-interactive, token-lean, single-binary; source-checked]: Locate exact lines and patterns across large repos fast, respecting .gitignore and bounding matches before reading files. | cmd: `rg --json pattern .`
 - [ripwire](https://github.com/redhat-et/ripwire) (`ripwire`) [C++; json, token-lean, non-interactive, single-binary; source-checked]: Read only the symbol definitions and call sites on a specific code path instead of loading entire source files. | cmd: `ripwire . --test-gate`
@@ -58,7 +58,7 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [OpenSERP](https://github.com/karust/openserp) (`openserp`) [Go; json, headless, single-binary; source-checked]: Give agents multi-engine search in one uniform JSON format from the terminal or a self-hosted API without vendor lock-in. | cmd: `openserp serve`
 - [shot-scraper](https://github.com/simonw/shot-scraper) (`shot-scraper`) [Python; json, headless, non-interactive; link-checked]: Verify visual layout changes or evaluate DOM JavaScript on a target URL headlessly with Playwright in one command.
 - [Trafilatura](https://github.com/adbar/trafilatura) (`trafilatura`) [Python; json, token-lean, non-interactive; source-checked]: Strip navigation bars, ads and boilerplate from raw HTML so agents read clean article text and metadata as JSON or Markdown. | cmd: `trafilatura --output-format json -i page.html`
-- [xh](https://github.com/ducaale/xh) (`xh`) [Rust; json, non-interactive, single-binary; source-checked]: Test REST APIs cleanly with JSON bodies and pass --check-status so HTTP 4xx/5xx failures break scripts loudly. | cmd: `xh --check-status https://example.com`
+- [xh](https://github.com/ducaale/xh) (`xh`) [Rust; json, non-interactive, single-binary; source-checked]: Test REST APIs cleanly with JSON bodies and pass --check-status so HTTP 4xx/5xx failures break scripts loudly. | cmd: `xh --ignore-stdin --check-status https://example.com`
 
 ## Git, Worktrees & Code Forge Workflows
 
@@ -82,6 +82,7 @@ Structured Data: https://raw.githubusercontent.com/PerrinYong/awesome-cli-for-ag
 - [LogCLI (Loki)](https://github.com/grafana/loki) (`logcli`) [Go; json, non-interactive, token-lean, single-binary; source-checked]: When triaging backend errors in Grafana Loki, stream structured JSONL logs while silencing metadata noise with --quiet. | cmd: `logcli query --output=jsonl --quiet '{service_name="website"}'`
 - [OpenTofu](https://github.com/opentofu/opentofu) (`tofu`) [Go; json, non-interactive, dry-run, single-binary; source-checked]: Before applying infrastructure changes, render OpenTofu plan artifacts with -json so agents verify exact diffs first. | cmd: `tofu show -json plan.out`
 - [otel-cli](https://github.com/equinix-labs/otel-cli) (`otel-cli`) [Go; non-interactive, headless, single-binary; source-checked]: Emit OpenTelemetry spans and events from CI jobs or shell scripts to verify trace propagation without writing app code. | cmd: `otel-cli span --service ci --name build --start 1 --end 2`
+- [promtool](https://github.com/prometheus/prometheus) (`promtool`) [Go; non-interactive, single-binary, dry-run; source-checked]: Validate Prometheus alert rules and scrape configs offline before deploying monitoring changes, catching syntax errors fast. | cmd: `promtool check rules alerts.yml`
 - [Railway CLI](https://github.com/railwayapp/cli) (`railway`) [Rust; json, non-interactive, single-binary; source-checked]: Inspect linked Railway services as JSON and pull build or runtime logs when diagnosing failing cloud deploys. | cmd: `railway status --json`
 - [Revyl CLI](https://github.com/RevylAI/revyl-cli) (`revyl`) [Go; json, headless, skill-md, single-binary; source-checked]: When local machines lack simulators, boot cloud iOS or Android devices from the terminal to test mobile changes. | cmd: `revyl auth status --json`
 - [Stern](https://github.com/stern/stern) (`stern`) [Go; json, non-interactive, token-lean, single-binary; link-checked]: Debug microservices in Kubernetes by tailing logs across matching pods and containers using labels, regex or time windows.
