@@ -222,5 +222,93 @@
     "exit_code": 0,
     "score_c": 28,
     "summary": "Exit 0/0 in 155 ms against local HTTP server (4/4 assertions pass). --json dumps full headers (1,065 B/360 tok); plain --test is a 1-line summary."
+  },
+  "gron": {
+    "date": "2027-01-01",
+    "version": "gron v0.7.1",
+    "command": "gron data.json | grep tested | gron --ungron",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 248 ms. Flattened nested JSON into 219 B/62 tok grep-able lines and cleanly reconstructed minimal valid JSON via --ungron."
+  },
+  "Miller (mlr)": {
+    "date": "2027-01-01",
+    "version": "mlr v6.25.0",
+    "command": "mlr --icsv --ojson filter '$stars > 40000' tools.csv",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 81 ms. Filtered CSV to typed JSON (115 B/51 tok; numeric fields stay integers, not strings) with zero noise."
+  },
+  "just": {
+    "date": "2027-01-01",
+    "version": "just 1.60.0",
+    "command": "just --list --unsorted && just --dump --dump-format json",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0/0 in 213 ms. --list: 61 B/16 tok vs --dump-format json: 1,199 B/313 tok (19.6x smaller for discovery)."
+  },
+  "kubeconform": {
+    "date": "2027-01-01",
+    "version": "kubeconform v0.8.0",
+    "command": "kubeconform -output json deploy.yaml",
+    "exit_code": 1,
+    "score_c": 29,
+    "summary": "Exit 1 in 756 ms catching invalid replicas string offline (no cluster needed). Compact JSON diagnostics: 665 B/175 tok."
+  },
+  "hadolint": {
+    "date": "2027-01-01",
+    "version": "hadolint v2.20.0",
+    "command": "hadolint -f json Dockerfile",
+    "exit_code": 1,
+    "score_c": 29,
+    "summary": "Exit 1 in 303 ms catching 4 Dockerfile bugs. -f json: 918 B/278 tok vs text 697 B/245 tok (+13.5% tok, unusually compact JSON)."
+  },
+  "sd": {
+    "date": "2027-01-01",
+    "version": "sd v1.1.0",
+    "command": "sd --preview foo_old foo_new note.txt",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0 in 91 ms. Clean non-mutating replacement preview (24 B/12 tok) with standard regex syntax."
+  },
+  "uv": {
+    "date": "2027-01-01",
+    "version": "uv 0.14.0",
+    "command": "uv run --no-project python -c \"print('uv-ok')\"",
+    "exit_code": 0,
+    "score_c": 29,
+    "summary": "Exit 0/0 in 355 ms. Fast isolated Python execution with clean stdout and predictable non-interactive behavior."
+  },
+  "Jujutsu (jj)": {
+    "date": "2027-01-01",
+    "version": "jj v0.48.0",
+    "command": "jj status --no-pager && jj op log --no-pager --limit 3",
+    "exit_code": 0,
+    "score_c": 28,
+    "summary": "Exit 0/0 in 148 ms. Compact status (48 tok) and undo-ready op log (85 tok) with zero pager hangs."
+  },
+  "Trivy": {
+    "date": "2027-01-01",
+    "version": "trivy v0.77.0",
+    "command": "trivy config --format json --quiet Dockerfile",
+    "exit_code": 0,
+    "score_c": 27,
+    "summary": "Exit 0 in 8.4 s catching 4 misconfigs (5,586 B/1,439 tok JSON). Caveat: pass --exit-code 1 if CI should fail on findings."
+  },
+  "act": {
+    "date": "2027-01-01",
+    "version": "act v0.2.99",
+    "command": "act -l -W .github/workflows",
+    "exit_code": 0,
+    "score_c": 26,
+    "summary": "Exit 0 in 922 ms listing this repo's workflows (980 B/161 tok). Dry listing only (no Docker job run); Docker socket log on stderr."
+  },
+  "tflint": {
+    "date": "2027-01-01",
+    "version": "tflint v0.66.0",
+    "command": "tflint --format json --chdir=<dir>",
+    "exit_code": 1,
+    "score_c": 24,
+    "summary": "Exit 1 in 89 ms emitting valid JSON error (283 B/82 tok). Real Windows caveat: cross-drive --chdir fails (use cwd instead)."
   }
 }

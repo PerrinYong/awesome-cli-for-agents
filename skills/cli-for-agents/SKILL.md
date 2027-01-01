@@ -1,6 +1,6 @@
 ---
 name: cli-for-agents
-description: Use when choosing non-interactive CLIs for a coding agent or trimming noisy stdout with field selectors and size caps. Covers 100 entries across 9 categories.
+description: Use when choosing non-interactive CLIs for a coding agent or trimming noisy stdout with field selectors and size caps. Covers 112 entries across 9 categories.
 ---
 
 # CLI for Agents (`cli-for-agents`)
@@ -57,7 +57,7 @@ duckdb -json -c "SELECT col, count(*) AS n FROM 'data.parquet' GROUP BY 1 ORDER 
 | Headless 3D, PDFs & video | `Sculta`, `ba` (Baku), `typst`, `d2`, `OrkasVideoStudio` | Confined headless 3D with rollback, fast PDFs, MP4 rendering |
 | SAST, benchmarks & skill audit | `semgrep`, `hyperfine`, `SkillSpector`, `agnix`, `hurl` | `--sarif`/`--json` SAST, `--export-json` timings, `SKILL.md` audits |
 
-## Offline Catalog Lookup (100 Entries)
+## Offline Catalog Lookup (112 Entries)
 
 - Read `references/catalog.txt` (bundled inside this portable skill) or `llms.txt` / `data/catalog.json` (at repository root) to filter entries offline by `language` and `traits` (`json`, `non-interactive`, `token-lean`, `headless`, `dry-run`, `skill-md`, `single-binary`).
 - Check each entry's evidence. Only `benchmarked` entries have a captured example in `benchmarks/RESULTS.md`. Check installed versions and permissions before running commands.

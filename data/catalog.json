@@ -16,12 +16,12 @@
             "skill-md",
             "single-binary"
           ],
-          "description": "Check agent instructions, hooks and skill files for configuration errors before committing.",
+          "description": "Catch broken AGENTS.md, hook and SKILL.md metadata before committing so agent configs actually load as intended.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "agnix .",
           "checked": "2026-12-29",
-          "description_zh": "提交前检查 Agent 指令、钩子与 Skill 文件的配置错误。"
+          "description_zh": "提交前检查 AGENTS.md、钩子与 SKILL.md 配置错误，确保 Agent 技能按预期加载。"
         },
         {
           "name": "CLI Printing Press",
@@ -66,12 +66,12 @@
             "non-interactive",
             "token-lean"
           ],
-          "description": "Convert output from commands such as dig, df and ps into typed JSON records.",
+          "description": "Turn classic Unix command output like dig, df and ps into typed JSON so agents parse values instead of brittle regex.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "jc dig example.com | jq -r '.[].answer[].data'",
           "checked": "2026-12-29",
-          "description_zh": "把 dig、df、ps 等命令的文本输出解析成带类型的 JSON 记录。"
+          "description_zh": "将 dig、df、ps 等传统命令输出转为带类型 JSON，让 Agent 直接取值而少写脆弱正则。"
         },
         {
           "name": "KITE",
@@ -152,12 +152,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Condense Git diffs, build logs and test results before passing them to an agent.",
+          "description": "Wrap noisy Git, build and test commands so repeated boilerplate is stripped before entering an agent context window.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "rtk git status",
           "checked": "2026-12-29",
-          "description_zh": "压缩 Git 差异、构建日志和测试结果，减少传给 Agent 的内容。"
+          "description_zh": "包装冗长的 Git、构建与测试命令，先剔除重复样板输出再送入 Agent 上下文。"
         },
         {
           "name": "skills (Vercel Labs)",
@@ -248,12 +248,12 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Find and rewrite syntax patterns across files using Tree-sitter and preview the matched code.",
+          "description": "Search and safely rewrite code patterns by syntax tree instead of fragile regex, previewing matches before editing files.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "ast-grep --pattern 'var code = $PATTERN' --lang ts",
           "checked": "2026-12-29",
-          "description_zh": "基于 Tree-sitter 跨文件搜索语法模式，预览匹配代码并批量改写。"
+          "description_zh": "按语法树精准搜索并批量改写代码模式，替代脆弱正则，支持修改前预览匹配结果。"
         },
         {
           "name": "CocoIndex Code",
@@ -316,12 +316,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Find files by name, type or extension while respecting Git ignore rules.",
+          "description": "Map matching filenames, extensions or types quickly while skipping ignored build folders and VCS internals.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "fd -e md",
           "checked": "2026-12-29",
-          "description_zh": "按名称、类型或扩展名查找文件，默认遵循 Git 忽略规则。"
+          "description_zh": "按文件名、扩展名或类型快速定位文件，自动跳过构建产物与忽略目录。"
         },
         {
           "name": "GitIngest",
@@ -332,11 +332,11 @@
             "token-lean",
             "non-interactive"
           ],
-          "description": "Turn a local folder or GitHub repository into a directory tree and a plain-text digest.",
+          "description": "Hand an agent a compact directory tree and plain-text digest of any local folder or GitHub repo with a token estimate.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-31",
-          "description_zh": "为本地目录或 GitHub 仓库生成目录树和纯文本摘要。",
+          "description_zh": "把本地目录或 GitHub 仓库一键整理为目录树与纯文本摘要，并给出 Token 估算。",
           "example": "gitingest /path/to/directory"
         },
         {
@@ -398,12 +398,12 @@
             "non-interactive",
             "dry-run"
           ],
-          "description": "Bundle selected files as XML, Markdown or text with per-file token counts and secret checks.",
+          "description": "Pack a curated subset of files into XML or Markdown with per-file token counts and secret scanning before sharing context.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "repomix --include \"src/**/*.ts,**/*.md\"",
           "checked": "2026-12-29",
-          "description_zh": "将指定文件打包为 XML、Markdown 或文本，统计各文件的 Token 并检查敏感信息。"
+          "description_zh": "将选定源码打包为 XML 或 Markdown，附带逐文件 Token 统计与敏感信息检查。"
         },
         {
           "name": "ripgrep",
@@ -416,12 +416,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Search file contents with regular expressions and stream matches as newline-delimited JSON.",
+          "description": "Locate exact lines and patterns across large repos fast, respecting .gitignore and bounding matches before reading files.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "rg --json pattern .",
           "checked": "2026-12-29",
-          "description_zh": "用正则表达式检索文件内容，逐行输出 JSON 匹配事件。"
+          "description_zh": "在大型仓库中高速定位匹配行，默认遵循 .gitignore 并限制命中数量，避免盲目读全文。"
         },
         {
           "name": "ripwire",
@@ -459,6 +459,23 @@
           "description_zh": "重构时追踪调用方、比较实现并检查架构边界。"
         },
         {
+          "name": "sd",
+          "url": "https://github.com/chmln/sd",
+          "command": "sd",
+          "language": "Rust",
+          "traits": [
+            "non-interactive",
+            "dry-run",
+            "single-binary"
+          ],
+          "description": "Replace text across files with standard regex instead of tricky sed escaping, and preview diffs safely with --preview.",
+          "description_zh": "用标准正则替代易错的 sed 转义做跨文件替换，并先用 --preview 安全预览改动。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "sd --preview 'old_name' 'new_name' file.txt"
+        },
+        {
           "name": "Tokei",
           "url": "https://github.com/XAMPPRocky/tokei",
           "command": "tokei",
@@ -468,12 +485,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Count files, code, comments and blank lines by language and export the totals as JSON.",
+          "description": "Size up an unfamiliar repository before editing by counting code, comment and blank lines per language as JSON.",
           "added": "2026-12-27",
           "evidence": "source-checked",
           "example": "tokei ./foo --output json",
           "checked": "2026-12-29",
-          "description_zh": "按语言统计文件、代码、注释和空行，导出 JSON 汇总。"
+          "description_zh": "动手修改陌生仓库前，按语言统计代码、注释和空行并导出 JSON，快速判断项目体量。"
         }
       ],
       "title_zh": "代码库打包、知识图谱与结构化检索",
@@ -602,11 +619,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Search the web and read pages as Markdown from a script, with --json, --fields and --jq output options.",
+          "description": "When an agent needs web search or clean article Markdown without setting up API keys, query with --json, --fields and --jq.",
           "added": "2026-12-31",
           "evidence": "source-checked",
           "example": "keenable search \"AI news\" --json",
-          "checked": "2026-12-31"
+          "checked": "2026-12-31",
+          "description_zh": "在无需先配 API Key 的场景下搜索网页并抓取干净 Markdown，支持 --json、--fields 与 --jq 输出。"
         },
         {
           "name": "Lightpanda",
@@ -718,11 +736,12 @@
             "token-lean",
             "non-interactive"
           ],
-          "description": "Extract article text and metadata from HTML and export Markdown, JSON or XML.",
+          "description": "Strip navigation bars, ads and boilerplate from raw HTML so agents read clean article text and metadata as JSON or Markdown.",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "从 HTML 提取正文和元数据，导出 Markdown、JSON 或 XML。"
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "description_zh": "剥离网页导航栏、广告和模板噪声，提取干净的正文与元数据并导出 JSON 或 Markdown。",
+          "example": "trafilatura --output-format json -i page.html"
         },
         {
           "name": "xh",
@@ -763,12 +782,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Compare files by syntax tree to distinguish structural edits from line wrapping.",
+          "description": "Tell real logic edits apart from formatting or line-wrap churn by comparing code by syntax tree instead of plain lines.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "difft --check-only --exit-code before.js after.js",
           "checked": "2026-12-29",
-          "description_zh": "按语法树比较文件，区分结构变化与换行差异。"
+          "description_zh": "按语法树对比代码变更，区分真实逻辑改动与纯排版换行，减少评审噪声。"
         },
         {
           "name": "GitHub CLI",
@@ -781,12 +800,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Inspect pull requests, issues and workflow runs with --json fields and built-in --jq filters.",
+          "description": "Check PRs, issues and failed CI runs with --json fields and built-in --jq filtering instead of scraping ASCII tables.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "gh pr list --limit 20 --json number,title,state --jq '.[]'",
           "checked": "2026-12-29",
-          "description_zh": "用 --json 选取字段，再用 --jq 筛选 PR、Issue 或工作流记录。"
+          "description_zh": "用 --json 与内置 --jq 精准拉取 PR、Issue 和失败工作流记录，免去解析对齐文本表。"
         },
         {
           "name": "GitLab CLI",
@@ -942,11 +961,12 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Kubernetes package manager CLI with --output json release inspection and --dry-run upgrade previews for unattended agent deployments.",
+          "description": "When managing Kubernetes releases without interactive prompts, inspect charts as JSON and rehearse upgrades with --dry-run.",
           "added": "2026-12-31",
           "evidence": "source-checked",
           "example": "helm list --output json",
-          "checked": "2026-12-31"
+          "checked": "2026-12-31",
+          "description_zh": "无交互管理 Kubernetes Release，用 --output json 查看状态并用 --dry-run 预演升级改动。"
         },
         {
           "name": "JOps for Jenkins",
@@ -959,12 +979,46 @@
             "dry-run",
             "skill-md"
           ],
-          "description": "Match Jenkins queue items to builds, inspect failed stages and compare job XML.",
+          "description": "Trace Jenkins queue items straight to their builds, slice failing stage logs and diff job XML without clicking through the UI.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "jops run find --param BRANCH=main --param VERSION=1.2.0 team/app",
           "checked": "2026-12-29",
-          "description_zh": "把 Jenkins 队列项关联到构建，排查失败阶段并比较任务 XML。"
+          "description_zh": "无需反复点击网页，直接将 Jenkins 队列项关联到构建、切片失败阶段日志并对比任务 XML。"
+        },
+        {
+          "name": "just",
+          "url": "https://github.com/casey/just",
+          "command": "just",
+          "language": "Rust",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Expose vetted project commands in a justfile so agents discover and run build, lint and test recipes instead of guessing flags.",
+          "description_zh": "把项目常用构建、检查和测试命令固化在 justfile 中，让 Agent 先发现再调用，避免乱猜参数。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "just --dump --dump-format json"
+        },
+        {
+          "name": "kubeconform",
+          "url": "https://github.com/yannh/kubeconform",
+          "command": "kubeconform",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Validate Kubernetes YAML manifests offline before touching a cluster, catching schema and CRD mistakes with JSON diagnostics.",
+          "description_zh": "在动用集群前离线校验 Kubernetes YAML 清单，以 JSON 诊断提前发现 Schema 和 CRD 错误。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "kubeconform -output json -summary deploy.yaml"
         },
         {
           "name": "LogCLI (Loki)",
@@ -977,11 +1031,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Grafana Loki CLI for querying structured logs with --output=jsonl, --quiet metadata suppression, and --warnings stderr routing.",
+          "description": "When triaging backend errors in Grafana Loki, stream structured JSONL logs while silencing metadata noise with --quiet.",
           "added": "2026-12-31",
           "evidence": "source-checked",
           "example": "logcli query --output=jsonl --quiet '{service_name=\"website\"}'",
-          "checked": "2026-12-31"
+          "checked": "2026-12-31",
+          "description_zh": "排查 Grafana Loki 后端故障时输出精简 JSONL 日志，用 --quiet 抑制无关元数据干扰。"
         },
         {
           "name": "OpenTofu",
@@ -994,11 +1049,29 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Open-source infrastructure-as-code CLI producing machine-readable -json plan artifacts via tofu show so agents review changes before applying.",
+          "description": "Before applying infrastructure changes, render OpenTofu plan artifacts with -json so agents verify exact diffs first.",
           "added": "2026-12-31",
           "evidence": "source-checked",
           "example": "tofu show -json plan.out",
-          "checked": "2026-12-31"
+          "checked": "2026-12-31",
+          "description_zh": "应用基础设施变更前，用 tofu show -json 导出变更计划，让 Agent 先审查影响范围。"
+        },
+        {
+          "name": "otel-cli",
+          "url": "https://github.com/equinix-labs/otel-cli",
+          "command": "otel-cli",
+          "language": "Go",
+          "traits": [
+            "non-interactive",
+            "headless",
+            "single-binary"
+          ],
+          "description": "Emit OpenTelemetry spans and events from CI jobs or shell scripts to verify trace propagation without writing app code.",
+          "description_zh": "从 CI 任务或 Shell 脚本直接发送 OpenTelemetry Span 与事件，无需改业务代码即可验证链路追踪。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "otel-cli span --service ci --name build --start 1 --end 2"
         },
         {
           "name": "Railway CLI",
@@ -1053,6 +1126,23 @@
           "description_zh": "按标签、正则或时间窗口聚合多个 Kubernetes Pod 和容器的日志。"
         },
         {
+          "name": "uv",
+          "url": "https://github.com/astral-sh/uv",
+          "command": "uv",
+          "language": "Rust",
+          "traits": [
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Run Python scripts, linters and temporary CLI tools in isolated environments via uv run and uvx without polluting global state.",
+          "description_zh": "用 uv run 和 uvx 在隔离环境中快速运行 Python 脚本与临时 CLI 工具，避免污染全局环境。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "uv run --no-project python -c \"print('ok')\""
+        },
+        {
           "name": "Vercel CLI",
           "url": "https://github.com/vercel/vercel",
           "command": "vercel",
@@ -1068,6 +1158,23 @@
           "checked": "2026-12-29",
           "example": "vercel upgrade --dry-run --json",
           "description_zh": "构建并部署预览环境，获取地址供端到端测试使用。"
+        },
+        {
+          "name": "XcodeGen",
+          "url": "https://github.com/yonaskolb/XcodeGen",
+          "command": "xcodegen",
+          "language": "Swift",
+          "traits": [
+            "non-interactive",
+            "headless",
+            "single-binary"
+          ],
+          "description": "Regenerate fragile .xcodeproj bundles from a readable YAML spec so agents never hand-edit XML project files.",
+          "description_zh": "从可读的 YAML 规范重新生成 .xcodeproj，避免 Agent 手改 XML 工程文件导致损坏或冲突。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "xcodegen generate --spec project.yml"
         },
         {
           "name": "Zipline CLI",
@@ -1126,12 +1233,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Query Parquet, CSV and JSON files directly with SQL and return rows as JSON.",
+          "description": "Aggregate or filter large CSV, JSON and Parquet files locally with SQL so raw tables never flood agent context.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "duckdb -json -c \"SELECT * FROM 'data.parquet' LIMIT 10\"",
           "checked": "2026-12-29",
-          "description_zh": "用 SQL 直接查询 Parquet、CSV 和 JSON 文件，以 JSON 返回结果。"
+          "description_zh": "在本地用 SQL 聚合筛选大体积 CSV、JSON 或 Parquet 文件，避免整张原始表进入上下文。"
         },
         {
           "name": "Google Workspace CLI",
@@ -1152,6 +1259,24 @@
           "description_zh": "用社区维护的 gws 查询云端硬盘、Gmail 和表格，并预览支持试运行的操作。"
         },
         {
+          "name": "gron",
+          "url": "https://github.com/tomnomnom/gron",
+          "command": "gron",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Flatten deeply nested JSON into grep-friendly path assignments when jq filters get messy, then rebuild JSON with --ungron.",
+          "description_zh": "在 jq 表达式过于复杂时把深层嵌套 JSON 拍平为可 grep 的赋值行，筛选后再用 --ungron 还原。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "gron data.json | grep tested"
+        },
+        {
           "name": "jq",
           "url": "https://github.com/jqlang/jq",
           "command": "jq",
@@ -1162,11 +1287,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Select fields, reshape records and aggregate JSON streams in shell pipelines.",
+          "description": "Trim huge JSON responses down to the few fields an agent actually needs so raw API payloads never drown the context window.",
           "added": "2026-12-24",
-          "evidence": "link-checked",
-          "checked": "2026-12-29",
-          "description_zh": "在 Shell 管道中选取字段、重组记录并汇总 JSON 数据流。"
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "description_zh": "把冗长的 JSON 响应裁剪到真正需要的几个字段，避免原始 API 返回值挤爆上下文。",
+          "example": "jq -c '[.categories[].items[] | {name,language}] | .[:5]' data/catalog.json"
         },
         {
           "name": "Leviathan",
@@ -1184,6 +1310,24 @@
           "checked": "2026-12-29",
           "example": "leviathan search -g acme \"sso login loop after password reset\"",
           "description_zh": "索引 JSONL、CSV 或 SQLite 导出数据，按相关度返回带来源的匹配项。"
+        },
+        {
+          "name": "Miller (mlr)",
+          "url": "https://github.com/johnkerl/miller",
+          "command": "mlr",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "token-lean",
+            "single-binary"
+          ],
+          "description": "Filter, join, reshape and convert streaming CSV, TSV, JSON and JSONL records in one pass without loading tables into context.",
+          "description_zh": "流式过滤、关联、重塑并互转 CSV、TSV、JSON 和 JSONL 记录，免去把整张表塞进上下文。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "mlr --icsv --ojson filter '$stars > 40000' tools.csv"
         },
         {
           "name": "Neon CLI",
@@ -1220,6 +1364,23 @@
           "description_zh": "无需启动 Office 桌面应用即可检查和编辑 Word、Excel 和 PowerPoint 文件。"
         },
         {
+          "name": "Pandoc",
+          "url": "https://github.com/jgm/pandoc",
+          "command": "pandoc",
+          "language": "Haskell",
+          "traits": [
+            "json",
+            "non-interactive",
+            "headless"
+          ],
+          "description": "Convert DOCX, HTML, LaTeX and EPUB files into clean Markdown or JSON AST so agents read documents without binary parsers.",
+          "description_zh": "把 DOCX、HTML、LaTeX 与 EPUB 转成干净的 Markdown 或 JSON AST，方便 Agent 直接阅读文档。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "pandoc report.docx -t gfm"
+        },
+        {
           "name": "qsv",
           "url": "https://github.com/dathere/qsv",
           "command": "qsv",
@@ -1230,11 +1391,11 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Compute statistics, infer schemas and run SQL queries on CSV and TSV files.",
+          "description": "Profile messy CSV and TSV files for nulls, schemas, outliers and SQL slices before pulling rows into context.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-31",
-          "description_zh": "针对 CSV 和 TSV 文件统计数据、推断字段类型并执行 SQL。",
+          "description_zh": "在读入行数据前先探查混乱 CSV/TSV 的空值、类型分布与异常值，并按需做 SQL 切片。",
           "example": "qsv stats --help --format json"
         },
         {
@@ -1247,12 +1408,12 @@
             "non-interactive",
             "token-lean"
           ],
-          "description": "Inspect SQLite schemas, import JSON or CSV records and export query results as JSON.",
+          "description": "Query, inspect schemas and load CSV/JSON into local SQLite databases in one command with compact JSON output.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "sqlite-utils tables dogs.db --counts",
           "checked": "2026-12-29",
-          "description_zh": "查看 SQLite 表结构，导入 JSON 或 CSV，并以 JSON 导出查询结果。"
+          "description_zh": "一条命令完成本地 SQLite 表结构查看、CSV/JSON 导入及精简 JSON 查询导出。"
         },
         {
           "name": "Supabase CLI",
@@ -1283,12 +1444,12 @@
             "token-lean",
             "single-binary"
           ],
-          "description": "Query and edit YAML, JSON, TOML and XML files with jq-style expressions.",
+          "description": "Read and patch YAML, TOML, XML and JSON config files surgically with jq-style expressions instead of brittle string edits.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "yq '.a.b[0].c' file.yaml",
           "checked": "2026-12-29",
-          "description_zh": "用类似 jq 的表达式查询和修改 YAML、JSON、TOML 与 XML 文件。"
+          "description_zh": "用类似 jq 的表达式精准读写 YAML、TOML、XML 和 JSON 配置，减少整文件手改出错。"
         }
       ],
       "title_zh": "数据库、Office 文档、工作区与结构化数据",
@@ -1447,12 +1608,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Compile markup into PDF and locate errors using source positions in compiler diagnostics.",
+          "description": "Generate crisp PDFs from clean markup fast, returning exact source-line compiler errors when formatting breaks.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "typst compile path/to/source.typ path/to/output.pdf",
           "checked": "2026-12-29",
-          "description_zh": "将标记文本编译为 PDF，根据编译器报告的源码位置定位错误。"
+          "description_zh": "将简洁标记文本快速编译为 PDF，出错时返回精确源码行号，便于 Agent 闭环修正。"
         }
       ],
       "title_zh": "无头 3D、排版、架构图与视觉审计引擎",
@@ -1475,12 +1636,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Check GitHub Actions workflows for invalid expressions and runner labels before pushing.",
+          "description": "Catch broken GitHub Actions expressions, runner labels and invalid action inputs locally before wasting a push-and-wait loop.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "actionlint -format '{{json .}}'",
           "checked": "2026-12-29",
-          "description_zh": "推送前检查 GitHub Actions 表达式和运行器标签。"
+          "description_zh": "推送前本地拦截错误的 GitHub Actions 表达式、运行器标签和非法参数，省去反复等待 CI。"
         },
         {
           "name": "Biome",
@@ -1493,12 +1654,12 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Check formatting and lint JavaScript, TypeScript and CSS with a JSON diagnostics reporter.",
+          "description": "Replace separate JS/TS/CSS formatter and linter stacks with one fast check emitting structured JSON diagnostics.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "npx @biomejs/biome ci",
           "checked": "2026-12-29",
-          "description_zh": "检查 JavaScript、TypeScript 和 CSS 的格式与代码问题，输出 JSON 诊断。"
+          "description_zh": "用单一高速命令统一 JS/TS/CSS 格式化与静态检查，并输出结构化 JSON 诊断。"
         },
         {
           "name": "Fallow",
@@ -1510,12 +1671,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Find unused exports, orphaned files and dead code in JavaScript and TypeScript projects.",
+          "description": "Spot unused exports, orphaned files and dead code in JS/TS repos before refactoring or shipping bloated bundles.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "npx fallow fix --dry-run",
-          "description_zh": "定位 JavaScript 和 TypeScript 项目中的未用导出、孤立文件与死代码。"
+          "description_zh": "在重构或瘦身前快速定位 JS/TS 仓库中的未用导出、孤立文件和死代码。"
         },
         {
           "name": "fast-anything",
@@ -1544,12 +1705,29 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Scan files or Git history for exposed credentials and produce JSON or SARIF reports.",
+          "description": "Block accidental API keys and tokens in working trees or Git history with machine-readable JSON or SARIF findings.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "gitleaks dir ~/leaky-repo/ --report-path report.json --report-format json",
           "checked": "2026-12-29",
-          "description_zh": "扫描文件和 Git 历史中的凭据泄露，生成 JSON 或 SARIF 报告。"
+          "description_zh": "在工作区或 Git 历史中提前拦截泄露的密钥和令牌，生成 JSON 或 SARIF 报告。"
+        },
+        {
+          "name": "hadolint",
+          "url": "https://github.com/hadolint/hadolint",
+          "command": "hadolint",
+          "language": "Haskell",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Catch unpinned base tags, unsafe RUN steps and inline bash bugs in Dockerfiles before slow image builds, with JSON output.",
+          "description_zh": "在耗时构建镜像前检查 Dockerfile 的未固定标签、不安全指令和内联 Shell 问题，支持 JSON 输出。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "hadolint -f json Dockerfile"
         },
         {
           "name": "Hurl",
@@ -1561,12 +1739,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Write HTTP requests and response assertions in text files and run them as integration tests.",
+          "description": "Keep API smoke tests as plain-text request and assertion files an agent can run, read and edit with clear exit codes.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "checked": "2026-12-29",
           "example": "hurl --test integration/*.hurl",
-          "description_zh": "用文本文件描述 HTTP 请求与响应断言，执行接口集成测试。"
+          "description_zh": "把接口冒烟测试写成纯文本请求与断言文件，让 Agent 直接运行、阅读、修改并凭退出码判断。"
         },
         {
           "name": "hyperfine",
@@ -1578,12 +1756,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Compare command runtimes over repeated trials with warmups and JSON timing reports.",
+          "description": "Prove whether a refactor actually got faster across warmed-up runs, and export structured timing stats to JSON.",
           "added": "2026-12-27",
           "evidence": "source-checked",
           "example": "hyperfine --runs 5 'sleep 0.3'",
           "checked": "2026-12-29",
-          "description_zh": "预热后多次运行命令，比较耗时并导出 JSON 报告。"
+          "description_zh": "通过预热后的多次采样验证重构是否真的更快，并导出结构化耗时统计 JSON。"
         },
         {
           "name": "jscpd",
@@ -1610,10 +1788,11 @@
             "non-interactive",
             "headless"
           ],
-          "description": "Mobile UI automation CLI and MCP toolkit for testing iOS, Android, and web flows from declarative YAML without flaky selectors.",
+          "description": "When testing mobile or web user flows end to end, describe steps in readable YAML without brittle element selectors.",
           "added": "2026-12-31",
           "evidence": "link-checked",
-          "checked": "2026-12-31"
+          "checked": "2026-12-31",
+          "description_zh": "用可读的 YAML 描述端到端操作流，自动化验证 iOS、Android 和 Web 界面而减少易碎选择器。"
         },
         {
           "name": "Promptfoo",
@@ -1643,12 +1822,12 @@
             "dry-run",
             "single-binary"
           ],
-          "description": "Lint Python files with JSON diagnostics and preview proposed fixes with --diff.",
+          "description": "Catch Python lint errors in milliseconds with JSON diagnostics, preview fixes with --diff, and project only needed fields.",
           "added": "2026-12-24",
           "evidence": "benchmarked",
           "example": "ruff check --output-format json .",
           "checked": "2026-12-29",
-          "description_zh": "以 JSON 输出 Python 检查结果，用 --diff 预览建议修复。"
+          "description_zh": "毫秒级发现 Python 代码问题，支持 JSON 诊断与 --diff 预览修复，配合字段投影大幅省 Token。"
         },
         {
           "name": "Semgrep",
@@ -1677,12 +1856,12 @@
             "non-interactive",
             "single-binary"
           ],
-          "description": "Detect quoting and word-splitting errors in shell scripts and report them as JSON.",
+          "description": "Catch subtle quoting, globbing and word-splitting bugs in shell scripts before CI runs, with JSON or gcc diagnostics.",
           "added": "2026-12-24",
           "evidence": "source-checked",
           "example": "shellcheck myscripts/*.sh",
           "checked": "2026-12-29",
-          "description_zh": "检测 Shell 脚本中的引号和分词错误，输出 JSON 报告。"
+          "description_zh": "在 CI 运行前发现 Shell 脚本中的引号、通配和分词隐患，输出 JSON 或 gcc 诊断。"
         },
         {
           "name": "SkillSpector",
@@ -1700,6 +1879,40 @@
           "checked": "2026-12-29",
           "example": "skillspector scan /scan --no-llm",
           "description_zh": "检查技能包中的提示注入和数据泄露风险，导出 SARIF 报告。"
+        },
+        {
+          "name": "SQLFluff",
+          "url": "https://github.com/sqlfluff/sqlfluff",
+          "command": "sqlfluff",
+          "language": "Python",
+          "traits": [
+            "json",
+            "non-interactive",
+            "dry-run"
+          ],
+          "description": "Lint and auto-format SQL across dialects like Postgres, BigQuery and Snowflake, reporting rule violations as JSON.",
+          "description_zh": "按 Postgres、BigQuery、Snowflake 等方言检查并自动格式化 SQL，以 JSON 报告违规项。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "sqlfluff lint --dialect postgres --format json query.sql"
+        },
+        {
+          "name": "tflint",
+          "url": "https://github.com/terraform-linters/tflint",
+          "command": "tflint",
+          "language": "Go",
+          "traits": [
+            "json",
+            "non-interactive",
+            "single-binary"
+          ],
+          "description": "Catch invalid Terraform instance types, unused variables and deprecated syntax early with structured JSON diagnostics.",
+          "description_zh": "在执行计划前提前发现错误的 Terraform 资源类型、未用变量和废弃语法，输出结构化 JSON。",
+          "added": "2027-01-01",
+          "evidence": "source-checked",
+          "checked": "2027-01-01",
+          "example": "tflint --format json"
         },
         {
           "name": "Trivy",
